@@ -30,7 +30,8 @@ def read(p: Path):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def main():
+def collect() -> dict:
+    """【中文】页面用的数据切片（也供本地独立版页面使用） / the data slice the page needs"""
     s, c, v, ex = (read(CORE / n) for n in ("summary.json", "contrib.json", "contrib_variants.json", "extremes.json"))
     assert s, "site/data/twin/core/summary.json missing: run python -m pipeline.core first"
     data = {
@@ -58,12 +59,17 @@ def main():
                 "outage": x["share_runs_with_any_outage"], "pop_hours": x["pop_hours"]["mean"],
                 "ttc": x["time_to_care_min"]} for k, x in h["scenarios"].items()}})
     data["heatwaves"].sort(key=lambda h: h["label"])
+    return data
+
+
+def main():
+    data = collect()
     t = TEMPLATE.read_text(encoding="utf-8")
     assert t.count(PLACEHOLDER) == 1, "placeholder line not found in the template"
     line = "  const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
     OUT.write_text(t.replace(PLACEHOLDER, line), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} (summary {s['run_id']}, contrib {'yes' if c else 'no'}, "
-          f"variants {'yes' if v else 'no'}, extremes {'yes' if data['extremes'] else 'no'}, heat waves {len(data['heatwaves'])})")
+    print(f"wrote {OUT.relative_to(ROOT)} (summary {data['run_id']}, contrib {'yes' if data['contrib'] else 'no'}, "
+          f"variants {'yes' if data['variants'] else 'no'}, extremes {'yes' if data['extremes'] else 'no'}, heat waves {len(data['heatwaves'])})")
 
 
 if __name__ == "__main__":
