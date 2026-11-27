@@ -1,0 +1,1141 @@
+<meta charset="utf-8">
+<title>Heat Twin Relation Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: an engineering relation register — one card per relation line (schematic left, bilingual spec right), closing with a swim-lane map */
+:root {
+  color-scheme: light;
+  --paper: #eef1f3;
+  --sheet: #f8fafb;
+  --ink: #17212b;
+  --muted: #56636e;
+  --rule: #c8d0d6;
+  --l-climate: #c0531a;
+  --l-power: #2d4cc0;
+  --l-water: #0c8582;
+  --l-transport: #8f6c00;
+  --l-health: #b52f58;
+  --tint: 0.07;
+  --loop: #ae3ec9;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f151b; --sheet: #141c24; --ink: #e2e8ed; --muted: #93a0ab; --rule: #2a3540;
+    --l-climate: #f0894a; --l-power: #7e97ff; --l-water: #3cc6c0; --l-transport: #e2b53d; --l-health: #f26e94;
+    --tint: 0.1;
+    --loop: #e599f7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f151b; --sheet: #141c24; --ink: #e2e8ed; --muted: #93a0ab; --rule: #2a3540;
+  --l-climate: #f0894a; --l-power: #7e97ff; --l-water: #3cc6c0; --l-transport: #e2b53d; --l-health: #f26e94;
+  --tint: 0.1;
+  --loop: #e599f7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 15px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.zh { font-family: var(--font-zh); }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 34px; }
+
+header { display: grid; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); color: var(--muted); letter-spacing: 0.04em; }
+h1 { margin: 0; font: 700 clamp(30px, 4vw, 46px)/1.02 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+h1 .zh { display: block; font: 500 clamp(18px, 2vw, 24px)/1.3 var(--font-zh); color: var(--muted); margin-top: 6px; letter-spacing: 0.02em; }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+.intro p { margin: 0; max-width: 62ch; }
+.intro .zh { font-size: 14.5px; line-height: 1.8; }
+
+.howto { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.howto div { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 13px; }
+.howto b { display: block; font: 600 12px/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.howto .zh { display: block; font-size: 12.5px; color: var(--muted); }
+
+nav.index { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.index a { font: 500 12.5px/1 var(--font-mono); color: var(--ink); text-decoration: none; padding: 7px 9px; border: 1px solid var(--rule); background: var(--sheet); }
+nav.index a .gk { color: var(--lc); margin-right: 6px; }
+nav.index a.def { border-style: dashed; color: var(--muted); }
+nav.index a.map { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+nav.index a:hover { border-color: var(--ink); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--l-power); outline-offset: 2px; }
+
+.group { display: grid; gap: 14px; scroll-margin-top: 16px; }
+.ghead { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: baseline; border-top: 2px solid var(--lc); padding-top: 12px; }
+.ghead .gk { grid-row: span 2; font: 700 34px/1 var(--font-display); color: var(--lc); font-variant-numeric: tabular-nums; }
+.ghead h2 { margin: 0; font: 600 22px/1.2 var(--font-display); text-wrap: balance; }
+.ghead h2 .zh { font: 500 17px/1.3 var(--font-zh); color: var(--muted); margin-left: 10px; }
+.ghead p { margin: 0; color: var(--muted); font-size: 14px; max-width: 110ch; }
+.ghead p .zh { display: block; font-size: 13.5px; }
+.group.def .ghead { border-top-style: dashed; }
+.group.def .ghead .gk { color: var(--muted); }
+
+.card { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 0; background: var(--sheet); border: 1px solid var(--rule); scroll-margin-top: 16px; }
+.card.def { border-style: dashed; }
+.card:target { box-shadow: 0 0 0 2px var(--lc); }
+.fig { border-right: 1px solid var(--rule); padding: 14px 14px 12px; display: grid; gap: 8px; align-content: start; }
+.card.def .fig { border-right-style: dashed; }
+.fig svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.fig figcaption { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.fig figcaption .zh { display: block; font-size: 11.5px; }
+.body { padding: 14px 18px 16px; display: grid; gap: 10px; align-content: start; }
+.rid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.rid .num { font: 600 13px/1 var(--font-mono); color: var(--paper); background: var(--lc); padding: 4px 7px; }
+.card.def .rid .num { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.rid h3 { margin: 0; font: 600 18px/1.25 var(--font-display); }
+.rid h3 .zh { font: 500 14.5px/1.3 var(--font-zh); color: var(--muted); margin-left: 8px; }
+.rid .st { margin-left: auto; font: 500 11px/1 var(--font-mono); color: var(--muted); border: 1px solid var(--rule); padding: 4px 6px; }
+.why { border-left: 3px solid var(--lc); padding: 6px 0 6px 12px; background: color-mix(in srgb, var(--lc) calc(var(--tint) * 100%), transparent); }
+.why b { display: block; font: 600 11px/1.6 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lc); margin-bottom: 2px; }
+.why b .zh { letter-spacing: 0; text-transform: none; margin-left: 6px; font-weight: 500; }
+.card.def .why { border-left-style: dashed; }
+.text2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.text2 p { margin: 0; font-size: 14px; }
+.text2 .zh { font-size: 13.5px; line-height: 1.8; }
+.eq { font: 400 13px/1.6 var(--font-mono); background: color-mix(in srgb, var(--lc) calc(var(--tint) * 100%), transparent); border-left: 2px solid var(--lc); padding: 7px 10px; overflow-x: auto; white-space: pre-wrap; }
+.meta { display: grid; grid-template-columns: 92px 1fr; gap: 4px 12px; margin: 0; font-size: 13px; }
+.meta dt { font: 600 11px/1.7 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.meta dt .zh { letter-spacing: 0; text-transform: none; font-weight: 500; margin-left: 4px; }
+.meta dd { margin: 0; }
+.meta dd.num { font: 400 12.5px/1.6 var(--font-mono); font-variant-numeric: tabular-nums; }
+.meta dd.res { font-weight: 500; }
+
+/* svg classes */
+.ax { stroke: var(--rule); stroke-width: 1; fill: none; }
+.axt { fill: var(--muted); font: 400 10px var(--font-mono); }
+.axl { fill: var(--muted); font: 500 10.5px var(--font-body); }
+.c1 { stroke: var(--lc); stroke-width: 2.2; fill: none; }
+.c2 { stroke: var(--muted); stroke-width: 1.1; fill: none; stroke-dasharray: 4 3; }
+.c3 { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.fa { fill: var(--lc); fill-opacity: 0.18; stroke: none; }
+.fs { fill: var(--lc); stroke: none; }
+.fm { fill: var(--muted); fill-opacity: 0.35; stroke: none; }
+.bx { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
+.bxa { fill: var(--paper); stroke: var(--lc); stroke-width: 1.6; }
+.lb { fill: var(--ink); font: 500 10.5px var(--font-body); }
+.lbm { fill: var(--muted); font: 400 10px var(--font-mono); }
+.lba { fill: var(--lc); font: 600 10.5px var(--font-mono); }
+.ink { fill: var(--ink); }
+
+/* map */
+.mapsec { display: grid; gap: 12px; scroll-margin-top: 16px; }
+.mapsec .ghead { border-top-color: var(--ink); }
+.maptools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; color: var(--muted); }
+.maptools label { display: inline-flex; gap: 8px; align-items: center; color: var(--ink); cursor: pointer; }
+.maptools input { accent-color: var(--ink); }
+.maptools .k { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
+.maptools .k i { display: inline-block; width: 24px; border-top: 2px solid var(--ink); }
+.maptools .k i.d { border-top: 2px dashed var(--muted); }
+.maptools .k i.p { border-top: 2px dotted var(--ink); }
+.mapbox { background: var(--sheet); border: 1px solid var(--rule); overflow-x: auto; }
+.mapbox svg { display: block; width: 100%; min-width: 1180px; height: auto; color: var(--ink); }
+.lane { fill-opacity: var(--tint); }
+.lanet { font: 700 12px var(--font-display); letter-spacing: 0.12em; }
+.lanez { font: 500 11px var(--font-zh); }
+.node rect { fill: var(--sheet); stroke-width: 1.6; }
+.node .en { fill: var(--ink); font: 600 12.5px var(--font-display); }
+.node .cn { fill: var(--muted); font: 400 11px var(--font-zh); }
+.node.d rect { stroke-dasharray: 5 3; fill: var(--paper); }
+.node.d .en { fill: var(--muted); font-style: italic; }
+.edge { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.edge.d { stroke: var(--muted); stroke-dasharray: 5 4; }
+.edge.p { stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
+.node.p rect { stroke-dasharray: 2 3; }
+.node.p .en { font-style: italic; }
+.tag.p circle { stroke-dasharray: 1.5 2; }
+.card.pl, .group.pl .ghead { border-style: dotted; }
+.card.pl .fig { border-right-style: dotted; }
+.card.pl .rid .num { background: transparent; color: var(--lc); border: 1px dotted var(--lc); }
+nav.index a.pl { border-style: dotted; }
+.tag circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
+.tag.d circle { stroke: var(--muted); stroke-dasharray: 2 2; }
+.tag text { fill: var(--ink); font: 600 9.5px var(--font-mono); }
+.tag.d text { fill: var(--muted); }
+.tag:hover circle, .tag:focus-visible circle { fill: var(--ink); }
+.tag:hover text, .tag:focus-visible text { fill: var(--paper); }
+.hide-d .d { display: none; }
+body.hide-def .group.def, body.hide-def nav.index a.def, body.hide-def .card.def, body.hide-def #mapbox .d,
+body.hide-def .chain.dfr, body.hide-def .loopnote .d { display: none; }
+.hidedef { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; cursor: pointer; }
+.rail { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: square; }
+.edge.loop { stroke: var(--loop); stroke-dasharray: 2 3; stroke-width: 1.6; }
+.looptag text { fill: var(--loop); font: 700 10.5px var(--font-mono); }
+.looptag rect { fill: var(--paper); }
+.maptools .k i.f { border-top: 2px dotted var(--loop); }
+.loopnote { display: grid; gap: 6px; font-size: 13px; }
+.loopnote p { margin: 0; max-width: 120ch; }
+.loopnote b { color: var(--loop); font-family: var(--font-mono); }
+figure.mapfig { margin: 0; display: grid; gap: 8px; }
+figure.mapfig figcaption { font-size: 13px; color: var(--muted); max-width: 120ch; }
+figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
+
+/* chain layers: each complete chain is a toggleable layer drawn over the dimmed base map */
+:root { --ch1: #d6336c; --ch2: #6741d9; --ch3: #e67700; --ch4: #c2255c; --ch5: #0b7285; --ch6: #2b8a3e; --ch7: #5c6f7b; --ch8: #5c940d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ch1: #ff6b9a; --ch2: #a48bff; --ch3: #ffb340; --ch4: #f783ac; --ch5: #3bc9db; --ch6: #69db7c; --ch7: #a9bac6; --ch8: #a9e34b; } }
+:root[data-theme="dark"] { --ch1: #ff6b9a; --ch2: #a48bff; --ch3: #ffb340; --ch4: #f783ac; --ch5: #3bc9db; --ch6: #69db7c; --ch7: #a9bac6; --ch8: #a9e34b; }
+.chainsets { display: grid; gap: 14px; }
+.chainset { display: grid; gap: 8px; }
+.chainset h3 { margin: 0; font: 600 15px/1.3 var(--font-display); }
+.chainset h3 .zh { font: 500 13px/1.3 var(--font-zh); color: var(--muted); margin-left: 8px; }
+.chains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chain { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 6px 1fr; gap: 0 10px; background: var(--sheet); border: 1px solid var(--rule); padding: 9px 12px 10px 0; }
+.chain::before { content: ""; grid-row: 1 / span 4; background: var(--cc); opacity: 0.25; }
+.chain[aria-pressed="true"] { border-color: var(--cc); box-shadow: inset 0 0 0 1px var(--cc); }
+.chain[aria-pressed="true"]::before { opacity: 1; }
+.chain:focus-visible { outline: 2px solid var(--cc); outline-offset: 2px; }
+.chain .cn1 { font: 600 14px/1.3 var(--font-display); color: var(--ink); }
+.chain .cn1 i { font: 500 11px/1 var(--font-mono); font-style: normal; color: var(--cc); margin-right: 6px; }
+.chain .cn2 { font: 500 12.5px/1.5 var(--font-zh); color: var(--muted); }
+.chain .ck { font-size: 12.5px; line-height: 1.45; color: var(--ink); margin-top: 4px; }
+.chain .ck .zh { display: block; color: var(--muted); font-size: 12px; }
+.chain .cr { font: 400 11px/1.4 var(--font-mono); color: var(--muted); margin-top: 4px; }
+.chain.dfr { border-style: dashed; }
+.chainbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.chainbar button { font: 500 12.5px/1 var(--font-body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); padding: 7px 10px; cursor: pointer; }
+.chainbar button:hover { border-color: var(--ink); }
+.focus .edge, .focus .tag, .focus .node { transition: opacity 0.2s; }
+.focus .edge:not(.on) { opacity: 0.14; }
+.focus .tag:not(.on) { opacity: 0.25; }
+.focus .node:not(.on) { opacity: 0.32; }
+.flow { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 1 11; animation: flow 0.9s linear infinite; }
+.flowbed { fill: none; stroke-width: 6; stroke-opacity: 0.16; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none; stroke-dasharray: 6 4; } .focus .edge, .focus .tag, .focus .node { transition: none; } }
+/* data tiers (semantic: T1 good → T4 weak) and knockout contributions */
+:root { --t1: #2b8a3e; --t2: #1c7ed6; --t3: #e67700; --t4: #c92a2a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --t1: #69db7c; --t2: #74c0fc; --t3: #ffc078; --t4: #ff8787; } }
+:root[data-theme="dark"] { --t1: #69db7c; --t2: #74c0fc; --t3: #ffc078; --t4: #ff8787; }
+.tier rect { stroke: none; }
+.tier text { font: 600 9px var(--font-mono); fill: var(--paper); }
+.ctb { font: 600 9.5px var(--font-mono); fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; }
+.ctb.neg { fill: var(--l-water); }
+.ctb.zero { fill: var(--muted); font-weight: 400; }
+.hide-ctb .ctb { display: none; }
+.hide-tier .tier { display: none; }
+.maptools .tk { display: inline-flex; gap: 4px; align-items: center; font: 500 11px var(--font-mono); }
+.maptools .tk b { color: var(--paper); padding: 1px 4px; font-weight: 600; }
+.maptools select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); padding: 3px 6px; }
+.ctbnote { font-size: 12.5px; color: var(--muted); max-width: 120ch; }
+.ctbnote .zh { display: block; }
+@media (max-width: 900px) { .chains { grid-template-columns: 1fr 1fr; } }
+.extra { display: grid; gap: 18px; }
+.extra h3 { margin: 0; font: 600 16px/1.3 var(--font-display); }
+.extra h3 .zh { font: 500 13.5px/1.3 var(--font-zh); color: var(--muted); margin-left: 8px; }
+.extra p { margin: 0; font-size: 13px; color: var(--muted); max-width: 120ch; }
+.extra p .zh { display: block; }
+.extra td:first-child { white-space: nowrap; }
+.tblwrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+.extra table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.extra th, .extra td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.extra th:first-child, .extra td:first-child { text-align: left; white-space: normal; }
+.extra th { font: 600 11.5px/1.3 var(--font-body); color: var(--muted); }
+@media (max-width: 480px) { .chains { grid-template-columns: 1fr; } }
+
+@media (max-width: 900px) {
+  .card { grid-template-columns: 1fr; }
+  .fig { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .card.def .fig { border-bottom-style: dashed; }
+  .fig svg { max-width: 420px; }
+  .intro, .text2 { grid-template-columns: 1fr; }
+  .howto { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .howto { grid-template-columns: 1fr; }
+  .meta { grid-template-columns: 1fr; }
+  .rid .st { margin-left: 0; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Nashville heat-cascade digital twin · core skeleton · Davidson County</div>
+    <h1>Heat Twin Relation Atlas<span class="zh">热浪孪生关系图解</span></h1>
+    <div class="intro">
+      <p>Every arrow in the twin, one card at a time, organised around two lines that both end in time to care. Line A: power, water and transport failures disrupt hospitals and the trip to them. Line B: heat illness and device users who lose power raise the number of people who need care. Each card says why the line matters, what it does, the equation, its parameters, the evidence and the 2,000-run result.</p>
+      <p class="zh">孪生模型中的每一条关系线，逐条说明，并围绕两条最终都落到"就医时间"的主线组织。A 线：电、水、交通的失效影响医院和去医院的路程。B 线：热病症和停电后的设备用户使需要就医的人数增加。每张卡片说明为什么重要、它做什么、公式、参数、依据和 2,000 次运行的结果。</p>
+    </div>
+    <div class="howto">
+      <div><b>R02–R27</b>Relation line, numbered along the causal chain. The two climate nodes are inputs only.<span class="zh">关系线编号，按因果顺序排列。两个气候节点只作输入。</span></div>
+      <div><b>K2–K11</b>Lines A and B and the grid, running in the model (K10: waiting rests on T4 assumptions).<span class="zh">A、B 两条主线与电网，已在模型中运行（K10 的等待依赖 T4 假设）。</span></div>
+      <div><b>D1, D2</b>Deferred detail, dashed. Code is kept. Use "Hide deferred items" to remove them from the page.<span class="zh">暂缓的细节（虚线），代码保留。勾选"隐藏暂缓项"可从整页隐藏。</span></div>
+      <div><b>↻ F1–F3</b>Feedback loops that act back on temperature. Marked, not simulated.<span class="zh">会反过来影响温度的循环。只标注，未模拟。</span></div>
+      <div><label class="hidedef" for="hide-def"><input type="checkbox" id="hide-def"> Hide deferred items <span class="zh">隐藏暂缓项</span></label></div>
+      <div><a class="langlink" href="relation-atlas.html">Bilingual page (English and Chinese)</a><span class="zh"> · 纯英文版</span></div>
+    </div>
+  </header>
+
+  <nav class="index" id="index" aria-label="Sections"></nav>
+
+  <main id="groups" style="display:grid;gap:40px"></main>
+
+  <section class="mapsec" id="map">
+    <div class="ghead">
+      <span class="gk" style="color:var(--ink)">Map</span>
+      <h2>Complete relation map and chain layers<span class="zh">完整关系图与关系链图层</span></h2>
+      <p>The swim lanes hold every relation (climate, power, transportation, water, health outcomes). On top sit the two lines as layers: line A and its power, water and transport branches, and line B with its outdoor and outage-driven branches. Turn layers on to light their paths and watch the flow. Select a number on the map to open its card.<span class="zh">泳道中是全部关系（气候、电力、交通、供水、健康结局）。上面叠加两条主线的图层：A 线及其电、水、交通分支，B 线及其室外高温与停电两条分支。打开图层即点亮路径并显示流向。点击图上编号可跳到对应卡片。</span></p>
+    </div>
+    <div class="chainsets" id="chains" role="group" aria-label="Chain layers"></div>
+    <div class="chainbar">
+      <button type="button" id="ch-all">Show all layers<span class="zh"> · 全部图层</span></button>
+      <button type="button" id="ch-none">Clear layers, show every relation<span class="zh"> · 清除图层</span></button>
+      <span>Click a layer to toggle it.<span class="zh"> · 点击图层切换显示。</span></span>
+    </div>
+    <div class="maptools">
+      <label for="show-d"><input type="checkbox" id="show-d" checked> Show deferred details <span class="zh">显示暂缓细节</span></label>
+      <span class="k"><i></i>core link<span class="zh"> 主线</span></span>
+      <span class="k"><i class="p"></i>to build<span class="zh"> 待建</span></span>
+      <span class="k"><i class="d"></i>deferred<span class="zh"> 暂缓</span></span>
+      <span class="k"><i class="f"></i>feedback loop on temperature<span class="zh"> 温度循环（未模拟）</span></span>
+    </div>
+    <div class="maptools" id="ctbtools">
+      <label for="show-ctb"><input type="checkbox" id="show-ctb" checked> Contribution on lines <span class="zh">线上贡献度</span></label>
+      <label for="ctb-scen">Scenario<span class="zh"> 情景</span> <select id="ctb-scen"><option value="+4">+4 °C</option><option value="+2">+2 °C</option></select></label>
+      <label for="show-tier"><input type="checkbox" id="show-tier" checked> Data tier on modules <span class="zh">模块数据分级</span></label>
+      <span class="tk"><b style="background:var(--t1)">T1</b>dataset</span><span class="tk"><b style="background:var(--t2)">T2</b>authoritative</span>
+      <span class="tk"><b style="background:var(--t3)">T3</b>derived</span><span class="tk"><b style="background:var(--t4)">T4</b>placeholder</span>
+    </div>
+    <p class="ctbnote" id="ctbnote"></p>
+    <figure class="mapfig">
+      <div class="mapbox" id="mapbox"></div>
+      <figcaption>Background climate and urban base information are inputs that set local temperature. Line A: heat overloads the grid, zone outages close hospitals directly and through water, and dark signals and rutting slow the trip, so time to care rises. Line B: heat exposure outdoors and in homes that lose cooling raises heat illness, and outages stop home medical devices; both add to care demand, which lengthens waiting.
+        <span class="zh">背景气候与城市基础信息作为输入决定本地气温。A 线：高温使电网过载，分区停电直接或通过供水使医院关闭，信号灯熄灭和车辙使路程变慢，就医时间增加。B 线：室外高温以及停电后失去制冷的室内高温使热病症增加，停电还使家用医疗设备停机；两者都增加就医需求，拉长等待。</span></figcaption>
+    </figure>
+    <div class="loopnote" id="loopnote"></div>
+    <div class="extra" id="extra"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  // CONTRIB is filled from site/data/twin/core/contrib.json (pipeline.contrib)
+  const CONTRIB = {"relations":{"R01":{"edges":[],"contribution":{"+2":{"time_to_care_min":-0.3505,"time_to_care_median_min":-0.0321,"time_to_care_p95_min":-0.4843,"ed_travel_increase_min":-1.7273,"wait_increase_min":-0.3498,"care_time_loss_min":-0.4714,"pop_hours":-0.4353,"indoor_pop_hours":-0.2674,"indoor_outage_pop_hours":-0.8268},"+4":{"time_to_care_min":-0.3176,"time_to_care_median_min":-0.1434,"time_to_care_p95_min":-0.8646,"ed_travel_increase_min":-0.2321,"wait_increase_min":-0.3171,"care_time_loss_min":-0.3574,"pop_hours":-0.4055,"indoor_pop_hours":-0.114,"indoor_outage_pop_hours":-0.7005}}},"R14":{"edges":[["signals","capacity"],["capacity","travel"],["travel","access"]],"contribution":{"+2":{"time_to_care_min":0.0043,"time_to_care_median_min":0.0064,"time_to_care_p95_min":0.012,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.8571,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0045,"time_to_care_median_min":0.0155,"time_to_care_p95_min":0.003,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.7605,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R17":{"edges":[["hospital","access"]],"contribution":{"+2":{"time_to_care_min":0.0561,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.1584,"ed_travel_increase_min":1.0,"wait_increase_min":0.0561,"care_time_loss_min":0.1429,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0713,"time_to_care_median_min":0.0128,"time_to_care_p95_min":0.0182,"ed_travel_increase_min":1.0,"wait_increase_min":0.0713,"care_time_loss_min":0.2471,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R22":{"edges":[["demand","access"]],"contribution":{"+2":{"time_to_care_min":0.9954,"time_to_care_median_min":0.9994,"time_to_care_p95_min":0.9887,"ed_travel_increase_min":0.0,"wait_increase_min":1.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.9951,"time_to_care_median_min":0.9946,"time_to_care_p95_min":0.9939,"ed_travel_increase_min":0.0,"wait_increase_min":1.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R27":{"edges":[["rut","travel"]],"contribution":{"+2":{"time_to_care_min":0.0002,"time_to_care_median_min":0.0005,"time_to_care_p95_min":0.0001,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0001,"time_to_care_median_min":0.0006,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R02":{"edges":[["bg","load"],["urban","load"]],"contribution":{"+2":{"time_to_care_min":0.7348,"time_to_care_median_min":0.1543,"time_to_care_p95_min":0.7533,"ed_travel_increase_min":1.0,"wait_increase_min":0.7337,"care_time_loss_min":1.0,"pop_hours":1.0,"indoor_pop_hours":0.0005,"indoor_outage_pop_hours":1.0},"+4":{"time_to_care_min":0.9193,"time_to_care_median_min":0.4143,"time_to_care_p95_min":0.9532,"ed_travel_increase_min":1.0,"wait_increase_min":0.919,"care_time_loss_min":1.0,"pop_hours":1.0,"indoor_pop_hours":0.0031,"indoor_outage_pop_hours":1.0}}},"R03a":{"edges":[["bg","hotspot"],["urban","hotspot"]],"contribution":{"+2":{"time_to_care_min":0.656,"time_to_care_median_min":0.1183,"time_to_care_p95_min":0.7157,"ed_travel_increase_min":0.8182,"wait_increase_min":0.6553,"care_time_loss_min":0.8429,"pop_hours":0.9277,"indoor_pop_hours":0.0004,"indoor_outage_pop_hours":0.9439},"+4":{"time_to_care_min":0.7539,"time_to_care_median_min":0.3618,"time_to_care_p95_min":0.8679,"ed_travel_increase_min":0.9286,"wait_increase_min":0.7535,"care_time_loss_min":0.8479,"pop_hours":0.8606,"indoor_pop_hours":0.0027,"indoor_outage_pop_hours":0.8885}}},"R03b":{"edges":[["load","hotspot"]],"contribution":{"+2":{"time_to_care_min":0.7347,"time_to_care_median_min":0.1543,"time_to_care_p95_min":0.7533,"ed_travel_increase_min":1.0,"wait_increase_min":0.7337,"care_time_loss_min":0.9857,"pop_hours":0.9994,"indoor_pop_hours":0.0005,"indoor_outage_pop_hours":0.9978},"+4":{"time_to_care_min":0.918,"time_to_care_median_min":0.4109,"time_to_care_p95_min":0.9521,"ed_travel_increase_min":1.0,"wait_increase_min":0.9177,"care_time_loss_min":0.9886,"pop_hours":0.9983,"indoor_pop_hours":0.003,"indoor_outage_pop_hours":0.9979}}},"R04":{"edges":[["hotspot","failure"]],"contribution":{"+2":{"time_to_care_min":0.7348,"time_to_care_median_min":0.1543,"time_to_care_p95_min":0.7533,"ed_travel_increase_min":1.0,"wait_increase_min":0.7337,"care_time_loss_min":1.0,"pop_hours":1.0,"indoor_pop_hours":0.0005,"indoor_outage_pop_hours":1.0},"+4":{"time_to_care_min":0.9193,"time_to_care_median_min":0.4143,"time_to_care_p95_min":0.9532,"ed_travel_increase_min":1.0,"wait_increase_min":0.919,"care_time_loss_min":1.0,"pop_hours":1.0,"indoor_pop_hours":0.0031,"indoor_outage_pop_hours":1.0}}},"R07":{"edges":[["failure","zone"]],"contribution":{"+2":{"time_to_care_min":0.6654,"time_to_care_median_min":0.1358,"time_to_care_p95_min":0.7216,"ed_travel_increase_min":0.7273,"wait_increase_min":0.668,"care_time_loss_min":0.0143,"pop_hours":0.7512,"indoor_pop_hours":0.0005,"indoor_outage_pop_hours":0.9988},"+4":{"time_to_care_min":0.7466,"time_to_care_median_min":0.3655,"time_to_care_p95_min":0.9185,"ed_travel_increase_min":0.7143,"wait_increase_min":0.7488,"care_time_loss_min":0.1977,"pop_hours":0.7298,"indoor_pop_hours":0.003,"indoor_outage_pop_hours":0.9908}}},"R09":{"edges":[["zone","plant"]],"contribution":{"+2":{"time_to_care_min":0.0,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R10":{"edges":[["plant","storage"],["storage","wservice"]],"contribution":{"+2":{"time_to_care_min":0.0,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R11":{"edges":[["zone","hospital"]],"contribution":{"+2":{"time_to_care_min":0.0556,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.1584,"ed_travel_increase_min":1.0,"wait_increase_min":0.0561,"care_time_loss_min":0.0571,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0708,"time_to_care_median_min":0.0128,"time_to_care_p95_min":0.0182,"ed_travel_increase_min":1.0,"wait_increase_min":0.0713,"care_time_loss_min":0.1635,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R12":{"edges":[["wservice","hospital"]],"contribution":{"+2":{"time_to_care_min":0.0,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R13":{"edges":[["zone","signals"]],"contribution":{"+2":{"time_to_care_min":0.0043,"time_to_care_median_min":0.0064,"time_to_care_p95_min":0.012,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.7714,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.0045,"time_to_care_median_min":0.0155,"time_to_care_p95_min":0.003,"ed_travel_increase_min":0.0,"wait_increase_min":0.0,"care_time_loss_min":0.8061,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R18":{"edges":[["zone","indoor"]],"contribution":{"+2":{"time_to_care_min":0.0039,"time_to_care_median_min":0.0,"time_to_care_p95_min":0.0011,"ed_travel_increase_min":0.0,"wait_increase_min":0.0039,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0005,"indoor_outage_pop_hours":1.0},"+4":{"time_to_care_min":0.0156,"time_to_care_median_min":0.0128,"time_to_care_p95_min":0.0483,"ed_travel_increase_min":0.0893,"wait_increase_min":0.0156,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0031,"indoor_outage_pop_hours":1.0}}},"R19":{"edges":[["bg","indoor"],["urban","indoor"]],"contribution":{"+2":{"time_to_care_min":0.2826,"time_to_care_median_min":0.9994,"time_to_care_p95_min":0.0748,"ed_travel_increase_min":0.0,"wait_increase_min":0.2839,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":1.0,"indoor_outage_pop_hours":1.0},"+4":{"time_to_care_min":0.1133,"time_to_care_median_min":0.8635,"time_to_care_p95_min":0.0829,"ed_travel_increase_min":0.0893,"wait_increase_min":0.1138,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":1.0,"indoor_outage_pop_hours":1.0}}},"R21":{"edges":[["exposure","illness"],["illness","demand"]],"contribution":{"+2":{"time_to_care_min":0.2826,"time_to_care_median_min":0.9994,"time_to_care_p95_min":0.0748,"ed_travel_increase_min":0.0,"wait_increase_min":0.2839,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.1133,"time_to_care_median_min":0.8635,"time_to_care_p95_min":0.0829,"ed_travel_increase_min":0.0893,"wait_increase_min":0.1138,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}},"R24":{"edges":[["zone","demand"]],"contribution":{"+2":{"time_to_care_min":0.7061,"time_to_care_median_min":0.1472,"time_to_care_p95_min":0.7421,"ed_travel_increase_min":0.4545,"wait_increase_min":0.7092,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0},"+4":{"time_to_care_min":0.8547,"time_to_care_median_min":0.3626,"time_to_care_p95_min":0.9459,"ed_travel_increase_min":0.4464,"wait_increase_min":0.8587,"care_time_loss_min":0.0,"pop_hours":0.0,"indoor_pop_hours":0.0,"indoor_outage_pop_hours":0.0}}}},"nodes":{"bg":{"tier":"T1","weakest_inputs":["CLM-01 Air temperature (2 m)"],"inherited":"T1"},"urban":{"tier":"T2","weakest_inputs":["CLM-19 Urban air temperature field"],"inherited":"T2"},"load":{"tier":"T3","weakest_inputs":["PWR-05 Load–temperature slope","PWR-06 Load–temperature threshold"],"inherited":"T3"},"base":{"tier":"T4","weakest_inputs":["PWR-03 Transformer rated capacity","C-P1.Kd K_design","C-P1.Td T_design"],"inherited":"T4"},"hotspot":{"tier":"T2","weakest_inputs":["PWR-11 Transformer thermal constants"],"inherited":"T4"},"failure":{"tier":"T4","weakest_inputs":["PWR-15 Hot-spot fragility median and dispersion"],"inherited":"T4"},"rut":{"tier":"T3","weakest_inputs":["C-T8 k_rut","C-T11 b_iri","C-T12 c_speed"],"inherited":"T3"},"topo":{"tier":"T4","weakest_inputs":["PWR-24 Switch states and normally-open ties"],"inherited":"T4"},"zone":{"tier":"T4","weakest_inputs":["PWR-20 Feeder / service territory polygons"],"inherited":"T4"},"margin":{"tier":"T2","weakest_inputs":["PWR-32 Available share of TVA summer capacity","PWR-33 Net import capability at peak"],"inherited":"T2"},"shed":{"tier":"T2","weakest_inputs":["C-P9.avail a","C-P9.imp P_imp"],"inherited":"T2"},"river":{"tier":"T4","weakest_inputs":["C-P9.span span","C-P9.flow f_low"],"inherited":"T4"},"overload":{"tier":"T4","weakest_inputs":["C-P4 alpha"],"inherited":"T4"},"signals":{"tier":"T3","weakest_inputs":["TRN-07 Signal battery backup (share without battery; battery hours)"],"inherited":"T4"},"capacity":{"tier":"T3","weakest_inputs":["TRN-12 Link capacity and lanes"],"inherited":"T4"},"travel":{"tier":"T2","weakest_inputs":["TRN-13 Free-flow travel time","TRN-14 BPR volume-delay parameters"],"inherited":"T4"},"plant":{"tier":"T3","weakest_inputs":["WAT-09 Plant backup power failure on demand"],"inherited":"T4"},"storage":{"tier":"T3","weakest_inputs":["WAT-04 Storage volume"],"inherited":"T4"},"wservice":{"tier":"T3","weakest_inputs":["C-W1 p_propagate"],"inherited":"T4"},"hospital":{"tier":"T4","weakest_inputs":["HLT-09 On-site water supply of a hospital","C-H18 h_water"],"inherited":"T4"},"access":{"tier":"T4","weakest_inputs":["C-H14 rho0","C-H15 D0","C-H16 W0"],"inherited":"T4"},"indoor":{"tier":"T3","weakest_inputs":["BLD-08 Building thermal time constant","BLD-09 Internal + solar gain temperature lift","HLT-24 Indoor equilibrium temperature"],"inherited":"T4"},"pop":{"tier":"T1","weakest_inputs":["POP-01 Total population","POP-02 Population aged 65+","POP-03 Population below poverty"],"inherited":"T1"},"exposure":{"tier":"T2","weakest_inputs":["HLT-23 Indoor heat threshold","BLD-04 Share of homes with air conditioning"],"inherited":"T4"},"illness":{"tier":"T2","weakest_inputs":["C-H11 k"],"inherited":"T4"},"demand":{"tier":"T4","weakest_inputs":["C-H13 q"],"inherited":"T4"}}}, CONTRIB_NOTE = "Contribution = share of time to care lost when that one relation is switched off, same random numbers (500 runs). Time to care = added travel (rerouting and congestion) plus added waiting per ED visit on each run's peak day, with per-hospital queues. At +4 °C the median is +2.6 min and the p95 +134 min; the mean (+19.1 min in the knockout runs) is driven by emergency departments near capacity and rests on T4 assumptions, so contributions describe the expected value. Positive = adds to time to care; negative (teal) = buffers. Series links share the downstream effect; figures do not add up. Module badges: weakest data tier of the module's own inputs; ↑ = weakest including upstream.<span class=\"zh\">贡献度 = 只关掉这一条关系、其他不变（相同随机数，500 次运行）时就医时间下降的比例。就医时间 = 每次急诊就诊在高峰日增加的路程（改道与拥堵）加上增加的等待，按医院分别排队。+4 °C 时中位数 +2.6 分钟，p95 +134 分钟；均值由接近满负荷的急诊决定，依赖 T4 假设，所以贡献度描述的是期望值。正值表示放大，负值（青色）表示缓冲。串联的关系共享下游效果，数字不能相加。模块标签：本模块输入中最弱的数据档；↑ 表示连同上游的最弱档。</span>", SUMMARY = {"run_id":"core-20261120T192400Z-7f3fc1a6c4","scenarios":{"+0":{"share_runs_with_any_outage":0.153,"thermal":{"5":0.0,"50":0.0,"95":6.0,"mean":1.59},"pop_hours":{"5":0.0,"50":0.0,"95":152894.0,"mean":38391.5},"hospital_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.07},"hospital_power_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.07},"hospital_water_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"water_out_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"indoor_outage_pop_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":1758.98},"indoor_outage_elderly_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":191.56},"indoor_no_ac_pop_hours":{"5":5154642.39,"50":25485380.45,"95":59774548.21,"mean":28034395.84},"indoor_ac_max_c":33.6,"runs_with_shed":null,"heat_visits_excess":{"5":21.29,"50":106.36,"95":269.22,"mean":121.44},"dep_visits":{"5":0.0,"50":0.0,"95":6.45,"mean":2.15},"peak_day_extra_visits":{"5":2.16,"50":4.32,"95":8.67,"mean":5.1},"peak_day_heat_visits":{"5":2.09,"50":4.12,"95":6.79,"mean":4.23},"peak_day_dep_visits":{"5":0.0,"50":0.0,"95":4.39,"mean":0.87},"peak_day_open_share":{"5":1.0,"50":1.0,"95":1.0,"mean":1.0},"time_to_care_min":{"5":0.49,"50":1.39,"95":4.81,"mean":2.16},"ed_travel_increase_min":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"ed_congestion_min":{"5":0.0,"50":0.0,"95":0.02,"mean":0.0},"wait_increase_min":{"5":0.49,"50":1.39,"95":4.79,"mean":2.16},"share_visits_at_cap":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"access":{"runs_with_degraded_segments":0.1545}},"+2":{"share_runs_with_any_outage":0.394,"thermal":{"5":0.0,"50":0.0,"95":84.05,"mean":16.16},"pop_hours":{"5":0.0,"50":0.0,"95":1765702.3,"mean":356322.09},"hospital_hours":{"5":0.0,"50":0.0,"95":3.0,"mean":0.51},"hospital_power_hours":{"5":0.0,"50":0.0,"95":3.0,"mean":0.51},"hospital_water_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"water_out_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"indoor_outage_pop_hours":{"5":0.0,"50":0.0,"95":62384.95,"mean":25904.48},"indoor_outage_elderly_hours":{"5":0.0,"50":0.0,"95":6702.82,"mean":3053.13},"indoor_no_ac_pop_hours":{"5":17866666.76,"50":52450637.14,"95":94344845.51,"mean":53657207.13},"indoor_ac_max_c":35.9,"runs_with_shed":null,"heat_visits_excess":{"5":75.05,"50":224.36,"95":432.19,"mean":232.51},"dep_visits":{"5":0.0,"50":0.0,"95":86.31,"mean":20.37},"peak_day_extra_visits":{"5":2.39,"50":4.9,"95":33.19,"mean":9.88},"peak_day_heat_visits":{"5":2.23,"50":4.31,"95":6.96,"mean":4.41},"peak_day_dep_visits":{"5":0.0,"50":0.0,"95":28.85,"mean":5.47},"peak_day_open_share":{"5":1.0,"50":1.0,"95":1.0,"mean":1.0},"time_to_care_min":{"5":0.57,"50":1.74,"95":18.83,"mean":6.09},"ed_travel_increase_min":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"ed_congestion_min":{"5":0.0,"50":0.0,"95":0.13,"mean":0.02},"wait_increase_min":{"5":0.57,"50":1.73,"95":18.8,"mean":6.07},"share_visits_at_cap":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"access":{"runs_with_degraded_segments":0.395}},"+4":{"share_runs_with_any_outage":0.656,"thermal":{"5":0.0,"50":5.0,"95":607.2,"mean":106.38},"pop_hours":{"5":0.0,"50":82923.5,"95":12595561.95,"mean":2353478.21},"hospital_hours":{"5":0.0,"50":0.0,"95":18.0,"mean":2.97},"hospital_power_hours":{"5":0.0,"50":0.0,"95":18.0,"mean":2.97},"hospital_water_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"water_out_hours":{"5":0.0,"50":0.0,"95":0.0,"mean":0.0},"indoor_outage_pop_hours":{"5":0.0,"50":0.0,"95":1466671.97,"mean":296544.66},"indoor_outage_elderly_hours":{"5":0.0,"50":0.0,"95":178307.46,"mean":36119.37},"indoor_no_ac_pop_hours":{"5":36425823.84,"50":75799656.03,"95":118079080.26,"mean":76058370.72},"indoor_ac_max_c":39.2,"runs_with_shed":null,"heat_visits_excess":{"5":151.02,"50":323.03,"95":551.24,"mean":330.74},"dep_visits":{"5":0.0,"50":1.15,"95":710.28,"mean":128.26},"peak_day_extra_visits":{"5":2.72,"50":6.46,"95":137.35,"mean":28.13},"peak_day_heat_visits":{"5":2.28,"50":4.44,"95":7.6,"mean":4.69},"peak_day_dep_visits":{"5":0.0,"50":0.92,"95":129.48,"mean":23.44},"peak_day_open_share":{"5":0.99,"50":1.0,"95":1.0,"mean":1.0},"time_to_care_min":{"5":0.67,"50":2.64,"95":134.5,"mean":23.93},"ed_travel_increase_min":{"5":0.0,"50":0.0,"95":0.0,"mean":0.01},"ed_congestion_min":{"5":0.0,"50":0.01,"95":0.46,"mean":0.09},"wait_increase_min":{"5":0.64,"50":2.61,"95":134.35,"mean":23.84},"share_visits_at_cap":{"5":0.0,"50":0.0,"95":0.07,"mean":0.02},"access":{"runs_with_degraded_segments":0.6585}}},"sensitivity":[{"param":"C-P1.Kd","name":"K_design","basis":"assumption","pop_hours":0.432,"indoor_outage_pop_hours":0.154,"thermal":0.439},{"param":"C-P3.sigma","name":"sigma","basis":"assumption","pop_hours":0.328,"indoor_outage_pop_hours":0.15,"thermal":0.346},{"param":"C-P3","name":"theta_50","basis":"assumption","pop_hours":-0.247,"indoor_outage_pop_hours":-0.102,"thermal":-0.271},{"param":"C-P2.dTOR","name":"dTheta_TO_R","basis":"standard","pop_hours":0.126,"indoor_outage_pop_hours":0.037,"thermal":0.133},{"param":"C-P2.dHR","name":"dTheta_H_R","basis":"standard","pop_hours":0.096,"indoor_outage_pop_hours":0.051,"thermal":0.095},{"param":"C-P6","name":"repair_hours","basis":"internal","pop_hours":0.06,"indoor_outage_pop_hours":0.11,"thermal":0.066},{"param":"C-H16","name":"W0","basis":"assumption","pop_hours":0.056,"indoor_outage_pop_hours":0.063,"thermal":0.043},{"param":"C-P2.tau","name":"tau_TO","basis":"standard","pop_hours":-0.051,"indoor_outage_pop_hours":-0.013,"thermal":-0.06},{"param":"C-T12","name":"c_speed","basis":"literature","pop_hours":-0.035,"indoor_outage_pop_hours":-0.019,"thermal":-0.034},{"param":"C-P1.Td","name":"T_design","basis":"assumption","pop_hours":-0.031,"indoor_outage_pop_hours":-0.01,"thermal":-0.046},{"param":"C-W3","name":"storage_hours","basis":"internal","pop_hours":0.027,"indoor_outage_pop_hours":-0.002,"thermal":0.022},{"param":"C-B2","name":"dT_gain","basis":"literature","pop_hours":-0.027,"indoor_outage_pop_hours":0.009,"thermal":-0.036},{"param":"C-B1","name":"tau_b","basis":"literature","pop_hours":-0.024,"indoor_outage_pop_hours":-0.151,"thermal":-0.029},{"param":"C-P2.R","name":"R","basis":"standard","pop_hours":-0.023,"indoor_outage_pop_hours":0.033,"thermal":-0.023},{"param":"C-B4","name":"f_AC","basis":"literature","pop_hours":0.022,"indoor_outage_pop_hours":0.009,"thermal":0.025},{"param":"C-T2","name":"p_no_battery","basis":"literature","pop_hours":-0.021,"indoor_outage_pop_hours":-0.0,"thermal":-0.03},{"param":"C-H12","name":"h_b","basis":"literature","pop_hours":0.021,"indoor_outage_pop_hours":-0.005,"thermal":0.022},{"param":"C-B3","name":"T_set","basis":"literature","pop_hours":0.019,"indoor_outage_pop_hours":0.05,"thermal":0.013},{"param":"C-T5","name":"phi_dark","basis":"literature","pop_hours":0.018,"indoor_outage_pop_hours":-0.002,"thermal":0.015},{"param":"C-T11","name":"b_iri","basis":"internal","pop_hours":0.017,"indoor_outage_pop_hours":0.03,"thermal":0.024},{"param":"C-H14","name":"rho0","basis":"assumption","pop_hours":0.011,"indoor_outage_pop_hours":0.019,"thermal":0.014},{"param":"C-P1","name":"beta","basis":"internal","pop_hours":-0.01,"indoor_outage_pop_hours":-0.044,"thermal":-0.006},{"param":"C-T8","name":"k_rut","basis":"internal","pop_hours":0.01,"indoor_outage_pop_hours":0.026,"thermal":0.015},{"param":"C-H18","name":"h_water","basis":"assumption","pop_hours":0.008,"indoor_outage_pop_hours":-0.017,"thermal":0.002},{"param":"C-H15","name":"D0","basis":"assumption","pop_hours":0.007,"indoor_outage_pop_hours":0.023,"thermal":0.009},{"param":"C-H13","name":"q","basis":"assumption","pop_hours":-0.005,"indoor_outage_pop_hours":-0.025,"thermal":-0.005},{"param":"C-W2","name":"p_backup_fail","basis":"literature","pop_hours":0.004,"indoor_outage_pop_hours":0.036,"thermal":0.011},{"param":"C-H1","name":"p_backup_fail","basis":"literature","pop_hours":0.003,"indoor_outage_pop_hours":0.031,"thermal":0.005},{"param":"C-H10","name":"T_in_thr","basis":"literature","pop_hours":0.003,"indoor_outage_pop_hours":-0.106,"thermal":0.001},{"param":"C-H11","name":"k","basis":"internal","pop_hours":-0.002,"indoor_outage_pop_hours":-0.025,"thermal":-0.01}],"full_model":{"run_id":"cascade-20261110T212705Z-72f1c05324","scenarios":{"+0":{"pop_hours":776835.68},"+2":{"pop_hours":6016353.94},"+4":{"pop_hours":29991518.92}}}}, VARIANTS = {"created":"2026-11-20T19:31:19+00:00","runs":300,"variants":{"base":{},"q = 0 (no device-user visits)":{"C-H13":0.0},"q = 0.01":{"C-H13":0.01},"q = 0.15":{"C-H13":0.15},"ED slack (rho0 0.60, D0 1400, W0 20)":{"C-H14":0.6,"C-H15":1400,"C-H16":20},"ED stretched (rho0 0.85, D0 700, W0 45)":{"C-H14":0.85,"C-H15":700,"C-H16":45},"queue cap 0.90":{"_rho_max":0.9},"queue cap 0.98":{"_rho_max":0.98}},"results":{"+4":{"base":{"time_to_care_mean":27.02,"time_to_care_median":2.69,"time_to_care_p95":157.7,"wait_median":2.62,"device_visits":139.4,"share_runs_over_30min":0.14},"q = 0 (no device-user visits)":{"time_to_care_mean":4.37,"time_to_care_median":1.56,"time_to_care_p95":6.0,"wait_median":1.49,"device_visits":0.0,"share_runs_over_30min":0.017},"q = 0.01":{"time_to_care_mean":8.42,"time_to_care_median":1.99,"time_to_care_p95":19.6,"wait_median":1.92,"device_visits":21.7,"share_runs_over_30min":0.04},"q = 0.15":{"time_to_care_mean":54.93,"time_to_care_median":3.48,"time_to_care_p95":358.7,"wait_median":3.45,"device_visits":325.5,"share_runs_over_30min":0.26},"ED slack (rho0 0.60, D0 1400, W0 20)":{"time_to_care_mean":3.94,"time_to_care_median":0.41,"time_to_care_p95":15.3,"wait_median":0.35,"device_visits":139.4,"share_runs_over_30min":0.033},"ED stretched (rho0 0.85, D0 700, W0 45)":{"time_to_care_mean":106.14,"time_to_care_median":16.91,"time_to_care_p95":595.3,"wait_median":16.7,"device_visits":139.4,"share_runs_over_30min":0.397},"queue cap 0.90":{"time_to_care_mean":16.86,"time_to_care_median":2.69,"time_to_care_p95":109.4,"wait_median":2.62,"device_visits":139.4,"share_runs_over_30min":0.133},"queue cap 0.98":{"time_to_care_mean":49.48,"time_to_care_median":2.69,"time_to_care_p95":213.2,"wait_median":2.62,"device_visits":139.4,"share_runs_over_30min":0.143}}}}, HEATWAVES = [{"tag":"hw2024aug","label":"2024 Aug 26–30","period":["2024-08-25","2024-08-31"],"run_id":"core-20261120T193344Z-7f3fc1a6c4-hw2024aug","scenarios":{"+0":{"share_runs_with_any_outage":0.265,"pop_hours":113972.05,"heat_visits_excess":20.85,"ttc_median":1.46,"ttc_p95":9.59,"dep_visits":4.63},"+2":{"share_runs_with_any_outage":0.525,"pop_hours":683795.64,"heat_visits_excess":26.06,"ttc_median":1.93,"ttc_p95":65.01,"dep_visits":32.19}}},{"tag":"hw2022jun","label":"2022 Jun 21–25","period":["2022-06-20","2022-06-26"],"run_id":"core-20261120T193604Z-7f3fc1a6c4-hw2022jun","scenarios":{"+0":{"share_runs_with_any_outage":0.173,"pop_hours":44524.61,"heat_visits_excess":20.33,"ttc_median":1.39,"ttc_p95":5.26,"dep_visits":1.82},"+2":{"share_runs_with_any_outage":0.414,"pop_hours":313653.59,"heat_visits_excess":24.2,"ttc_median":1.72,"ttc_p95":24.53,"dep_visits":13.69}}},{"tag":"hw2025aug","label":"2025 Aug 15–19","period":["2025-08-14","2025-08-20"],"run_id":"core-20261120T193819Z-7f3fc1a6c4-hw2025aug","scenarios":{"+0":{"share_runs_with_any_outage":0.132,"pop_hours":26773.37,"heat_visits_excess":22.84,"ttc_median":1.33,"ttc_p95":4.67,"dep_visits":1.09},"+2":{"share_runs_with_any_outage":0.343,"pop_hours":222943.88,"heat_visits_excess":26.96,"ttc_median":1.62,"ttc_p95":14.5,"dep_visits":9.31}}},{"tag":"hw2023aug","label":"2023 Aug 22–26","period":["2023-08-21","2023-08-27"],"run_id":"core-20261120T194035Z-7f3fc1a6c4-hw2023aug","scenarios":{"+0":{"share_runs_with_any_outage":0.143,"pop_hours":30844.44,"heat_visits_excess":23.73,"ttc_median":1.36,"ttc_p95":4.71,"dep_visits":1.22},"+2":{"share_runs_with_any_outage":0.358,"pop_hours":270550.15,"heat_visits_excess":28.09,"ttc_median":1.65,"ttc_p95":18.61,"dep_visits":11.73}}}], EXTREMES = {"run_id":"core-20261120T192400Z-7f3fc1a6c4","scenarios":{"+2":{"bins":[{"bin":"below p50","runs":1000,"total":1.06,"share_visits_at_cap":0.0,"heat":1.0,"device":0.04,"power":0.0,"water":0.0,"congestion":0.01,"rutting":0.0},{"bin":"p50–75","runs":500,"total":2.31,"share_visits_at_cap":0.0,"heat":2.06,"device":0.23,"power":0.0,"water":0.0,"congestion":0.02,"rutting":0.0},{"bin":"p75–90","runs":300,"total":4.48,"share_visits_at_cap":0.0,"heat":2.88,"device":1.56,"power":0.0,"water":0.0,"congestion":0.03,"rutting":0.0},{"bin":"p90–95","runs":100,"total":11.92,"share_visits_at_cap":0.003,"heat":2.48,"device":8.94,"power":0.42,"water":0.0,"congestion":0.07,"rutting":0.0},{"bin":"p95–99","runs":80,"total":42.64,"share_visits_at_cap":0.016,"heat":2.93,"device":35.26,"power":4.29,"water":0.0,"congestion":0.16,"rutting":0.0},{"bin":"p99 and above","runs":20,"total":201.48,"share_visits_at_cap":0.216,"heat":4.8,"device":182.7,"power":13.7,"water":0.0,"congestion":0.27,"rutting":0.0}],"chain":[{"variable":"thermal failures","middle 50%":0.0,"worst 5%":124.5,"worst 1%":360.0},{"variable":"person-hours without power","middle 50%":0.0,"worst 5%":2608131.5,"worst 1%":8384571.5},{"variable":"hospital hours closed (summer)","middle 50%":0.0,"worst 5%":4.0,"worst 1%":7.0},{"variable":"peak-day heat-illness visits","middle 50%":4.4842,"worst 5%":4.5407,"worst 1%":4.6493},{"variable":"peak-day device-user visits","middle 50%":0.0,"worst 5%":59.4427,"worst 1%":145.6261},{"variable":"peak-day open share of hospitals","middle 50%":1.0,"worst 5%":1.0,"worst 1%":1.0},{"variable":"hospitals at the queue cap","middle 50%":0.0,"worst 5%":1.0,"worst 1%":2.0},{"variable":"share of visits at hospitals at the cap","middle 50%":0.0,"worst 5%":0.0142,"worst 1%":0.073},{"variable":"K_design","middle 50%":0.8433,"worst 5%":0.9422,"worst 1%":0.9686},{"variable":"theta_50 (°C)","middle 50%":140.2148,"worst 5%":137.3549,"worst 1%":137.0228},{"variable":"sigma (K)","middle 50%":8.0897,"worst 5%":8.9473,"worst 1%":9.27},{"variable":"repair (h)","middle 50%":5.0352,"worst 5%":6.306,"worst 1%":5.0271},{"variable":"q (visit probability)","middle 50%":0.0656,"worst 5%":0.0839,"worst 1%":0.0876},{"variable":"battery (h)","middle 50%":3.2836,"worst 5%":2.7464,"worst 1%":2.2218},{"variable":"rho0","middle 50%":0.7442,"worst 5%":0.751,"worst 1%":0.7584},{"variable":"D0","middle 50%":1013.955,"worst 5%":974.5039,"worst 1%":1007.0354},{"variable":"W0 (min)","middle 50%":31.5478,"worst 5%":32.1151,"worst 1%":32.8287}]},"+4":{"bins":[{"bin":"below p50","runs":1000,"total":1.41,"share_visits_at_cap":0.0,"heat":1.25,"device":0.14,"power":0.0,"water":0.0,"congestion":0.02,"rutting":0.0},{"bin":"p50–75","runs":500,"total":4.73,"share_visits_at_cap":0.0,"heat":2.3,"device":2.32,"power":0.03,"water":0.0,"congestion":0.08,"rutting":0.0},{"bin":"p75–90","runs":300,"total":21.38,"share_visits_at_cap":0.004,"heat":2.53,"device":17.61,"power":1.1,"water":0.0,"congestion":0.14,"rutting":0.0},{"bin":"p90–95","runs":100,"total":78.15,"share_visits_at_cap":0.032,"heat":3.89,"device":63.07,"power":10.93,"water":0.0,"congestion":0.26,"rutting":0.0},{"bin":"p95–99","runs":80,"total":251.66,"share_visits_at_cap":0.285,"heat":7.74,"device":227.41,"power":16.12,"water":0.0,"congestion":0.39,"rutting":0.0},{"bin":"p99 and above","runs":20,"total":486.85,"share_visits_at_cap":0.749,"heat":5.19,"device":459.46,"power":21.66,"water":0.0,"congestion":0.54,"rutting":0.0}],"chain":[{"variable":"thermal failures","middle 50%":3.0,"worst 5%":733.0,"worst 1%":1151.5},{"variable":"person-hours without power","middle 50%":47264.5,"worst 5%":16668072.0,"worst 1%":29202654.0},{"variable":"hospital hours closed (summer)","middle 50%":0.0,"worst 5%":16.0,"worst 1%":38.0},{"variable":"peak-day heat-illness visits","middle 50%":4.689,"worst 5%":5.486,"worst 1%":5.1635},{"variable":"peak-day device-user visits","middle 50%":0.0,"worst 5%":201.7496,"worst 1%":300.9151},{"variable":"peak-day open share of hospitals","middle 50%":1.0,"worst 5%":1.0,"worst 1%":0.9931},{"variable":"hospitals at the queue cap","middle 50%":0.0,"worst 5%":4.0,"worst 1%":8.0},{"variable":"share of visits at hospitals at the cap","middle 50%":0.0,"worst 5%":0.2682,"worst 1%":0.7234},{"variable":"K_design","middle 50%":0.8395,"worst 5%":0.9446,"worst 1%":0.9516},{"variable":"theta_50 (°C)","middle 50%":140.3307,"worst 5%":137.4285,"worst 1%":136.6339},{"variable":"sigma (K)","middle 50%":8.1094,"worst 5%":8.8674,"worst 1%":9.0571},{"variable":"repair (h)","middle 50%":4.937,"worst 5%":6.3944,"worst 1%":5.9558},{"variable":"q (visit probability)","middle 50%":0.0644,"worst 5%":0.089,"worst 1%":0.0976},{"variable":"battery (h)","middle 50%":3.2164,"worst 5%":2.6388,"worst 1%":2.8241},{"variable":"rho0","middle 50%":0.7485,"worst 5%":0.7528,"worst 1%":0.7549},{"variable":"D0","middle 50%":1005.9839,"worst 5%":999.6888,"worst 1%":1002.643},{"variable":"W0 (min)","middle 50%":32.0317,"worst 5%":32.6902,"worst 1%":34.9889}]}}};
+  const LANG = "en";   // "en" for the English-only page (scripts/build_atlas.py)
+  // ---- result helpers: numbers on cards are read from SUMMARY (site/data/twin/core/summary.json) at load time
+  const SC = ["+0", "+2", "+4"];
+  const sv = (s, k, st = "mean") => {
+    const v = SUMMARY && SUMMARY.scenarios[s] ? SUMMARY.scenarios[s][k] : null;
+    return v == null ? null : (typeof v === "object" ? v[st] : v);
+  };
+  const av = (s, path) => path.reduce((o, k) => (o == null ? null : o[k]), SUMMARY && SUMMARY.scenarios[s] ? SUMMARY.scenarios[s].access : null);
+  const fmt = v => {
+    if (v == null || Number.isNaN(v)) return "—";
+    const a = Math.abs(v);
+    if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 1 : 2) + "M";
+    if (a >= 1e4) return Math.round(v / 1e3) + "k";
+    if (a >= 1e3) return (v / 1e3).toFixed(1) + "k";
+    if (a >= 10) return String(Math.round(v));
+    if (a >= 1) return v.toFixed(1);
+    return v.toFixed(2);
+  };
+  const pc = v => v == null ? "—" : ((v * 100 < 1 && v > 0) ? (v * 100).toFixed(2) : (v * 100).toFixed(1).replace(/\.0$/, "")) + "%";
+  const tri = (k, st = "mean", f = fmt) => SC.map(s => f(sv(s, k, st))).join(" / ");
+  const sens = (param, col) => { const r = SUMMARY && SUMMARY.sensitivity.find(x => x.param === param); return r ? r[col] : "—"; };
+  const full = s => SUMMARY && SUMMARY.full_model ? SUMMARY.full_model.scenarios[s].pop_hours : null;
+  const resText = v => typeof v === "function" ? (SUMMARY ? v() : "Run scripts/build_atlas.py to fill in results.") : v;
+  const SYS = {
+    climate: { en: "Climate", zh: "气候", lane: "CLIMATE" }, power: { en: "Power", zh: "电力", lane: "POWER" },
+    transport: { en: "Transportation", zh: "交通", lane: "TRANSPORT" }, water: { en: "Water", zh: "供水", lane: "WATER" },
+    health: { en: "Health outcomes", zh: "健康结局", lane: "HEALTH" },
+  };
+  // short bilingual node names, system, map column, map row key, style (1 deferred, 2 to build)
+  const NODE = {
+    bg: ["Background climate", "背景气候", "climate", 0, "cl"], urban: ["Urban base info", "城市基础信息", "climate", 1, "cl"],
+    load: ["Cooling load", "制冷负荷", "power", 1, "pa"], base: ["Base load", "基础负荷", "power", 2, "pb"],
+    hotspot: ["Hot spot θH", "变压器热点温度", "power", 2, "pa"], failure: ["Thermal failure", "变电站热失效", "power", 3, "pa"],
+    zone: ["Zone outage", "分区停电", "power", 5, "pa"],
+    river: ["River derate", "河温降额", "power", 0, "pb", 1],
+    overload: ["Peer overload", "过载转移", "power", 6, "pb", 1],
+    rut: ["Pavement rutting", "路面车辙", "transport", 1, "tr"],
+    signals: ["Traffic signals", "信号灯", "transport", 6, "tr"], capacity: ["Link capacity", "路段通行能力", "transport", 7, "tr"],
+    travel: ["Travel time", "路段行程时间", "transport", 8, "tr"],
+    plant: ["Water plants", "水厂", "water", 6, "wa"], storage: ["Storage", "储水", "water", 7, "wa"],
+    wservice: ["Water service", "供水服务", "water", 8, "wa"],
+    indoor: ["Indoor temp", "室内温度", "health", 1, "ha"], hospital: ["Hospitals", "医院", "health", 8, "ha"],
+    access: ["Time to care", "就医时间", "health", 9, "ha"],
+    pop: ["Population", "分区人口", "health", 0, "hb"], exposure: ["Heat exposure", "高温暴露", "health", 1, "hb"],
+    illness: ["Heat illness", "热病症", "health", 2, "hb"], demand: ["Care demand", "就医需求", "health", 3, "hb"],
+  };
+  const GROUPS = [
+    ["K2", "power", "Local temperature → cooling load; base load", "本地气温 → 制冷负荷；基础负荷", "Load is split into a base load that does not depend on temperature and a cooling load that rises with it; only the cooling part carries heat into the grid, and it also heats the city back through air-conditioning waste heat (loop F1).", "负荷分成不随气温的基础负荷和随气温上升的制冷负荷；只有制冷部分把高温传进电网，它还通过空调排热反过来加热城市（循环 F1）。"],
+    ["K3", "power", "Base + cooling load → hot spot → substation thermal failure", "基础负荷 + 制冷负荷 → 热点温度 → 变电站热失效", "Heat lowers equipment margin while load rises; IEEE C57.91 turns both into insulation stress.", "高温降低设备裕度、同时推高负荷；IEEE C57.91 把两者转换为绝缘热应力。"],
+    ["K5", "power", "Thermal failure → zone outage", "热失效 → 分区停电", "A failed substation cuts the zone it serves until restoration; this turns equipment failures into people without power.", "失效的变电站使它供电的分区停电直到恢复，这一步把设备失效变成停电的人。"],
+    ["K6", "water", "Plant power → storage → water service", "水厂供电 → 储水 → 供水服务", "Treatment and pumping depend on electricity; storage buys hours.", "制水和加压依赖电力，储水提供数小时缓冲。"],
+    ["K7", "health", "Line A · power and water → hospitals", "A 线 · 电与水 → 医院", "Hospitals use electricity and water heavily; losing either closes part of their emergency capacity.", "医院大量用电用水，失去任何一项都会减少急诊接诊能力。"],
+    ["K8", "transport", "Line A · transport and closures → time to care", "A 线 · 交通与设施关闭 → 就医时间", "Dark signals slow the trip and closed hospitals lengthen it; both add to time to care.", "信号灯熄灭使路程变慢，医院关闭使路程变长，两者都增加就医时间。"],
+    ["K11", "transport", "Line A · pavement heat → rutting → travel time", "A 线 · 路面高温 → 车辙 → 路程", "Warming deepens ruts; rougher roads slow traffic a little, so the trip to hospital takes longer. A long-run effect, small in the literature.", "升温使车辙加深；路面更粗糙使车速略降，去医院的路程变长。这是长期效应，文献中的影响很小。"],
+    ["K9", "health", "Loss of cooling → indoor heat → heat exposure", "失去制冷 → 室内高温 → 高温暴露", "A blackout during a heat wave harms people through indoor temperature once cooling is lost (Stone et al. 2023).", "热浪中的停电通过失去制冷后的室内温度伤害人群（Stone 等 2023）。"],
+    ["K10", "health", "Line B · heat illness and device users → care demand → time to care", "B 线 · 热病症与设备用户 → 就医需求 → 就医时间", "Heat illness and ventilator and other device users who lose power are two sources of care demand; more patients at the same emergency departments lengthen waiting and so time to care.", "热病症和停电后的呼吸机等设备用户是就医需求的两个来源；更多人去同样的急诊就医，等待变长，就医时间随之增加。"],
+    ["D1", "power", "Peer overload transfer", "过载转移", "Deferred: topological redistribution can misstate grid vulnerability; returns as DC power flow.", "暂缓：纯拓扑的负荷重分配可能误判电网脆弱性；以后以直流潮流形式加回。"],
+    ["D2", "power", "River-temperature derate", "河温降额", "Deferred: the modelled Cumberland never reached the derating threshold in 2014–2025.", "暂缓：2014–2025 年模拟的坎伯兰河水温从未达到降额阈值。"],
+  ];
+
+  // one object per relation line; edges are [from, to] pairs drawn on the map
+  const R = [
+    { id: "R02", g: "K2", edges: [["bg", "load"], ["urban", "load"]], title: ["Local temperature → cooling load (base load fixed)", "本地气温 → 制冷负荷（基础负荷不变）"], kind: "linear",
+      why: ["Only the cooling part of the load responds to heat, and it is what pushes transformers towards their limit on hot afternoons. Separating it also shows where the grid heats the city back: cooling load ends as air-conditioning waste heat (loop F1). The design loading K_design is still among the most influential parameters.", "负荷中只有制冷部分随高温变化，正是它在炎热的午后把变压器推向极限。把它分出来，也说明了电网在哪里反过来加热城市：制冷负荷最终变成空调排热（循环 F1）。设计负荷率 K_design 仍是影响最大的参数之一。"],
+      zh: "基础负荷不随气温，在设计日占总负荷的 1/m(Td)（约 0.57–0.75）；制冷负荷在气温超过阈值 T0 后按斜率 β 线性上升。两者之和以设计温度 Td 时等于 K_design 来归一，得到变压器的标幺负荷 K。",
+      en: "Base load does not depend on temperature and is 1/m(Td) of the design-day load (about 0.57–0.75); cooling load rises linearly with slope β above the threshold T0. Their sum is normalised so that per-unit loading K equals K_design at the design temperature Td.",
+      eq: "base = 1,   cooling(T) = β · max(0, T − T0)\nK = K_design · (base + cooling(T)) / (1 + β · (Td − T0))", par: "β 0.0166 / 0.0238 / 0.0381 per °F · T0 75 °F · Td 93 / 95 / 97 °F · K_design 0.70 / 0.85 / 1.00 (assumption)",
+      ev: "Auffhammer et al. 2017; Bartos et al. 2016; EIA-861M Tennessee fit (cascading-heat); Salamanca et al. 2014 (waste heat)", res: () => `K_design: ρ = ${sens("C-P1.Kd", "pop_hours")} with person-hours without power; still a placeholder pending NES loading data.`,
+      cap: ["Load multiplier: base load (flat, 1) plus cooling load above T0, at the low, mid and high slope.", "负荷倍数：基础负荷（水平线 1）加上 T0 以上的制冷负荷，低、中、高三种斜率。"] },
+    { id: "R03", g: "K3", edges: [["bg", "hotspot"], ["urban", "hotspot"], ["load", "hotspot"], ["base", "hotspot"]], title: ["Ambient + base and cooling load → hot spot", "环境气温 + 基础负荷与制冷负荷 → 热点温度"], kind: "stack",
+      why: ["Heat hits a transformer twice: ambient air adds one for one to the hot spot, and the same heat raises the load that drives the oil and winding rise. Insulation ageing roughly doubles for every 6 K above the 110 °C rating.", "高温对变压器是双重打击：环境气温一比一加到热点上，同时推高负荷，使油温和绕组温升增加。热点超过 110 °C 额定值后，每升高约 6 K 绝缘老化速度约翻一倍。"],
+      zh: "热点温度等于环境气温加顶油温升加绕组热点梯度。顶油温升随标幺负荷非线性增加，并以时间常数 τ_TO 一阶滞后；热点梯度按 K 的 2m 次方增加。",
+      en: "Hot-spot temperature is ambient air plus top-oil rise plus the winding gradient. Top-oil rise grows non-linearly with per-unit load and follows it with a first-order lag τ_TO; the hot-spot gradient grows as K to the power 2m.",
+      eq: "θH = θA + ΔθTO + ΔθH\nΔθTO,U = ΔθTO,R · [(K²R + 1)/(R + 1)]ⁿ,  ΔθTO(t) = ΔθTO(t−1) + (ΔθTO,U − ΔθTO(t−1))(1 − e^(−1/τ))\nΔθH = ΔθH,R · K^(2m)",
+      par: "ΔθTO,R 50 / 55 / 60 K · ΔθH,R 20 / 25 / 30 K · R 3.0 / 4.5 / 6.0 · n = m = 0.8 · τ_TO 2 / 3 / 4 h", ev: "IEEE C57.91-2011; Bartos et al. 2016", res: null,
+      cap: ["Hot-spot build-up at K = 0.85 for ambient 33 °C and 37 °C, against the 140 °C failure median.", "K = 0.85 时，环境 33 °C 与 37 °C 下的热点温度组成，对照 140 °C 的失效中位数。"] },
+    { id: "R04", g: "K3", edges: [["hotspot", "failure"]], kind: "probit",
+      why: ["This is where temperature becomes equipment failure, the main source of outages in the core. Its median θ50 and spread σ are placeholders ranked second and third in sensitivity; no public fragility fitted to U.S. utility data exists.", "温度在这里变成设备失效，是骨架中停电的主要来源。中位数 θ50 和离散度 σ 都是占位值，敏感性排第二、第三；目前没有基于美国电力公司数据拟合的公开易损性曲线。"],
+      zh: "每小时的热失效概率是热点温度的正态累积分布函数（概率单位脆弱性曲线）。",
+      en: "The hourly probability of thermal failure is a normal CDF of hot-spot temperature (probit fragility).",
+      eq: "p(t) = Φ((θH(t) − θ50) / σ)", par: "θ50 130 / 140 / 150 °C · σ 5 / 8 / 12 K (both assumptions)",
+      ev: "Shinozuka et al. 2000; IEEE C57.91-2011", res: () => `Thermal failures per run: ${tri("thermal")} at +0 / +2 / +4 °C.`,
+      cap: ["Hourly failure probability with θ50 = 140 °C (solid) and 130 / 150 °C (dashed).", "θ50 = 140 °C（实线）与 130 / 150 °C（虚线）下的每小时失效概率。"] },
+    { id: "R07", g: "K5", edges: [["failure", "zone"]], title: ["Failure → zone outage for the restoration time", "热失效 → 分区停电（修复时长）"], kind: "repair",
+      why: ["Outage duration, not the number of failures, sets harm. EAGLE-I gives a median of 1.4 h for large non-storm outages, and NES's own CAIDI without major events is 68–86 min (EIA-861, 2015–2024): two independent sources agree.", "决定危害的是停电时长，而不是失效次数。EAGLE-I 显示非风暴大停电的中位时长为 1.4 小时，NES 自己报告的不含重大事件的平均恢复时间（CAIDI）为 68–86 分钟（EIA-861，2015–2024），两个独立来源一致。"],
+      zh: "热失效的变电站停运固定的修复时长 R，它供电的分区在这段时间停电。R 取用户恢复供电的时长（包含倒闸转供），不是设备修好的时长。停电不沿电网拓扑传到其他站，分区停电就是最终结果。",
+      en: "A thermally failed substation is out for a fixed repair time R, and the zone it serves is without power meanwhile. R is customer restoration time (including switching), not equipment repair time. Outages do not pass to other stations along the topology; the zone outage is the final result.",
+      eq: "f_s(t) = 1   for t ∈ [t_fail, t_fail + R)", par: "R 1 / 3 / 12 h (EAGLE-I Davidson 2015–2025; NES CAIDI 1.1–1.4 h)",
+      ev: "EAGLE-I (Tansakul et al. 2023); EIA-861 reliability file", res: () => `Person-hours without power: ${tri("pop_hours")}. Sensitivity of indoor exposure from outages to R: ρ = ${sens("C-P6", "indoor_outage_pop_hours")}.`,
+      cap: ["A failure at 05:00 with R = 3 h; the bracket shows the 1–12 h range.", "05:00 失效、R = 3 h；括号表示 1–12 h 的取值范围。"] },
+    { id: "R09", g: "K6", edges: [["zone", "plant"]], kind: "and:Zone out|Backup fails · p 0.05",
+      why: ["Treatment and high-service pumping are the water system's main dependency on power. Both Metro plants have four standby generators, so this line rarely fires, and that is itself a finding.", "制水和高压泵送是供水系统对电力的主要依赖。Metro 两座水厂各有 4 台备用发电机，所以这条线很少触发，这本身就是一个结论。"],
+      zh: "水厂由所在分区供电；分区停电时，备用电源在每次停电开始时以概率 p 失效。",
+      en: "A water plant is powered by its zone; when the zone goes out, standby power fails with probability p, drawn at the start of each outage.",
+      eq: "plant_out = d_z ∧ B,   B ~ Bernoulli(p) per outage episode", par: "p 0.02 / 0.05 / 0.15",
+      ev: "Metro Water Services FY2024 disclosure; Marqusee & Jenket 2020", res: null,
+      cap: ["AND gate: the plant stops only if both inputs are true.", "与门：两个条件同时成立时水厂才停产。"] },
+    { id: "R10", g: "K6", edges: [["plant", "storage"], ["storage", "wservice"]], title: ["Plants out → storage → water service", "水厂停产 → 储水 → 供水服务"], kind: "storage",
+      why: ["Storage decides how long the city rides through a plant outage. The FY2024 in-service storage is 51.7 MG, about 9–11 h of demand; no run lost water.", "储水决定城市在水厂停产后能撑多久。FY2024 在用储水为 51.7 MG，约合 9–11 小时用水量；没有一次运行出现断水。"],
+      zh: "所有水厂都停产后，水塔和有盖水库按小时消耗储水；只有所有水厂停产且储水耗尽时才断水。",
+      en: "Once every plant has stopped, towers and covered reservoirs drain hour by hour; water service is lost only when every plant is out and storage is exhausted.",
+      eq: "S(t) = S(t−1) − 1 h while all plants are out;   S = h_s otherwise\nw_out = (⋀_k plant_out_k) ∧ (S < 0)", par: "h_s 5 / 10 / 18 h",
+      ev: "Metro Water Services FY2024 disclosure; MWS commercial-paper memorandum Dec 2025; Klise et al. 2017", res: () => `Water-out hours per run: ${tri("water_out_hours")}.`,
+      cap: ["All plants stop at hour 2; 12 h of storage runs out at hour 14.", "第 2 小时所有水厂停产；12 h 的储水在第 14 小时耗尽。"] },
+    { id: "R11", g: "K7", edges: [["zone", "hospital"]], title: ["Zone outage → hospitals", "分区停电 → 医院"], kind: "and:Zone out|Backup fails",
+      why: ["Hospitals are where both lines meet: they treat heat illness and the device users who lose power, and they are among the largest electricity users in the city. A hospital whose backup fails loses emergency capacity for those hours and sends patients to the next hospital.", "医院是两条主线的交汇点：它们救治热病症和停电后的设备用户，同时也是城市里用电最多的设施之一。备用电源失效的医院在那几个小时里失去急诊能力，病人改去下一家医院。"],
+      zh: "医院所在分区停电时，按备用发电机失效概率抽样（每次停电开始时抽一次）；失效则医院在这段停电中关闭。关闭的小时数按比例减少该医院当天的急诊接诊能力。",
+      en: "When a hospital's zone is out, its backup generator fails with a sampled probability (drawn once per outage); if it fails the hospital is closed for that outage. Closed hours reduce that day's emergency capacity in proportion.",
+      eq: "y_h,power = d_z ∧ B_h,   B_h ~ Bernoulli(p_backup)", par: "p_backup 0.01 / 0.05 / 0.15 (C-H1, T2) · 12 hospitals (CMS)",
+      ev: "CMS 2016; Marqusee & Jenket 2020; Irvin-Barnwell et al. 2020; CMS provider data 2026", res: () => `Hospital hours closed by power per run: ${tri("hospital_power_hours", "mean", v => v == null ? "—" : v.toFixed(2))}.`,
+      cap: ["AND gate: a hospital closes only if its zone is out and its backup does not hold.", "与门：分区停电且备用电源失效时，医院才关闭。"] },
+    { id: "R12", g: "K7", edges: [["wservice", "hospital"]], title: ["Water service → hospitals", "供水服务 → 医院"], kind: "and:Water out|On-site supply empty",
+      why: ["Hospitals use about 300 gal of water per bed per day for chillers, sterilisation, dialysis units and sanitation. In Texas in 2021, water loss stopped hospital chillers and moved patients. CMS requires plans that cover water but sets no on-site volume.", "医院每床每天用水约 300 加仑，冷水机组、消毒灭菌、院内透析和卫生都离不开水。2021 年德州断水使医院冷水机组停运、病人被转移。CMS 要求应急预案覆盖用水，但没有规定院内储水量。"],
+      zh: "已模拟。全系统断水（所有水厂停产且储水耗尽）持续超过医院院内储水时长 h_water 后，医院关闭，效果与停电关闭相同。h_water 没有本地数据，是 T4 占位。",
+      en: "Simulated. When system water loss (every plant stopped and storage exhausted) outlasts a hospital's on-site supply h_water, the hospital closes, with the same effect as a power closure. h_water has no local data and is a T4 placeholder.",
+      eq: "y_h,water = w_out(t) ∧ (hours of w_out > h_water)\ny_h = y_h,power ∨ y_h,water", par: "h_water 0 / 4 / 24 h (C-H18, T4) · ~300 gal per bed per day (EPA)",
+      ev: "CMS 2016; EPA WaterSense at Work 2024; CDC/EPA/AWWA EWSP guide 2019; ASPR TRACIE 2021", res: () => `Hospital hours closed by water per run: ${tri("hospital_water_hours", "mean", v => v == null ? "—" : v.toFixed(2))}; system water-out hours ${tri("water_out_hours")}.`,
+      cap: ["AND gate: a hospital closes when water is out and its on-site supply is empty.", "与门：断水且院内储水用完时，医院关闭。"] },
+    { id: "R13", g: "K8", edges: [["zone", "signals"]], kind: "and:Zone out|No battery · p 0.90",
+      why: ["Signals are the transport system's direct dependency on the grid. Metro lists 592 signals; battery cabinets are confirmed only on the Lebanon Pike corridor, so a zone outage darkens nearly every intersection in it.", "信号灯是交通系统对电网的直接依赖。Metro 登记了 592 个信号灯，只有 Lebanon Pike 沿线确认装了电池柜，所以分区停电几乎会让区内所有路口熄灯。"],
+      zh: "信号灯所在分区停电、且没有可用电池备用时熄灭；是否有电池在每次运行开始时抽一次。",
+      en: "A signal goes dark when its zone is out and it has no working battery, drawn once per run.",
+      eq: "dark_g = d_z ∧ NB_g,   NB_g ~ Bernoulli(p_nb)", par: "p_nb 0.75 / 0.90 / 1.00 · battery runtime 2–8 h not modelled",
+      ev: "Metro open data (592 signals); WSMV news 2025–2026; NYSDOT C-06-08 (2009)", res: () => `Runs with degraded segments or hospital closures: ${SC.map(s => pc(av(s, ["runs_with_degraded_segments"]))).join(" / ")}.`,
+      cap: ["AND gate with the mid share of signals without a working battery.", "与门，无可用电池的比例取中值。"] },
+    { id: "R14", g: "K8", edges: [["signals", "capacity"]], kind: "capacity",
+      why: ["A dark intersection runs as an all-way stop with roughly half the capacity. This is the mechanism by which a power outage reaches road travel.", "熄灯的路口按全向停车运行，通行能力约减半。停电正是通过这一步影响道路出行。"],
+      zh: "熄灭的信号灯按全向停车控制处理：30 m 内受控路段的通行能力乘以 φ_dark。",
+      en: "A dark signal operates as an all-way stop: segments within 30 m have their capacity multiplied by φ_dark.",
+      eq: "c′ = φ_dark · c,   c = lanes · c_lane(class)", par: "φ_dark 0.35 / 0.50 / 0.65 · c_lane 2,000 / 900 / 600 veh/h (freeway / arterial / local)",
+      ev: "French 1956; Kyte et al. 1994; Al-Kaisy & Doruk 2023; HCM 7th ed. 2022", res: null,
+      cap: ["Arterial lane capacity, signal working and dark (whisker: φ 0.35–0.65).", "干道单车道通行能力：信号正常与熄灭（误差线：φ 0.35–0.65）。"] },
+    { id: "R15", g: "K8", edges: [["capacity", "travel"]], kind: "bpr",
+      why: ["Delay grows with the fourth power of volume over capacity, so the same dark signal costs far more at the 17:00 peak than at night. That is why each run is evaluated at its worst hour.", "延误随流量与通行能力之比的四次方增长，同一个熄灯路口在 17:00 高峰的代价远大于夜间。所以每次运行取其最坏小时计算。"],
+      zh: "路段行程时间按 BPR 函数随流量与通行能力之比上升；流量等于 HPMS 年均日交通量乘以 TMAS 工作日小时比例。",
+      en: "Link travel time rises with the volume-to-capacity ratio through the BPR function; volume is HPMS AADT times the TMAS weekday hourly share.",
+      eq: "t = t0 · [1 + a · (v / (φ · c))^b],   v = AADT · η(h)", par: "a 0.15, b 4 · 22,328 road segments (69,707 directed edges) · AADT matched on 20.6%",
+      ev: "BPR 1964; HCM 7th ed. 2022", res: "Link delay only; all-way-stop delay at dark intersections is not included, so congestion is a lower bound.",
+      cap: ["Travel-time ratio t / t0 with normal capacity and with φ = 0.5.", "正常通行能力与 φ = 0.5 时的行程时间比 t / t0。"] },
+    { id: "R16", g: "K8", edges: [["travel", "access"]], title: ["Travel time → time to care", "路段行程时间 → 就医时间"], kind: "path",
+      why: ["Time to care is the shared endpoint of both lines, counted per ED visit on each run's peak day: added travel (rerouting from closed hospitals, congestion from dark signals) plus added waiting at per-hospital queues.", "就医时间是两条主线的共同终点，按每次急诊就诊在高峰日计算：增加的路程（关闭医院的病人改道、信号灯熄灭的拥堵）加上各医院排队增加的等待。"],
+      zh: "从 14,602 个人口网格出发，用多源 Dijkstra 求到最近开放医院的时间；拥堵部分按每次运行降级路段最多的小时，与同一小时的正常情况相减。",
+      en: "From 14,602 population cells, multi-source Dijkstra gives the time to the nearest open hospital. Congestion is evaluated at each run's hour with the most degraded segments and compared with the normal time at that hour.",
+      eq: "τ(c,k) = min over open f in F_k of SP(c, f)\nΔτ = τ(degraded) − τ(normal, same hour)", par: "12 hospitals · threshold 15 min",
+      ev: "Ouyang 2014", res: () => `Added travel per ED visit (rerouting and congestion): ${tri("ed_travel_increase_min")} min; congestion alone ${tri("ed_congestion_min")} min.`,
+      cap: ["A cell reaches the nearer of two hospitals; a degraded link (dashed) lengthens one route.", "人口网格到较近的医院；降级路段（虚线）使其中一条路线变长。"] },
+    { id: "R17", g: "K8", edges: [["hospital", "access"]], title: ["Closed hospitals → rerouting and lost capacity", "医院关闭 → 改道与接诊能力下降"], kind: "reroute",
+      why: ["A closed hospital acts on time to care twice: its patients travel to the next open hospital, and that hospital's queue grows. With 12 hospitals in the county the extra distance is small; the extra load is what matters.", "医院关闭从两方面影响就医时间：它的病人要去下一家开放的医院，而那家医院的排队随之变长。全县有 12 家医院，多走的路很少，多出来的负荷才是关键。"],
+      zh: "医院在高峰日关闭的小时比例 = 其病人改去下一家开放医院的比例；容量按开放比例折算。",
+      en: "The share of the peak day a hospital is closed is the share of its patients sent to the next open hospital; its capacity scales with the open share.",
+      eq: "o_h = 1 − closed_h / 24\nshare to the k-th nearest = o_k · Π_{j<k} (1 − o_j)", par: "Davidson County: 12 hospitals (CMS)",
+      ev: "CMS 2016; Ouyang 2014", res: () => `Added travel per ED visit: ${tri("ed_travel_increase_min", "mean", v => v == null ? "—" : v.toFixed(3))} min; peak-day open share of hospitals ${tri("peak_day_open_share", "mean", v => v == null ? "—" : v.toFixed(3))}.`,
+      cap: ["The nearest hospital is closed, so the route diverts to the next one.", "最近的医院关闭，路线改到下一家。"] },
+    { id: "R18", g: "K9", edges: [["zone", "indoor"]], kind: "rc",
+      why: ["This is how an outage feeds line B: a home that loses cooling warms over hours. Stone et al. (2023) found a multiday blackout during a heat wave more than doubles heat deaths through this pathway. The building time constant τ_b ranks first in sensitivity for indoor exposure from outages.", "停电正是通过这一步进入 B 线：失去制冷的住户在几个小时内升温。Stone 等（2023）发现热浪中的多日停电通过这一途径使高温死亡增加一倍以上。建筑热时间常数 τ_b 对停电造成的室内暴露敏感性排第一。"],
+      zh: "有空调的住户在有电时保持设定温度；停电后，室内温度以热时间常数 τ_b 趋向平衡温度。",
+      en: "A home with AC holds its set point while powered; after power loss the indoor temperature relaxes toward the equilibrium with time constant τ_b.",
+      eq: "T_in(t) = T_eq(t) + [T_in(t−1) − T_eq(t)] · e^(−1/τ_b)   during an outage\nT_in(t) = T_set   otherwise",
+      par: "τ_b 5 / 12 / 40 h (literature-informed) · T_set 21 / 22.5 / 24.5 °C (RECS) · AC share 0.90 / 0.94 / 0.98 (RECS, LACE)",
+      ev: "Stone et al. 2023; Wijesuriya et al. 2024; Sun et al. 2020; EIA RECS 2020; NREL ResStock (Davidson housing stock)", res: () => `Highest indoor temperature in an AC home during an outage: ${SC.map(s => fmt(sv(s, "indoor_ac_max_c"))).join(" / ")} °C.`,
+      cap: ["Indoor temperature after power loss at hour 0, with T_eq = 36 °C and τ_b = 5, 12, 40 h.", "第 0 小时停电后的室内温度，T_eq = 36 °C，τ_b = 5、12、40 h。"] },
+    { id: "R19", g: "K9", edges: [["bg", "indoor"], ["urban", "indoor"]], title: ["Local temperature → indoor equilibrium", "本地气温 → 室内平衡温度"], kind: "teq",
+      why: ["The indoor target follows local outdoor heat plus sun and internal gains, so homes in hotter neighbourhoods heat faster. The same line drives the 6% of homes without AC, which are exposed even with power.", "室内趋向的温度跟随本地室外气温，再加上日照和室内得热，所以较热街区的住户升温更快。同一条线也驱动 6% 没有空调的住户，他们即使有电也会暴露。"],
+      zh: "平衡温度等于分区本地气温加得热温升：白天（08:00–20:00）为 ΔT_gain，夜间为 1 K。无空调住户始终向它自由升降温。",
+      en: "The equilibrium is the zone's local air temperature plus a gain lift: ΔT_gain by day (08:00–20:00) and 1 K at night. Homes without AC always free-run toward it.",
+      eq: "T_eq(t) = θA(z,t) + ΔT_gain   08:00–20:00\nT_eq(t) = θA(z,t) + 1 K   otherwise", par: "ΔT_gain 2 / 4 / 7 K (read from simulation figures) · night 1 K fixed, likely low (5–7 K closed-window)",
+      ev: "Sun et al. 2020; Leigh et al. 2014", res: null,
+      cap: ["Illustrative outdoor day and the equilibrium it sets with ΔT_gain = 4 K.", "示意室外日变化，以及 ΔT_gain = 4 K 时对应的平衡温度。"] },
+    { id: "R20", g: "K9", edges: [["indoor", "exposure"], ["pop", "exposure"], ["bg", "exposure"], ["urban", "exposure"]], title: ["Indoor and outdoor heat × population → heat exposure", "室内外高温 × 人口 → 高温暴露"], kind: "threshold",
+      why: ["Exposure is the input to line B. It counts person-hours above a heat threshold indoors (homes that lose cooling, homes without AC) and, to be added, outdoors, split by age and poverty. The 26 °C low threshold comes from a trial in adults aged 66–78.", "高温暴露是 B 线的输入。它统计超过高温阈值的人·小时：室内（停电失去制冷的住户、没有空调的住户），以及待加入的室外部分，并按年龄和贫困分组。26 °C 的低阈值来自 66–78 岁老人的对照试验。"],
+      zh: "室内温度达到阈值的小时计为室内高温暴露；有空调住户只在停电时可能达到。分区人口按面积从 ZCTA 分配。室外暴露（户外工作者、无家可归者）待加入。",
+      en: "An hour with indoor temperature at or above the threshold counts as indoor heat exposure; homes with AC can reach it only during outages. Zone population is allocated from ZCTAs by area. Outdoor exposure (outdoor workers, unsheltered people) is to be added.",
+      eq: "E_g = Σ_t Σ_z pop(z,g) · [f_AC · 1(d_z ∧ T_in ≥ T_thr) + (1 − f_AC) · 1(T_in,noAC ≥ T_thr)]", par: "T_thr 26 / 28 / 32 °C · 702,461 people · 89,379 aged 65+ · 98,031 below poverty (Davidson County)",
+      ev: "Meade et al. 2024; Huizenga et al. 2024; Stone et al. 2023; ACS 2020–2022", res: () => `From outages: ${tri("indoor_outage_pop_hours")} person-hours (aged 65+: ${tri("indoor_outage_elderly_hours")}); homes without AC: ${tri("indoor_no_ac_pop_hours")}.`,
+      cap: ["With τ_b = 12 h a home at 22.5 °C crosses 28 °C about 6 h after power loss; shaded hours count as exposure.", "τ_b = 12 h 时，22.5 °C 的住户停电约 6 小时后超过 28 °C；阴影部分计为暴露。"] },
+    { id: "R21", g: "K10", edges: [["exposure", "illness"], ["illness", "demand"]], title: ["Heat exposure → heat illness → care demand", "高温暴露 → 热病症 → 就医需求"], kind: "rr",
+      why: ["Line B starts here: hotter days bring more heat illness and more people to emergency departments, whether or not the power fails. Davidson County recorded 141–320 heat-illness ED visits a year in 2012–2023; outages during heat add to the risk (Anderson & Bell 2012; Stone et al. 2023).", "B 线从这里开始：无论是否停电，越热的日子热病症越多，去急诊的人越多。Davidson 县 2012–2023 年每年有 141–320 人次高温病症急诊；热浪中的停电会进一步增加风险（Anderson & Bell 2012；Stone 等 2023）。"],
+      zh: "已模拟。每小时超额热病症就诊 = a + k × 当小时室内高温暴露人·小时（无空调住户、停电失去空调的住户）。每次热病症就诊计为一次就医需求。k 和 a 用 Davidson 2014–2023 年每年的高温病症急诊人次，对同期模拟暴露（无停电）回归得到：R² 0.75，ρ 0.70。只有 10 个年度点，逐日关系仍需逐日急诊数据。",
+      en: "Simulated. Excess heat-illness visits per hour = a + k × indoor heat person-hours that hour (homes without AC, homes that lose AC in outages). Each heat-illness visit is one unit of care demand. k and a come from regressing Davidson's annual heat-illness ED visits 2014–2023 on simulated exposure without outages: R² 0.75, ρ 0.70. Ten annual points; the daily relation still needs daily ED counts.",
+      eq: "v(t) = a + k · E(t)\nk = 4.3 × 10⁻⁶ visits per person-hour (SE 0.9 × 10⁻⁶),  a = 0.0086 per hour", par: "k 2.6 / 4.3 / 6.1 × 10⁻⁶ (C-H11, T2) · a 0.0086 per hour (C-H11.a, T2)",
+      ev: "Tennessee Dept. of Health heat-illness ED visits 2012–2023; pipeline.lineb calibrate; Gasparrini et al. 2015", res: () => `Excess heat-illness visits per summer (Jun–Aug): ${tri("heat_visits_excess")} at +0 / +2 / +4 °C; on the peak day ${tri("peak_day_heat_visits")}.`,
+      cap: ["Placeholder relative risk without outage and with outage exposure (A = 2).", "占位相对风险：无停电，以及有停电暴露（A = 2）。"] },
+    { id: "R22", g: "K10", edges: [["demand", "access"]], title: ["Care demand → time to care", "就医需求 → 就医时间"], kind: "queue",
+      why: ["More patients at the same facilities mean longer waits, the part of time to care that line A cannot see. It also reacts to line A: closures raise the load on the hospitals that stay open. Joining both lines in one measure lets their effects be compared and added.", "同样的医疗设施来了更多病人，等待就会变长，这是 A 线看不到的那部分就医时间。它也和 A 线相互作用：医院关闭会让仍在运营的医院负荷更高。两条线落到同一个指标上，作用才能比较和相加。"],
+      zh: "已模拟。取每次运行新增就诊最多的一天，按医院分别排队：每家医院的负荷 = 日常就诊 + 新增就诊（停电医院的病人按停电小时比例改去下一家），容量按开放比例折算，ρ_h 上限 0.95，等待 W_h = W0·ρ_h/(1−ρ_h)。每位就诊者与自己的正常路程和等待比较。ρ0、D0、W0 都是 T4 假设；上限 0.95 决定了满负荷医院的等待（W0 × 19），是极端运行中等待的直接来源。",
+      en: "Simulated. On each run's peak day of extra visits, queues are per hospital: load = normal visits + extra visits, with patients of hospitals without power moving to the next one in proportion to closed hours; capacity scales with the open share, ρ_h is capped at 0.95 and waiting W_h = W0·ρ_h/(1−ρ_h). Each visitor is compared with their own normal trip and wait. ρ0, D0 and W0 are T4 assumptions; the 0.95 cap sets the wait at a full hospital (W0 × 19) and so the size of the extreme runs.",
+      eq: "ρ = ρ0 · (1 + ΔD / D0) / s_open,   ΔW = W0 · [ρ/(1 − ρ) − ρ0/(1 − ρ0)]\nT_care = Δτ_travel (line A) + ΔW", par: "ρ0 0.60 / 0.75 / 0.85 · D0 700 / 1,000 / 1,400 visits per day · W0 20 / 30 / 45 min (all T4)",
+      ev: "Queueing approximation; CMS provider data; assumptions to replace with hospital ED volumes and CMS ED timeliness measures", res: () => `Peak-day extra visits ${tri("peak_day_extra_visits")}. Added waiting per ED visit: median ${tri("wait_increase_min", "50")} min, p95 ${tri("wait_increase_min", "95")} min (mean ${tri("wait_increase_min")}). Share of visits at hospitals at the cap: ${tri("share_visits_at_cap", "mean", v => pc(v))}.`,
+      cap: ["Illustrative: waiting time grows sharply as utilisation approaches 1; a heat day moves a hospital from 0.75 to 0.85.", "示意：利用率接近 1 时等待时间急剧上升；高温日使医院从 0.75 升到 0.85。"] },
+    { id: "R24", g: "K10", edges: [["zone", "demand"]], title: ["Zone outage → ventilator and other device users → care demand", "分区停电 → 呼吸机等设备用户 → 就医需求"], kind: "and:Zone out|Device battery empty",
+      why: ["An outage sends people to emergency care even without heat: home oxygen concentrators have no battery and ventilators last 3–9 h. Davidson has 4,163 Medicare beneficiaries who rely on electricity-dependent equipment (HHS emPOWER). Respiratory hospital admissions rose sharply during the 2003 New York blackout (Lin et al. 2011).", "即使不热，停电也会把人推向急诊：家用制氧机没有电池，呼吸机只能撑 3–9 小时。Davidson 有 4,163 名医保用户依赖电力医疗设备（HHS emPOWER）。2003 年纽约大停电期间呼吸系统住院明显增加（Lin 等 2011）。"],
+      zh: "已模拟。emPOWER 中依赖电力设备的医保受益人（呼吸机、BiPAP、制氧机等；emPOWER 不单列呼吸机）按 ZCTA 面积分到各分区（3,864 人）；分区停电持续到电池时长 h_b 时，其中一部分人（概率 q，每次停电一次）去急诊，计入就医需求。q 没有数据，是 T4 假设。",
+      en: "Simulated. emPOWER Medicare beneficiaries who rely on electricity-dependent equipment (ventilators, BiPAP, oxygen concentrators and others; emPOWER does not list ventilators separately) are allocated to zones through ZCTA areas (3,864 people). When a zone outage outlasts the battery time h_b, a share of them (probability q, once per outage) goes to the ED, adding to care demand. q has no data and is a T4 assumption.",
+      eq: "visits_dep = Σ_z n_dep,z · 1[outage age reaches h_b] · q", par: "3,864 residents (emPOWER) · h_b 0 / 2 / 8 h (C-H12, T3) · q 0.01 / 0.05 / 0.15 (C-H13, T4)",
+      ev: "HHS emPOWER 2026; Lin et al. 2011; Falaize et al. 2014", res: () => `Device-user visits per summer: ${tri("dep_visits")}; on the peak day ${tri("peak_day_dep_visits")}. These rest on the assumed visit probability q (T4); see the variants and the decomposition below the map.`,
+      cap: ["AND gate: the device stops when the zone is out and its battery is empty.", "与门：分区停电且电池耗尽时设备停止。"] },
+    { id: "R27", g: "K11", edges: [["bg", "rut"], ["urban", "rut"], ["rut", "travel"]], title: ["Pavement heat → rutting → travel time", "路面高温 → 车辙 → 路程"], kind: "rut",
+      why: ["Hot asphalt ruts under heavy traffic; Davidson's ruts are about 1.8% deeper per °C of summer road surface temperature. Deeper ruts make roads rougher and traffic a little slower. Rutting builds up over years, so this is a long-run effect of warming, and the literature finds it small (0.3–0.4 mph per 1 m/km of roughness).", "高温沥青在重车下形成车辙；Davidson 的车辙深度随夏季路面温度每 °C 约深 1.8%。车辙加深使路面更粗糙，车速略降。车辙是多年累积的，所以这是升温的长期效应，文献中影响很小（平整度每差 1 m/km，车速降 0.3–0.4 mph）。"],
+      zh: "每条匹配到 HPMS 2024 实测车辙的路段：情景升温使车辙按每 °C 的比例加深（路面温度假设与气温同幅上升），每英寸车辙使 IRI 增加约 395 英寸/英里（HPMS 拟合），IRI 每增加 1 英寸/英里车速降约 0.0056 mph（Wang 等 2014）。到最近医院的路程变化计入就医时间，与拥堵一样单独列出。",
+      en: "On each edge with an HPMS 2024 rut depth, warming deepens the rut in proportion per °C (pavement temperature assumed to rise with air temperature); each inch of rut adds about 395 in/mi of IRI (HPMS fit), and each in/mi of IRI lowers free-flow speed by about 0.0056 mph (Wang et al. 2014). The change in travel to the nearest hospital is added to time to care, like congestion.",
+      eq: "Δrut_e = k · ΔT · rut_e,   ΔIRI_e = b · Δrut_e,   Δv_e = c · ΔIRI_e\nΔT_care = Σ_i s_i [min_h T′_ih − min_h T_ih]", par: "k 0.0106 / 0.0176 / 0.0246 per °C (C-T8) · b 355 / 395 / 437 in/mi per in (C-T11) · c 0.0048 / 0.0056 / 0.0083 mph per in/mi (C-T12); all T3 · rut measured on 6% of road length",
+      ev: "FHWA HPMS 2024 (4,269 rut and 4,526 IRI sections, Davidson); Wang et al. 2014", res: () => `Added travel per ED visit from rutting: ${tri("ed_rutting_min", "mean", v => v == null ? "—" : v.toFixed(4))} min at +0 / +2 / +4 °C.`,
+      cap: ["Speed loss from added rutting versus warming, for the median (0.09 in), 90th-percentile (0.18 in) and poor (0.40 in) rut depth.", "车速下降随升温的变化：车辙深度取中位数 0.09 英寸、90 分位 0.18 英寸和差 0.40 英寸。"] },
+    { id: "R25", g: "D1", edges: [["overload", "failure"]], kind: "overload",
+      why: ["Deferred because it decided the full model's result: with an assumed tolerance α it accounts for about 89% of person-hours without power. Topological load sharing can misstate grid vulnerability; it returns as a power-flow model once NES ratings exist.", "暂缓，因为它决定了完整模型的结果：在假设的容忍度 α 下，它贡献了约 89% 的停电人·小时。纯拓扑的负荷分摊可能误判电网脆弱性；有 NES 额定值后以潮流模型加回。"],
+      zh: "失效站的负荷平均转给同电压等级的在运邻站；邻站负荷超过 (1+α)·L_d 即过载跳闸。",
+      en: "Load from a failed station is shared among its energised equal-voltage peers; a peer trips when its load exceeds (1 + α)·L_d.",
+      eq: "ΔL_j = Σ_i L_i / n_up(i)   over failed peers i of j\ntrip if L_j + ΔL_j > (1 + α) · L_d,j", par: "α 0.15 / 0.35 / 1.45",
+      ev: "Motter & Lai 2002; Hines et al. 2010; Dobson et al. 2007", res: () => `Full model at +0 °C: ${fmt(full("+0"))} person-hours without power, against ${fmt(sv("+0", "pop_hours"))} in the core.`,
+      cap: ["One of three peers fails; each survivor takes half its load and exceeds 1.35 × design load.", "三座对等站中一座失效；其余两座各接一半负荷，超过 1.35 倍设计负荷。"] },
+    { id: "R26", g: "D2", edges: [["bg", "river"]], title: ["River temperature → plant derate", "河温 → 电厂降额"], kind: "derate",
+      why: ["River temperature is part of the background climate package. It matters in drought heat waves, when once-through cooled plants (Cumberland, Gallatin; 4,026 MW) must cut output; the modelled river stayed below the threshold in 2014–2025, so it changes nothing now.", "河温属于背景气候数据包。它在干旱热浪中有意义：直流冷却电厂（Cumberland、Gallatin，共 4,026 MW）需要降出力；2014–2025 年模拟河温都低于阈值，所以目前不改变结果。"],
+      zh: "直流冷却电厂按河水温度线性降额，低流量时另有出力限制。河温现在来自模型，拿到背景气候数据包后换成实测。",
+      en: "Once-through cooled plants derate linearly with river temperature, with a further limit at low flow. River temperature is modelled now and will come from the background climate package.",
+      eq: "derate = C_p · max(clip((T_w − T_lim) / span, 0, 1), f_low · 1[Q < Q_min])", par: "T_lim 29 / 31 / 33 °C · span 3 / 5 / 8 K · Q_min 3,000 / 4,000 / 5,000 cfs · C_p 4,026 MW",
+      ev: "van Vliet et al. 2012; Mohseni et al. 1998", res: "Only the 2023 low flow (4,420 cfs) triggered a derate, identical in every scenario.",
+      cap: ["Derated share of plant capacity versus river temperature (T_lim 29 °C, span 5 K) with the modelled maximum.", "降额比例随河水温度的变化（T_lim 29 °C、span 5 K），并标出模拟的最高河温。"] },
+  ];
+
+  // ------------------------------------------------------------------ schematic helpers
+  const W = 300, H = 170, mL = 44, mR = 12, mT = 12, mB = 34;
+  const f = (v, d = 0) => Number(v).toFixed(d);
+  function frame(xmin, xmax, ymin, ymax, xt, yt, xl, yl) {
+    const sx = v => mL + (v - xmin) / (xmax - xmin) * (W - mL - mR);
+    const sy = v => H - mB - (v - ymin) / (ymax - ymin) * (H - mT - mB);
+    let s = `<line class="ax" x1="${mL}" y1="${H - mB}" x2="${W - mR}" y2="${H - mB}"/><line class="ax" x1="${mL}" y1="${mT}" x2="${mL}" y2="${H - mB}"/>`;
+    xt.forEach(v => { s += `<line class="ax" x1="${f(sx(v), 1)}" y1="${H - mB}" x2="${f(sx(v), 1)}" y2="${H - mB + 3}"/><text class="axt" x="${f(sx(v), 1)}" y="${H - mB + 13}" text-anchor="middle">${v}</text>`; });
+    yt.forEach(v => { s += `<line class="ax" x1="${mL - 3}" y1="${f(sy(v), 1)}" x2="${mL}" y2="${f(sy(v), 1)}"/><text class="axt" x="${mL - 5}" y="${f(sy(v) + 3, 1)}" text-anchor="end">${v}</text>`; });
+    s += `<text class="axl" x="${(mL + W - mR) / 2}" y="${H - 4}" text-anchor="middle">${xl}</text>`;
+    s += `<text class="axl" transform="translate(11 ${(mT + H - mB) / 2}) rotate(-90)" text-anchor="middle">${yl}</text>`;
+    return { sx, sy, s };
+  }
+  const line = (fr, fn, a, b, cls, n = 80) => {
+    let d = "";
+    for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; d += (i ? "L" : "M") + f(fr.sx(x), 1) + " " + f(fr.sy(fn(x)), 1); }
+    return `<path class="${cls}" d="${d}"/>`;
+  };
+  const erf = x => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  const svg = (inner, label) => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${inner}</svg>`;
+  const txt = (x, y, t, cls = "lb", anchor = "start") => `<text class="${cls}" x="${f(x, 1)}" y="${f(y, 1)}" text-anchor="${anchor}">${t}</text>`;
+  const arrowDefs = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+
+  function gate(kind, spec, id) {
+    const [a, b, hi] = spec.split("|");
+    const mk = arrowDefs("ar" + id);
+    const ina = hi === "1" ? "c3" : (hi === "0" ? "c1" : "c1"), inb = hi === "0" ? "c3" : "c1";
+    let g = mk;
+    g += `<rect class="bx" x="8" y="26" width="104" height="30"/>${txt(60, 45, a, "lb", "middle")}`;
+    g += `<rect class="bx" x="8" y="104" width="104" height="30"/>${txt(60, 123, b, "lb", "middle")}`;
+    g += `<path class="${ina}" d="M112 41H140V66H150" marker-end="url(#ar${id})"/>`;
+    g += `<path class="${inb}" d="M112 119H140V94H150" marker-end="url(#ar${id})"/>`;
+    if (kind === "and") {
+      g += `<path class="bxa" d="M152 56H178A24 24 0 0 1 178 104H152Z"/>${txt(170, 84, "AND", "lba", "middle")}`;
+      g += `<path class="c1" d="M202 80H226" marker-end="url(#ar${id})"/>`;
+    } else {
+      g += `<path class="bxa" d="M150 56Q166 80 150 104Q186 104 206 80Q186 56 150 56Z"/>${txt(175, 84, "OR", "lba", "middle")}`;
+      g += `<path class="c1" d="M206 80H226" marker-end="url(#ar${id})"/>`;
+    }
+    g += `<rect class="bxa" x="228" y="64" width="66" height="32"/>${txt(261, 84, "Out", "lb", "middle")}`;
+    return g;
+  }
+
+  function schematic(kind, id) {
+    const ar = arrowDefs("a" + id);
+    if (kind.startsWith("and:") || kind.startsWith("or:")) {
+      const [k, spec] = kind.split(/:(.*)/s);
+      return gate(k, spec, id);
+    }
+    switch (kind) {
+      case "offset": {
+        const fr = frame(0, 24, 18, 42, [0, 6, 12, 18, 24], [18, 24, 30, 36, 42], "local hour", "°C");
+        const bna = h => 29 + 5.5 * Math.sin((h - 9) / 24 * 2 * Math.PI);
+        return fr.s + line(fr, bna, 0, 24, "c1") + line(fr, h => bna(h) + 2, 0, 24, "c2") + line(fr, h => bna(h) + 4, 0, 24, "c2") +
+          line(fr, h => bna(h) - 3, 0, 24, "c3") + txt(fr.sx(15.2), fr.sy(bna(15) + 4) - 4, "+4 °C", "lbm") +
+          txt(fr.sx(19.5), fr.sy(bna(19.5)) - 6, "BNA", "lba") + txt(fr.sx(4), fr.sy(bna(4) - 3) + 12, "station −3 °C", "lbm");
+      }
+      case "linear": {
+        const fr = frame(60, 105, 1, 1.9, [60, 75, 90, 105], [1, 1.3, 1.6, 1.9], "air temperature (°F)", "load multiplier m");
+        const m = b => T => 1 + b * Math.max(0, T - 75);
+        return fr.s + line(fr, () => 1, 60, 105, "c3") + txt(fr.sx(62), fr.sy(1) - 6, "base load", "lbm") +
+          line(fr, m(0.0166), 60, 105, "c2") + line(fr, m(0.0381), 60, 105, "c2") + line(fr, m(0.0238), 60, 105, "c1") +
+          `<line class="ax" x1="${f(fr.sx(95), 1)}" y1="${mT}" x2="${f(fr.sx(95), 1)}" y2="${H - mB}" stroke-dasharray="3 3"/>` +
+          txt(fr.sx(95) + 3, mT + 10, "Td 95", "lbm") + txt(fr.sx(76), fr.sy(1) - 6, "T0 75", "lbm") +
+          txt(fr.sx(100), fr.sy(m(0.0238)(100)) + 14, "β mid", "lba", "end");
+      }
+      case "stack": {
+        const K = 0.85, to = 55 * Math.pow((K * K * 4.5 + 1) / 5.5, 0.8), hs = 25 * Math.pow(K, 1.6);
+        const fr = frame(0, 2, 0, 160, [], [0, 40, 80, 120, 160], "", "°C");
+        let s = fr.s;
+        [[33, 0.35], [37, 1.15]].forEach(([amb, x0]) => {
+          const x = fr.sx(x0), w = fr.sx(x0 + 0.5) - x;
+          const y = v => fr.sy(v);
+          s += `<rect class="fm" x="${f(x, 1)}" y="${f(y(amb), 1)}" width="${f(w, 1)}" height="${f(y(0) - y(amb), 1)}"/>`;
+          s += `<rect class="fa" x="${f(x, 1)}" y="${f(y(amb + to), 1)}" width="${f(w, 1)}" height="${f(y(amb) - y(amb + to), 1)}"/>`;
+          s += `<rect class="fs" x="${f(x, 1)}" y="${f(y(amb + to + hs), 1)}" width="${f(w, 1)}" height="${f(y(amb + to) - y(amb + to + hs), 1)}"/>`;
+          s += txt(x + w / 2, y(amb + to + hs) - 4, f(amb + to + hs) + " °C", "lb", "middle") + txt(x + w / 2, H - mB + 13, "θA " + amb, "axt", "middle");
+        });
+        s += `<line class="c3" x1="${mL}" y1="${f(fr.sy(140), 1)}" x2="${W - mR}" y2="${f(fr.sy(140), 1)}" stroke-dasharray="4 3"/>` + txt(W - mR, fr.sy(140) - 4, "θ50 140", "lbm", "end");
+        s += txt(fr.sx(1.68), fr.sy(18), "ambient", "lbm") + txt(fr.sx(1.68), fr.sy(70), "top oil", "lbm") + txt(fr.sx(1.68), fr.sy(108), "hot spot", "lbm");
+        return s;
+      }
+      case "loadcurve": {
+        const fr = frame(0.4, 1.4, 0, 140, [0.4, 0.6, 0.8, 1.0, 1.2, 1.4], [0, 35, 70, 105, 140], "per-unit load K", "rise above ambient (K)");
+        const to = K => 55 * Math.pow((K * K * 4.5 + 1) / 5.5, 0.8), hs = K => 25 * Math.pow(K, 1.6);
+        return fr.s + line(fr, to, 0.4, 1.4, "c2") + line(fr, K => to(K) + hs(K), 0.4, 1.4, "c1") +
+          `<line class="ax" x1="${f(fr.sx(0.85), 1)}" y1="${mT}" x2="${f(fr.sx(0.85), 1)}" y2="${H - mB}" stroke-dasharray="3 3"/>` +
+          txt(fr.sx(0.86) + 2, mT + 10, "K_design", "lbm") + txt(fr.sx(1.36), fr.sy(to(1.36) + hs(1.36)) + 14, "total", "lba", "end") +
+          txt(fr.sx(1.36), fr.sy(to(1.36)) + 14, "top oil", "lbm", "end");
+      }
+      case "rut": {
+        const fr = frame(0, 4, 0, 0.08, [0, 1, 2, 3, 4], [0, 0.02, 0.04, 0.06, 0.08], "warming ΔT (°C)", "speed loss (mph)");
+        const dv = r => T => 0.0176 * T * r * 395 * 0.0056;
+        return fr.s + line(fr, dv(0.09), 0, 4, "c1") + line(fr, dv(0.18), 0, 4, "c2") + line(fr, dv(0.40), 0, 4, "c2") +
+          txt(fr.sx(3.9), fr.sy(dv(0.40)(3.9)) - 6, "0.40 in", "lba", "end") + txt(fr.sx(3.9), fr.sy(dv(0.18)(3.9)) - 6, "0.18 in", "lbm", "end") +
+          txt(fr.sx(3.9), fr.sy(dv(0.09)(3.9)) + 13, "median 0.09 in", "lbm", "end");
+      }
+      case "lag": {
+        const fr = frame(0, 24, 22, 42, [0, 6, 12, 18, 24], [22, 27, 32, 37, 42], "local hour", "°C");
+        const air = h => 31 + 7 * Math.sin((h - 9) / 24 * 2 * Math.PI);
+        const a = 1 - Math.exp(-1 / 3), lagv = [];
+        let v = air(0);
+        for (let h = -72; h <= 24; h++) { v += (air(h) - v) * a; if (h >= 0) lagv[h] = v; }
+        const lag = h => lagv[Math.max(0, Math.min(24, Math.round(h)))];
+        const eff = h => 0.52 * air(h) + 0.48 * lag(h);
+        return fr.s + line(fr, air, 0, 24, "c3") + `<path class="c2" fill="none" stroke-dasharray="4 3" d="${Array.from({ length: 25 }, (_, h) => `${h ? "L" : "M"}${f(fr.sx(h), 1)} ${f(fr.sy(lag(h)), 1)}`).join("")}"/>` +
+          `<path class="c1" fill="none" d="${Array.from({ length: 25 }, (_, h) => `${h ? "L" : "M"}${f(fr.sx(h), 1)} ${f(fr.sy(eff(h)), 1)}`).join("")}"/>` +
+          txt(fr.sx(15) - 4, fr.sy(air(15)) - 6, "θA", "lbm", "end") + txt(fr.sx(20.5), fr.sy(eff(20.5)) - 7, "T_eff", "lba");
+      }
+      case "probitT": {
+        const fr = frame(30, 60, 0, 1, [30, 35, 40, 45, 50, 55, 60], [0, 0.5, 1], "heat stress T_eff (°C)", "P(failure) per hour");
+        const band = `<rect class="fm" x="${f(fr.sx(36.7), 1)}" y="${mT}" width="${f(fr.sx(41.6) - fr.sx(36.7), 1)}" height="${f(H - mB - mT, 1)}" opacity="0.5"/>`;
+        return fr.s + band + line(fr, x => Phi((x - 39) / 2.1), 30, 60, "c2") + line(fr, x => Phi((x - 54) / 2.1), 30, 60, "c2") +
+          line(fr, x => Phi((x - 45) / 2.1), 30, 60, "c1") + `<circle class="fs" cx="${f(fr.sx(45), 1)}" cy="${f(fr.sy(0.5), 1)}" r="3.2"/>` +
+          txt(fr.sx(45) + 6, fr.sy(0.5) + 4, "T50 45", "lba") + txt(fr.sx(39.1), mT + 10, "hottest hours", "lbm", "middle");
+      }
+      case "probit": case "probit64": {
+        const P = kind === "probit" ? { a: 110, b: 170, m: 140, s: 8, lo: 130, hi: 150, xt: [110, 125, 140, 155, 170], xl: "hot-spot θH (°C)", tag: "θ50 140" }
+          : { a: 45, b: 85, m: 64, s: 5, lo: 60, hi: 70, xt: [45, 55, 64, 75, 85], xl: "7-day max LST (°C)", tag: "PG 64" };
+        const fr = frame(P.a, P.b, 0, 1, P.xt, [0, 0.5, 1], P.xl, "P(failure)");
+        return fr.s + line(fr, x => Phi((x - P.lo) / P.s), P.a, P.b, "c2") + line(fr, x => Phi((x - P.hi) / P.s), P.a, P.b, "c2") +
+          line(fr, x => Phi((x - P.m) / P.s), P.a, P.b, "c1") + `<circle class="fs" cx="${f(fr.sx(P.m), 1)}" cy="${f(fr.sy(0.5), 1)}" r="3.2"/>` +
+          txt(fr.sx(P.m) + 6, fr.sy(0.5) + 4, P.tag, "lba");
+      }
+      case "repair": {
+        const fr = frame(0, 30, 0, 1, [0, 6, 12, 18, 24, 30], [], "hour", "");
+        const y = fr.sy(0.55);
+        return fr.s + `<rect class="fs" x="${f(fr.sx(5), 1)}" y="${f(y - 12, 1)}" width="${f(fr.sx(8) - fr.sx(5), 1)}" height="24"/>` +
+          `<path class="c3" d="M${f(fr.sx(6), 1)} ${f(y + 22, 1)}V${f(y + 28, 1)}H${f(fr.sx(17), 1)}V${f(y + 22, 1)}"/>` +
+          txt(fr.sx(6), y + 40, "R 1", "lbm", "middle") + txt(fr.sx(17), y + 40, "R 12", "lbm", "middle") +
+          txt(fr.sx(5), y - 18, "failure 05:00", "lbm") + txt(fr.sx(8) + 4, y + 4, "back 08:00 (R = 3 h)", "lb");
+      }
+      case "storage": {
+        const fr = frame(0, 20, 0, 12, [0, 2, 6, 10, 14, 18], [0, 4, 8, 12], "hour", "storage left (h)");
+        const S = t => t < 2 ? 12 : Math.max(0, 12 - (t - 2));
+        return fr.s + `<rect class="fa" x="${f(fr.sx(14), 1)}" y="${mT}" width="${f(fr.sx(20) - fr.sx(14), 1)}" height="${H - mT - mB}"/>` +
+          line(fr, S, 0, 20, "c1", 200) + txt(fr.sx(14.4), mT + 12, "water out", "lba") + txt(fr.sx(2.4), fr.sy(12) + 14, "plants stop", "lbm");
+      }
+      case "capacity": {
+        const fr = frame(0, 2, 0, 1000, [], [0, 250, 500, 750, 1000], "", "veh/h per lane");
+        const bar = (x0, v, cls, t) => { const x = fr.sx(x0), w = fr.sx(x0 + 0.55) - x; return `<rect class="${cls}" x="${f(x, 1)}" y="${f(fr.sy(v), 1)}" width="${f(w, 1)}" height="${f(fr.sy(0) - fr.sy(v), 1)}"/>` + txt(x + w / 2, fr.sy(v) - 5, v, "lb", "middle") + txt(x + w / 2, H - mB + 13, t, "axt", "middle"); };
+        const xm = fr.sx(1.15 + 0.275);
+        return fr.s + bar(0.3, 900, "fm", "signal on") + bar(1.15, 450, "fs", "dark") +
+          `<path class="c3" d="M${f(xm, 1)} ${f(fr.sy(315), 1)}V${f(fr.sy(585), 1)}M${f(xm - 5, 1)} ${f(fr.sy(315), 1)}H${f(xm + 5, 1)}M${f(xm - 5, 1)} ${f(fr.sy(585), 1)}H${f(xm + 5, 1)}"/>`;
+      }
+      case "bpr": {
+        const fr = frame(0, 1.2, 1, 9, [0, 0.3, 0.6, 0.9, 1.2], [1, 3, 5, 7, 9], "volume / normal capacity", "t / t0");
+        return fr.s + line(fr, x => 1 + 0.15 * Math.pow(x, 4), 0, 1.2, "c2") + line(fr, x => Math.min(9.5, 1 + 0.15 * Math.pow(x / 0.5, 4)), 0, 1.2, "c1") +
+          txt(fr.sx(0.62), fr.sy(6.5), "φ = 0.5", "lba") + txt(fr.sx(1.18), fr.sy(1 + 0.15 * Math.pow(1.18, 4)) - 6, "normal", "lbm", "end");
+      }
+      case "path": case "reroute": {
+        let s = ar;
+        const P = { c: [40, 90], a: [150, 40], b: [250, 120], m1: [100, 55], m2: [150, 110], m3: [205, 125] };
+        const ln = (p, q, cls) => `<path class="${cls}" d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}"/>`;
+        s += ln(P.c, P.m1, "ax") + ln(P.m1, P.a, "ax") + ln(P.c, P.m2, "ax") + ln(P.m2, P.m3, "ax") + ln(P.m3, P.b, "ax") + ln(P.m1, P.m2, "ax") + ln(P.a, P.m3, "ax");
+        if (kind === "path") {
+          s += `<path class="c1" d="M40 90L100 55L150 40"/>` + `<path class="c2" d="M100 55L150 40" stroke-width="3"/>`;
+          s += `<path class="c3" d="M40 90L150 110L205 125L250 120"/>`;
+          s += txt(110, 30, "degraded link", "lbm");
+        } else {
+          s += `<path class="c1" d="M40 90L150 110L205 125L250 120"/>`;
+          s += `<path class="c3" d="M${P.a[0] - 9} ${P.a[1] - 9}L${P.a[0] + 9} ${P.a[1] + 9}M${P.a[0] + 9} ${P.a[1] - 9}L${P.a[0] - 9} ${P.a[1] + 9}"/>`;
+          s += txt(150, 22, "closed", "lbm", "middle");
+        }
+        s += `<circle class="bxa" cx="40" cy="90" r="9"/>` + txt(40, 114, "cell", "lbm", "middle");
+        s += `<rect class="bxa" x="${P.a[0] - 8}" y="${P.a[1] - 8}" width="16" height="16"/>` + txt(P.a[0] + 14, P.a[1] + 4, "A", "lb");
+        s += `<rect class="bxa" x="${P.b[0] - 8}" y="${P.b[1] - 8}" width="16" height="16"/>` + txt(P.b[0] + 14, P.b[1] + 4, "B", "lb");
+        [P.m1, P.m2, P.m3].forEach(p => { s += `<circle class="bx" cx="${p[0]}" cy="${p[1]}" r="4"/>`; });
+        return s + txt(20, 160, kind === "path" ? "nearest open hospital = shortest time" : "nearest hospital closed → route to B", "lbm");
+      }
+      case "rc": {
+        const fr = frame(0, 48, 20, 38, [0, 12, 24, 36, 48], [20, 26, 32, 38], "hours since power loss", "indoor °C");
+        const T = tau => t => 36 + (22.5 - 36) * Math.exp(-t / tau);
+        return fr.s + `<line class="c3" x1="${mL}" y1="${f(fr.sy(36), 1)}" x2="${W - mR}" y2="${f(fr.sy(36), 1)}" stroke-dasharray="4 3"/>` +
+          txt(W - mR, fr.sy(36) - 4, "T_eq 36", "lbm", "end") + line(fr, T(5), 0, 48, "c2") + line(fr, T(40), 0, 48, "c2") + line(fr, T(12), 0, 48, "c1") +
+          txt(fr.sx(5), fr.sy(T(5)(5)) - 4, "5 h", "lbm") + txt(fr.sx(30), fr.sy(T(12)(30)) + 13, "τ_b 12 h", "lba") + txt(fr.sx(40), fr.sy(T(40)(40)) + 13, "40 h", "lbm");
+      }
+      case "teq": {
+        const fr = frame(0, 24, 20, 42, [0, 8, 12, 20, 24], [20, 26, 32, 38], "local hour", "°C");
+        const out = h => 29 + 5.5 * Math.sin((h - 9) / 24 * 2 * Math.PI);
+        const eq = h => out(h) + (h >= 8 && h < 20 ? 4 : 1);
+        return fr.s + `<rect class="fa" x="${f(fr.sx(8), 1)}" y="${mT}" width="${f(fr.sx(20) - fr.sx(8), 1)}" height="${H - mT - mB}"/>` +
+          line(fr, out, 0, 24, "c2") + line(fr, eq, 0, 24, "c1", 240) + txt(fr.sx(14), mT + 11, "day gain +4 K", "lba", "middle") +
+          txt(fr.sx(2), fr.sy(out(2)) + 13, "outdoor", "lbm") + txt(fr.sx(21), fr.sy(eq(21)) - 6, "T_eq", "lba");
+      }
+      case "threshold": {
+        const fr = frame(0, 24, 20, 36, [0, 6, 12, 18, 24], [20, 24, 28, 32, 36], "hours since power loss", "indoor °C");
+        const T = t => 36 - 13.5 * Math.exp(-t / 12);
+        const t0 = 12 * Math.log(13.5 / 8);
+        let d = `M${f(fr.sx(t0), 1)} ${f(fr.sy(28), 1)}`;
+        for (let i = 0; i <= 60; i++) { const t = t0 + (24 - t0) * i / 60; d += `L${f(fr.sx(t), 1)} ${f(fr.sy(T(t)), 1)}`; }
+        d += `L${f(fr.sx(24), 1)} ${f(fr.sy(28), 1)}Z`;
+        return fr.s + `<path class="fa" d="${d}"/>` + `<line class="c3" x1="${mL}" y1="${f(fr.sy(28), 1)}" x2="${W - mR}" y2="${f(fr.sy(28), 1)}" stroke-dasharray="4 3"/>` +
+          line(fr, T, 0, 24, "c1") + txt(fr.sx(0.5), fr.sy(28) - 4, "T_thr 28", "lbm") + txt(fr.sx(t0), fr.sy(28) + 13, f(t0, 1) + " h", "lba", "middle");
+      }
+      case "pop": {
+        const data = [["all", 115203], ["aged 65+", 10873], ["below poverty", 19853]];
+        const fr = frame(0, 120000, 0, 3, [0, 40000, 80000, 120000], [], "people", "");
+        let s = fr.s.replace(/>(40000|80000|120000)</g, (m0, v) => ">" + (v / 1000) + "k<");
+        data.forEach(([k, v], i) => {
+          const y = mT + 8 + i * 38;
+          s += `<rect class="${i ? "fa" : "fs"}" x="${mL}" y="${y}" width="${f(fr.sx(v) - mL, 1)}" height="22"/>` +
+            txt(mL + 4, y - 3, k, "lbm") + txt(Math.min(fr.sx(v) + 4, W - mR - 46), y + 15, v.toLocaleString("en-US"), "lb");
+        });
+        return s;
+      }
+      case "overload": {
+        const fr = frame(0, 3, 0, 1.8, [], [0, 0.6, 1.2, 1.8], "", "load / design load");
+        let s = fr.s;
+        const bars = [["peer A", 1.5, "fs"], ["failed", 0, "fm"], ["peer B", 1.5, "fs"]];
+        bars.forEach(([t, v, cls], i) => {
+          const x = fr.sx(0.25 + i), w = fr.sx(0.85 + i) - x;
+          if (v) {
+            s += `<rect class="fm" x="${f(x, 1)}" y="${f(fr.sy(1), 1)}" width="${f(w, 1)}" height="${f(fr.sy(0) - fr.sy(1), 1)}"/>` +
+              `<rect class="${cls}" x="${f(x, 1)}" y="${f(fr.sy(v), 1)}" width="${f(w, 1)}" height="${f(fr.sy(1) - fr.sy(v), 1)}"/>` + txt(x + w / 2, fr.sy(v) - 4, "+0.5", "lba", "middle");
+          } else {
+            s += `<rect class="bx" x="${f(x, 1)}" y="${f(fr.sy(1), 1)}" width="${f(w, 1)}" height="${f(fr.sy(0) - fr.sy(1), 1)}" stroke-dasharray="3 2"/>` + txt(x + w / 2, fr.sy(0.5), "✕", "lb", "middle");
+          }
+          s += txt(x + w / 2, H - mB + 13, t, "axt", "middle");
+        });
+        return s + `<line class="c3" x1="${mL}" y1="${f(fr.sy(1.35), 1)}" x2="${W - mR}" y2="${f(fr.sy(1.35), 1)}" stroke-dasharray="4 3"/>` + txt(W - mR, fr.sy(1.35) + 12, "trip 1 + α = 1.35", "lbm", "end");
+      }
+      case "derate": {
+        const fr = frame(20, 36, 0, 1, [20, 24, 27.3, 29, 34], [0, 0.5, 1], "river temperature (°C)", "derated share");
+        return fr.s + line(fr, t => Math.min(1, Math.max(0, (t - 29) / 5)), 20, 36, "c1", 160) +
+          `<line class="c3" x1="${f(fr.sx(27.3), 1)}" y1="${mT}" x2="${f(fr.sx(27.3), 1)}" y2="${H - mB}" stroke-dasharray="4 3"/>` +
+          txt(fr.sx(27.3) - 4, mT + 10, "modelled max", "lbm", "end") + txt(fr.sx(29) + 4, fr.sy(0) - 6, "T_lim", "lba");
+      }
+      case "rr": {
+        const fr = frame(0, 10, 1, 1.7, [0, 2, 4, 6, 8, 10], [1, 1.2, 1.4, 1.6], "K above MMT", "relative risk");
+        const rr = x => Math.pow(1.03, x);
+        return fr.s + line(fr, rr, 0, 10, "c2") + line(fr, x => 1 + (rr(x) - 1) * 2, 0, 10, "c1") +
+          txt(fr.sx(9.8), fr.sy(1 + (rr(9.8) - 1) * 2) + 14, "outage ×2", "lba", "end") + txt(fr.sx(9.8), fr.sy(rr(9.8)) + 14, "no outage", "lbm", "end");
+      }
+      case "sum": {
+        let g = arrowDefs("as" + id);
+        g += `<rect class="bx" x="8" y="22" width="132" height="34"/>${txt(74, 37, "customer-hours out", "lb", "middle")}${txt(74, 50, "× cost per event", "lbm", "middle")}`;
+        g += `<rect class="bx" x="8" y="104" width="132" height="34"/>${txt(74, 119, "attributable deaths", "lb", "middle")}${txt(74, 132, "× VSL + care costs", "lbm", "middle")}`;
+        g += `<path class="c1" d="M140 39H196" marker-end="url(#as${id})"/><path class="c1" d="M140 121H196" marker-end="url(#as${id})"/>`;
+        g += `<rect class="bxa" x="198" y="22" width="96" height="34"/>${txt(246, 43, "outage cost", "lb", "middle")}`;
+        g += `<rect class="bxa" x="198" y="104" width="96" height="34"/>${txt(246, 125, "health cost", "lb", "middle")}`;
+        return g + txt(150, 162, "reported separately, not summed", "lbm", "middle");
+      }
+      case "rut": {
+        const b = 0.0176, se = 0.0035, m = 42.8;
+        const fr = frame(36, 49, 0.85, 1.2, [37, 40, 43, 46, 49], [0.9, 1, 1.1, 1.2], "summer LST (°C)", "rut depth ratio");
+        let d = "";
+        for (let i = 0; i <= 40; i++) { const x = 36 + 13 * i / 40; d += (i ? "L" : "M") + f(fr.sx(x), 1) + " " + f(fr.sy(Math.exp((b + 1.96 * se * Math.sign(x - m)) * (x - m))), 1); }
+        for (let i = 40; i >= 0; i--) { const x = 36 + 13 * i / 40; d += "L" + f(fr.sx(x), 1) + " " + f(fr.sy(Math.exp((b - 1.96 * se * Math.sign(x - m)) * (x - m))), 1); }
+        return fr.s + `<path class="fa" d="${d}Z"/>` + line(fr, x => Math.exp(b * (x - m)), 36, 49, "c1") +
+          `<line class="ax" x1="${f(fr.sx(37.7), 1)}" y1="${mT}" x2="${f(fr.sx(37.7), 1)}" y2="${H - mB}" stroke-dasharray="3 3"/><line class="ax" x1="${f(fr.sx(47.3), 1)}" y1="${mT}" x2="${f(fr.sx(47.3), 1)}" y2="${H - mB}" stroke-dasharray="3 3"/>` +
+          txt(fr.sx(37.7) + 3, mT + 10, "p5", "lbm") + txt(fr.sx(47.3) - 3, mT + 10, "p95", "lbm", "end") + txt(fr.sx(47.3) - 3, fr.sy(1.184) - 6, "×1.18", "lba", "end");
+      }
+      case "rutgrowth": {
+        const fr = frame(0, 20, 0, 0.6, [0, 5, 10, 15, 20], [0, 0.2, 0.4, 0.6], "years since resurfacing", "rut depth (in)");
+        const g = 0.025, t0 = 0.4 / g, t1 = 0.4 / (g * 1.184);
+        return fr.s + `<line class="c3" x1="${mL}" y1="${f(fr.sy(0.4), 1)}" x2="${W - mR}" y2="${f(fr.sy(0.4), 1)}" stroke-dasharray="4 3"/>` +
+          txt(mL + 4, fr.sy(0.4) - 4, "RD* 0.40 in (poor)", "lbm") + line(fr, t => g * t, 0, 20, "c2") + line(fr, t => g * 1.184 * t, 0, 20, "c1") +
+          `<path class="c3" d="M${f(fr.sx(t1), 1)} ${f(fr.sy(0.4) + 10, 1)}H${f(fr.sx(t0), 1)}"/>` +
+          txt((fr.sx(t1) + fr.sx(t0)) / 2, fr.sy(0.4) + 22, "≈ 2.4 yr earlier", "lba", "middle") + txt(fr.sx(19), fr.sy(g * 19) + 13, "baseline", "lbm", "end");
+      }
+      case "queue": {
+        const fr = frame(0, 1, 0, 8, [0, 0.25, 0.5, 0.75, 1], [0, 2, 4, 6, 8], "utilisation ρ = demand / capacity", "wait / W0");
+        const w = r => Math.min(9, r / (1 - r));
+        return fr.s + line(fr, w, 0, 0.9, "c1", 120) +
+          `<line class="ax" x1="${f(fr.sx(0.75), 1)}" y1="${mT}" x2="${f(fr.sx(0.75), 1)}" y2="${H - mB}" stroke-dasharray="3 3"/><line class="ax" x1="${f(fr.sx(0.85), 1)}" y1="${mT}" x2="${f(fr.sx(0.85), 1)}" y2="${H - mB}" stroke-dasharray="3 3"/>` +
+          `<circle class="fs" cx="${f(fr.sx(0.75), 1)}" cy="${f(fr.sy(w(0.75)), 1)}" r="3"/><circle class="fs" cx="${f(fr.sx(0.85), 1)}" cy="${f(fr.sy(w(0.85)), 1)}" r="3"/>` +
+          txt(fr.sx(0.75) - 4, fr.sy(w(0.75)) - 6, "normal 3×", "lbm", "end") + txt(fr.sx(0.85) - 4, fr.sy(w(0.85)) - 4, "heat day 5.7×", "lba", "end");
+      }
+      case "pdd": {
+        const fr = frame(0, 30, 0, 1, [0, 10, 20, 30], [0, 0.5, 1], "pressure (m)", "demand met");
+        return fr.s + line(fr, p => Math.min(1, Math.sqrt(Math.max(0, p / 20))), 0, 30, "c1", 120) +
+          `<line class="c3" x1="${f(fr.sx(20), 1)}" y1="${mT}" x2="${f(fr.sx(20), 1)}" y2="${H - mB}" stroke-dasharray="4 3"/>` + txt(fr.sx(20) + 4, mT + 10, "P_req", "lbm");
+      }
+    }
+    return "";
+  }
+
+
+  // ------------------------------------------------------------------ cards
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sysOf = id => NODE[id][2];
+  const kindOf = g => g.startsWith("D") ? "d" : (g.startsWith("B") ? "p" : "");
+  const titleOf = r => r.title || [NODE[r.edges[0][0]][0] + " → " + NODE[r.edges[0][1]][0], NODE[r.edges[0][0]][1] + " → " + NODE[r.edges[0][1]][1]];
+  const gmain = document.getElementById("groups"), nav = document.getElementById("index");
+  const CARDCLS = { d: " def", p: " pl", "": "" };
+  const STATUS = { d: g => `Deferred ${g}<span class="zh"> · 暂缓</span>`, p: g => `To build ${g}<span class="zh"> · 待建</span>`, "": g => `Core ${g}<span class="zh"> · 主线</span>` };
+  const WHY = { d: ["Why it is deferred", "暂缓原因"], p: ["Why it matters", "为什么重要"], "": ["Why it matters", "为什么重要"] };
+  // 【中文】卡片上的因果贡献：R03 拆成 a / b 两条边；R15、R16 与 R14 串联，共用一个敲除结果
+  const CARD_KO = { R03: ["R03a", "R03b"], R15: ["R14"], R16: ["R14"] };
+  function cardContrib(id) {
+    if (!CONTRIB) return "";
+    const ks = (CARD_KO[id] || [id]).filter(k => CONTRIB.relations[k]);
+    if (!ks.length) return "";
+    const txt = ks.map(k => {
+      const c = CONTRIB.relations[k].contribution, m = "time_to_care_min";
+      const f2 = v => v === null ? "—" : (v < 0 ? "−" : "+") + Math.abs(v * 100).toFixed(Math.abs(v) < 0.1 ? 1 : 0) + "%";
+      return (ks.length > 1 ? k + ": " : "") + `time to care ${f2(c["+4"][m])} at +4 °C, ${f2(c["+2"][m])} at +2 °C` +
+        ` (travel part ${f2(c["+4"].care_time_loss_min)}, waiting part ${f2(c["+4"].wait_increase_min)})` +
+        `; person-hours without power ${f2(c["+4"].pop_hours)}; indoor heat exposure ${f2(c["+4"].indoor_pop_hours)}`;
+    }).join(" · ");
+    const series = (id === "R15" || id === "R16") ? " (in series with R14: same knockout)" : "";
+    return `<dt>Contribution<span class="zh">因果贡献</span></dt><dd class="num">${esc(txt + series)}</dd>`;
+  }
+  GROUPS.forEach(([g, sys, en, zh, gen, gzh]) => {
+    const k = kindOf(g);
+    const rows = R.filter(r => r.g === g);
+    if (!rows.length) return;
+    nav.insertAdjacentHTML("beforeend", `<a href="#${g}" class="${k === "d" ? "def" : (k === "p" ? "pl" : "")}" style="--lc:var(--l-${sys})"><span class="gk">${g}</span>${esc(en)}</a>`);
+    const cards = rows.map(r => {
+      const [ten, tzh] = titleOf(r);
+      return `<article class="card${CARDCLS[k]}" id="${r.id}" style="--lc:var(--l-${sysOf(r.edges[0][1])})">
+        <figure class="fig">${svg(schematic(r.kind, r.id), esc(r.cap[0]))}<figcaption>${esc(r.cap[0])}<span class="zh">${esc(r.cap[1])}</span></figcaption></figure>
+        <div class="body">
+          <div class="rid"><span class="num">${r.id}</span><h3>${esc(ten)}<span class="zh">${esc(tzh)}</span></h3><span class="st">${STATUS[k](g)}</span></div>
+          <div class="why"><b>${WHY[k][0]}<span class="zh">${WHY[k][1]}</span></b><div class="text2"><p class="zh">${esc(r.why[1])}</p><p>${esc(r.why[0])}</p></div></div>
+          <div class="text2"><p class="zh">${esc(r.zh)}</p><p>${esc(r.en)}</p></div>
+          <div class="eq">${esc(r.eq)}</div>
+          <dl class="meta">
+            <dt>Parameters<span class="zh">参数</span></dt><dd class="num">${esc(r.par)}</dd>
+            <dt>Evidence<span class="zh">依据</span></dt><dd>${esc(r.ev)}</dd>
+            ${r.res ? `<dt>Result<span class="zh">结果</span></dt><dd class="res">${esc(resText(r.res))}</dd>` : ""}
+            ${cardContrib(r.id)}
+          </dl>
+        </div>
+      </article>`;
+    }).join("");
+    gmain.insertAdjacentHTML("beforeend", `<section class="group${CARDCLS[k]}" id="${g}" style="--lc:var(--l-${sys})">
+      <div class="ghead"><span class="gk">${g}</span><h2>${esc(en)}<span class="zh">${esc(zh)}</span></h2>
+      <p>${esc(gen)}<span class="zh">${esc(gzh)}</span></p></div>${cards}</section>`);
+  });
+  nav.insertAdjacentHTML("beforeend", `<a href="#map" class="map">Complete map<span class="zh"> · 完整关系图</span></a>`);
+
+  // ------------------------------------------------------------------ complete map
+  // grid: 10 columns, lanes climate / power (2 rows) / transport / water / health (2 rows)
+  const BW = 110, BH = 42, hw = BW / 2, hh = BH / 2, GUT = 104;
+  const X = c => 172 + 142 * c;
+  const ROW = { cl: 41, pa: 115, pb: 195, tr: 268, wa: 338, ha: 413, hb: 485 };
+  const LANES = [["climate", 12, 70], ["power", 80, 228], ["transport", 238, 298], ["water", 308, 368], ["health", 378, 518]];
+  const MW = X(9) + hw + 14, MH = 528;
+  const P = id => ({ x: X(NODE[id][3]), y: ROW[NODE[id][4]] });
+  const L = id => [P(id).x - hw, P(id).y], Rt = id => [P(id).x + hw, P(id).y], T = id => [P(id).x, P(id).y - hh], B = id => [P(id).x, P(id).y + hh];
+  const BUSX = X(5), BUSY = B("zone")[1];
+  // each edge: [path, tag x, tag y]; adjacent nodes in a row are joined by a straight line with the tag in the gap
+  function edgePath(a, b) {
+    const k = a + ">" + b, pa = P(a), pb = P(b);
+    const bus = (y, toRight, xEnd) => [`M${BUSX} ${BUSY}V${y}H${xEnd}`, toRight ? xEnd - 22 : xEnd + 22, y];
+    // 【中文】气候层只作输入：从泳道底边直接落到下游节点，两个气候节点之间不连线
+    // the climate lane is input only: arrows drop from the lane's bottom edge straight to each consumer
+    if (a === "bg" || a === "urban") {
+      const cb = ROW.cl + hh, ub = a === "urban";
+      // 【中文】左侧通道（室内温度、高温暴露、车辙）：城市基础信息从上方绕入，背景气候从左边直接接入
+      // left gutter (indoor, exposure, rutting): urban enters over the top, background climate from its left side
+      const gut = ub ? `M${pa.x - 30} ${pa.y - hh}V6H${GUT}` : `M${pa.x - hw} ${pa.y}H${GUT}`;
+      if (b === "indoor") { const e = L(b); return [`${gut}V${e[1]}H${e[0]}`, GUT, 300, 1]; }
+      if (b === "exposure") { const x = pb.x - 30, y = 449; return [`${gut}V${y}H${x}V${pb.y - hh}`, (GUT + x) / 2, y]; }
+      if (b === "rut") { const e = L(b); return [`${gut}V${e[1]}H${e[0]}`, (GUT + e[0]) / 2, e[1]]; }
+      if (b === "river") { const e = T(b); return [`M${pa.x} ${cb}V${e[1]}`, pa.x, (cb + e[1]) / 2, 1]; }
+      if (b === "load") return ub ? [`M${pa.x} ${cb}V${pb.y - hh}`, pa.x, (cb + pb.y - hh) / 2, 2]
+        : [`M${pa.x + 30} ${cb}V84H${pb.x - 30}V${pb.y - hh}`, (pa.x + pb.x) / 2, 84];
+      if (b === "hotspot") return ub ? [`M${pa.x + 30} ${cb}V76H${pb.x}V${pb.y - hh}`, pb.x, 85, 2]
+        : [`M${pa.x + 42} ${cb}V70H${pb.x - 25}V${pb.y - hh}`, (pa.x + pb.x) / 2, 70];
+    }
+    switch (k) {
+      case "indoor>exposure": case "wservice>hospital": {
+        const s = B(a), e = T(b); return [`M${s[0]} ${s[1]}V${e[1]}`, s[0], (s[1] + e[1]) / 2, 1];
+      }
+      case "base>hotspot": { const s = T(a), e = B(b); return [`M${s[0]} ${s[1]}V${e[1]}`, s[0], (s[1] + e[1]) / 2, 1]; }
+      case "rut>travel": { const s = B(a), y = 294; return [`M${s[0]} ${s[1]}V${y}H${pb.x - 30}V${pb.y + hh}`, X(3), y]; }
+      case "overload>failure": { const s = T(a), y = 158, x = pb.x + 30; return [`M${s[0]} ${s[1]}V${y}H${x}V${pb.y + hh}`, X(5.5), y]; }
+      case "zone>signals": case "zone>plant": case "zone>hospital": return bus(pb.y, true, L(b)[0]);
+      case "zone>indoor": return bus(pb.y, false, Rt(b)[0]);
+      case "travel>access": { const s = Rt(a), e = T(b); return [`M${s[0]} ${s[1]}H${e[0]}V${e[1]}`, e[0], 303, 1]; }
+      case "zone>demand": { const x = pb.x + 30, y = 452; return [`M${BUSX} ${BUSY}V${y}H${x}V${pb.y - hh}`, X(4) + 20, y]; }
+      case "demand>access": { const s = Rt(a), e = B(b); return [`M${s[0]} ${s[1]}H${e[0]}V${e[1]}`, X(6), s[1]]; }
+    }
+    // same row, left to right
+    const s = Rt(a), e = L(b);
+    return [`M${s[0]} ${s[1]}H${e[0]}`, (s[0] + e[0]) / 2, s[1]];
+  }
+
+  // ------------------------------------------------------------------ chain layers
+  const PRE = [["bg", "hotspot"], ["urban", "hotspot"], ["bg", "load"], ["urban", "load"], ["load", "hotspot"], ["base", "hotspot"], ["hotspot", "failure"], ["failure", "zone"]];
+  const RUT = [["bg", "rut"], ["urban", "rut"], ["rut", "travel"], ["travel", "access"]];
+  const WATER = [["zone", "plant"], ["plant", "storage"], ["storage", "wservice"], ["wservice", "hospital"]];
+  const ROAD = [["zone", "signals"], ["signals", "capacity"], ["capacity", "travel"], ["travel", "access"]];
+  const HEAT = [["urban", "exposure"], ["urban", "indoor"], ["indoor", "exposure"], ["pop", "exposure"], ["exposure", "illness"], ["illness", "demand"], ["demand", "access"]];
+  const SETS = [
+    { en: "Line A · power, water and transport disrupt hospitals → time to care", zh: "A 线 · 电、水、交通影响医院 → 就医时间", chains: [
+      { id: "A", cc: "--ch1", en: "Line A, all branches", zh: "A 线全部分支", edges: [...PRE, ["zone", "hospital"], ...WATER, ...ROAD, ...RUT, ["hospital", "access"]],
+        key: () => [`Simulated. Added travel per ED visit ${tri("ed_travel_increase_min", "mean", v => v == null ? "—" : v.toFixed(3))} min; hospital hours closed per run ${tri("hospital_hours", "mean", v => v == null ? "—" : v.toFixed(2))}.`, `已模拟。每次急诊就诊增加路程 ${tri("ed_travel_increase_min", "mean", v => v == null ? "—" : v.toFixed(3))} 分钟；每次运行医院关闭 ${tri("hospital_hours", "mean", v => v == null ? "—" : v.toFixed(2))} 小时。`] },
+      { id: "A1", cc: "--ch3", en: "Power → hospitals → time to care", zh: "电力 → 医院 → 就医时间", edges: [...PRE, ["zone", "hospital"], ["hospital", "access"]],
+        key: () => [`Hospital hours closed by power per run at +4 °C: ${fmt(sv("+4", "hospital_power_hours"))}; closed hospitals lose ED capacity and send patients to the next one.`, `+4 °C 时每次运行医院因停电关闭 ${fmt(sv("+4", "hospital_power_hours"))} 小时；关闭的医院失去急诊能力，病人改去下一家。`] },
+      { id: "A2", cc: "--ch5", en: "Water → hospitals → time to care", zh: "供水 → 医院 → 就医时间", edges: [...PRE, ...WATER, ["hospital", "access"]],
+        key: () => [`Water-out hours per run: ${tri("water_out_hours")}; hospital hours closed by water ${tri("hospital_water_hours")}. Four generators per plant and 5–18 h of storage.`, `每次运行断水小时：${tri("water_out_hours")}；医院因断水关闭 ${tri("hospital_water_hours")} 小时。每座水厂 4 台发电机，储水 5–18 小时。`] },
+      { id: "A3", cc: "--ch2", en: "Dark signals → travel time → time to care", zh: "信号灯熄灭 → 路程 → 就医时间", edges: [...PRE, ...ROAD],
+        key: () => [`Congestion from dark signals adds ${tri("ed_congestion_min")} min per ED visit; a lower bound without intersection delay.`, `信号灯熄灭造成的拥堵使每次急诊就诊增加 ${tri("ed_congestion_min")} 分钟；未计路口延误，是下限。`] },
+      { id: "A4", cc: "--ch8", en: "Pavement heat → rutting → travel time → time to care", zh: "路面高温 → 车辙 → 路程 → 就医时间", edges: RUT,
+        key: () => [`Rutting adds ${tri("ed_rutting_min", "mean", v => v == null ? "—" : v.toFixed(4))} min per ED visit at +0 / +2 / +4 °C; a long-run effect of warming.`, `车辙使每次急诊就诊增加 ${tri("ed_rutting_min", "mean", v => v == null ? "—" : v.toFixed(4))} 分钟（+0 / +2 / +4 °C）；这是升温的长期效应。`] },
+    ] },
+    { en: "Line B · heat illness and device users raise care demand → time to care", zh: "B 线 · 热病症与设备用户增加就医需求 → 就医时间", chains: [
+      { id: "B", cc: "--ch6", en: "Line B, all branches", zh: "B 线全部分支", edges: [...PRE, ["zone", "indoor"], ...HEAT, ["zone", "demand"]],
+        key: () => [`Time to care per ED visit at +4 °C: median +${fmt(sv("+4", "time_to_care_min", "50"))} min, p95 +${fmt(sv("+4", "time_to_care_min", "95"))} min; the tail comes from emergency departments near capacity and rests on T4 assumptions.`, `+4 °C 时每次急诊就诊的就医时间：中位数 +${fmt(sv("+4", "time_to_care_min", "50"))} 分钟，p95 +${fmt(sv("+4", "time_to_care_min", "95"))} 分钟；长尾来自接近满负荷的急诊，依赖 T4 假设。`] },
+      { id: "B1", cc: "--ch7", en: "Heat without outages → illness → time to care", zh: "无停电的高温 → 病症 → 就医时间", edges: [["bg", "exposure"], ["bg", "indoor"], ...HEAT],
+        key: () => [`Heat-illness excess visits per summer: ${tri("heat_visits_excess")} at +0 / +2 / +4 °C (calibrated, leave-one-year-out Q² 0.66).`, `热病症超额就诊每个夏季：${tri("heat_visits_excess")} 次（+0 / +2 / +4 °C；留一年验证 Q² 0.66）。`] },
+      { id: "B2", cc: "--ch4", en: "Outages → homes and medical devices → care demand", zh: "停电 → 住宅、医疗设备 → 就医需求", edges: [...PRE, ["zone", "indoor"], ["urban", "indoor"], ["indoor", "exposure"], ["pop", "exposure"], ["exposure", "illness"], ["illness", "demand"], ["zone", "demand"], ["demand", "access"]],
+        key: () => [`At +4 °C: ${fmt(sv("+4", "indoor_outage_pop_hours"))} outage-driven indoor person-hours and ${fmt(sv("+4", "dep_visits"))} visits by ventilator and other device users per summer.`, `+4 °C 时：每个夏季停电造成的室内暴露 ${fmt(sv("+4", "indoor_outage_pop_hours"))} 人·小时，呼吸机等设备用户就诊 ${fmt(sv("+4", "dep_visits"))} 次。`] },
+    ] },
+  ];
+  const CHAINS = SETS.flatMap(s => s.chains);
+  const EDGE = {};
+  R.forEach(r => r.edges.forEach(([a, b]) => { EDGE[a + ">" + b] = { r, k: kindOf(r.g) }; }));
+  CHAINS.forEach(c => c.edges.forEach(([a, b]) => { if (!EDGE[a + ">" + b]) console.warn("chain edge not in R:", c.id, a, b); }));
+  const ACTIVE = new Set(["A", "B"]);
+  try { const v = JSON.parse(localStorage.getItem("atlas-chains-v2")); if (Array.isArray(v)) { ACTIVE.clear(); v.forEach(x => ACTIVE.add(x)); } } catch (e) { /* storage unavailable */ }
+  const keyOf = c => typeof c.key === "function" ? (SUMMARY ? c.key() : ["Results not loaded.", "尚未载入结果。"]) : c.key;
+  const chainsBox = document.getElementById("chains");
+  chainsBox.innerHTML = SETS.map(s => `<div class="chainset"><h3>${esc(s.en)}<span class="zh">${esc(s.zh)}</span></h3><div class="chains">` + s.chains.map(c => {
+    const ids = [...new Set(c.edges.map(([a, b]) => EDGE[a + ">" + b].r.id))].sort().join(" ");
+    return `<button type="button" class="chain${c.plan ? " dfr" : ""}" data-c="${c.id}" style="--cc:var(${c.cc})" aria-pressed="false">
+      <span class="cn1"><i>${c.id}${c.plan ? " · to build" : ""}</i>${esc(c.en)}</span><span class="cn2">${esc(c.zh)}</span>
+      <span class="ck">${esc(keyOf(c)[0])}<span class="zh">${esc(keyOf(c)[1])}</span></span><span class="cr">${ids}</span></button>`;
+  }).join("") + `</div></div>`).join("");
+  function applyChains() {
+    const svgEl = document.querySelector("#mapbox svg"), layer = document.getElementById("flows");
+    const on = new Set(), nodes = new Set();
+    let html = "";
+    CHAINS.forEach((c, i) => {
+      const pressed = ACTIVE.has(c.id);
+      chainsBox.querySelector(`[data-c="${c.id}"]`).setAttribute("aria-pressed", pressed);
+      if (!pressed) return;
+      c.edges.forEach(([a, b]) => {
+        const k = a + ">" + b, e = EDGE[k], d = edgePath(a, b)[0], dc = e.k ? " " + e.k : "";
+        on.add(k); nodes.add(a); nodes.add(b);
+        html += `<path class="flowbed${dc}" d="${d}" style="stroke:var(${c.cc})"/><path class="flow${dc}" d="${d}" style="stroke:var(${c.cc});animation-delay:${(-i * 0.15).toFixed(2)}s"/>`;
+      });
+    });
+    layer.innerHTML = html;
+    svgEl.classList.toggle("focus", ACTIVE.size > 0);
+    svgEl.querySelectorAll(".edge, .tag").forEach(el => el.classList.toggle("on", on.has(el.dataset.k)));
+    svgEl.querySelectorAll(".node").forEach(el => el.classList.toggle("on", nodes.has(el.dataset.id)));
+    try { localStorage.setItem("atlas-chains-v2", JSON.stringify([...ACTIVE])); } catch (e) { /* storage unavailable */ }
+  }
+  chainsBox.addEventListener("click", e => {
+    const b = e.target.closest(".chain"); if (!b) return;
+    const id = b.dataset.c; ACTIVE.has(id) ? ACTIVE.delete(id) : ACTIVE.add(id); applyChains();
+  });
+  document.getElementById("ch-all").addEventListener("click", () => { CHAINS.forEach(c => ACTIVE.add(c.id)); applyChains(); });
+  document.getElementById("ch-none").addEventListener("click", () => { ACTIVE.clear(); applyChains(); });
+
+  // ------------------------------------------------------------------ knockout contributions and data tiers
+  const relOfEdge = {};
+  if (CONTRIB) Object.entries(CONTRIB.relations).forEach(([rid, r]) => r.edges.forEach(([a, b]) => { relOfEdge[a + ">" + b] = rid; }));
+  const metricOf = () => "time_to_care_min";
+  const pct = v => v === null || v === undefined ? "—" : (Math.abs(v) < 0.005 ? "0%" : (v > 0 ? "" : "−") + Math.round(Math.abs(v) * 100) + "%");
+  function contribOf(rid, scen) {
+    const c = CONTRIB && CONTRIB.relations[rid];
+    return c ? c.contribution[scen][metricOf(rid)] : null;
+  }
+
+  const LOOPS = [
+    { id: "F1", path: `M${X(1) + 48} ${ROW.pa - hh}V${ROW.cl + hh}`, tx: X(1) + 82, ty: 87,
+      en: "Cooling load → air-conditioning waste heat → warmer urban air → more cooling load. A reinforcing loop: in Phoenix, waste heat from air conditioning raised night-time urban air temperature by up to about 1 °C (Salamanca et al. 2014).",
+      zh: "制冷负荷 → 空调排热 → 城市气温升高 → 制冷负荷更大。正反馈：在 Phoenix，空调排热使夜间城市气温最多升高约 1 °C（Salamanca 等 2014）。" },
+    { id: "F2", path: `M${X(5)} ${ROW.pa - hh}V${ROW.cl}H${X(1) + hw}`, tx: X(3.5), ty: ROW.cl,
+      en: "Zone outage → air conditioners stop → less waste heat → slightly cooler air outside, while indoor temperature rises. A dampening loop on outdoor air, opposite in sign to F1.",
+      zh: "分区停电 → 空调停止 → 排热减少 → 室外气温略降，而室内温度上升。对室外气温是负反馈，与 F1 方向相反。" },
+    { id: "F3", d: 1, path: `M${X(0) - 40} ${ROW.pb - hh}V${ROW.cl + hh}`, tx: X(0) - 40, ty: 140,
+      en: "Thermal plants → heated cooling-water discharge → warmer river → less cooling capacity downstream. Acts on river temperature, part of the background climate; tied to the deferred river derate (D2).",
+      zh: "火电厂 → 温排水 → 河水变暖 → 下游电厂冷却能力下降。作用在河水温度上（属于背景气候）；与暂缓的河温降额（D2）相连。" },
+  ];
+  document.getElementById("loopnote").innerHTML = `<p><b>↻</b> Feedback loops on temperature, marked on the map but not simulated.<span class="zh">会反过来影响温度的循环，图上标出但未模拟。</span></p>` +
+    LOOPS.map(l => `<p class="${l.d ? "d" : ""}"><b>${l.id}</b> ${esc(l.en)}<span class="zh">${esc(l.zh)}</span></p>`).join("");
+
+  function buildMap() {
+    let s = `<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Swim-lane map of all relation lines across climate, power, transportation, water and health outcomes, with toggleable layers for lines A and B.">` +
+      `<defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+    LANES.forEach(([k, y0, y1]) => {
+      s += `<rect class="lane" x="6" y="${y0}" width="${MW - 12}" height="${y1 - y0}" style="fill:var(--l-${k})"/>`;
+      s += `<text class="lanet" x="14" y="${y0 + 20}" style="fill:var(--l-${k})">${SYS[k].lane}</text>` +
+        (LANG === "en" ? "" : `<text class="lanez" x="14" y="${y0 + 36}" style="fill:var(--l-${k})">${SYS[k].zh}</text>`);
+    });
+    const tags = [];
+    R.forEach(r => {
+      const k = kindOf(r.g);
+      r.edges.forEach(([a, b]) => {
+        const [d, tx, ty, vert] = edgePath(a, b);
+        s += `<path class="edge${k ? " " + k : ""}" data-k="${a}>${b}" d="${d}" marker-end="url(#mh)"/>`;
+        // 【中文】背景气候与城市基础信息指向同一节点时只标一次编号 / one tag when both climate inputs feed the same node
+        if (!(a === "bg" && r.edges.some(([x, y]) => x === "urban" && y === b))) tags.push([r, a, b, tx, ty, k, vert]);
+      });
+    });
+    // 【中文】会反过来影响温度的循环（只标注，未模拟）/ feedback loops on temperature (marked, not simulated)
+    LOOPS.forEach(l => {
+      s += `<g class="loopg${l.d ? " d" : ""}"><path class="edge loop" d="${l.path}" marker-end="url(#mh)" style="color:var(--loop)"/>` +
+        `<g class="looptag"><rect x="${l.tx - 15}" y="${l.ty - 9}" width="30" height="13" rx="2"/><text x="${l.tx}" y="${l.ty + 1.5}" text-anchor="middle">↻${l.id}</text></g></g>`;
+    });
+    s += `<g id="flows"></g>`;
+    Object.entries(NODE).forEach(([id, n]) => {
+      const p = P(id), nk = n[5] === 1 ? " d" : (n[5] === 2 ? " p" : "");
+      s += `<g class="node${nk}" data-id="${id}"><rect x="${p.x - hw}" y="${p.y - hh}" width="${BW}" height="${BH}" style="stroke:var(--l-${n[2]})"/>` +
+        (LANG === "en" ? `<text class="en" x="${p.x}" y="${p.y + 4}" text-anchor="middle">${esc(n[0])}</text></g>`
+          : `<text class="en" x="${p.x}" y="${p.y - 3}" text-anchor="middle">${esc(n[0])}</text><text class="cn" x="${p.x}" y="${p.y + 13}" text-anchor="middle">${esc(n[1])}</text></g>`);
+    });
+    tags.forEach(([r, a, b, tx, ty, k, vert]) => {
+      s += `<a class="tag${k ? " " + k : ""}" data-k="${a}>${b}" href="#${r.id}" aria-label="${r.id}: ${esc(NODE[a][0])} to ${esc(NODE[b][0])}"><circle cx="${f(tx, 1)}" cy="${f(ty, 1)}" r="10"/>` +
+        `<text x="${f(tx, 1)}" y="${f(ty + 3.4, 1)}" text-anchor="middle">${r.id.slice(1)}</text></a>`;
+      const lx = vert === 2 ? tx - 13 : (vert ? tx + 13 : tx), ly = vert ? ty + 3.5 : ty + 21;
+      s += `<text class="ctb${k === "d" ? " d" : ""}" data-k="${a}>${b}"${k === "d" ? ' data-d="1"' : ""} x="${f(lx, 1)}" y="${f(ly, 1)}" text-anchor="${vert === 2 ? "end" : (vert ? "start" : "middle")}"></text>`;
+    });
+    if (CONTRIB) Object.entries(NODE).forEach(([id, n]) => {
+      const t = CONTRIB.nodes[id]; if (!t || !t.tier) return;
+      const p = P(id), inh = t.inherited && t.inherited !== t.tier, w = inh ? 44 : 20;
+      const x = p.x + hw - w + 4, y = p.y - hh - 7;
+      s += `<g class="tier${n[5] === 1 ? " d" : ""}"><title>${esc(t.weakest_inputs.join("; "))}</title><rect x="${x}" y="${y}" width="${w}" height="13" rx="2" style="fill:var(--${t.tier.toLowerCase()})"/>` +
+        `<text x="${x + 3}" y="${y + 9.5}">${t.tier}${inh ? " ↑" + t.inherited : ""}</text></g>`;
+    });
+    s += "</svg>";
+    document.getElementById("mapbox").innerHTML = s;
+  }
+  buildMap();
+  // ---- assumption variants and observed heat waves (tables under the map)
+  (function extraTables() {
+    const box = document.getElementById("extra");
+    let h = "";
+    if (VARIANTS) {
+      const sc = Object.keys(VARIANTS.results)[0], rows = VARIANTS.results[sc];
+      h += `<h3>Line B assumption variants (${sc} °C)<span class="zh">B 线假设情景对照（${sc} °C）</span></h3>
+        <p>Same random numbers; only the named T4 parameters are fixed. Time to care = added travel + waiting per ED visit.<span class="zh">相同随机数，只固定所列的 T4 参数。就医时间 = 每次急诊就诊增加的路程 + 等待。</span></p>
+        <div class="tblwrap"><table><thead><tr><th>Variant<span class="zh"> 情景</span></th><th>median min<span class="zh"> 中位数</span></th><th>p95 min</th><th>mean min<span class="zh"> 均值</span></th><th>runs &gt; 30 min</th><th>device-user visits</th></tr></thead><tbody>` +
+        Object.entries(rows).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.time_to_care_median}</td><td>${v.time_to_care_p95}</td><td>${v.time_to_care_mean}</td><td>${pc(v.share_runs_over_30min)}</td><td>${v.device_visits}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+    }
+    if (HEATWAVES && HEATWAVES.length) {
+      h += `<h3>Observed heat waves<span class="zh">实际热浪</span></h3>
+        <p>Each period is the hottest five days of its summer at BNA, with one day before and after; +0 °C uses the observed temperatures.<span class="zh">每段为该年夏季 BNA 最热的连续 5 天，前后各加一天；+0 °C 为实测气温。</span></p>
+        <div class="tblwrap"><table><thead><tr><th>Heat wave<span class="zh"> 热浪</span></th><th>scenario</th><th>runs with outage</th><th>person-hours without power</th><th>excess heat-illness visits</th><th>device-user visits</th><th>time to care median / p95 min</th></tr></thead><tbody>` +
+        HEATWAVES.map(w => Object.entries(w.scenarios).map(([s, v]) => `<tr><td>${esc(w.label)}</td><td>${s} °C</td><td>${pc(v.share_runs_with_any_outage)}</td><td>${fmt(v.pop_hours)}</td><td>${fmt(v.heat_visits_excess)}</td><td>${fmt(v.dep_visits)}</td><td>${fmt(v.ttc_median)} / ${fmt(v.ttc_p95)}</td></tr>`).join("")).join("") +
+        `</tbody></table></div>`;
+    }
+    if (EXTREMES && EXTREMES.scenarios["+4"]) {
+      const d = EXTREMES.scenarios["+4"], C = [["heat", "heat-illness visits", "热病症就诊"], ["device", "device-user visits", "设备用户就诊"], ["power", "hospital closed (power)", "医院停电"], ["water", "hospital closed (water)", "医院断水"], ["congestion", "congestion", "拥堵"]];
+      const f2 = v => v == null ? "—" : (Math.abs(v) < 0.005 ? "0" : v.toFixed(Math.abs(v) < 10 ? 2 : 1));
+      h += `<h3>Where the added time comes from (+4 °C)<span class="zh">就医时间增量从哪里来（+4 °C）</span></h3>
+        <p>Runs grouped by their time to care; each run's added minutes per ED visit split by Shapley decomposition over the four causes on the peak day, plus congestion.<span class="zh">按就医时间把运行分档；每次运行每次急诊就诊增加的分钟数，按高峰日的四个原因做 Shapley 分解，另加拥堵。</span></p>
+        <div class="tblwrap"><table><thead><tr><th>Runs<span class="zh"> 运行</span></th><th>total min<span class="zh"> 合计</span></th>${C.map(c => `<th>${c[1]}<span class="zh">${c[2]}</span></th>`).join("")}<th>visits at capped hospitals<span class="zh"> 满负荷医院就诊比例</span></th></tr></thead><tbody>` +
+        d.bins.map(b => `<tr><td>${esc(b.bin)} (${b.runs})</td><td>${f2(b.total)}</td>${C.map(c => `<td>${f2(b[c[0]])}</td>`).join("")}<td>${pc(b.share_visits_at_cap)}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+      h += `<p>Upstream chain, medians: middle 50% of runs vs worst 5% and worst 1%.<span class="zh">上游各环节的中位数：中间 50% 的运行与最坏 5%、最坏 1% 对比。</span></p>
+        <div class="tblwrap"><table><thead><tr><th>Variable<span class="zh"> 变量</span></th><th>middle 50%</th><th>worst 5%</th><th>worst 1%</th></tr></thead><tbody>` +
+        d.chain.map(r => `<tr><td>${esc(r.variable)}</td><td>${fmt(r["middle 50%"])}</td><td>${fmt(r["worst 5%"])}</td><td>${fmt(r["worst 1%"])}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+    }
+    box.innerHTML = h;
+    box.hidden = !h;
+  })();
+  function applyContrib() {
+    const box = document.getElementById("mapbox"), scen = document.getElementById("ctb-scen").value;
+    box.querySelectorAll(".ctb").forEach(el => {
+      const rid = relOfEdge[el.dataset.k], v = rid ? contribOf(rid, scen) : null;
+      el.textContent = v === null ? "" : pct(v);
+      el.setAttribute("class", "ctb" + (el.dataset.d ? " d" : "") + (v !== null && v < -0.005 ? " neg" : "") + (v !== null && Math.abs(v) < 0.005 ? " zero" : ""));
+    });
+    box.querySelectorAll(".edge").forEach(el => {
+      const rid = relOfEdge[el.dataset.k], v = rid ? contribOf(rid, scen) : null;
+      el.style.strokeWidth = v === null || !document.getElementById("show-ctb").checked ? "" : (1.2 + 2.3 * Math.min(1, Math.abs(v))).toFixed(2);
+    });
+  }
+  if (CONTRIB) {
+    applyContrib();
+    document.getElementById("ctb-scen").addEventListener("change", applyContrib);
+    document.getElementById("show-ctb").addEventListener("change", e => { document.getElementById("mapbox").classList.toggle("hide-ctb", !e.target.checked); applyContrib(); });
+    document.getElementById("show-tier").addEventListener("change", e => document.getElementById("mapbox").classList.toggle("hide-tier", !e.target.checked));
+    document.getElementById("ctbnote").innerHTML = CONTRIB_NOTE;
+  } else {
+    document.getElementById("ctbtools").hidden = true;
+  }
+  applyChains();
+  // 【中文】隐藏暂缓项：整页（卡片、目录、图上的节点与线、图层按钮）；地图上的复选框与页首的复选框同步
+  // hide deferred items across the whole page; the map checkbox and the header checkbox stay in sync
+  const hideBox = document.getElementById("hide-def"), showBox = document.getElementById("show-d");
+  function setHide(h) {
+    document.body.classList.toggle("hide-def", h);
+    hideBox.checked = h; showBox.checked = !h;
+    try { localStorage.setItem("atlas-hide-def", h ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+  }
+  hideBox.addEventListener("change", e => setHide(e.target.checked));
+  showBox.addEventListener("change", e => setHide(!e.target.checked));
+  let hide0 = false;
+  try { hide0 = localStorage.getItem("atlas-hide-def") === "1"; } catch (e) { /* storage unavailable */ }
+  setHide(hide0);
+  // 【中文】纯英文页面：删除所有中文元素 / English-only page: drop every Chinese element
+  if (LANG === "en") document.querySelectorAll(".zh, .cn2").forEach(el => el.remove());
+})();
+</script>

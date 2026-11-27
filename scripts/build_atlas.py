@@ -17,6 +17,7 @@ from pipeline.run_all import HEATWAVES  # noqa: E402
 CORE = ROOT / "site/data/twin/core"
 TEMPLATE = ROOT / "docs/atlas/relation-atlas.template.html"
 OUT = ROOT / "site/architecture/relation-atlas.html"
+OUT_EN = ROOT / "site/architecture/relation-atlas-en.html"   # English-only copy
 PLACEHOLDER = '  const CONTRIB = null, CONTRIB_NOTE = "", SUMMARY = null, VARIANTS = null, HEATWAVES = null, EXTREMES = null;   // filled by scripts/build_atlas.py'
 HW_LABELS = {tag: label for tag, (_, _, label) in HEATWAVES.items()}
 KEEP = ["share_runs_with_any_outage", "thermal", "pop_hours", "hospital_hours", "hospital_power_hours", "hospital_water_hours",
@@ -74,6 +75,17 @@ def note(c: dict, s: dict) -> str:
             f"串联的关系共享下游效果，数字不能相加。模块标签：本模块输入中最弱的数据档；↑ 表示连同上游的最弱档。</span>")
 
 
+def english(page: str) -> str:
+    swaps = [('  const LANG = "both";', '  const LANG = "en";'),
+             ("&family=Noto+Sans+SC:wght@400;500;700", ""),
+             ('<a class="langlink" href="relation-atlas-en.html">English-only page</a>',
+              '<a class="langlink" href="relation-atlas.html">Bilingual page (English and Chinese)</a>')]
+    for old, new in swaps:
+        assert page.count(old) == 1, f"English build: {old!r} not found once"
+        page = page.replace(old, new)
+    return page
+
+
 def main():
     t = TEMPLATE.read_text(encoding="utf-8")
     assert t.count(PLACEHOLDER) == 1, "placeholder line not found in the template"
@@ -87,8 +99,12 @@ def main():
     line = (f"  const CONTRIB = {dump(contrib)}, CONTRIB_NOTE = {dump(note(c, s) if (c and s) else '')}, "
             f"SUMMARY = {dump(summary_slice(s) if s else None)}, VARIANTS = {dump(v)}, HEATWAVES = {dump(heatwaves())}, "
             f"EXTREMES = {dump(ex)};")
-    OUT.write_text(t.replace(PLACEHOLDER, line), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} (summary {s['run_id'] if s else None}, contrib {'yes' if c else 'no'}, "
+    page = t.replace(PLACEHOLDER, line)
+    OUT.write_text(page, encoding="utf-8")
+    # 【中文】纯英文版：同一模板，LANG = "en" 时页面加载后删除中文元素，不加载中文字体
+    en = english(page)
+    OUT_EN.write_text(en, encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)} and {OUT_EN.name} (summary {s['run_id'] if s else None}, contrib {'yes' if c else 'no'}, "
           f"variants {'yes' if v else 'no'}, heat waves {len(heatwaves())}, extremes {'yes' if ex else 'no'})")
 
 
