@@ -1,0 +1,38 @@
+{
+  "period": "2023-06-01 to 2023-08-31",
+  "days": 92,
+  "potholes": {
+    "total": 650,
+    "per_day_mean": 7.07,
+    "rate_ratio_per_degC_tmax3": 1.013,
+    "rr_95ci_week_block_bootstrap": [
+      0.971,
+      1.053
+    ],
+    "mean_on_hottest_10pct_days": 6.33,
+    "mean_on_other_days": 7.17
+  },
+  "pavement_all": {
+    "total": 887,
+    "per_day_mean": 9.64,
+    "rate_ratio_per_degC_tmax3": 1.02,
+    "rr_95ci_week_block_bootstrap": [
+      0.983,
+      1.061
+    ],
+    "mean_on_hottest_10pct_days": 8.67,
+    "mean_on_other_days": 9.79
+  },
+  "roadwork_complaint": {
+    "total": 403,
+    "per_day_mean": 4.38,
+    "rate_ratio_per_degC_tmax3": 0.984,
+    "rr_95ci_week_block_bootstrap": [
+      0.93,
+      1.033
+    ],
+    "mean_on_hottest_10pct_days": 3.67,
+    "mean_on_other_days": 4.49
+  },
+  "tmax_p90_degC": 34.4
+}

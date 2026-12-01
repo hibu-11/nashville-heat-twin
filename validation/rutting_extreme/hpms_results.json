@@ -1,0 +1,129 @@
+{
+  "source": "FHWA HPMS 2024 Davidson sections (T1) joined to summer road LST (raw/nashville_roads_lst_full, T1)",
+  "rut_by_f_system": {
+    "1": {
+      "n": 1254,
+      "miles": 77.9,
+      "p10_p50_p90_in": [
+        0.03,
+        0.07,
+        0.14
+      ],
+      "length_weighted_mean_in": 0.074
+    },
+    "2": {
+      "n": 459,
+      "miles": 29.2,
+      "p10_p50_p90_in": [
+        0.03,
+        0.08,
+        0.16
+      ],
+      "length_weighted_mean_in": 0.089
+    },
+    "3": {
+      "n": 2556,
+      "miles": 185.6,
+      "p10_p50_p90_in": [
+        0.04,
+        0.1,
+        0.2
+      ],
+      "length_weighted_mean_in": 0.11
+    }
+  },
+  "miles_by_f_system": {
+    "1": 185.1,
+    "2": 62.5,
+    "3": 214.9,
+    "4": 164.3,
+    "5": 270.9,
+    "6": 32.8,
+    "7": 2387.1
+  },
+  "rut_measured_f_systems": [
+    1,
+    2,
+    3
+  ],
+  "surface_type_counts": {
+    "2": 4430,
+    "3": 411
+  },
+  "rut_vs_lst": {
+    "model": "log(rut + 0.01 in) ~ LST + log truck AADT + log AADT (+ f_system); asphalt (surface_type 2) only",
+    "pooled": {
+      "n": 4246,
+      "lst_per_degC": 0.017,
+      "hc1_se": 0.0035,
+      "block2km_se": 0.0092,
+      "block2km_95ci": [
+        -0.0012,
+        0.0343
+      ],
+      "n_blocks": 204
+    },
+    "within_route": {
+      "n": 4235,
+      "routes": 23,
+      "lst_per_degC": 0.0203,
+      "hc1_se": 0.0044,
+      "block2km_se": 0.0117,
+      "block2km_95ci": [
+        -0.0041,
+        0.0424
+      ],
+      "lst_sd_within_route_degC": 1.95
+    },
+    "within_2km_block": {
+      "n": 4185,
+      "blocks": 177,
+      "lst_per_degC": 0.0006,
+      "block2km_se": 0.0142,
+      "block2km_95ci": [
+        -0.0267,
+        0.0286
+      ]
+    },
+    "note": "Coefficients are fraction change in rut depth per degC of summer daytime road LST, cross-sectional (spatial contrast, not warming over time)."
+  },
+  "rut_to_iri": {
+    "n": 4226,
+    "raw_slope_inmi_per_in": 391.3,
+    "with_cracking_and_class": {
+      "slope": 334.6,
+      "hc1_se": 22.7,
+      "cracking_coef_per_pct": 0.03
+    },
+    "within_route_with_cracking": {
+      "n": 4215,
+      "slope": 333.7,
+      "hc1_se": 24.9
+    },
+    "mepdg_coefficient": 40.0,
+    "note": "Cross-sectional slopes mix the causal effect of a rut on ride quality with pavement age and overall distress; the MEPDG IRI equation (AASHTO 2008 Manual of Practice) attributes 40 in/mi per inch of rut when cracking is modelled separately."
+  },
+  "jpcp": {
+    "centerline_miles": 16.5,
+    "lane_miles": 119.9,
+    "share_of_measured_surface_miles": 0.052,
+    "by_route_id_miles": {
+      "19I006501P00000": 8.18,
+      "19S015501P00000": 2.89,
+      "19I044001P00000": 1.42,
+      "19I004001P00000": 0.57,
+      "19S025501P00000": 0.5,
+      "19S000101P00000": 0.5,
+      "19S038601P00000": 0.47,
+      "19I002401P00000": 0.47
+    },
+    "aadt_median": 88399.0,
+    "f_system_counts": {
+      "1": 210,
+      "3": 103,
+      "2": 98
+    },
+    "faulting_p50_in": 0.03,
+    "iri_p50": 116.0
+  }
+}

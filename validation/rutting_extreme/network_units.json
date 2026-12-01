@@ -1,0 +1,182 @@
+{
+  "hour_local": 17,
+  "stats": {
+    "edges": 69707,
+    "km": 9586.0,
+    "measured_rut_length_share": 0.062,
+    "concrete_length_share": 0.0045,
+    "concrete_km_network": 43.5,
+    "imputed_rut_in_fwy_other": [
+      0.07,
+      0.1
+    ],
+    "length_weighted_rut_in_measured_edges": 0.09,
+    "baseline_pop_weighted_min_to_nearest_hospital_17h": 7.814,
+    "population_cells": 14602,
+    "corridors_baseline_17h": {
+      "I-40": {
+        "min": 41.79,
+        "route_miles_hpms": 31.2
+      },
+      "I-24": {
+        "min": 27.29,
+        "route_miles_hpms": 27.7
+      },
+      "I-65": {
+        "min": 36.03,
+        "route_miles_hpms": 22.2
+      },
+      "I-440": {
+        "min": 12.34,
+        "route_miles_hpms": 7.6
+      },
+      "SR-155 Briley Pkwy": {
+        "min": 21.51,
+        "route_miles_hpms": 29.7
+      },
+      "SR-1 (US-70)": {
+        "min": 45.58,
+        "route_miles_hpms": 32.2
+      },
+      "SR-24 (US-70S)": {
+        "min": 37.73,
+        "route_miles_hpms": 25.6
+      },
+      "SR-11 (US-41)": {
+        "min": 41.14,
+        "route_miles_hpms": 25.1
+      },
+      "SR-6 (US-31)": {
+        "min": 30.92,
+        "route_miles_hpms": 22.8
+      },
+      "SR-254": {
+        "min": 26.56,
+        "route_miles_hpms": 17.3
+      },
+      "SR-45": {
+        "min": 24.38,
+        "route_miles_hpms": 18.0
+      },
+      "SR-255 Harding Pl": {
+        "min": 15.43,
+        "route_miles_hpms": 11.1
+      },
+      "SR-106 (US-431)": {
+        "min": 14.21,
+        "route_miles_hpms": 8.8
+      }
+    }
+  },
+  "units": {
+    "measured_only_dv1": {
+      "U_hosp_min_per_mph_per_in": 0.010315,
+      "corridor_min_per_mph_per_in": {
+        "I-40": 0.04064,
+        "I-24": 0.02348,
+        "I-65": 0.04906,
+        "I-440": 0.04001,
+        "SR-155 Briley Pkwy": 0.05729,
+        "SR-1 (US-70)": 0.09533,
+        "SR-24 (US-70S)": 0.05969,
+        "SR-11 (US-41)": 0.06442,
+        "SR-6 (US-31)": 0.05083,
+        "SR-254": 0.0861,
+        "SR-45": 0.05244,
+        "SR-255 Harding Pl": 0.03561,
+        "SR-106 (US-431)": 0.02408
+      }
+    },
+    "measured_only_dv10": {
+      "U_hosp_min_per_mph_per_in": 0.01023,
+      "corridor_min_per_mph_per_in": {
+        "I-40": 0.04069,
+        "I-24": 0.02367,
+        "I-65": 0.05052,
+        "I-440": 0.04159,
+        "SR-155 Briley Pkwy": 0.03944,
+        "SR-1 (US-70)": 0.0798,
+        "SR-24 (US-70S)": 0.05936,
+        "SR-11 (US-41)": 0.06614,
+        "SR-6 (US-31)": 0.05195,
+        "SR-254": 0.08937,
+        "SR-45": 0.05395,
+        "SR-255 Harding Pl": 0.037,
+        "SR-106 (US-431)": 0.02464
+      }
+    },
+    "measured_plus_imputed_dv1": {
+      "U_hosp_min_per_mph_per_in": 0.023788,
+      "corridor_min_per_mph_per_in": {
+        "I-40": 0.09288,
+        "I-24": 0.02348,
+        "I-65": 0.07987,
+        "I-440": 0.05068,
+        "SR-155 Briley Pkwy": 0.07951,
+        "SR-1 (US-70)": 0.14183,
+        "SR-24 (US-70S)": 0.08223,
+        "SR-11 (US-41)": 0.09763,
+        "SR-6 (US-31)": 0.06152,
+        "SR-254": 0.08735,
+        "SR-45": 0.06083,
+        "SR-255 Harding Pl": 0.03792,
+        "SR-106 (US-431)": 0.03475
+      }
+    },
+    "measured_plus_imputed_dv10": {
+      "U_hosp_min_per_mph_per_in": 0.024546,
+      "corridor_min_per_mph_per_in": {
+        "I-40": 0.09534,
+        "I-24": 0.02367,
+        "I-65": 0.0821,
+        "I-440": 0.0535,
+        "SR-155 Briley Pkwy": 0.04488,
+        "SR-1 (US-70)": 0.14744,
+        "SR-24 (US-70S)": 0.08396,
+        "SR-11 (US-41)": 0.10029,
+        "SR-6 (US-31)": 0.06327,
+        "SR-254": 0.09064,
+        "SR-45": 0.06254,
+        "SR-255 Harding Pl": 0.03935,
+        "SR-106 (US-431)": 0.03564
+      }
+    }
+  },
+  "blowup": {
+    "cap x0.9, 2 h": {
+      "locations": 19,
+      "pop_weighted_day_min_mean": 7e-05,
+      "pop_weighted_day_min_max": 0.00059,
+      "peak_queue_delay_min_median": 0.0,
+      "peak_queue_delay_min_max": 120.7,
+      "worst_cell_day_min_max": 4.21,
+      "pop_share_using_site_mean": 0.0077,
+      "corridor_trip_day_min_median": 0.014,
+      "corridor_trip_day_min_max": 0.023
+    },
+    "cap x0.8, 4 h": {
+      "locations": 19,
+      "pop_weighted_day_min_mean": 0.00013,
+      "pop_weighted_day_min_max": 0.00092,
+      "peak_queue_delay_min_median": 3.0,
+      "peak_queue_delay_min_max": 273.6,
+      "worst_cell_day_min_max": 18.54,
+      "pop_share_using_site_mean": 0.0077,
+      "corridor_trip_day_min_median": 0.021,
+      "corridor_trip_day_min_max": 0.033
+    },
+    "cap x0.7, 8 h": {
+      "locations": 19,
+      "pop_weighted_day_min_mean": 0.0002,
+      "pop_weighted_day_min_max": 0.00135,
+      "peak_queue_delay_min_median": 29.1,
+      "peak_queue_delay_min_max": 411.8,
+      "worst_cell_day_min_max": 47.2,
+      "pop_share_using_site_mean": 0.0077,
+      "corridor_trip_day_min_median": 0.025,
+      "corridor_trip_day_min_max": 0.041
+    }
+  },
+  "blowup_locations": 19,
+  "note": "Undirected BPR network. Blow-up: one lane closed in one direction at a JPCP freeway location from 15:00, deterministic point queue on the TMAS hourly profile (no spill-back into other links), each trip's delay capped by its detour cost; day-average over trips through the site."
+}

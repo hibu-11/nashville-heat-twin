@@ -1,0 +1,421 @@
+{
+  "air_hours": 105192,
+  "years": [
+    2013,
+    2025
+  ],
+  "traffic_weight_by_hour": [
+    0.32,
+    0.24,
+    0.2,
+    0.21,
+    0.31,
+    0.73,
+    1.15,
+    1.28,
+    1.24,
+    1.25,
+    1.29,
+    1.36,
+    1.43,
+    1.48,
+    1.58,
+    1.6,
+    1.57,
+    1.52,
+    1.34,
+    1.1,
+    0.91,
+    0.78,
+    0.65,
+    0.48
+  ],
+  "observed_extremes": {
+    "2023": {
+      "hottest_days": {
+        "2023-08-24": 36.7,
+        "2023-08-25": 36.7,
+        "2023-08-23": 36.7
+      },
+      "hottest_7day_end": "2023-08-26",
+      "hottest_7day_mean_tmax": 35.6
+    },
+    "2024": {
+      "hottest_days": {
+        "2024-08-29": 38.9,
+        "2024-08-27": 37.8,
+        "2024-08-28": 37.8
+      },
+      "hottest_7day_end": "2024-08-31",
+      "hottest_7day_mean_tmax": 36.6
+    },
+    "2025": {
+      "hottest_days": {
+        "2025-08-19": 37.2,
+        "2025-08-16": 36.7,
+        "2025-07-28": 36.7
+      },
+      "hottest_7day_end": "2025-08-20",
+      "hottest_7day_mean_tmax": 35.8
+    }
+  },
+  "days_tmax_ge_32_2C_per_year_2014_2025": 60.8,
+  "days_tmax_ge_35C_per_year_2014_2025": 12.5,
+  "days_tmax_ge_32_2C_per_year_plus2": 89.4,
+  "days_tmax_ge_32_2C_per_year_plus4": 129.5,
+  "grid": [
+    {
+      "A_degC": 12.0,
+      "beta_per_F": 0.015,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.008451454108004968,
+          "hottest_day_excess_share": 0.002908173718354278,
+          "hottest_day_rate_vs_median_julaug": 1.524630455963195,
+          "hottest_7d_excess_share": 0.016404411019080224,
+          "julaug_share_of_year": 0.3473526389644637
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.008493027906208463,
+          "hottest_day_excess_share": 0.002816170514800608,
+          "hottest_day_rate_vs_median_julaug": 1.4960791368588884,
+          "hottest_7d_excess_share": 0.011932702475154062,
+          "julaug_share_of_year": 0.3548557928234237
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.008289701790383542,
+          "hottest_day_excess_share": 0.002215581409323559,
+          "hottest_day_rate_vs_median_julaug": 1.3647575731676431,
+          "hottest_7d_excess_share": 0.00897424483638438,
+          "julaug_share_of_year": 0.3637370883347429
+        }
+      },
+      "annual_rate_increase_plus2": 0.2069172659428571,
+      "hottest_day_plus2_excess_share": 0.004502710580930169,
+      "annual_rate_increase_plus4": 0.4531116481711124,
+      "hottest_day_plus4_excess_share": 0.006440318000909901
+    },
+    {
+      "A_degC": 12.0,
+      "beta_per_F": 0.023,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.011170752127278397,
+          "hottest_day_excess_share": 0.0048310840134056345,
+          "hottest_day_rate_vs_median_julaug": 1.7620405243034767,
+          "hottest_7d_excess_share": 0.027130132884505175,
+          "julaug_share_of_year": 0.39860262237046645
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.011249616025981004,
+          "hottest_day_excess_share": 0.004862317331467488,
+          "hottest_day_rate_vs_median_julaug": 1.7612478395043685,
+          "hottest_7d_excess_share": 0.020907060488104885,
+          "julaug_share_of_year": 0.4071235718678824
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.01073049650343862,
+          "hottest_day_excess_share": 0.003779003821492083,
+          "hottest_day_rate_vs_median_julaug": 1.5436248003693356,
+          "hottest_7d_excess_share": 0.0151684113010266,
+          "julaug_share_of_year": 0.41684345146390284
+        }
+      },
+      "annual_rate_increase_plus2": 0.28540233779964264,
+      "hottest_day_plus2_excess_share": 0.00792074255287043,
+      "annual_rate_increase_plus4": 0.648611363241711,
+      "hottest_day_plus4_excess_share": 0.011807771406305175
+    },
+    {
+      "A_degC": 12.0,
+      "beta_per_F": 0.03,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.013855537768963463,
+          "hottest_day_excess_share": 0.006892194204486463,
+          "hottest_day_rate_vs_median_julaug": 1.9897822993606835,
+          "hottest_7d_excess_share": 0.038384570211453604,
+          "julaug_share_of_year": 0.4391555756018208
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.013942904795584207,
+          "hottest_day_excess_share": 0.007110580372818303,
+          "hottest_day_rate_vs_median_julaug": 2.0407263960015167,
+          "hottest_7d_excess_share": 0.030788184509499498,
+          "julaug_share_of_year": 0.44751093956347826
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.01306553650484776,
+          "hottest_day_excess_share": 0.005499910098942769,
+          "hottest_day_rate_vs_median_julaug": 1.7269603075629105,
+          "hottest_7d_excess_share": 0.021945714120658606,
+          "julaug_share_of_year": 0.4580509046487254
+        }
+      },
+      "annual_rate_increase_plus2": 0.35941788210523296,
+      "hottest_day_plus2_excess_share": 0.011858487589151236,
+      "annual_rate_increase_plus4": 0.8441817793714994,
+      "hottest_day_plus4_excess_share": 0.018372222858689134
+    },
+    {
+      "A_degC": 16.0,
+      "beta_per_F": 0.015,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.0085541799199171,
+          "hottest_day_excess_share": 0.0028434654877114293,
+          "hottest_day_rate_vs_median_julaug": 1.4979176461137083,
+          "hottest_7d_excess_share": 0.016300438123531526,
+          "julaug_share_of_year": 0.35306497870110176
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.00852833388513985,
+          "hottest_day_excess_share": 0.0027378717895524467,
+          "hottest_day_rate_vs_median_julaug": 1.472824404055564,
+          "hottest_7d_excess_share": 0.01206305489139916,
+          "julaug_share_of_year": 0.35947451967426364
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.008449401287881755,
+          "hottest_day_excess_share": 0.0023295906971886643,
+          "hottest_day_rate_vs_median_julaug": 1.3806638559584619,
+          "hottest_7d_excess_share": 0.009468227455451514,
+          "julaug_share_of_year": 0.36791887138596735
+        }
+      },
+      "annual_rate_increase_plus2": 0.2033015321631284,
+      "hottest_day_plus2_excess_share": 0.0044227244613032814,
+      "annual_rate_increase_plus4": 0.4447404629720866,
+      "hottest_day_plus4_excess_share": 0.006347602417427255
+    },
+    {
+      "A_degC": 16.0,
+      "beta_per_F": 0.023,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.011352186643631088,
+          "hottest_day_excess_share": 0.004849865373589544,
+          "hottest_day_rate_vs_median_julaug": 1.745866771599638,
+          "hottest_7d_excess_share": 0.027712942904824442,
+          "julaug_share_of_year": 0.4061547928746216
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.011259905961186627,
+          "hottest_day_excess_share": 0.004685099650412253,
+          "hottest_day_rate_vs_median_julaug": 1.7125836760749302,
+          "hottest_7d_excess_share": 0.020924735522674688,
+          "julaug_share_of_year": 0.41254366116232893
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.010991239769241231,
+          "hottest_day_excess_share": 0.00398344145399274,
+          "hottest_day_rate_vs_median_julaug": 1.5684298084499726,
+          "hottest_7d_excess_share": 0.0159953327428504,
+          "julaug_share_of_year": 0.42194054336234255
+        }
+      },
+      "annual_rate_increase_plus2": 0.2814073071580052,
+      "hottest_day_plus2_excess_share": 0.007834907825226303,
+      "annual_rate_increase_plus4": 0.638738626527332,
+      "hottest_day_plus4_excess_share": 0.01170704319417689
+    },
+    {
+      "A_degC": 16.0,
+      "beta_per_F": 0.03,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.014108130518869534,
+          "hottest_day_excess_share": 0.006938535625683563,
+          "hottest_day_rate_vs_median_julaug": 1.9677723398679041,
+          "hottest_7d_excess_share": 0.03917457596435112,
+          "julaug_share_of_year": 0.4478909052774878
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.013873473609471849,
+          "hottest_day_excess_share": 0.006780075252556696,
+          "hottest_day_rate_vs_median_julaug": 1.9558289146339838,
+          "hottest_7d_excess_share": 0.030472404835436243,
+          "julaug_share_of_year": 0.45288888912386693
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.013413529469916254,
+          "hottest_day_excess_share": 0.005809840593229924,
+          "hottest_day_rate_vs_median_julaug": 1.7640818407291066,
+          "hottest_7d_excess_share": 0.023191845892620924,
+          "julaug_share_of_year": 0.4634128684430442
+        }
+      },
+      "annual_rate_increase_plus2": 0.35518668860793756,
+      "hottest_day_plus2_excess_share": 0.011704221880989546,
+      "annual_rate_increase_plus4": 0.8331088072923238,
+      "hottest_day_plus4_excess_share": 0.018189751644325198
+    },
+    {
+      "A_degC": 24.0,
+      "beta_per_F": 0.015,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.008774397263719244,
+          "hottest_day_excess_share": 0.0028092874984843226,
+          "hottest_day_rate_vs_median_julaug": 1.470953194332994,
+          "hottest_7d_excess_share": 0.016588598239110793,
+          "julaug_share_of_year": 0.3639693618511836
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.008558074675434561,
+          "hottest_day_excess_share": 0.0026428253624275885,
+          "hottest_day_rate_vs_median_julaug": 1.4467817369280294,
+          "hottest_7d_excess_share": 0.012861016450382639,
+          "julaug_share_of_year": 0.3679222378389504
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.00875565934779247,
+          "hottest_day_excess_share": 0.002441743426005239,
+          "hottest_day_rate_vs_median_julaug": 1.3867240958308602,
+          "hottest_7d_excess_share": 0.009622882195463683,
+          "julaug_share_of_year": 0.3753983496402707
+        }
+      },
+      "annual_rate_increase_plus2": 0.19651706593504503,
+      "hottest_day_plus2_excess_share": 0.0043400575921337895,
+      "annual_rate_increase_plus4": 0.4290532426638862,
+      "hottest_day_plus4_excess_share": 0.006238455898599234
+    },
+    {
+      "A_degC": 24.0,
+      "beta_per_F": 0.023,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.011721763572242068,
+          "hottest_day_excess_share": 0.005021510709195908,
+          "hottest_day_rate_vs_median_julaug": 1.7494509254853643,
+          "hottest_7d_excess_share": 0.029473696884697587,
+          "julaug_share_of_year": 0.4200972838394698
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.01116940850094216,
+          "hottest_day_excess_share": 0.004441586960998831,
+          "hottest_day_rate_vs_median_julaug": 1.6601820417840996,
+          "hottest_7d_excess_share": 0.022001471109853375,
+          "julaug_share_of_year": 0.42177716591000775
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.01147663796735398,
+          "hottest_day_excess_share": 0.004328858126394206,
+          "hottest_day_rate_vs_median_julaug": 1.6056227559763434,
+          "hottest_7d_excess_share": 0.017168657010124766,
+          "julaug_share_of_year": 0.4305444430294852
+        }
+      },
+      "annual_rate_increase_plus2": 0.27408656914027385,
+      "hottest_day_plus2_excess_share": 0.007775203441307045,
+      "annual_rate_increase_plus4": 0.6206718527154378,
+      "hottest_day_plus4_excess_share": 0.011605123288368432
+    },
+    {
+      "A_degC": 24.0,
+      "beta_per_F": 0.03,
+      "observed": {
+        "2023": {
+          "hottest_day_share_of_year": 0.014582327275793805,
+          "hottest_day_excess_share": 0.007221517451252661,
+          "hottest_day_rate_vs_median_julaug": 1.9810764879668432,
+          "hottest_7d_excess_share": 0.04164655210249034,
+          "julaug_share_of_year": 0.4635166601619034
+        },
+        "2024": {
+          "hottest_day_share_of_year": 0.013537849120823422,
+          "hottest_day_excess_share": 0.006238719356239945,
+          "hottest_day_rate_vs_median_julaug": 1.8547209814670222,
+          "hottest_7d_excess_share": 0.03113108183862035,
+          "julaug_share_of_year": 0.4613551674043276
+        },
+        "2025": {
+          "hottest_day_share_of_year": 0.01404718448349144,
+          "hottest_day_excess_share": 0.006406508602125738,
+          "hottest_day_rate_vs_median_julaug": 1.8384740697809356,
+          "hottest_7d_excess_share": 0.025464598465239192,
+          "julaug_share_of_year": 0.47206784951796593
+        }
+      },
+      "annual_rate_increase_plus2": 0.3475804477514213,
+      "hottest_day_plus2_excess_share": 0.011518451556171393,
+      "annual_rate_increase_plus4": 0.8132312986465304,
+      "hottest_day_plus4_excess_share": 0.017906616346280553
+    }
+  ],
+  "summary": {
+    "central": {
+      "A_degC": 16,
+      "beta_per_F": 0.023
+    },
+    "annual_ac_rut_rate_increase_plus2": [
+      0.2814073071580052,
+      [
+        0.19651706593504503,
+        0.35941788210523296
+      ]
+    ],
+    "annual_ac_rut_rate_increase_plus4": [
+      0.638738626527332,
+      [
+        0.4290532426638862,
+        0.8441817793714994
+      ]
+    ],
+    "per_degC_central": 0.159684656631833,
+    "hottest_day_excess_share_2023_2025": {
+      "2023": [
+        0.004849865373589544,
+        [
+          0.0028092874984843226,
+          0.007221517451252661
+        ]
+      ],
+      "2024": [
+        0.004685099650412253,
+        [
+          0.0026428253624275885,
+          0.007110580372818303
+        ]
+      ],
+      "2025": [
+        0.00398344145399274,
+        [
+          0.002215581409323559,
+          0.006406508602125738
+        ]
+      ]
+    },
+    "hottest_7d_excess_share_2023_2025": {
+      "2023": [
+        0.027712942904824442,
+        [
+          0.016300438123531526,
+          0.04164655210249034
+        ]
+      ],
+      "2024": [
+        0.020924735522674688,
+        [
+          0.011932702475154062,
+          0.03113108183862035
+        ]
+      ],
+      "2025": [
+        0.0159953327428504,
+        [
+          0.00897424483638438,
+          0.025464598465239192
+        ]
+      ]
+    },
+    "hottest_day_plus4_excess_share": [
+      0.01170704319417689,
+      [
+        0.006238455898599234,
+        0.018372222858689134
+      ]
+    ]
+  }
+}

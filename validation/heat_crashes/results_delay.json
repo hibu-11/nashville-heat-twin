@@ -1,0 +1,151 @@
+{
+ "sample": {
+  "may_sep_crashes_with_time_and_coords": 86757,
+  "snapped_share_le30m": 0.8249,
+  "snapped_by_class": {
+   "art": 0.4833,
+   "loc": 0.3764,
+   "fwy": 0.1402
+  }
+ },
+ "n_crash_sample": 3000,
+ "n_draws": 2000,
+ "baseline_pop_mean_min_to_nearest_hospital": {
+  "3": 7.722288298082594,
+  "8": 7.772671214337677,
+  "12": 7.770913961099316,
+  "17": 7.813868964492352,
+  "free_flow": 7.722255197644394
+ },
+ "per_crash": {
+  "added_min_per_ED_trip_per_daily_crash": {
+   "mean": 3.108511869996333e-05,
+   "median": 2.8517894086828355e-05,
+   "lo95": 1.1786473413700194e-05,
+   "hi95": 6.587316674807177e-05
+  },
+  "pop_share_routed_over_crash_edge_mean": 0.005865055883245134,
+  "pop_share_routed_over_crash_edge_p99": 0.06575189622128966,
+  "share_of_crashes_on_any_hospital_route": 0.7303333333333333
+ },
+ "all_crashes_on_an_extreme_day": {
+  "mean": 0.0024169034285221056,
+  "median": 0.0022162411958839496,
+  "lo95": 0.0009084502047224283,
+  "hi95": 0.005149858694500512
+ },
+ "N0_counterfactual_crashes_per_extreme_day": 75.52,
+ "extra_crashes_per_day": {
+  "moderate": {
+   "mean": -0.15163885136687155,
+   "median": -0.16996083360930206,
+   "lo95": -1.674469442032599,
+   "hi95": 1.4423955586667008
+  },
+  "extreme_now": {
+   "mean": 2.2208588523992416,
+   "median": 2.2228336219719576,
+   "lo95": 0.527142330917564,
+   "hi95": 3.9992943144589526
+  },
+  "extreme_plus2C_local": {
+   "mean": 2.8977619942070922,
+   "median": 2.8934833986696495,
+   "lo95": 0.9670910825839211,
+   "hi95": 4.875340877450768
+  },
+  "extreme_plus4C_local": {
+   "mean": 3.583589076765292,
+   "median": 3.5733766376132943,
+   "lo95": 1.093919027603564,
+   "hi95": 6.136774696860937
+  },
+  "extreme_plus2C_lit": {
+   "mean": 4.187962401732733,
+   "median": 4.196653917582118,
+   "lo95": 2.33949998877106,
+   "hi95": 6.125914543619687
+  },
+  "extreme_plus4C_lit": {
+   "mean": 6.206136401506292,
+   "median": 6.207431157719112,
+   "lo95": 4.026011577845026,
+   "hi95": 8.387839227846685
+  }
+ },
+ "added_min_per_ED_trip": {
+  "moderate_90_94F_now": {
+   "mean": -5.013146594560082e-06,
+   "median": -4.3143643345965206e-06,
+   "lo95": -6.516775472805662e-05,
+   "hi95": 4.940050347008414e-05
+  },
+  "extreme_ge95F_now": {
+   "mean": 6.935526430087416e-05,
+   "median": 5.900234963996856e-05,
+   "lo95": 1.1422131123692382e-05,
+   "hi95": 0.00018280428173491522
+  },
+  "extreme_plus2C_local_slope": {
+   "mean": 9.039260659188039e-05,
+   "median": 7.758084082003182e-05,
+   "lo95": 1.9492554849768977e-05,
+   "hi95": 0.00022811814164259351
+  },
+  "extreme_plus4C_local_slope": {
+   "mean": 0.00011170927429878861,
+   "median": 9.655661440624095e-05,
+   "lo95": 2.2362077628879128e-05,
+   "hi95": 0.00028144801181637834
+  },
+  "extreme_plus2C_literature_slope": {
+   "mean": 0.00013069382506415166,
+   "median": 0.00011684056171752183,
+   "lo95": 4.0565418392358996e-05,
+   "hi95": 0.00030087155044883975
+  },
+  "extreme_plus4C_literature_slope": {
+   "mean": 0.0001936294369364973,
+   "median": 0.0001752785509871178,
+   "lo95": 6.262984950251457e-05,
+   "hi95": 0.0004385540714874441
+  }
+ },
+ "conditional_note": "Expected values average over the small chance that a trip meets an incident; see conditional_delay for the delay given that it does.",
+ "conditional_delay_given_route_through_active_incident_min": {
+  "all_crashes_median": 0.0012713661658580366,
+  "p90": 0.6868620828092004,
+  "lane_blocking_median": 0.17937080148653184,
+  "lane_blocking_p90": 1.854767020557608
+ },
+ "p_trip_meets_incident_per_daily_crash": 9.507787702440724e-05,
+ "p_trip_meets_extra_incident_extreme_day": 0.00020822815691361318,
+ "extreme_days_per_year_ge95F": {
+  "+0C": 23.8,
+  "+2C": 51.5,
+  "+4C": 87.6
+ },
+ "sensitivity": {
+  "ed_profile_tmas_vs_uniform_ratio": 1.3914134391841897,
+  "corr_E_with_duration_scale": 0.5624169070973016,
+  "corr_E_with_p_block": 0.5474280623952573,
+  "extreme_now_time_of_day_weighted_mean": 5.5418086414094823e-05
+ },
+ "upper_bound_full_closure": {
+  "added_min_per_ED_trip_per_daily_crash": 0.0001830657643597219,
+  "extreme_now_at_rr_upper95": 0.0007327317057956475,
+  "extreme_plus4C_at_rr_upper95_and_lit_slope_1.6pct": 0.0016948954770622522
+ },
+ "upper_bound_top_down": {
+  "free_flow_pop_mean_min": 7.722255197644394,
+  "travel_time_index": 1.22,
+  "incident_share_of_congestion": 0.25,
+  "all_incident_delay_per_trip_min": 0.42472403587044166,
+  "extreme_now": {
+   "point": 0.012316997040242772,
+   "hi95": 0.02251037390113338
+  },
+  "extreme_plus2C_lit": 0.03705332119351205,
+  "extreme_plus4C_lit": 0.052069168851622744
+ }
+}

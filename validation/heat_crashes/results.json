@@ -1,0 +1,373 @@
+{
+ "question": "Heat -> traffic crashes -> added travel time to the nearest hospital per ED trip, Davidson County",
+ "inputs": [
+  {
+   "name": "MNPD police-reported crashes 2019-01..2026-11 (Metro Nashville Open Data)",
+   "tier": "T1",
+   "records": 225200,
+   "retrieved_utc": "2026-12-01T02:06:40+00:00",
+   "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Traffic_Accidents_2/FeatureServer/0/query"
+  },
+  {
+   "name": "BNA GHCN-Daily TMAX/TMIN/PRCP/SNOW (NCEI)",
+   "tier": "T1",
+   "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00013897&startDate=2018-12-01&endDate=2026-11-30&dataTypes=TMAX,TMIN,TAVG,PRCP,SNOW,SNWD,AWND&format=csv&units=standard"
+  },
+  {
+   "name": "BNA ASOS hourly (raw/asos_bna_hourly.csv + IEM 2026 download): ice/snow/fog hours, dew point",
+   "tier": "T1",
+   "url_2026": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=BNA&data=tmpf&data=dwpf&data=relh&data=sknt&data=wxcodes&data=p01i&data=alti&data=skyc1&tz=Etc%2FUTC&format=onlycomma&latlon=no&missing=M&trace=T&report_type=3&year1=2026&month1=1&day1=1&year2=2026&month2=12&day2=1"
+  },
+  {
+   "name": "FHWA TMAS hourly volumes, 6 Davidson stations, Jun-Aug 2023 (raw/traffic)",
+   "tier": "T1"
+  },
+  {
+   "name": "Crash-temperature model (quasi-Poisson, HAC) on local data",
+   "tier": "T2"
+  },
+  {
+   "name": "Twin network, HPMS AADT, BPR, population cells, 12 hospitals (pipeline.access.prepare)",
+   "tier": "T2 (BPR lower-bounds congestion)"
+  },
+  {
+   "name": "Incident durations FHWA-HOP-13-042 Table 39 (SHRP2-L08); HCM2010 Ex. 36-25 spread",
+   "tier": "T3 (freeway values transferred to all roads)"
+  },
+  {
+   "name": "Capacity remaining HCM2010 Ex. 10-17 (via FHWA-HOP-13-042 Table 40)",
+   "tier": "T3 (freeway values transferred)"
+  },
+  {
+   "name": "Share of crashes blocking >=1 lane 0.25-0.60; 2-lane share 0.05-0.20; urban duration scale 0.5-1.2",
+   "tier": "T4"
+  },
+  {
+   "name": "ED arrival hourly profile = TMAS weekday traffic profile or uniform (50/50)",
+   "tier": "T4"
+  },
+  {
+   "name": "Travel Time Index 1.22 Nashville-Davidson (TTI Urban Mobility Report 2019, Table 1, 2017 data)",
+   "tier": "T2",
+   "url": "https://static.tti.tamu.edu/tti.tamu.edu/documents/umr/archive/mobility-report-2019.pdf"
+  },
+  {
+   "name": "Incidents = 25% of congestion (FHWA 2005 Traffic Congestion and Reliability, Fig. ES.2)",
+   "tier": "T3 (national)"
+  },
+  {
+   "name": "Warming slope: local hinge >90 F (T2, CI includes 0) or literature 0.9-1.6 %/C (T3)",
+   "tier": "T2/T3"
+  }
+ ],
+ "crash_effect": {
+  "tier": "T2",
+  "warm_season_reference": "May-Sep days with Tmax < 90 F",
+  "moderate_heat_90_94F": {
+   "rr": 0.998,
+   "lo": 0.978,
+   "hi": 1.019,
+   "p": 0.854,
+   "days": 380
+  },
+  "extreme_heat_ge95F": {
+   "rr": 1.029,
+   "lo": 1.005,
+   "hi": 1.053,
+   "p": 0.018,
+   "days": 190
+  },
+  "top5pct_ge98F": {
+   "rr": 1.029,
+   "lo": 0.995,
+   "hi": 1.064,
+   "p": 0.093,
+   "days": 65
+  },
+  "top1pct_ge100F": {
+   "rr": 1.002,
+   "lo": 0.944,
+   "hi": 1.064,
+   "p": 0.946,
+   "days": 17
+  },
+  "heatwave_2d_ge98F": {
+   "rr": 1.018,
+   "lo": 0.979,
+   "hi": 1.058,
+   "p": 0.365,
+   "days": 48
+  },
+  "per_C_above_90F": {
+   "rr": 1.004,
+   "lo": 0.998,
+   "hi": 1.01,
+   "p": 0.171
+  },
+  "full_year_ge95F_vs_70_79F": {
+   "rr": 1.018,
+   "lo": 0.987,
+   "hi": 1.051,
+   "p": 0.257
+  },
+  "extra_crashes_per_extreme_day": {
+   "mean": 2.2208588523992416,
+   "median": 2.2228336219719576,
+   "lo95": 0.527142330917564,
+   "hi95": 3.9992943144589526
+  },
+  "baseline_crashes_per_day": 75.52,
+  "by_type_extreme": {
+   "injury": {
+    "rr": 1.0,
+    "lo": 0.962,
+    "hi": 1.039,
+    "p": 0.982
+   },
+   "pdo": {
+    "rr": 1.043,
+    "lo": 1.013,
+    "hi": 1.074,
+    "p": 0.004
+   },
+   "single": {
+    "rr": 1.012,
+    "lo": 0.954,
+    "hi": 1.072,
+    "p": 0.7
+   },
+   "rear_end": {
+    "rr": 1.015,
+    "lo": 0.974,
+    "hi": 1.058,
+    "p": 0.471
+   },
+   "angle": {
+    "rr": 1.02,
+    "lo": 0.978,
+    "hi": 1.063,
+    "p": 0.354
+   },
+   "hit_run": {
+    "rr": 1.044,
+    "lo": 1.003,
+    "hi": 1.086,
+    "p": 0.034
+   },
+   "fatal": {
+    "rr": 1.061,
+    "lo": 0.787,
+    "hi": 1.431,
+    "p": 0.695
+   }
+  },
+  "by_time_extreme": {
+   "night": {
+    "rr": 0.986,
+    "lo": 0.911,
+    "hi": 1.068,
+    "p": 0.733
+   },
+   "am_peak": {
+    "rr": 0.968,
+    "lo": 0.908,
+    "hi": 1.031,
+    "p": 0.309
+   },
+   "midday": {
+    "rr": 1.021,
+    "lo": 0.977,
+    "hi": 1.067,
+    "p": 0.355
+   },
+   "pm_peak": {
+    "rr": 1.032,
+    "lo": 0.983,
+    "hi": 1.084,
+    "p": 0.199
+   },
+   "evening": {
+    "rr": 1.115,
+    "lo": 1.05,
+    "hi": 1.184,
+    "p": 0.0
+   }
+  },
+  "lags_extreme": {
+   "ext_l0": {
+    "rr": 1.033,
+    "lo": 1.007,
+    "hi": 1.059,
+    "p": 0.012
+   },
+   "ext_l1": {
+    "rr": 1.005,
+    "lo": 0.975,
+    "hi": 1.035,
+    "p": 0.763
+   },
+   "ext_l2": {
+    "rr": 0.977,
+    "lo": 0.952,
+    "hi": 1.003,
+    "p": 0.084
+   },
+   "cumulative_l0_2": {
+    "rr": 1.014,
+    "lo": 0.985,
+    "hi": 1.043,
+    "log": 0.014,
+    "se": 0.015
+   },
+   "hot_night_tmin_ge75F": {
+    "rr": 0.986,
+    "lo": 0.958,
+    "hi": 1.016,
+    "p": 0.351,
+    "days": 122
+   }
+  },
+  "sensitivity_extreme": {
+   "drop_2020": {
+    "rr": 1.032,
+    "lo": 1.009,
+    "hi": 1.057,
+    "p": 0.008
+   },
+   "negbin": {
+    "rr": 1.029,
+    "lo": 1.002,
+    "hi": 1.056,
+    "p": 0.036
+   },
+   "adjust_dewpoint": {
+    "rr": 1.045,
+    "lo": 1.017,
+    "hi": 1.073,
+    "p": 0.001
+   },
+   "weekdays_only": {
+    "rr": 1.028,
+    "lo": 0.999,
+    "hi": 1.059,
+    "p": 0.06
+   }
+  },
+  "exposure_volume_change_tmas_2023": {
+   "units": 19,
+   "stations": 6,
+   "unit_days": 1597,
+   "days": 92,
+   "days_extreme_ge95F": 12,
+   "days_moderate_90_94F": 33,
+   "volume_change_moderate": {
+    "rr": 0.9881746989985265,
+    "lo": 0.9683074243834889,
+    "hi": 1.0084496009751747
+   },
+   "volume_change_extreme": {
+    "rr": 0.9920820530764171,
+    "lo": 0.9698199515987794,
+    "hi": 1.0148551784419255
+   }
+  }
+ },
+ "added_minutes_per_ED_trip_nearest_hospital": {
+  "tier": "T3 (weakest inputs T4: lane-blocking share, ED arrival profile)",
+  "bottom_up_network_model": {
+   "moderate_90_94F_now": {
+    "mean": -5.013146594560082e-06,
+    "median": -4.3143643345965206e-06,
+    "lo95": -6.516775472805662e-05,
+    "hi95": 4.940050347008414e-05
+   },
+   "extreme_ge95F_now": {
+    "mean": 6.935526430087416e-05,
+    "median": 5.900234963996856e-05,
+    "lo95": 1.1422131123692382e-05,
+    "hi95": 0.00018280428173491522
+   },
+   "extreme_plus2C": {
+    "local_slope": {
+     "mean": 9.039260659188039e-05,
+     "median": 7.758084082003182e-05,
+     "lo95": 1.9492554849768977e-05,
+     "hi95": 0.00022811814164259351
+    },
+    "literature_slope": {
+     "mean": 0.00013069382506415166,
+     "median": 0.00011684056171752183,
+     "lo95": 4.0565418392358996e-05,
+     "hi95": 0.00030087155044883975
+    }
+   },
+   "extreme_plus4C": {
+    "local_slope": {
+     "mean": 0.00011170927429878861,
+     "median": 9.655661440624095e-05,
+     "lo95": 2.2362077628879128e-05,
+     "hi95": 0.00028144801181637834
+    },
+    "literature_slope": {
+     "mean": 0.0001936294369364973,
+     "median": 0.0001752785509871178,
+     "lo95": 6.262984950251457e-05,
+     "hi95": 0.0004385540714874441
+    }
+   }
+  },
+  "upper_bound_full_closure": {
+   "added_min_per_ED_trip_per_daily_crash": 0.0001830657643597219,
+   "extreme_now_at_rr_upper95": 0.0007327317057956475,
+   "extreme_plus4C_at_rr_upper95_and_lit_slope_1.6pct": 0.0016948954770622522
+  },
+  "upper_bound_top_down": {
+   "free_flow_pop_mean_min": 7.722255197644394,
+   "travel_time_index": 1.22,
+   "incident_share_of_congestion": 0.25,
+   "all_incident_delay_per_trip_min": 0.42472403587044166,
+   "extreme_now": {
+    "point": 0.012316997040242772,
+    "hi95": 0.02251037390113338
+   },
+   "extreme_plus2C_lit": 0.03705332119351205,
+   "extreme_plus4C_lit": 0.052069168851622744
+  },
+  "all_crashes_on_an_extreme_day_bottom_up": {
+   "mean": 0.0024169034285221056,
+   "median": 0.0022162411958839496,
+   "lo95": 0.0009084502047224283,
+   "hi95": 0.005149858694500512
+  },
+  "probability_trip_meets_heat_extra_incident_extreme_day": 0.00020822815691361318,
+  "conditional_delay_given_route_through_active_incident_min": {
+   "all_crashes_median": 0.0012713661658580366,
+   "p90": 0.6868620828092004,
+   "lane_blocking_median": 0.17937080148653184,
+   "lane_blocking_p90": 1.854767020557608
+  },
+  "baseline_pop_mean_min_to_nearest_hospital": {
+   "3": 7.722288298082594,
+   "8": 7.772671214337677,
+   "12": 7.770913961099316,
+   "17": 7.813868964492352,
+   "free_flow": 7.722255197644394
+  }
+ },
+ "extreme_days_per_year_ge95F_shifted_2019_2026": {
+  "+0C": 23.8,
+  "+2C": 51.5,
+  "+4C": 87.6
+ },
+ "ed_demand_from_extra_injury_crashes": {
+  "injury_crash_rr_extreme": {
+   "rr": 1.0,
+   "lo": 0.962,
+   "hi": 1.039,
+   "p": 0.982
+  },
+  "injury_crashes_per_day": 24.72,
+  "note": "No detectable increase in injury crashes; extra ED visits from heat crashes ~0 (95% CI about -0.9 to +1.0 injury crashes/day)."
+ },
+ "recommendation": "Do not add as a simulated link; record as a deferred/negligible pathway (bounded < 0.06 min per ED trip at +4 C)."
+}

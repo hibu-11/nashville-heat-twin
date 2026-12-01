@@ -1,0 +1,77 @@
+{
+  "frames_total": 165,
+  "frames_duplicate": 13,
+  "frames_used": 152,
+  "by_local_hour": [
+    {
+      "hour_local": 9,
+      "n": 19,
+      "road_p50": 42.11,
+      "air": 26.23,
+      "excess": 15.88
+    },
+    {
+      "hour_local": 10,
+      "n": 19,
+      "road_p50": 44.93,
+      "air": 27.63,
+      "excess": 17.3
+    },
+    {
+      "hour_local": 11,
+      "n": 18,
+      "road_p50": 43.3,
+      "air": 28.77,
+      "excess": 14.54
+    },
+    {
+      "hour_local": 12,
+      "n": 18,
+      "road_p50": 44.6,
+      "air": 29.69,
+      "excess": 14.91
+    },
+    {
+      "hour_local": 13,
+      "n": 18,
+      "road_p50": 44.92,
+      "air": 30.34,
+      "excess": 14.58
+    },
+    {
+      "hour_local": 14,
+      "n": 18,
+      "road_p50": 45.68,
+      "air": 29.97,
+      "excess": 15.71
+    },
+    {
+      "hour_local": 15,
+      "n": 12,
+      "road_p50": 54.98,
+      "air": 31.67,
+      "excess": 23.32
+    },
+    {
+      "hour_local": 16,
+      "n": 13,
+      "road_p50": 47.84,
+      "air": 31.75,
+      "excess": 16.08
+    },
+    {
+      "hour_local": 17,
+      "n": 17,
+      "road_p50": 40.83,
+      "air": 29.77,
+      "excess": 11.05
+    }
+  ],
+  "road_minus_air_daytime_mean_degC": 15.68,
+  "slope_road_lst_on_air_within_hour": 1.0,
+  "slope_95ci": [
+    0.06,
+    1.68
+  ],
+  "note": "Road LST is a 10 m modelled surface temperature (median over road-segment midpoints), not a measured pavement temperature at rutting depth."
+}
