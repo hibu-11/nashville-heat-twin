@@ -50,6 +50,19 @@ def summary(e: pd.DataFrame) -> dict:
             "t90_h": e.t90_h.quantile(Q).round(2).tolist()}
 
 
+def lognormal_fit(d: np.ndarray, n_boot: int = 2000, seed: int = 0) -> dict:
+    """【中文】每次停电的恢复时长 ~ 对数正态：中位数 = exp(mean log)，σ = log 的标准差；按事件自助法给 5/50/95 分位。
+    用于 C-P6（中位数）与 C-P6.sigma（2026-12-01 校准）。
+    Per-outage restoration ~ lognormal; median and log-sd with event bootstrap percentiles (C-P6, C-P6.sigma)."""
+    lg = np.log(d)
+    r = np.random.default_rng(seed)
+    b = np.array([(lambda x: (np.exp(x.mean()), x.std(ddof=1)))(r.choice(lg, len(lg))) for _ in range(n_boot)])
+    p = lambda a: [round(float(x), 3) for x in np.percentile(a, [5, 50, 95])]  # noqa: E731
+    return {"events": int(len(d)), "median_h": round(float(np.exp(lg.mean())), 3), "sigma_log": round(float(lg.std(ddof=1)), 3),
+            "median_h_boot_5_50_95": p(b[:, 0]), "sigma_log_boot_5_50_95": p(b[:, 1]),
+            "fitted_quantiles_h": [round(float(np.exp(lg.mean() + lg.std(ddof=1) * z)), 2) for z in (-1.2816, -0.6745, 0, 0.6745, 1.2816)]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--eaglei", default="raw/eaglei/eaglei_davidson_2014_2025.csv")
@@ -84,6 +97,7 @@ def main(argv=None):
         "non_storm_peak_gt_3000": summary(big),
         "non_storm_peak_gt_3000_share_single_snapshot": round(float((big.dur_h <= 0.25).mean()), 3),
         "non_storm_peak_gt_3000_min_30min": summary(big[big.dur_h >= 0.5]),
+        "lognormal_fit": lognormal_fit(big[big.dur_h >= 0.5].dur_h.to_numpy()),
     }
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=2))

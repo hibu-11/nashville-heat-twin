@@ -1,10 +1,10 @@
 {
- "run_id": "core-20261120T193819Z-7f3fc1a6c4-hw2025aug",
+ "run_id": "core-20261201T183717Z-b1fb2a8780-hw2025aug",
  "model": "core skeleton (docs/CORE_MODEL.md)",
- "created": "2026-11-20T19:38:19+00:00",
- "code_version": "git:bfa16de-dirty",
- "inputs_build_run_id": "20261120T185552Z-a9d452de",
- "couplings_sha256": "7f3fc1a6c4",
+ "created": "2026-12-01T18:37:17+00:00",
+ "code_version": "git:64bad2d-dirty",
+ "inputs_build_run_id": "20261201T174209Z-02695e15",
+ "couplings_sha256": "b1fb2a8780",
  "seed": 20261027,
  "runs": 1000,
  "period": [
@@ -83,8 +83,8 @@
    "thermal": {
     "5": 0.0,
     "50": 0.0,
-    "95": 4.0,
-    "mean": 1.24
+    "95": 1.0,
+    "mean": 0.13
    },
    "deenergised_hours": {
     "5": 0.0,
@@ -95,8 +95,8 @@
    "pop_hours": {
     "5": 0.0,
     "50": 0.0,
-    "95": 78144.0,
-    "mean": 26773.37
+    "95": 1266.85,
+    "mean": 1374.61
    },
    "shed_station_hours": {
     "5": 0.0,
@@ -108,13 +108,13 @@
     "5": 0.0,
     "50": 0.0,
     "95": 0.0,
-    "mean": 0.02
+    "mean": 0.0
    },
    "hospital_power_hours": {
     "5": 0.0,
     "50": 0.0,
     "95": 0.0,
-    "mean": 0.02
+    "mean": 0.0
    },
    "hospital_water_hours": {
     "5": 0.0,
@@ -131,68 +131,68 @@
    "signal_dark_hours": {
     "5": 0.0,
     "50": 0.0,
-    "95": 189.8,
-    "mean": 56.33
+    "95": 2.0,
+    "mean": 3.64
    },
    "max_subs_down": {
     "5": 0.0,
     "50": 0.0,
-    "95": 2.0,
-    "mean": 0.5
+    "95": 1.0,
+    "mean": 0.08
    },
    "ac_loss_pop_hours": {
     "5": 0.0,
     "50": 0.0,
-    "95": 74089.7,
-    "mean": 25235.58
+    "95": 1205.87,
+    "mean": 1292.21
    },
    "indoor_pop_hours": {
-    "5": 2341837.64,
-    "50": 5228679.56,
-    "95": 8328480.83,
-    "mean": 5267340.84
+    "5": 2431372.46,
+    "50": 5242229.78,
+    "95": 8170435.17,
+    "mean": 5206499.08
    },
    "indoor_outage_pop_hours": {
     "5": 0.0,
     "50": 0.0,
     "95": 0.0,
-    "mean": 925.9
+    "mean": 26.08
    },
    "indoor_outage_elderly_hours": {
     "5": 0.0,
     "50": 0.0,
     "95": 0.0,
-    "mean": 105.51
+    "mean": 3.2
    },
    "indoor_outage_poverty_hours": {
     "5": 0.0,
     "50": 0.0,
     "95": 0.0,
-    "mean": 138.92
+    "mean": 4.37
    },
    "indoor_no_ac_pop_hours": {
-    "5": 2341837.64,
-    "50": 5224677.67,
-    "95": 8328480.83,
-    "mean": 5266414.95
+    "5": 2431372.46,
+    "50": 5242229.78,
+    "95": 8170435.17,
+    "mean": 5206473.0
    },
    "dep_visits": {
     "5": 0.0,
     "50": 0.0,
-    "95": 3.96,
-    "mean": 1.09
+    "95": 0.0,
+    "mean": 0.07
    },
    "heat_visits_excess": {
-    "5": 9.31,
-    "50": 21.96,
-    "95": 38.7,
-    "mean": 22.84
+    "5": 9.92,
+    "50": 22.21,
+    "95": 37.5,
+    "mean": 22.54
    },
    "peak_day_extra_visits": {
     "5": 1.99,
-    "50": 4.23,
-    "95": 8.27,
-    "mean": 4.82
+    "50": 4.05,
+    "95": 6.6,
+    "mean": 4.19
    },
    "peak_day_open_share": {
     "5": 1.0,
@@ -201,83 +201,372 @@
     "mean": 1.0
    },
    "peak_day_heat_visits": {
-    "5": 1.89,
-    "50": 4.05,
-    "95": 6.76,
-    "mean": 4.18
+    "5": 1.98,
+    "50": 4.04,
+    "95": 6.53,
+    "mean": 4.14
    },
    "peak_day_dep_visits": {
     "5": 0.0,
     "50": 0.0,
-    "95": 3.23,
-    "mean": 0.64
+    "95": 0.0,
+    "mean": 0.05
    },
    "mean_day_extra_visits": {
-    "5": 1.36,
-    "50": 3.2,
-    "95": 5.85,
-    "mean": 3.42
+    "5": 1.42,
+    "50": 3.17,
+    "95": 5.36,
+    "mean": 3.23
    },
-   "share_runs_with_any_failure": 0.154,
-   "share_runs_with_any_outage": 0.132,
+   "share_runs_with_any_failure": 0.063,
+   "share_runs_with_any_outage": 0.052,
    "runs_with_shed": null,
-   "indoor_ac_max_c": 33.2,
+   "indoor_ac_max_c": 29.5,
    "max_air_temp_c": 37.2,
    "access": {
-    "runs_with_degraded_segments": 0.135,
+    "runs_with_degraded_segments": 0.052,
     "care_time_loss_min": {
      "50": 0.0,
-     "95": 0.024,
-     "99": 0.17,
-     "mean": 0.007,
-     "max": 0.706
+     "95": 0.0,
+     "99": 0.04,
+     "mean": 0.001,
+     "max": 0.166
     },
     "lost_penalty_min": 30.0,
     "hospital_congestion_min": {
      "50": 0.0,
-     "95": 0.024,
-     "99": 0.156,
-     "mean": 0.006,
-     "max": 0.706
+     "95": 0.0,
+     "99": 0.04,
+     "mean": 0.001,
+     "max": 0.166
     },
     "hospital": {
      "threshold_min": 15,
      "delta_pop_mean_min": {
       "50": 0.0,
-      "95": 0.024,
-      "99": 0.17,
-      "mean": 0.007,
-      "max": 0.706
+      "95": 0.0,
+      "99": 0.04,
+      "mean": 0.001,
+      "max": 0.166
      },
      "affected_pop_over_1min": {
       "50": 0.0,
-      "95": 1322.218,
-      "99": 47016.821,
-      "mean": 1383.396,
-      "max": 192303.675
+      "95": 0.0,
+      "99": 4957.347,
+      "mean": 197.732,
+      "max": 46765.041
      },
      "largest_cell_increase_min": {
       "50": 0.0,
-      "95": 1.213,
-      "99": 3.74,
-      "mean": 0.185,
-      "max": 12.436
+      "95": 0.005,
+      "99": 1.433,
+      "mean": 0.047,
+      "max": 3.449
      },
      "pop_newly_over_threshold": {
       "50": 0.0,
-      "95": 192.987,
-      "99": 2387.098,
-      "mean": 134.128,
-      "max": 18816.385
+      "95": 0.0,
+      "99": 500.87,
+      "mean": 18.537,
+      "max": 4283.028
      },
      "runs_with_none_available": 0.0
     }
    },
    "time_to_care_min": {
-    "5": 0.5,
-    "50": 1.33,
-    "95": 4.67,
-    "mean": 1.97
+    "5": 0.47,
+    "50": 1.32,
+    "95": 3.7,
+    "mean": 1.63
+   },
+   "ed_travel_increase_min": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "ed_congestion_min": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "ed_rutting_min": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "wait_increase_min": {
+    "5": 0.47,
+    "50": 1.32,
+    "95": 3.69,
+    "mean": 1.63
+   },
+   "share_visits_at_cap": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "decomposition": {
+    "all": {
+     "heat": 1.607,
+     "device": 0.022,
+     "power": 0.0,
+     "water": 0.0,
+     "congestion": 0.001,
+     "rutting": 0.0,
+     "total": 1.63,
+     "runs": 1000,
+     "travel": 0.001,
+     "wait": 1.629,
+     "share_visits_at_cap": 0.0,
+     "hospitals_at_cap": 0.0
+    },
+    "middle50": {
+     "heat": 1.372,
+     "device": 0.009,
+     "power": 0.0,
+     "water": 0.0,
+     "congestion": 0.001,
+     "rutting": 0.0,
+     "total": 1.382,
+     "runs": 500,
+     "travel": 0.001,
+     "wait": 1.381,
+     "share_visits_at_cap": 0.0,
+     "hospitals_at_cap": 0.0
+    },
+    "top5": {
+     "heat": 4.564,
+     "device": 0.25,
+     "power": 0.0,
+     "water": 0.0,
+     "congestion": 0.006,
+     "rutting": 0.0,
+     "total": 4.82,
+     "runs": 50,
+     "travel": 0.006,
+     "wait": 4.814,
+     "share_visits_at_cap": 0.0,
+     "hospitals_at_cap": 0.0
+    },
+    "top1": {
+     "heat": 5.171,
+     "device": 1.166,
+     "power": 0.0,
+     "water": 0.0,
+     "congestion": 0.026,
+     "rutting": 0.0,
+     "total": 6.363,
+     "runs": 10,
+     "travel": 0.026,
+     "wait": 6.337,
+     "share_visits_at_cap": 0.0,
+     "hospitals_at_cap": 0.0
+    }
+   }
+  },
+  "+2": {
+   "thermal": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 3.0,
+    "mean": 0.6
+   },
+   "deenergised_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "pop_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 33227.65,
+    "mean": 6992.21
+   },
+   "shed_station_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "hospital_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.03
+   },
+   "hospital_power_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.03
+   },
+   "hospital_water_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "water_out_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 0.0
+   },
+   "signal_dark_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 88.1,
+    "mean": 17.57
+   },
+   "max_subs_down": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 1.0,
+    "mean": 0.23
+   },
+   "ac_loss_pop_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 31227.82,
+    "mean": 6581.33
+   },
+   "indoor_pop_hours": {
+    "5": 3313662.9,
+    "50": 6169907.03,
+    "95": 9066120.47,
+    "mean": 6141317.36
+   },
+   "indoor_outage_pop_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 495.26
+   },
+   "indoor_outage_elderly_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 56.6
+   },
+   "indoor_outage_poverty_hours": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.0,
+    "mean": 58.23
+   },
+   "indoor_no_ac_pop_hours": {
+    "5": 3309902.73,
+    "50": 6169907.03,
+    "95": 9066120.47,
+    "mean": 6140822.1
+   },
+   "dep_visits": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.96,
+    "mean": 0.31
+   },
+   "heat_visits_excess": {
+    "5": 14.03,
+    "50": 25.97,
+    "95": 42.15,
+    "mean": 26.59
+   },
+   "peak_day_extra_visits": {
+    "5": 2.34,
+    "50": 4.31,
+    "95": 7.21,
+    "mean": 4.55
+   },
+   "peak_day_open_share": {
+    "5": 1.0,
+    "50": 1.0,
+    "95": 1.0,
+    "mean": 1.0
+   },
+   "peak_day_heat_visits": {
+    "5": 2.29,
+    "50": 4.24,
+    "95": 6.62,
+    "mean": 4.33
+   },
+   "peak_day_dep_visits": {
+    "5": 0.0,
+    "50": 0.0,
+    "95": 0.8,
+    "mean": 0.22
+   },
+   "mean_day_extra_visits": {
+    "5": 2.01,
+    "50": 3.75,
+    "95": 6.07,
+    "mean": 3.84
+   },
+   "share_runs_with_any_failure": 0.149,
+   "share_runs_with_any_outage": 0.131,
+   "runs_with_shed": null,
+   "indoor_ac_max_c": 34.8,
+   "max_air_temp_c": 39.2,
+   "access": {
+    "runs_with_degraded_segments": 0.132,
+    "care_time_loss_min": {
+     "50": 0.0,
+     "95": 0.02,
+     "99": 0.124,
+     "mean": 0.005,
+     "max": 0.746
+    },
+    "lost_penalty_min": 30.0,
+    "hospital_congestion_min": {
+     "50": 0.0,
+     "95": 0.019,
+     "99": 0.093,
+     "mean": 0.004,
+     "max": 0.359
+    },
+    "hospital": {
+     "threshold_min": 15,
+     "delta_pop_mean_min": {
+      "50": 0.0,
+      "95": 0.02,
+      "99": 0.124,
+      "mean": 0.005,
+      "max": 0.746
+     },
+     "affected_pop_over_1min": {
+      "50": 0.0,
+      "95": 47.072,
+      "99": 20282.071,
+      "mean": 923.382,
+      "max": 101987.384
+     },
+     "largest_cell_increase_min": {
+      "50": 0.0,
+      "95": 1.024,
+      "99": 3.47,
+      "mean": 0.166,
+      "max": 11.64
+     },
+     "pop_newly_over_threshold": {
+      "50": 0.0,
+      "95": 143.781,
+      "99": 1895.357,
+      "mean": 113.27,
+      "max": 18232.336
+     },
+     "runs_with_none_available": 0.0
+    }
+   },
+   "time_to_care_min": {
+    "5": 0.54,
+    "50": 1.44,
+    "95": 4.1,
+    "mean": 1.82
    },
    "ed_travel_increase_min": {
     "5": 0.0,
@@ -289,7 +578,7 @@
     "5": 0.0,
     "50": 0.0,
     "95": 0.02,
-    "mean": 0.01
+    "mean": 0.0
    },
    "ed_rutting_min": {
     "5": 0.0,
@@ -298,10 +587,10 @@
     "mean": 0.0
    },
    "wait_increase_min": {
-    "5": 0.5,
-    "50": 1.32,
-    "95": 4.66,
-    "mean": 1.96
+    "5": 0.53,
+    "50": 1.44,
+    "95": 4.04,
+    "mean": 1.81
    },
    "share_visits_at_cap": {
     "5": 0.0,
@@ -311,609 +600,344 @@
    },
    "decomposition": {
     "all": {
-     "heat": 1.553,
-     "device": 0.343,
-     "power": 0.064,
+     "heat": 1.686,
+     "device": 0.115,
+     "power": 0.013,
      "water": 0.0,
-     "congestion": 0.006,
-     "rutting": 0.0,
-     "total": 1.966,
+     "congestion": 0.004,
+     "rutting": 0.001,
+     "total": 1.819,
      "runs": 1000,
-     "travel": 0.007,
-     "wait": 1.959,
+     "travel": 0.005,
+     "wait": 1.814,
      "share_visits_at_cap": 0.0,
-     "hospitals_at_cap": 0.01
+     "hospitals_at_cap": 0.0
     },
     "middle50": {
-     "heat": 1.358,
-     "device": 0.032,
+     "heat": 1.471,
+     "device": 0.016,
      "power": 0.0,
      "water": 0.0,
      "congestion": 0.004,
-     "rutting": 0.0,
-     "total": 1.394,
+     "rutting": 0.001,
+     "total": 1.492,
      "runs": 500,
-     "travel": 0.004,
-     "wait": 1.39,
+     "travel": 0.005,
+     "wait": 1.487,
      "share_visits_at_cap": 0.0,
      "hospitals_at_cap": 0.0
     },
     "top5": {
-     "heat": 3.624,
-     "device": 5.531,
-     "power": 1.284,
+     "heat": 4.402,
+     "device": 1.568,
+     "power": 0.264,
      "water": 0.0,
-     "congestion": 0.056,
-     "rutting": 0.0,
-     "total": 10.494,
+     "congestion": 0.016,
+     "rutting": 0.001,
+     "total": 6.25,
      "runs": 50,
-     "travel": 0.06,
-     "wait": 10.434,
-     "share_visits_at_cap": 0.004,
-     "hospitals_at_cap": 0.14
+     "travel": 0.018,
+     "wait": 6.231,
+     "share_visits_at_cap": 0.0,
+     "hospitals_at_cap": 0.02
     },
     "top1": {
-     "heat": 2.247,
-     "device": 17.434,
-     "power": 6.418,
+     "heat": 4.351,
+     "device": 5.836,
+     "power": 1.318,
      "water": 0.0,
-     "congestion": 0.127,
-     "rutting": 0.0,
-     "total": 26.226,
-     "runs": 10,
-     "travel": 0.149,
-     "wait": 26.077,
-     "share_visits_at_cap": 0.017,
-     "hospitals_at_cap": 0.6
-    }
-   }
-  },
-  "+2": {
-   "thermal": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 44.05,
-    "mean": 10.38
-   },
-   "deenergised_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "pop_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 997364.4,
-    "mean": 222943.88
-   },
-   "shed_station_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "hospital_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.23
-   },
-   "hospital_power_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.23
-   },
-   "hospital_water_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "water_out_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "signal_dark_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 2181.3,
-    "mean": 488.37
-   },
-   "max_subs_down": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 15.05,
-    "mean": 3.25
-   },
-   "ac_loss_pop_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 944565.65,
-    "mean": 209885.1
-   },
-   "indoor_pop_hours": {
-    "5": 3347379.54,
-    "50": 6172919.83,
-    "95": 9142940.85,
-    "mean": 6223997.4
-   },
-   "indoor_outage_pop_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 38959.53,
-    "mean": 19119.4
-   },
-   "indoor_outage_elderly_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 4951.88,
-    "mean": 2294.62
-   },
-   "indoor_outage_poverty_hours": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 5498.05,
-    "mean": 2877.73
-   },
-   "indoor_no_ac_pop_hours": {
-    "5": 3347379.54,
-    "50": 6161479.89,
-    "95": 9136034.75,
-    "mean": 6204878.0
-   },
-   "dep_visits": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 48.5,
-    "mean": 9.31
-   },
-   "heat_visits_excess": {
-    "5": 13.41,
-    "50": 26.25,
-    "95": 42.69,
-    "mean": 26.96
-   },
-   "peak_day_extra_visits": {
-    "5": 2.36,
-    "50": 4.86,
-    "95": 26.65,
-    "mean": 8.17
-   },
-   "peak_day_open_share": {
-    "5": 1.0,
-    "50": 1.0,
-    "95": 1.0,
-    "mean": 1.0
-   },
-   "peak_day_heat_visits": {
-    "5": 2.26,
-    "50": 4.26,
-    "95": 6.9,
-    "mean": 4.41
-   },
-   "peak_day_dep_visits": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 21.97,
-    "mean": 3.77
-   },
-   "mean_day_extra_visits": {
-    "5": 1.95,
-    "50": 4.05,
-    "95": 10.74,
-    "mean": 5.18
-   },
-   "share_runs_with_any_failure": 0.364,
-   "share_runs_with_any_outage": 0.343,
-   "runs_with_shed": null,
-   "indoor_ac_max_c": 35.8,
-   "max_air_temp_c": 39.2,
-   "access": {
-    "runs_with_degraded_segments": 0.344,
-    "care_time_loss_min": {
-     "50": 0.0,
-     "95": 0.141,
-     "99": 0.747,
-     "mean": 0.034,
-     "max": 1.576
-    },
-    "lost_penalty_min": 30.0,
-    "hospital_congestion_min": {
-     "50": 0.0,
-     "95": 0.119,
-     "99": 0.422,
-     "mean": 0.024,
-     "max": 1.467
-    },
-    "hospital": {
-     "threshold_min": 15,
-     "delta_pop_mean_min": {
-      "50": 0.0,
-      "95": 0.141,
-      "99": 0.747,
-      "mean": 0.034,
-      "max": 1.576
-     },
-     "affected_pop_over_1min": {
-      "50": 0.0,
-      "95": 25423.531,
-      "99": 126393.736,
-      "mean": 5305.335,
-      "max": 308021.872
-     },
-     "largest_cell_increase_min": {
-      "50": 0.0,
-      "95": 2.781,
-      "99": 9.248,
-      "mean": 0.575,
-      "max": 13.905
-     },
-     "pop_newly_over_threshold": {
-      "50": 0.0,
-      "95": 3155.989,
-      "99": 16627.869,
-      "mean": 818.598,
-      "max": 56979.143
-     },
-     "runs_with_none_available": 0.0
-    }
-   },
-   "time_to_care_min": {
-    "5": 0.58,
-    "50": 1.62,
-    "95": 14.5,
-    "mean": 3.96
-   },
-   "ed_travel_increase_min": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "ed_congestion_min": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.12,
-    "mean": 0.02
-   },
-   "ed_rutting_min": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "wait_increase_min": {
-    "5": 0.57,
-    "50": 1.6,
-    "95": 14.42,
-    "mean": 3.94
-   },
-   "share_visits_at_cap": {
-    "5": 0.0,
-    "50": 0.0,
-    "95": 0.0,
-    "mean": 0.0
-   },
-   "decomposition": {
-    "all": {
-     "heat": 1.673,
-     "device": 2.043,
-     "power": 0.223,
-     "water": 0.0,
-     "congestion": 0.024,
+     "congestion": 0.016,
      "rutting": 0.001,
-     "total": 3.964,
-     "runs": 1000,
+     "total": 11.522,
+     "runs": 10,
      "travel": 0.026,
-     "wait": 3.938,
+     "wait": 11.496,
      "share_visits_at_cap": 0.001,
-     "hospitals_at_cap": 0.03
-    },
-    "middle50": {
-     "heat": 1.568,
-     "device": 0.116,
-     "power": -0.0,
-     "water": 0.0,
-     "congestion": 0.009,
-     "rutting": 0.001,
-     "total": 1.694,
-     "runs": 500,
-     "travel": 0.01,
-     "wait": 1.684,
-     "share_visits_at_cap": 0.0,
-     "hospitals_at_cap": 0.0
-    },
-    "top5": {
-     "heat": 2.836,
-     "device": 28.781,
-     "power": 4.298,
-     "water": 0.0,
-     "congestion": 0.151,
-     "rutting": 0.001,
-     "total": 36.067,
-     "runs": 50,
-     "travel": 0.164,
-     "wait": 35.902,
-     "share_visits_at_cap": 0.019,
-     "hospitals_at_cap": 0.64
-    },
-    "top1": {
-     "heat": 4.36,
-     "device": 64.604,
-     "power": 14.333,
-     "water": 0.0,
-     "congestion": 0.206,
-     "rutting": 0.001,
-     "total": 83.504,
-     "runs": 10,
-     "travel": 0.254,
-     "wait": 83.25,
-     "share_visits_at_cap": 0.057,
-     "hospitals_at_cap": 1.7
+     "hospitals_at_cap": 0.1
     }
    }
   }
  },
  "validation": {
   "power_all_hours": {
-   "rho": 0.195,
-   "lo": -0.02,
-   "hi": 0.422,
+   "rho": 0.171,
+   "lo": -0.138,
+   "hi": 0.438,
    "n": 168,
    "n_days": 7
   },
   "power_non_storm_hours": {
-   "rho": 0.14,
-   "lo": -0.048,
-   "hi": 0.402,
+   "rho": 0.098,
+   "lo": -0.195,
+   "hi": 0.399,
    "n": 161,
    "n_days": 7
   }
  },
  "sensitivity": [
   {
+   "param": "C-P3.sigma",
+   "name": "sigma",
+   "basis": "assumption",
+   "pop_hours": 0.274,
+   "indoor_outage_pop_hours": 0.067,
+   "thermal": 0.3
+  },
+  {
    "param": "C-P1.Kd",
    "name": "K_design",
    "basis": "assumption",
-   "pop_hours": 0.378,
-   "indoor_outage_pop_hours": 0.167,
-   "thermal": 0.399
+   "pop_hours": 0.183,
+   "indoor_outage_pop_hours": 0.09,
+   "thermal": 0.207
   },
   {
    "param": "C-P3",
    "name": "theta_50",
    "basis": "assumption",
-   "pop_hours": -0.293,
-   "indoor_outage_pop_hours": -0.138,
-   "thermal": -0.315
+   "pop_hours": -0.171,
+   "indoor_outage_pop_hours": -0.037,
+   "thermal": -0.193
   },
   {
-   "param": "C-P3.sigma",
-   "name": "sigma",
-   "basis": "assumption",
-   "pop_hours": 0.284,
-   "indoor_outage_pop_hours": 0.127,
-   "thermal": 0.309
-  },
-  {
-   "param": "C-P2.dHR",
-   "name": "dTheta_H_R",
-   "basis": "standard",
-   "pop_hours": 0.191,
-   "indoor_outage_pop_hours": 0.112,
-   "thermal": 0.204
-  },
-  {
-   "param": "C-P2.dTOR",
-   "name": "dTheta_TO_R",
-   "basis": "standard",
-   "pop_hours": 0.135,
-   "indoor_outage_pop_hours": 0.038,
-   "thermal": 0.137
-  },
-  {
-   "param": "C-P1.Td",
-   "name": "T_design",
-   "basis": "assumption",
-   "pop_hours": -0.088,
-   "indoor_outage_pop_hours": -0.033,
-   "thermal": -0.089
-  },
-  {
-   "param": "C-T2",
-   "name": "p_no_battery",
-   "basis": "literature",
-   "pop_hours": 0.061,
-   "indoor_outage_pop_hours": 0.068,
-   "thermal": 0.049
-  },
-  {
-   "param": "C-T12",
-   "name": "c_speed",
-   "basis": "literature",
-   "pop_hours": 0.048,
-   "indoor_outage_pop_hours": 0.035,
-   "thermal": 0.024
-  },
-  {
-   "param": "C-P6",
-   "name": "repair_hours",
+   "param": "C-P1.g",
+   "name": "g",
    "basis": "internal",
-   "pop_hours": 0.046,
-   "indoor_outage_pop_hours": 0.079,
-   "thermal": 0.041
-  },
-  {
-   "param": "C-H15",
-   "name": "D0",
-   "basis": "assumption",
-   "pop_hours": 0.046,
-   "indoor_outage_pop_hours": 0.019,
-   "thermal": 0.054
-  },
-  {
-   "param": "C-H18",
-   "name": "h_water",
-   "basis": "assumption",
-   "pop_hours": -0.04,
-   "indoor_outage_pop_hours": -0.031,
-   "thermal": -0.024
-  },
-  {
-   "param": "C-H14",
-   "name": "rho0",
-   "basis": "assumption",
-   "pop_hours": -0.04,
-   "indoor_outage_pop_hours": 0.008,
-   "thermal": -0.044
-  },
-  {
-   "param": "C-T8",
-   "name": "k_rut",
-   "basis": "internal",
-   "pop_hours": -0.039,
-   "indoor_outage_pop_hours": -0.026,
-   "thermal": -0.025
-  },
-  {
-   "param": "C-H13",
-   "name": "q",
-   "basis": "assumption",
-   "pop_hours": -0.039,
-   "indoor_outage_pop_hours": -0.043,
-   "thermal": -0.034
-  },
-  {
-   "param": "C-W2",
-   "name": "p_backup_fail",
-   "basis": "literature",
-   "pop_hours": -0.038,
-   "indoor_outage_pop_hours": -0.011,
-   "thermal": -0.014
+   "pop_hours": -0.11,
+   "indoor_outage_pop_hours": -0.06,
+   "thermal": -0.109
   },
   {
    "param": "C-B2",
    "name": "dT_gain",
    "basis": "literature",
-   "pop_hours": 0.032,
-   "indoor_outage_pop_hours": 0.092,
-   "thermal": 0.032
+   "pop_hours": 0.085,
+   "indoor_outage_pop_hours": 0.03,
+   "thermal": 0.098
   },
   {
-   "param": "C-B4",
-   "name": "f_AC",
-   "basis": "literature",
-   "pop_hours": 0.032,
-   "indoor_outage_pop_hours": -0.054,
-   "thermal": 0.044
-  },
-  {
-   "param": "C-P2.tau",
-   "name": "tau_TO",
+   "param": "C-P2.dTOR",
+   "name": "dTheta_TO_R",
    "basis": "standard",
-   "pop_hours": -0.025,
-   "indoor_outage_pop_hours": -0.025,
-   "thermal": -0.051
+   "pop_hours": 0.063,
+   "indoor_outage_pop_hours": 0.02,
+   "thermal": 0.054
   },
   {
-   "param": "C-H11",
-   "name": "k",
-   "basis": "internal",
-   "pop_hours": 0.024,
-   "indoor_outage_pop_hours": -0.016,
-   "thermal": 0.018
-  },
-  {
-   "param": "C-P2.R",
-   "name": "R",
+   "param": "C-P2.dHR",
+   "name": "dTheta_H_R",
    "basis": "standard",
-   "pop_hours": -0.022,
-   "indoor_outage_pop_hours": -0.034,
-   "thermal": -0.017
-  },
-  {
-   "param": "C-H16",
-   "name": "W0",
-   "basis": "assumption",
-   "pop_hours": -0.022,
-   "indoor_outage_pop_hours": 0.003,
-   "thermal": -0.026
-  },
-  {
-   "param": "C-B3",
-   "name": "T_set",
-   "basis": "literature",
-   "pop_hours": 0.015,
-   "indoor_outage_pop_hours": 0.045,
-   "thermal": 0.037
-  },
-  {
-   "param": "C-H1",
-   "name": "p_backup_fail",
-   "basis": "literature",
-   "pop_hours": 0.013,
-   "indoor_outage_pop_hours": 0.016,
-   "thermal": 0.022
-  },
-  {
-   "param": "C-T5",
-   "name": "phi_dark",
-   "basis": "literature",
-   "pop_hours": -0.013,
-   "indoor_outage_pop_hours": -0.016,
-   "thermal": -0.023
+   "pop_hours": 0.056,
+   "indoor_outage_pop_hours": 0.032,
+   "thermal": 0.058
   },
   {
    "param": "C-H12",
    "name": "h_b",
    "basis": "literature",
-   "pop_hours": 0.013,
-   "indoor_outage_pop_hours": -0.0,
-   "thermal": 0.013
-  },
-  {
-   "param": "C-P1",
-   "name": "beta",
-   "basis": "internal",
-   "pop_hours": -0.009,
-   "indoor_outage_pop_hours": -0.034,
-   "thermal": -0.02
+   "pop_hours": 0.046,
+   "indoor_outage_pop_hours": -0.008,
+   "thermal": 0.048
   },
   {
    "param": "C-H10",
    "name": "T_in_thr",
    "basis": "literature",
-   "pop_hours": 0.009,
-   "indoor_outage_pop_hours": -0.106,
-   "thermal": 0.028
+   "pop_hours": 0.044,
+   "indoor_outage_pop_hours": -0.035,
+   "thermal": 0.04
+  },
+  {
+   "param": "C-B4",
+   "name": "f_AC",
+   "basis": "literature",
+   "pop_hours": 0.043,
+   "indoor_outage_pop_hours": 0.0,
+   "thermal": 0.055
+  },
+  {
+   "param": "C-T12",
+   "name": "c_speed",
+   "basis": "literature",
+   "pop_hours": -0.04,
+   "indoor_outage_pop_hours": 0.054,
+   "thermal": -0.021
+  },
+  {
+   "param": "C-H11",
+   "name": "k",
+   "basis": "internal",
+   "pop_hours": -0.039,
+   "indoor_outage_pop_hours": -0.01,
+   "thermal": -0.023
+  },
+  {
+   "param": "C-T2",
+   "name": "p_no_battery",
+   "basis": "literature",
+   "pop_hours": 0.036,
+   "indoor_outage_pop_hours": 0.049,
+   "thermal": 0.026
   },
   {
    "param": "C-T11",
    "name": "b_iri",
    "basis": "internal",
-   "pop_hours": 0.007,
-   "indoor_outage_pop_hours": 0.003,
-   "thermal": 0.015
+   "pop_hours": -0.036,
+   "indoor_outage_pop_hours": -0.061,
+   "thermal": -0.045
   },
   {
-   "param": "C-W3",
-   "name": "storage_hours",
+   "param": "C-P1.Td",
+   "name": "T_design",
+   "basis": "assumption",
+   "pop_hours": -0.033,
+   "indoor_outage_pop_hours": -0.046,
+   "thermal": -0.032
+  },
+  {
+   "param": "C-B3",
+   "name": "T_set",
+   "basis": "literature",
+   "pop_hours": -0.032,
+   "indoor_outage_pop_hours": -0.007,
+   "thermal": -0.021
+  },
+  {
+   "param": "C-P2.R",
+   "name": "R",
+   "basis": "standard",
+   "pop_hours": -0.03,
+   "indoor_outage_pop_hours": -0.027,
+   "thermal": -0.044
+  },
+  {
+   "param": "C-H15",
+   "name": "D0",
+   "basis": "assumption",
+   "pop_hours": -0.03,
+   "indoor_outage_pop_hours": 0.027,
+   "thermal": -0.046
+  },
+  {
+   "param": "C-W2",
+   "name": "p_backup_fail",
+   "basis": "literature",
+   "pop_hours": 0.027,
+   "indoor_outage_pop_hours": 0.054,
+   "thermal": 0.039
+  },
+  {
+   "param": "C-H18",
+   "name": "h_water",
+   "basis": "assumption",
+   "pop_hours": -0.025,
+   "indoor_outage_pop_hours": -0.052,
+   "thermal": -0.042
+  },
+  {
+   "param": "C-T8",
+   "name": "k_rut",
    "basis": "internal",
-   "pop_hours": -0.003,
-   "indoor_outage_pop_hours": -0.022,
-   "thermal": -0.001
+   "pop_hours": 0.019,
+   "indoor_outage_pop_hours": -0.026,
+   "thermal": 0.011
+  },
+  {
+   "param": "C-H16",
+   "name": "W0",
+   "basis": "assumption",
+   "pop_hours": -0.016,
+   "indoor_outage_pop_hours": 0.011,
+   "thermal": -0.042
+  },
+  {
+   "param": "C-H1",
+   "name": "p_backup_fail",
+   "basis": "literature",
+   "pop_hours": 0.015,
+   "indoor_outage_pop_hours": 0.016,
+   "thermal": 0.021
   },
   {
    "param": "C-B1",
    "name": "tau_b",
    "basis": "literature",
-   "pop_hours": 0.0,
-   "indoor_outage_pop_hours": -0.129,
+   "pop_hours": 0.013,
+   "indoor_outage_pop_hours": -0.086,
+   "thermal": -0.0
+  },
+  {
+   "param": "C-P6",
+   "name": "repair_median",
+   "basis": "internal",
+   "pop_hours": -0.012,
+   "indoor_outage_pop_hours": 0.002,
+   "thermal": -0.031
+  },
+  {
+   "param": "C-P6.sigma",
+   "name": "sigma_R",
+   "basis": "internal",
+   "pop_hours": -0.01,
+   "indoor_outage_pop_hours": 0.034,
+   "thermal": -0.002
+  },
+  {
+   "param": "C-W3",
+   "name": "storage_hours",
+   "basis": "internal",
+   "pop_hours": -0.01,
+   "indoor_outage_pop_hours": 0.011,
+   "thermal": -0.008
+  },
+  {
+   "param": "C-H13",
+   "name": "q",
+   "basis": "assumption",
+   "pop_hours": -0.009,
+   "indoor_outage_pop_hours": -0.04,
+   "thermal": -0.0
+  },
+  {
+   "param": "C-P2.tau",
+   "name": "tau_TO",
+   "basis": "standard",
+   "pop_hours": -0.008,
+   "indoor_outage_pop_hours": 0.002,
    "thermal": -0.007
+  },
+  {
+   "param": "C-T5",
+   "name": "phi_dark",
+   "basis": "literature",
+   "pop_hours": -0.007,
+   "indoor_outage_pop_hours": 0.028,
+   "thermal": -0.032
+  },
+  {
+   "param": "C-P1",
+   "name": "beta",
+   "basis": "internal",
+   "pop_hours": 0.006,
+   "indoor_outage_pop_hours": 0.01,
+   "thermal": 0.013
+  },
+  {
+   "param": "C-H14",
+   "name": "rho0",
+   "basis": "assumption",
+   "pop_hours": 0.006,
+   "indoor_outage_pop_hours": -0.014,
+   "thermal": 0.016
+  },
+  {
+   "param": "C-P1.Ts",
+   "name": "T_sat",
+   "basis": "internal",
+   "pop_hours": 0.002,
+   "indoor_outage_pop_hours": -0.027,
+   "thermal": -0.012
   }
  ],
  "full_model": {

@@ -1,0 +1,38 @@
+{
+  "source": "EIA-930 TVA hourly demand (adjusted) and ASOS BNA air temperature",
+  "sample": "June–August weekday afternoons 13–18 h local, T ≥ 85 °F; demand divided by each year's mean at 75–80 °F",
+  "years": [
+    2015,
+    2025
+  ],
+  "hours": 2736,
+  "days": 547,
+  "hours_at_or_above_95f": 283,
+  "model": "Ln = a + b1·(min(T, Ts) − 85) + b2·(T − Ts)⁺ on T ≥ 85 °F; g = b2 / b1",
+  "Ts_f": 94.75,
+  "b1_per_f": 0.0196,
+  "b2_per_f": 0.0044,
+  "g": 0.226,
+  "bootstrap_days": 500,
+  "Ts_f_5_50_95": [
+    93.987,
+    94.75,
+    98.0
+  ],
+  "g_5_50_95": [
+    -1.265,
+    0.144,
+    0.464
+  ],
+  "b1_5_50_95": [
+    0.018,
+    0.019,
+    0.021
+  ],
+  "b2_5_50_95": [
+    -0.024,
+    0.003,
+    0.009
+  ],
+  "caveat": "System-level load including industry; only the shape (breakpoint and slope ratio) is transferred to substations."
+}

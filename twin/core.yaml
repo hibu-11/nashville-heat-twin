@@ -36,16 +36,18 @@ links:
     name_zh: 本地气温 → 制冷负荷；基础负荷不随气温
     methods: []
     relations: []
-    couplings: [C-P1, C-P1.T0, C-P1.Kd, C-P1.Td]
+    couplings: [C-P1, C-P1.T0, C-P1.Ts, C-P1.g, C-P1.Kd, C-P1.Td]
     citations: [auffhammer2017, bartos2016, cascadingheat2026, salamanca2014]
     evidence_en: >-
       Peak demand rises with temperature through cooling load; this is the first step of every heat–grid pathway. Since
       2026-11-20 the load is shown as a base load that does not depend on temperature (1/m(Td) of the design-day load)
-      plus a cooling load β·max(0, T − T0). Cooling load also feeds back on air temperature through air-conditioning
-      waste heat (loop F1; Salamanca et al. 2014), which the model does not simulate.
+      plus a cooling load β·max(0, T − T0). Since 2026-12-01 the cooling-load slope drops to g·β above Ts, as TVA hourly
+      demand flattens above about 95 °F (validation V3; scripts/fit_load_saturation.py). Cooling load also feeds back on
+      air temperature through air-conditioning waste heat (loop F1; Salamanca et al. 2014), which the model does not simulate.
     evidence_zh: >-
       峰值负荷通过制冷负荷随气温上升，是所有"高温 → 电网"路径的第一步。2026-11-20 起负荷分成不随气温的基础负荷（占设计日负荷的 1/m(Td)）
-      和制冷负荷 β·max(0, T − T0)。制冷负荷还通过空调排热反过来抬高气温（循环 F1；Salamanca 等 2014），模型未模拟这一反馈。
+      和制冷负荷 β·max(0, T − T0)。2026-12-01 起制冷负荷在 Ts 以上斜率降为 g·β，因为 TVA 逐小时负荷在约 95 °F 以上趋平
+      （验证 V3；scripts/fit_load_saturation.py）。制冷负荷还通过空调排热反过来抬高气温（循环 F1；Salamanca 等 2014），模型未模拟这一反馈。
   - id: K3
     upstream: [K1, K2]
     name_en: Base + cooling load and air temperature → transformer hot spot → thermal failure
@@ -58,18 +60,21 @@ links:
     evidence_zh: 高温降低变电设备容量、同时推高负荷；IEEE C57.91 热模型是把两者转换为绝缘热应力的标准方法。
   - id: K5
     upstream: [K3]
-    name_en: Failed substation → outage of the zone it serves; fixed restoration time
-    name_zh: 失效的变电站 → 它供电的分区停电；固定修复时长
+    name_en: Failed substation → outage of the zone it serves for a restoration time drawn per failure
+    name_zh: 失效的变电站 → 它供电的分区停电；每次失效各抽一个恢复时长
     methods: []
     relations: ["R-POP1:1"]
-    couplings: [C-P6, C-POP1]
+    couplings: [C-P6, C-P6.sigma, C-POP1]
     citations: [eaglei2023, stone2023]
     evidence_en: >-
-      A thermally failed substation cuts power to the zone it serves until restoration (C-P6, from EAGLE-I). Since
+      A thermally failed substation cuts power to the zone it serves until restoration. Since 2026-12-01 each failure
+      draws its restoration time from a lognormal fitted to EAGLE-I large non-storm outages (C-P6, C-P6.sigma; median
+      1.6 h), replacing one fixed time per run whose 5 h median was longer than observed (validation V2). Since
       2026-11-20 outages no longer propagate down the supply topology: that dependency (D13) rested on OSM lines with
       unknown switch states.
     evidence_zh: >-
-      热失效的变电站使它供电的分区停电，直到恢复（C-P6，来自 EAGLE-I）。2026-11-20 起停电不再沿供电拓扑向下游传播：
+      热失效的变电站使它供电的分区停电，直到恢复。2026-12-01 起每次失效按 EAGLE-I 非风暴大停电拟合的对数正态分布各抽一个
+      恢复时长（C-P6、C-P6.sigma，中位数 1.6 小时），取代每次运行一个固定值（其中位数 5 小时，比观测长，见验证 V2）。2026-11-20 起停电不再沿供电拓扑向下游传播：
       这种依赖（D13）建立在开关状态未知的 OSM 线路上。
   - id: K6
     upstream: [K5]
@@ -228,8 +233,8 @@ deferred:
     relations: ["R-X1:2"]
     couplings: []
     citations: [liu2007]
-    reason_en: Fixed repair time is kept until NES restoration records are available.
-    reason_zh: 在拿到 NES 修复记录之前保留固定修复时长。
+    reason_en: Restoration time drawn from the EAGLE-I distribution is kept until NES restoration records are available.
+    reason_zh: 在拿到 NES 修复记录之前，恢复时长按 EAGLE-I 的分布抽样。
   - id: D8
     name_en: Distribution transformers, line ampacity, water hydraulics (pressure zones serving each hospital), cooling centres
     name_zh: 配电变压器、线路载流量、供水水力（各医院所在的压力分区）、避暑中心

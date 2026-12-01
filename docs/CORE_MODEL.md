@@ -4,6 +4,31 @@
 
 ## 0. 结构调整 Structure revisions
 
+### 0.0 2026-12-01：按验证结果校准 Calibration on the validation
+
+【中文】分模块验证（[`VALIDATION.md`](VALIDATION.md)，2015–2025 年逐夏回算，极端 = 非风暴夏季日中最热的 2%，≥ 36.7 °C，22 天）发现停电模块在极端高温下偏大：实测停电在极端日看不出高温信号，模型的恢复时长（中位 5 h）比 EAGLE-I 实测（0.75–1.4 h）长，制冷负荷在 95 °F 以上仍直线上升而 TVA 负荷已趋平，15% 的运行预测的极端日停电多于观测。据此改了三处，都用本地记录拟合：
+
+1. **恢复时长按每次失效抽样（C-P6、C-P6.sigma）**：对数正态，中位数 1.59 h、log 标准差 0.96，拟合 EAGLE-I 非风暴大停电（> 3,000 户、≥ 30 min，n = 278）；按概率取整到整小时，至少 1 h。取代每次运行一个 Tri(1, 3, 12) h 的固定值。
+2. **制冷负荷饱和（C-P1.Ts、C-P1.g）**：Ts 以上斜率降为 g·β；TVA 夏季工作日下午负荷分段拟合得 Ts = 94.75 °F、g = 0.23。
+3. **变压器脆弱性的历史匹配（C-P3.T50min）**：等效气温脆弱性 T50 < 53.47 °C 的参数组合不再抽取（占原先抽样的 17%），它们在回算中预测的极端日停电高于观测置信区间。
+
+校准后 96% 的运行与观测的"极端日 − 凉爽日"停电对比一致（原 85%）；这是样本内拟合，不是独立检验。主结果（运行 `core-20261201T182328Z-b1fb2a8780`）：
+
+English: the module-by-module validation found the outage module too large under extreme heat. Three changes, each fitted to local records: restoration time drawn per failure from EAGLE-I (median 1.59 h), cooling-load saturation above 94.75 °F (slope × 0.23, TVA), and rejection of transformer-fragility draws with T50 < 53.47 °C (history matching, 17% of prior draws). 96% of runs now agree with the observed extreme-minus-cool outage contrast (was 85%); this is in-sample fit. Main results:
+
+| 指标 Output | +0 °C | +2 °C | +4 °C |
+| --- | --- | --- | --- |
+| 有停电的运行 runs with any outage | 7.7% (15.3%) | 15.9% (39.4%) | 27.8% (65.6%) |
+| 停电人·小时 person-hours without power (mean) | 2.8k (38k) | 16k (356k) | 60k (2.35M) |
+| 热病症超额就诊 excess heat-illness visits | 126 (121) | 237 (233) | 332 (331) |
+| 设备用户就诊 device-user visits | 0.15 (2.2) | 0.74 (20) | 2.8 (128) |
+| **就医时间 time to care, min, median (p95; mean)** | **1.33 (3.9; 1.65)** | **1.43 (4.3; 1.88)** | **1.50 (5.3; 2.17)** |
+| 校准前 before calibration | 1.39 (4.8; 2.2) | 1.74 (19; 6.1) | 2.64 (135; 24) |
+
+【中文】解读：停电变少变短后，设备用户（电池耗尽才就医）几乎不再被触发，+4 °C 均值的 78% 来自热病症（敲除 R21），停电链只占 19–22%；最坏 1% 的运行仍以设备用户为主（+22 分钟，85%）。没有医院达到排队上限，尾部大小主要取决于急诊基线（ρ0、D0、W0）。下文 §6 的数字是校准前的运行 `core-20261120T192400Z`，保留作记录。
+
+English reading: with fewer and shorter outages, device users (who seek care only after their battery runs out) are rarely triggered; 78% of the +4 °C mean now comes from heat illness (knockout R21) and 19–22% from the outage chain. The worst 1% of runs are still driven by device users (+22 min, 85%). No hospital reaches the queue cap; the size of the tail now depends mostly on the ED baseline (ρ0, D0, W0). The numbers in §6 below are from the pre-calibration run `core-20261120T192400Z`, kept for the record.
+
 ### 0.1 2026-11-20
 
 **中文：**（同一天先做了电力部分的简化测试，随后用户调整了结构，下面是最终结构。）

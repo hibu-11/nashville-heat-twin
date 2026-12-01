@@ -2,10 +2,11 @@
 【中文】精简主线模型（骨架）。只保留文献中证据最强的一条链，见 docs/CORE_MODEL.md 和 twin/core.yaml：
 
     K1  城市气温场 θ_A(x,t)（背景气候与城市基础信息只作输入）  M-6
-    K2  本地气温 → 制冷负荷；基础负荷不随气温（2026-11-20 拆分）  Eq. 2–3   C-P1
+    K2  本地气温 → 制冷负荷；基础负荷不随气温（2026-11-20 拆分）；Ts 以上制冷负荷斜率降为 g·β（2026-12-01 按 TVA 校准）
+                                                              Eq. 2–3   C-P1, C-P1.Ts, C-P1.g
     K3  基础负荷 + 制冷负荷 → IEEE C57.91 热点温度 → 热失效    Eq. 4–7   C-P2, C-P3
-    K5  失效的变电站 → 它自己供电的分区停电；固定修复时长（2026-11-20 起不沿拓扑传播，供电依赖暂缓 D13）
-                                                              Eq. 10    C-P6
+    K5  失效的变电站 → 它自己供电的分区停电；每次失效各抽一个恢复时长（对数正态，2026-12-01 按 EAGLE-I 校准）
+        （2026-11-20 起不沿拓扑传播，供电依赖暂缓 D13）     Eq. 10    C-P6, C-P6.sigma
     K6  分区停电 → 水厂（备用）→ 储水耗尽 → 断水              Eq. 13    C-W2, C-W3
     K7  医院：分区停电且备用电源失效，或断水超过院内储水时长（2026-11-17 起医疗设施只保留医院）
                                                               Eq. 11    C-H1, C-H18
@@ -58,11 +59,11 @@ FRAGILITY_KNOCKOUTS = {"R03": "heat stress sees each station's period-mean tempe
 
 # 【中文】骨架模型用到的参数（敏感性分析只看这些）；车辙 C-T8、C-T11、C-T12 由 pipeline.core 使用
 # parameters used by the core model; rutting C-T8, C-T11, C-T12 are used in pipeline.core
-LOAD_PARAMS = ["C-P1", "C-P1.T0", "C-P1.Kd", "C-P1.Td", "C-P2.dTOR", "C-P2.dHR", "C-P2.R", "C-P2.n", "C-P2.m",
+LOAD_PARAMS = ["C-P1", "C-P1.T0", "C-P1.Ts", "C-P1.g", "C-P1.Kd", "C-P1.Td", "C-P2.dTOR", "C-P2.dHR", "C-P2.R", "C-P2.n", "C-P2.m",
                "C-P2.tau", "C-P3", "C-P3.sigma"]
 FRAGILITY_PARAMS = ["C-P11", "C-P11.sigma", "C-P11.tau", "C-P11.w"]
 SHORTFALL_PARAMS = ["C-P9.avail", "C-P9.imp"]
-CORE_PARAMS = LOAD_PARAMS + ["C-P6", "C-H1", "C-H18", "C-W2", "C-W3",
+CORE_PARAMS = LOAD_PARAMS + ["C-P6", "C-P6.sigma", "C-H1", "C-H18", "C-W2", "C-W3",
                              "C-T2", "C-T5", "C-T8", "C-T11", "C-T12", "C-B1", "C-B2", "C-B3", "C-B4", "C-H10",
                              "C-H11", "C-H11.a", "C-H12", "C-H13", "C-H14", "C-H15", "C-H16"]
 IEEE_PARAMS = LOAD_PARAMS + SHORTFALL_PARAMS          # 【中文】兼容旧名 / former name
@@ -73,12 +74,18 @@ IEEE_PARAMS = LOAD_PARAMS + SHORTFALL_PARAMS          # 【中文】兼容旧名
 FRAGILITY_ANCHOR = 2.33   # 【中文】Φ(−2.33) ≈ 1% / anchor of the tail linearisation
 
 
+def cooling(TF, beta, T0, Ts, g):
+    """【中文】制冷负荷（标幺，基础负荷 = 1）：T0 到 Ts 之间斜率 β，Ts 以上斜率 g·β（饱和，C-P1.Ts、C-P1.g，TVA 校准）。
+    Cooling load per unit of base load: slope beta from T0 to Ts, g·beta above Ts (saturation fitted on TVA demand)."""
+    return beta * (np.maximum(0, np.minimum(TF, Ts) - T0) + g * np.maximum(0, TF - Ts))
+
+
 def _hot_spot_ss(T_c, th: dict, part: str = "all"):
     """【中文】稳态热点温度（K2–K3，所有站同一组参数）作为本地气温的函数；part="oil" 只取有滞后的顶油温升部分。
     Steady-state hot spot vs local air temperature; part="oil" returns only the lagged top-oil rise."""
-    beta, T0, Kd, Td = (th[k][:, None] for k in ("C-P1", "C-P1.T0", "C-P1.Kd", "C-P1.Td"))
+    beta, T0, Kd, Td, Ts, g = (th[k][:, None] for k in ("C-P1", "C-P1.T0", "C-P1.Kd", "C-P1.Td", "C-P1.Ts", "C-P1.g"))
     dTOR, dHR, R, n_, m_ = (th[k][:, None] for k in ("C-P2.dTOR", "C-P2.dHR", "C-P2.R", "C-P2.n", "C-P2.m"))
-    K = Kd * (1 + beta * np.maximum(0, c_to_f(T_c) - T0)) / (1 + beta * np.maximum(0, Td - T0))
+    K = Kd * (1 + cooling(c_to_f(T_c), beta, T0, Ts, g)) / (1 + cooling(Td, beta, T0, Ts, g))
     oil = dTOR * ((K ** 2 * R + 1) / (R + 1)) ** n_
     return oil if part == "oil" else T_c + oil + dHR * K ** (2 * m_)
 
@@ -107,6 +114,23 @@ def fragility_from_ieee(th: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return Ta_ + FRAGILITY_ANCHOR * sigT, sigT, np.clip(d("oil") / slope, 0, 1)
 
 
+def sample_core(params, n: int, rng: np.random.Generator, mode: str = "mc") -> dict:
+    """【中文】按历史匹配抽参数（2026-12-01）：去掉等效气温脆弱性 T50（fragility_from_ieee）低于 C-P3.T50min 的抽样，
+    即 2015–2025 回算中「极端日停电增量」高于观测置信区间的那类参数组合（scripts/history_match.py）。依次补抽直到够 n 个，
+    同一种子得到同一组参数。表中没有 C-P3.T50min 时等于 params.sample。
+    Draws n parameter sets, rejecting those whose implied air-temperature fragility T50 lies below C-P3.T50min
+    (history matching against the 2015–2025 EAGLE-I hindcast). Same seed, same draws."""
+    if mode == "mid" or "C-P3.T50min" not in params.mid:
+        return params.sample(n, rng, mode)
+    parts, got = [], 0
+    while got < n:
+        th = params.sample(max(n, 64), rng)
+        keep = fragility_from_ieee(th)[0][:, 0] >= th["C-P3.T50min"]
+        parts.append({k: v[keep] for k, v in th.items()})
+        got += int(keep.sum())
+    return {k: np.concatenate([p[k] for p in parts])[:n] for k in parts[0]}
+
+
 def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Generator, day_mask: np.ndarray,
                   Ta_sub: np.ndarray | None = None, Ta_zone: np.ndarray | None = None,
                   shed: np.ndarray | None = None, off: frozenset = frozenset(), lineb: dict | None = None,
@@ -129,7 +153,9 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
     Ta_zone = np.repeat(np.asarray(Ta_c, float)[:, None], Z, axis=1) if Ta_zone is None else np.asarray(Ta_zone, float)
     serving = net.subs["serving"].to_numpy()
 
-    rep = np.ones((N, 1), int) if "R07" in off else np.round(th["C-P6"]).astype(int)[:, None]
+    # 【中文】K5 恢复时长：每次失效各抽一个 R = 中位数·exp(σz)，按概率取整到整小时（至少 1 h，模型步长）
+    # K5 restoration: each failure draws R = median·exp(sigma z), stochastically rounded to whole hours (min 1 h)
+    rep_med, rep_sig = col("C-P6"), col("C-P6.sigma") if "C-P6.sigma" in th else np.zeros((N, 1))
     repair = np.zeros((N, S), dtype=int)
     Ta_mean = Ta_sub.mean(0)[None, :]          # 【中文】R03 / R03a 敲除：整段时期的平均气温 / period-mean temperature
     if power == "fragility":
@@ -143,14 +169,14 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
         # 再进 IEEE C57.91 热点模型。基础负荷在设计日所占比例为 1 / m(Td)。
         # K2–K3: load = base (1) + cooling beta max(0, T - T0), normalised to K_design at Td, then the IEEE hot spot
         TF = c_to_f(Ta_sub)
-        beta, T0, Kd, Td = col("C-P1"), col("C-P1.T0"), col("C-P1.Kd"), col("C-P1.Td")
+        beta, T0, Kd, Td, Ts, g = col("C-P1"), col("C-P1.T0"), col("C-P1.Kd"), col("C-P1.Td"), col("C-P1.Ts"), col("C-P1.g")
         dTOR, dHR, R, n_, m_, tau = (col(k) for k in ("C-P2.dTOR", "C-P2.dHR", "C-P2.R", "C-P2.n", "C-P2.m", "C-P2.tau"))
         th50, sig = col("C-P3"), col("C-P3.sigma")
-        mTd = 1 + beta * np.maximum(0, Td - T0)
+        mTd = 1 + cooling(Td, beta, T0, Ts, g)
         dTO = None
         m_mean = None
         if "R03b" in off:
-            m_mean = 1 + beta * np.stack([np.maximum(0, TF[:, s_] - T0).mean(1) for s_ in range(S)], axis=1)
+            m_mean = 1 + np.stack([cooling(TF[:, s_][None, :], beta, T0, Ts, g).mean(1) for s_ in range(S)], axis=1)
     else:
         raise ValueError(f"power must be 'load' or 'fragility', not {power!r}")
 
@@ -215,7 +241,7 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
             p = np.zeros_like(thetaH) if "R04" in off else ndtr((T_eff - T50) / sigT)
         else:
             # K2：基础负荷 1 + 制冷负荷，按设计日归一的标幺负荷（无负荷转移）/ base + cooling load, per unit
-            cool = np.zeros_like(beta) if "R02" in off else beta * np.maximum(0, TF[h] - T0)
+            cool = np.zeros_like(beta) if "R02" in off else cooling(TF[h][None, :], beta, T0, Ts, g)
             K = Kd * (m_mean if "R03b" in off else 1 + cool) / mTd
             # K3：顶油温升一阶滞后 + 热点温度 → 热失效 / top-oil lag, hot spot and thermal failure
             dTOU = dTOR * ((K ** 2 * R + 1) / (R + 1)) ** n_
@@ -224,6 +250,9 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
             p = np.zeros_like(thetaH) if "R04" in off else ndtr((thetaH - th50) / sig)
         failed = repair > 0
         new_t = ~failed & (rng.random((N, S)) < p)
+        # 【中文】每小时都抽，保证公共随机数对齐 / always drawn so common random numbers stay aligned
+        Rh = rep_med * np.exp(rep_sig * rng.standard_normal((N, S)))
+        rep = np.ones((N, S), int) if "R07" in off else np.maximum(1, np.floor(Rh + rng.random((N, S)))).astype(int)
         repair = np.where(new_t, rep, repair)
         failed |= new_t
         tot["thermal"] += new_t.sum(1)

@@ -1,0 +1,282 @@
+{
+  "runs": 1000,
+  "observed_contrast": -128.4,
+  "observed_ci95": [
+    -727.1,
+    556.1
+  ],
+  "share_rejected": 0.108,
+  "params": [
+    {
+      "param": "T50",
+      "spearman_with_contrast": -0.494,
+      "accepted_5_50_95": [
+        51.041,
+        60.966,
+        74.281
+      ],
+      "rejected_5_50_95": [
+        40.869,
+        51.704,
+        60.2
+      ]
+    },
+    {
+      "param": "C-P1.Kd",
+      "spearman_with_contrast": 0.468,
+      "accepted_5_50_95": [
+        0.741,
+        0.841,
+        0.936
+      ],
+      "rejected_5_50_95": [
+        0.842,
+        0.927,
+        0.981
+      ]
+    },
+    {
+      "param": "C-P3.sigma",
+      "spearman_with_contrast": 0.431,
+      "accepted_5_50_95": [
+        6.098,
+        8.116,
+        10.605
+      ],
+      "rejected_5_50_95": [
+        7.771,
+        9.845,
+        11.324
+      ]
+    },
+    {
+      "param": "C-P3",
+      "spearman_with_contrast": -0.367,
+      "accepted_5_50_95": [
+        133.637,
+        140.428,
+        146.902
+      ],
+      "rejected_5_50_95": [
+        132.435,
+        136.787,
+        142.146
+      ]
+    },
+    {
+      "param": "C-P2.dHR",
+      "spearman_with_contrast": 0.093,
+      "accepted_5_50_95": [
+        21.682,
+        24.961,
+        28.126
+      ],
+      "rejected_5_50_95": [
+        22.424,
+        25.463,
+        28.496
+      ]
+    },
+    {
+      "param": "C-P2.dTOR",
+      "spearman_with_contrast": 0.091,
+      "accepted_5_50_95": [
+        51.611,
+        54.943,
+        58.337
+      ],
+      "rejected_5_50_95": [
+        51.819,
+        55.411,
+        59.049
+      ]
+    },
+    {
+      "param": "C-P2.R",
+      "spearman_with_contrast": -0.052,
+      "accepted_5_50_95": [
+        3.473,
+        4.514,
+        5.556
+      ],
+      "rejected_5_50_95": [
+        3.472,
+        4.481,
+        5.504
+      ]
+    },
+    {
+      "param": "C-P1.g",
+      "spearman_with_contrast": 0.048,
+      "accepted_5_50_95": [
+        0.069,
+        0.226,
+        0.384
+      ],
+      "rejected_5_50_95": [
+        0.065,
+        0.234,
+        0.378
+      ]
+    },
+    {
+      "param": "C-P1.Ts",
+      "spearman_with_contrast": 0.026,
+      "accepted_5_50_95": [
+        94.386,
+        95.446,
+        97.189
+      ],
+      "rejected_5_50_95": [
+        94.352,
+        95.364,
+        97.119
+      ]
+    },
+    {
+      "param": "C-P1.Td",
+      "spearman_with_contrast": -0.025,
+      "accepted_5_50_95": [
+        93.714,
+        94.975,
+        96.361
+      ],
+      "rejected_5_50_95": [
+        93.321,
+        94.899,
+        96.406
+      ]
+    },
+    {
+      "param": "C-P2.tau",
+      "spearman_with_contrast": -0.022,
+      "accepted_5_50_95": [
+        2.319,
+        3.009,
+        3.671
+      ],
+      "rejected_5_50_95": [
+        2.349,
+        2.986,
+        3.616
+      ]
+    },
+    {
+      "param": "C-P6.sigma",
+      "spearman_with_contrast": 0.02,
+      "accepted_5_50_95": [
+        0.896,
+        0.957,
+        1.016
+      ],
+      "rejected_5_50_95": [
+        0.901,
+        0.955,
+        1.016
+      ]
+    },
+    {
+      "param": "C-P1",
+      "spearman_with_contrast": -0.019,
+      "accepted_5_50_95": [
+        0.019,
+        0.026,
+        0.034
+      ],
+      "rejected_5_50_95": [
+        0.019,
+        0.025,
+        0.034
+      ]
+    },
+    {
+      "param": "C-P6",
+      "spearman_with_contrast": 0.01,
+      "accepted_5_50_95": [
+        1.497,
+        1.596,
+        1.693
+      ],
+      "rejected_5_50_95": [
+        1.493,
+        1.591,
+        1.69
+      ]
+    }
+  ],
+  "T50_bands": [
+    {
+      "T50_c": [
+        39.01,
+        51.52
+      ],
+      "share_rejected": 0.5
+    },
+    {
+      "T50_c": [
+        51.52,
+        54.1
+      ],
+      "share_rejected": 0.21
+    },
+    {
+      "T50_c": [
+        54.1,
+        56.21
+      ],
+      "share_rejected": 0.19
+    },
+    {
+      "T50_c": [
+        56.21,
+        58.05
+      ],
+      "share_rejected": 0.03
+    },
+    {
+      "T50_c": [
+        58.05,
+        60.04
+      ],
+      "share_rejected": 0.09
+    },
+    {
+      "T50_c": [
+        60.04,
+        61.92
+      ],
+      "share_rejected": 0.03
+    },
+    {
+      "T50_c": [
+        61.92,
+        63.95
+      ],
+      "share_rejected": 0.01
+    },
+    {
+      "T50_c": [
+        63.95,
+        66.82
+      ],
+      "share_rejected": 0.02
+    },
+    {
+      "T50_c": [
+        66.82,
+        70.59
+      ],
+      "share_rejected": 0.0
+    },
+    {
+      "T50_c": [
+        70.59,
+        85.84
+      ],
+      "share_rejected": 0.0
+    }
+  ],
+  "T50_cut_for_5pct_rejected": 53.47,
+  "share_runs_below_cut": 0.174,
+  "note": "Contrast = mean model excess customers out on extreme days minus cool days, per run, 2015\u20132025 hindcast (2018 excluded)."
+}

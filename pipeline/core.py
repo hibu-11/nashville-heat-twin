@@ -28,7 +28,7 @@ from .adapters.base import write_json
 from .build import ROOT, code_version
 from .cascade import air_field_temperatures, load, river_inputs
 from .twin.cascade import Network, c_to_f
-from .twin.core import CORE_PARAMS, FRAGILITY_PARAMS, SHORTFALL_PARAMS, simulate_core
+from .twin.core import CORE_PARAMS, FRAGILITY_PARAMS, SHORTFALL_PARAMS, cooling, sample_core, simulate_core
 from .twin.params import Params
 from .twin.river import shed_fraction
 from .twin.validate import spearman_ci
@@ -64,8 +64,8 @@ def adequacy_shed(river, Ta, th, dT):
         return None
     h = river["hourly"]
     TF = c_to_f(Ta)[None, :]
-    beta, T0 = th["C-P1"][:, None], th["C-P1.T0"][:, None]
-    scale = (1 + beta * np.maximum(0, TF + dT * 9 / 5 - T0)) / (1 + beta * np.maximum(0, TF - T0))
+    beta, T0, Ts, g = (th[k][:, None] for k in ("C-P1", "C-P1.T0", "C-P1.Ts", "C-P1.g"))
+    scale = (1 + cooling(TF + dT * 9 / 5, beta, T0, Ts, g)) / (1 + cooling(TF, beta, T0, Ts, g))
     load_mw = np.nan_to_num(h["load_mw"].to_numpy(float), nan=0.0)[None, :] * scale
     H = len(Ta)
     _, shed = shed_fraction(np.zeros(H), np.full(H, 1e9), load_mw, 0.0, river["model"]["system_capacity_mw"], th)
@@ -228,7 +228,7 @@ def main(argv=None):
     sims, th0 = {}, None
     for dT in scen:
         rng = np.random.default_rng(args.seed)          # 【中文】公共随机数 / common random numbers
-        th = params.sample(args.runs, rng)
+        th = sample_core(params, args.runs, rng)
         th0 = th if dT == 0 else th0
         print(f"[core] {dT:+.0f} °C: {args.runs} runs …")
         # 【中文】系统缺口（原 K4）2026-11-20 起暂缓（D12），只在 --shortfall 时计算 / K4 shortfall only with --shortfall

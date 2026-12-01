@@ -1,5 +1,5 @@
 {
- "created": "2026-11-20T19:31:19+00:00",
+ "created": "2026-12-01T18:30:12+00:00",
  "runs": 300,
  "variants": {
   "base": {},
@@ -32,68 +32,68 @@
  "results": {
   "+4": {
    "base": {
-    "time_to_care_mean": 27.02,
-    "time_to_care_median": 2.69,
-    "time_to_care_p95": 157.7,
-    "wait_median": 2.62,
-    "device_visits": 139.4,
-    "share_runs_over_30min": 0.14
+    "time_to_care_mean": 2.23,
+    "time_to_care_median": 1.57,
+    "time_to_care_p95": 5.6,
+    "wait_median": 1.57,
+    "device_visits": 4.5,
+    "share_runs_over_30min": 0.003
    },
    "q = 0 (no device-user visits)": {
-    "time_to_care_mean": 4.37,
-    "time_to_care_median": 1.56,
-    "time_to_care_p95": 6.0,
-    "wait_median": 1.49,
+    "time_to_care_mean": 1.65,
+    "time_to_care_median": 1.4,
+    "time_to_care_p95": 3.6,
+    "wait_median": 1.39,
     "device_visits": 0.0,
-    "share_runs_over_30min": 0.017
+    "share_runs_over_30min": 0.0
    },
    "q = 0.01": {
-    "time_to_care_mean": 8.42,
-    "time_to_care_median": 1.99,
-    "time_to_care_p95": 19.6,
-    "wait_median": 1.92,
-    "device_visits": 21.7,
-    "share_runs_over_30min": 0.04
+    "time_to_care_mean": 1.72,
+    "time_to_care_median": 1.47,
+    "time_to_care_p95": 3.7,
+    "wait_median": 1.45,
+    "device_visits": 0.6,
+    "share_runs_over_30min": 0.0
    },
    "q = 0.15": {
-    "time_to_care_mean": 54.93,
-    "time_to_care_median": 3.48,
-    "time_to_care_p95": 358.7,
-    "wait_median": 3.45,
-    "device_visits": 325.5,
-    "share_runs_over_30min": 0.26
+    "time_to_care_mean": 3.16,
+    "time_to_care_median": 1.59,
+    "time_to_care_p95": 10.9,
+    "wait_median": 1.59,
+    "device_visits": 9.2,
+    "share_runs_over_30min": 0.01
    },
    "ED slack (rho0 0.60, D0 1400, W0 20)": {
-    "time_to_care_mean": 3.94,
-    "time_to_care_median": 0.41,
-    "time_to_care_p95": 15.3,
-    "wait_median": 0.35,
-    "device_visits": 139.4,
-    "share_runs_over_30min": 0.033
+    "time_to_care_mean": 0.32,
+    "time_to_care_median": 0.25,
+    "time_to_care_p95": 0.7,
+    "wait_median": 0.25,
+    "device_visits": 4.5,
+    "share_runs_over_30min": 0.0
    },
    "ED stretched (rho0 0.85, D0 700, W0 45)": {
-    "time_to_care_mean": 106.14,
-    "time_to_care_median": 16.91,
-    "time_to_care_p95": 595.3,
-    "wait_median": 16.7,
-    "device_visits": 139.4,
-    "share_runs_over_30min": 0.397
+    "time_to_care_mean": 16.33,
+    "time_to_care_median": 11.63,
+    "time_to_care_p95": 39.7,
+    "wait_median": 11.61,
+    "device_visits": 4.5,
+    "share_runs_over_30min": 0.067
    },
    "queue cap 0.90": {
-    "time_to_care_mean": 16.86,
-    "time_to_care_median": 2.69,
-    "time_to_care_p95": 109.4,
-    "wait_median": 2.62,
-    "device_visits": 139.4,
-    "share_runs_over_30min": 0.133
+    "time_to_care_mean": 2.18,
+    "time_to_care_median": 1.57,
+    "time_to_care_p95": 5.6,
+    "wait_median": 1.57,
+    "device_visits": 4.5,
+    "share_runs_over_30min": 0.003
    },
    "queue cap 0.98": {
-    "time_to_care_mean": 49.48,
-    "time_to_care_median": 2.69,
-    "time_to_care_p95": 213.2,
-    "wait_median": 2.62,
-    "device_visits": 139.4,
-    "share_runs_over_30min": 0.143
+    "time_to_care_mean": 2.27,
+    "time_to_care_median": 1.57,
+    "time_to_care_p95": 5.6,
+    "wait_median": 1.57,
+    "device_visits": 4.5,
+    "share_runs_over_30min": 0.007
    }
   }
  }

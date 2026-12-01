@@ -314,7 +314,7 @@ The basis column takes one of four values:
 | C-P3.sigma | fragility dispersion | 5 / 8 / 12 | K | assumption | [shinozuka2000] |
 | C-P4 | tolerance α | 0.15 / 0.35 / 1.45 | — | internal | [motter2002]; thresholds 1.15 / 1.35 / 2.45 from [cascadingheat2026] |
 | C-P5 | supply dependency | 1 | — | literature | [buldyrev2010], [rinaldi2001] |
-| C-P6 | repair duration (customer outage time) | 1 / 3 / 12 | h | internal | EAGLE-I Davidson 2015–2025 [eaglei2023], `scripts/eaglei_restoration.py` |
+| C-P6 | restoration time, median (customer outage time) | 1.45 / 1.59 / 1.74 | h | internal | EAGLE-I Davidson 2015–2025 [eaglei2023], `scripts/eaglei_restoration.py`; since 2026-12-01 the core model draws R per failure (lognormal, C-P6.sigma 0.87–1.04), the full model uses the median as a fixed R |
 | C-H1 | hospital backup fails on demand | 0.01 / 0.05 / 0.15 | — | literature | [marqusee2020], [irvinbarnwell2020], [klinger2014]; requirement: [cms2016] |
 | C-H2 | nursing home cannot maintain cooling | 0.10 / 0.30 / 0.50 | — | literature (no measured rate) | [hhs_oig_nh2026], [tn_0720_18]; requirement: [cms2016] |
 | C-H3 | dialysis series dependency | 1 | — | literature | [kelman2015] |

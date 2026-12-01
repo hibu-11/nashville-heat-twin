@@ -50,7 +50,7 @@ English: confidence is separate from availability. Status says whether data can 
 | Economy 经济 | · | · | · | 4 | · | · | 4 |
 | Model controls 模型控制 | · | · | · | · | · | 4 | 4 |
 | **变量合计 Variables** | **57** | **19** | **16** | **66** | **33** | **4** | **195** |
-| **参数 Couplings** | 0 | 26 | 20 | 18 | · | · | 64 |
+| **参数 Couplings** | 0 | 30 | 20 | 18 | · | · | 68 |
 
 ## 2. 骨架模型所需变量 Core skeleton variables
 
@@ -104,7 +104,7 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | PWR-14 | Hourly thermal failure probability<br>逐小时热失效概率 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 | PWR-15 | Hot-spot fragility median and dispersion<br>热点温度易损性中位数与离散度 | parameter | ✅ in_model | T4 | couplings: ieee_c5791_2011, shinozuka2000 | ⬜ assumed value 假设值 | Fit to failure records (M-17) |
 
-### K5 Failed substation → outage of the zone it serves; fixed restoration time / 失效的变电站 → 它供电的分区停电；固定修复时长
+### K5 Failed substation → outage of the zone it serves for a restoration time drawn per failure / 失效的变电站 → 它供电的分区停电；每次失效各抽一个恢复时长
 
 可信度 Confidence：本环节输入最弱 weakest own input **T4** · 连同上游 including upstream **T4**
 
@@ -400,7 +400,7 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | PWR-15 | Hot-spot fragility median and dispersion<br>热点温度易损性中位数与离散度 | `theta_50;sigma` | degC; K | station; static | ✅ in_model | T4 | `twin_couplings` · fallback: Placeholder anchored on C57.91 guidance | Fit to failure records (M-17) | Eq.7;M-17 | K3 | 1 |
 | PWR-16 | Overload tolerance<br>过载容忍度 | `alpha` | fraction | station; static | ✅ in_model | T4 | `twin_couplings` | Protection settings / emergency ratings | Eq.8 | D1 | 2 |
 | PWR-17 | Energised state<br>带电状态 | `e_s(t)` | 0/1 | station; hourly | ✅ derived | inherit | — | - | Eq.9;Eq.11 | K5 | 1 |
-| PWR-18 | Repair duration after failure<br>失效后修复时长 | `R_h` | h | station; per event | ✅ in_model | T2 | `twin_couplings` · fallback: Tri(1, 3, 12) h [eaglei2023 via scripts/eaglei_restoration.py] | NES restoration records (M-16) | Eq.10;M-16 | K5 | 1 |
+| PWR-18 | Repair duration after failure<br>失效后修复时长 | `R_h` | h | station; per event | ✅ in_model | T2 | `twin_couplings` · fallback: lognormal per failure, median Tri(1.45, 1.59, 1.74) h, log-sd 0.87–1.04 [eaglei2023 via scripts/eaglei_restoration.py, 2026-12-01] | NES restoration records (M-16) | Eq.10;M-16 | K5 | 1 |
 | PWR-19 | Insulation aging acceleration factor<br>绝缘老化加速系数 | `F_AA(t)` | ratio | station; hourly | ⬜ planned | T4 | — | IEEE C57.91 (M-14) | M-14 | - | 3 |
 | PWR-20 | Feeder / service territory polygons<br>馈线 / 供电区域多边形 | `z(s)` | polygon | feeder; static | 🔒 restricted | T4 | fallback: Voronoi of serving stations (R-P3) | NES feeder GIS | R-P3;R-P4 | K5 | 1 |
 | PWR-21 | Distribution (service) transformers<br>配电（用户）变压器 | `n_dt` | count; kVA | zone; static | 🔒 restricted | T4 | fallback: One per c residential buildings (placeholder c = 8) | NES asset GIS | M-15 | D8 | 2 |
@@ -593,8 +593,8 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 - **HLT-27** — +0 / +2 / +4 °C 每个夏季 121 / 233 / 332 次（2026-11-11 全县运行）。 / 121 / 233 / 332 per summer at +0 / +2 / +4 °C (county run 2026-11-11).
 - **HLT-28** — 每个夏季 2.2 / 20 / 128 次（2026-11-20 结构）；依赖假设的就诊概率 q（T4）。 / 2.2 / 20 / 128 per summer (2026-11-20 structure); rests on the assumed visit probability q (T4).
 - **HLT-29** — 每个夏季 24 / 298 / 2,111 人·小时。 / 24 / 298 / 2,111 per summer.
-- **HLT-30** — 均值 +2.2 / +6.1 / +24 分钟（中位数 1.4 / 1.7 / 2.6；2026-11-20 结构）；依赖 T4 排队假设。 / Mean +2.2 / +6.1 / +24 min (median 1.4 / 1.7 / 2.6; 2026-11-20 structure); rests on T4 queueing assumptions.
-- **HLT-31** — A、B 两条线的共同终点（pipeline.care）：每次急诊就诊增加 中位数（p95；均值）1.4（4.8；2.2）/ 1.7（19；6.1）/ 2.6（135；24）（2026-11-20 结构：无供电依赖）分钟（+0/+2/+4 °C）。 / Common endpoint of lines A and B (pipeline.care): median (p95; mean) +1.4 (4.8; 2.2) / +1.7 (19; 6.1) / +2.6 (135; 24) min (2026-11-20 structure: no supply dependency) per ED visit at +0/+2/+4 °C.
+- **HLT-30** — Mean +1.6 / +1.9 / +2.2 min (median 1.3 / 1.4 / 1.5; 2026-12-01 recalibrated structure); depends on T4 queue assumptions. / Mean +2.2 / +6.1 / +24 min (median 1.4 / 1.7 / 2.6; 2026-11-20 structure); rests on T4 queueing assumptions.
+- **HLT-31** — Common endpoint of lines A and B (pipeline.care): added minutes per ED visit, median (p95; mean) 1.33 (3.9; 1.65) / 1.43 (4.3; 1.88) / 1.50 (5.3; 2.17) at +0/+2/+4 °C (run core-20261201T182328Z, after the 2026-12-01 calibration on EAGLE-I and TVA records; before: 1.39 (4.8; 2.2) / 1.74 (19; 6.1) / 2.64 (135; 24)). / Common endpoint of lines A and B (pipeline.care): median (p95; mean) +1.4 (4.8; 2.2) / +1.7 (19; 6.1) / +2.6 (135; 24) min (2026-11-20 structure: no supply dependency) per ED visit at +0/+2/+4 °C.
 - **HLT-32** — 每次运行就医时间增量的 Shapley 分解（pipeline.care、pipeline.extremes）。+4 °C 最坏 1% 的运行增加 487 分钟，其中 460 分钟来自设备用户就诊；医院断水和车辙为 0。 / Shapley decomposition of each run's added time per ED visit (pipeline.care, pipeline.extremes). At +4 °C the worst 1% of runs add 487 min, 460 of them from device-user visits; hospital water and rutting 0.
 
 ### Population 人口

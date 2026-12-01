@@ -28,7 +28,7 @@ from .cascade import air_field_temperatures, load, river_inputs
 from . import care
 from .core import access_runs, lineb_inputs, time_to_care
 from .twin.cascade import Network
-from .twin.core import KNOCKOUTS, simulate_core
+from .twin.core import KNOCKOUTS, sample_core, simulate_core
 from .twin.params import Params
 
 # 【中文】在 pipeline.core 层面处理的敲除 / knockouts handled outside simulate_core
@@ -136,7 +136,7 @@ def main(argv=None):
         for case in cases:
             t0 = time.time()
             rng = np.random.default_rng(args.seed)          # 【中文】公共随机数 / common random numbers
-            th = params.sample(args.runs, rng)
+            th = sample_core(params, args.runs, rng)
             local = case != "R01"
             sim = simulate_core(net, Ta + dT, th, rng, day_mask,
                                 Ta_sub=Ta_sub + dT if (local and Ta_sub is not None) else None,
@@ -199,7 +199,7 @@ def run_variants(args, scen, Ta, Ta_sub, Ta_zone, day_mask, hours, tz, params, n
         res[f"{dT:+.0f}"] = {}
         for name, fix in VARIANTS.items():
             rng = np.random.default_rng(args.seed)
-            th = params.sample(args.runs, rng)
+            th = sample_core(params, args.runs, rng)
             for k, v in fix.items():
                 if not k.startswith("_"):
                     th[k] = np.full(args.runs, float(v))

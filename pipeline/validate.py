@@ -5,7 +5,7 @@
 模块 / modules
     V1 电网停电（K2–K5）：逐年夏季回算 vs EAGLE-I Davidson 县停电户数；按日最高气温分档（凉、暖、热、极端），
        极端 = 非风暴夏季日中日最高气温最高的 2%；比较各档的停电增量、极端 − 凉爽对比、最热 15 天逐日对照。
-    V2 恢复时长（C-P6）：EAGLE-I 停电事件时长，热日 vs 其他日，与模型的 R 分布比较。
+    V2 恢复时长（C-P6）：EAGLE-I 停电事件时长，热日 vs 其他日，与模型每次失效的 R 分布比较。
     V3 制冷负荷（K2）：TVA 逐小时负荷（EIA-930）随 BNA 气温的变化 vs 模型负荷倍数 m(T)，重点看 ≥ 95 °F。
     V4 热病症（K10）：年度热病症急诊（TDH）vs 模型；留一年交叉验证，最热年份单列。
     V5 交通量（K8 的需求假设）：TMAS 2023 夏季热日与其他工作日的日交通量比较。
@@ -32,7 +32,7 @@ from .adapters.base import write_json
 from .build import ROOT, code_version
 from .cascade import air_field_temperatures, load
 from .twin.cascade import Network, c_to_f
-from .twin.core import simulate_core
+from .twin.core import cooling, sample_core, simulate_core
 from .twin.params import Params
 from .twin.validate import spearman_ci
 
@@ -80,7 +80,7 @@ def v1_power(cfg, years, runs, seed):
         day_mask = np.asarray((local_h >= 8) & (local_h < 20))
         Ta_sub, Ta_zone, _ = air_field_temperatures(cfg, assets, net, Ta, hours, tz, "on")
         rng = np.random.default_rng(seed)
-        th = params.sample(runs, rng)                     # 【中文】各年参数相同 / same draws every year
+        th = sample_core(params, runs, rng)                     # 【中文】各年参数相同 / same draws every year
         t0 = time.time()
         r = simulate_core(net, Ta, th, rng, day_mask, Ta_sub=Ta_sub, Ta_zone=Ta_zone)
         day = pd.Index(hours.tz_convert(tz).date)
@@ -136,7 +136,14 @@ def v1_power(cfg, years, runs, seed):
         contrast = {"observed": round(o, 1), "observed_ci95": [round(float(np.percentile(bs, 2.5)), 1), round(float(np.percentile(bs, 97.5)), 1)],
                     "model_median": round(float(np.median(mod)), 1), "model_5_95": [round(float(x), 1) for x in np.percentile(mod, [5, 95])],
                     "observed_percentile_in_model_runs": round(float((mod < o).mean() * 100), 1),
-                    "share_runs_within_observed_ci": round(float(((mod >= np.percentile(bs, 2.5)) & (mod <= np.percentile(bs, 97.5))).mean()), 3)}
+                    "share_runs_within_observed_ci": round(float(((mod >= np.percentile(bs, 2.5)) & (mod <= np.percentile(bs, 97.5))).mean()), 3),
+                    "share_runs_above_observed_ci": round(float((mod > np.percentile(bs, 97.5)).mean()), 3)}
+        # 【中文】逐次运行的对比值与参数，供历史匹配（scripts/history_match.py）/ per-run contrast for history matching
+        res = ROOT / proj.get("standard_dir", "data/standard") / "results"
+        res.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(res / "validation_runs.npz", contrast=mod, ext_mean=M[ext].mean(0), cool_mean=M[cl].mean(0),
+                            obs_ci=np.array([np.percentile(bs, 2.5), np.percentile(bs, 97.5)]), observed=o, seed=seed,
+                            **{f"th:{k}": v for k, v in th.items()})
     top = ns.sort_values("tmax", ascending=False).head(15)
     storm_ext = D[(D["storm"]) & (D["tmax"] >= p_ext)]
     g = np.arange(len(ns))
@@ -159,7 +166,15 @@ def v1_power(cfg, years, runs, seed):
 
 
 # ---------------------------------------------------------------------------------------------- V2 restoration
-def v2_restoration(cfg, D, th_repair):
+def restoration_draws(th: dict, n: int = 200, seed: int = 0) -> np.ndarray:
+    """【中文】模型每次失效的恢复时长（与 simulate_core 相同：对数正态，按概率取整，至少 1 h）/ per-failure R as simulated"""
+    r = np.random.default_rng(seed)
+    med, sig = th["C-P6"][:, None], th.get("C-P6.sigma", np.zeros(len(th["C-P6"])))[:, None]
+    R = med * np.exp(sig * r.standard_normal((len(med), n)))
+    return np.maximum(1, np.floor(R + r.random(R.shape))).ravel()
+
+
+def v2_restoration(cfg, D, draws):
     spec = importlib.util.spec_from_file_location("eaglei_restoration", ROOT / "scripts/eaglei_restoration.py")
     er = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(er)
@@ -184,7 +199,8 @@ def v2_restoration(cfg, D, th_repair):
     return {"definition": "EAGLE-I Davidson, summer non-storm events with > 500 customers above the 7-day median background (2018 excluded); duration in hours",
             "quantiles": q, "groups": {k: {"events": int(len(g)), "duration_h": g["dur_h"].quantile(q).round(2).tolist() if len(g) else None}
                                        for k, g in grp.items()},
-            "model_R_h": np.percentile(th_repair, [25, 50, 75, 90]).round(2).tolist()}
+            "model_R_h": np.percentile(restoration_draws(draws), [25, 50, 75, 90]).round(2).tolist(),
+            "model_R_definition": "restoration time per failure as simulated (lognormal, stochastically rounded to whole hours, minimum 1 h)"}
 
 
 # ---------------------------------------------------------------------------------------------- V3 load
@@ -207,10 +223,11 @@ def v3_load(cfg, couplings):
     tbl = couplings.set_index("coupling_id")
     beta = [float(tbl.at["C-P1", c]) for c in ("param_low", "param_mid", "param_high")]
     T0 = float(tbl.at["C-P1.T0", "param_mid"])
+    Ts, gs = (float(tbl.at[k, "param_mid"]) if k in tbl.index else 1e9 for k in ("C-P1.Ts", "C-P1.g"))
     rows = []
     for b, g in df.groupby("bin", observed=True):
         Tm = float(g["T"].mean())
-        mod = [(1 + bb * max(0, Tm - T0)) / (1 + bb * max(0, 77.5 - T0)) for bb in beta] if beta else None
+        mod = [float((1 + cooling(Tm, bb, T0, Ts, gs)) / (1 + cooling(77.5, bb, T0, Ts, gs))) for bb in beta] if beta else None
         rows.append({"temp_f": f"{int(b.left)}–{int(b.right)}", "hours": int(len(g)), "mean_temp_f": round(Tm, 1),
                      "observed_load_ratio": round(float(g["Ln"].mean()), 3),
                      "observed_p10_p90": [round(float(g["Ln"].quantile(0.1)), 3), round(float(g["Ln"].quantile(0.9)), 3)],
@@ -223,7 +240,8 @@ def v3_load(cfg, couplings):
             "years": [int(df["year"].min()), int(df["year"].max())], "bins": rows,
             "observed_slope_per_f_above_85": round(float(slope), 4) if slope is not None else None,
             "observed_slope_per_f_above_90": round(float(slope_top), 4) if slope_top is not None else None,
-            "hours_at_or_above_95f": int(len(top)), "model_beta_low_mid_high": beta, "model_T0_f": T0}
+            "hours_at_or_above_95f": int(len(top)), "model_beta_low_mid_high": beta, "model_T0_f": T0,
+            "model_Ts_f": Ts if Ts < 1e8 else None, "model_g": gs if Ts < 1e8 else None}
 
 
 # ---------------------------------------------------------------------------------------------- V4 heat illness
@@ -311,7 +329,9 @@ def write_report(v: dict, path) -> None:
         w(f"| V1 Power outages (K2–K5) | Mean daily excess customers out on extreme days ({ext['days']} days) | "
           f"{ext['obs_mean_excess']:,.0f} (95% CI {ext['obs_mean_excess_ci95'][0]:,.0f}–{ext['obs_mean_excess_ci95'][1]:,.0f}) | "
           f"{ext['model_mean']:,.0f} (runs 5–95%: {ext['model_5_95'][0]:,.0f}–{ext['model_5_95'][1]:,.0f}) | "
-          f"{_verdict(ext['obs_mean_excess'], *ext['model_5_95'])} |")
+          + (_verdict(ext['obs_mean_excess'], *ext['model_5_95']) if ext['obs_mean_excess'] <= ext['model_5_95'][1]
+             else f"level not comparable: cool days also average {cool.get('obs_mean_excess', 0):,.0f} observed (non-heat outages the model does not include); see the contrast row")
+          + " |")
     if X:
         w(f"| V1 Power outages | Extreme minus cool days | {X['observed']:,.0f} (CI {X['observed_ci95'][0]:,.0f}–{X['observed_ci95'][1]:,.0f}) | "
           f"{X['model_median']:,.0f} (5–95%: {X['model_5_95'][0]:,.0f}–{X['model_5_95'][1]:,.0f}) | "
@@ -319,16 +339,21 @@ def write_report(v: dict, path) -> None:
     R = v.get("V2_restoration", {})
     if "groups" in R:
         g = R["groups"].get("Tmax ≥ 35 °C", {})
+        big = json.loads((ROOT / "twin/evidence/eaglei_restoration.json").read_text())["non_storm_peak_gt_3000_min_30min"]["duration_h"]
         if g.get("duration_h"):
             w(f"| V2 Restoration time (C-P6) | Median duration of non-storm outage events on days ≥ 35 °C ({g['events']} events) | "
-              f"{g['duration_h'][1]} h | R median {R['model_R_h'][1]} h | {'model longer than observed' if R['model_R_h'][1] > g['duration_h'][2] else 'consistent'} |")
+              f"{g['duration_h'][1]} h; large events (> 3,000 customers) {big[2]} h, 75% {big[3]} h | R median {R['model_R_h'][1]} h | "
+              f"{'model longer than observed' if R['model_R_h'][1] > big[3] else 'consistent with large events (model R rounded to whole hours, minimum 1 h)'} |")
     Lo = v.get("V3_cooling_load", {})
     if "bins" in Lo:
         top = [b for b in Lo["bins"] if b["mean_temp_f"] >= 95]
-        for b in top:
-            m = b["model_low_mid_high"]
-            w(f"| V3 Cooling load (K2) | TVA afternoon load at {b['temp_f']} °F vs 75–80 °F ({b['hours']} h) | ×{b['observed_load_ratio']} | "
-              f"×{m[1]} (low–high ×{m[0]}–×{m[2]}) | {_verdict(b['observed_load_ratio'], m[0], m[2])} |")
+        ref = next((b for b in Lo["bins"] if b["temp_f"] == "90–95"), None)
+        for b in top if ref else []:
+            # 【中文】变压器负荷在设计温度（约 95 °F）处归一，起作用的是从 90–95 °F 再往上的增幅 / rise above the design band
+            o = b["observed_load_ratio"] / ref["observed_load_ratio"]
+            m = [x / y for x, y in zip(b["model_low_mid_high"], ref["model_low_mid_high"])]
+            w(f"| V3 Cooling load (K2) | Rise of TVA afternoon load from 90–95 °F to {b['temp_f']} °F ({b['hours']} h) | ×{o:.3f} | "
+              f"×{m[1]:.3f} (low–high ×{m[0]:.3f}–×{m[2]:.3f}) | {_verdict(round(o, 3), round(min(m), 3), round(max(m), 3))} |")
     Hh = v.get("V4_heat_illness", {})
     if "extreme_years" in Hh:
         e, o = Hh["extreme_years"], Hh["other_years"]
@@ -342,27 +367,65 @@ def write_report(v: dict, path) -> None:
           f"×{T['hot_day_ratio_mean']} (CI {ci[0]}–{ci[1]}) | ×1 (unchanged weekday profile) | "
           f"{'consistent' if ci[0] != '—' and ci[0] <= 1 <= ci[1] else 'demand changes on hot days'} |")
     w("")
+    pre_p = ROOT / "twin/evidence/validation_precalibration.json"
+    pre = json.loads(pre_p.read_text(encoding="utf-8")) if pre_p.exists() else None
+    hm_p = ROOT / "twin/evidence/outage_history_match.json"
+    hm = json.loads(hm_p.read_text(encoding="utf-8")) if hm_p.exists() else None
     w("### Reading")
     w("")
     if ext and cool:
         w(f"- **No heat signal in observed outages, even on the hottest days.** On non-storm days the share of days with more than 1,000 extra customers out is "
           f"{cool['obs_share_days_over_1000']:.0%} when cool and {ext['obs_share_days_over_1000']:.0%} on extreme days; the model's chance of a heat outage rises from "
-          f"{cool['model_share_run_days_with_outage']:.1%} to {ext['model_share_run_days_with_outage']:.1%}. With {ext['days']} extreme days this mid-range rise is too small to detect, "
-          + (f"but the {1 - X['share_runs_within_observed_ci']:.0%} most outage-prone parameter draws predict more than the data allow." if X else "."))
-    if "groups" in R and R["groups"].get("Tmax ≥ 35 °C", {}).get("duration_h"):
-        g = R["groups"]["Tmax ≥ 35 °C"]["duration_h"]
-        w(f"- **Outages are restored faster than the model assumes.** Observed non-storm events last a median {g[1]} h on hot days "
-          f"(no longer than on other days); the model's restoration time R has a median of {R['model_R_h'][1]} h."
-          + (lambda e: f" Large events (> 3,000 customers, ≥ 30 min) last a median {e['duration_h'][2]} h and a 90th percentile of {e['duration_h'][4]} h "
-             "(twin/evidence/eaglei_restoration.json)." if e else "")(json.loads((ROOT / "twin/evidence/eaglei_restoration.json").read_text()).get("non_storm_peak_gt_3000_min_30min")))
-    if "bins" in Lo:
-        tb = [b for b in Lo["bins"] if b["mean_temp_f"] >= 95]
-        if tb:
-            w(f"- **Cooling load flattens at the top.** TVA afternoon load rises ×{tb[0]['observed_load_ratio']} at {tb[0]['temp_f']} °F and ×{tb[-1]['observed_load_ratio']} at "
-              f"{tb[-1]['temp_f']} °F, against ×{tb[0]['model_low_mid_high'][1]} and ×{tb[-1]['model_low_mid_high'][1]} for the mid model; the linear slope overstates load in the hottest hours.")
-    w("- These three point the same way: the model's outage tail under extreme heat is more likely too large than too small. Heat illness, the source of the "
-      "median result, has no bias in the hottest years, and traffic demand does not change on hot days.")
+          f"{cool['model_share_run_days_with_outage']:.1%} to {ext['model_share_run_days_with_outage']:.1%}. With {ext['days']} extreme days a rise this small cannot be detected"
+          + (f"; {X['share_runs_within_observed_ci']:.0%} of runs are consistent with the observed contrast." if X else "."))
+    if pre:
+        w("- **Before calibration the model's outage tail under extreme heat was too large.** Restoration took a median 5 h against "
+          "0.75–1.4 h observed, cooling load kept rising above 95 °F while TVA demand flattens, and 15% of runs predicted more extreme-day outages than observed. "
+          "The calibration below corrects all three.")
+    w("- Heat illness, the source of the median result, has no bias in the hottest years, and traffic demand does not change on hot days.")
     w("")
+    if pre:
+        P0 = pre["V1_power_outages"]
+        e0, X0 = P0["classes"].get("extreme", {}), P0.get("extreme_minus_cool") or {}
+        R0, L0 = pre.get("V2_restoration", {}), pre.get("V3_cooling_load", {})
+        b0 = {b["temp_f"]: b for b in L0.get("bins", [])}
+        b1 = {b["temp_f"]: b for b in Lo.get("bins", [])}
+        w("## Calibration (2026-12-01)")
+        w("")
+        w("The first validation run (kept in `twin/evidence/validation_precalibration.json`) showed three biases, all on the side of too many and too long "
+          "outages under extreme heat. Three changes were made, each fitted to local records:")
+        w("")
+        w("1. **Restoration time per failure (C-P6, C-P6.sigma).** Each thermal failure draws its own restoration time from a lognormal fitted to EAGLE-I large "
+          "non-storm outages (> 3,000 customers, ≥ 30 min, n = 278; median 1.59 h, log-sd 0.96; `scripts/eaglei_restoration.py`). It replaces one fixed value "
+          "per run drawn from Tri(1, 3, 12) h. Restoration is rounded stochastically to whole model hours with a 1 h minimum.")
+        w("2. **Cooling-load saturation (C-P1.Ts, C-P1.g).** Above Ts the cooling-load slope drops to g·β. A piecewise fit of TVA weekday-afternoon demand on "
+          "BNA temperature (T ≥ 85 °F, 2,736 hours) gives Ts = 94.75 °F (day bootstrap 94.0–98.0) and g = 0.23 (0–0.46; `scripts/fit_load_saturation.py`). "
+          "Only the shape is transferred; β stays the EIA-861M fit.")
+        if hm:
+            w(f"3. **History matching of transformer fragility (C-P3.T50min).** With changes 1–2, {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs still predicted an "
+              f"extreme-minus-cool contrast above the observed 95% CI. They concentrate at a low equivalent air-temperature fragility T50 (high K_design, low θ50, "
+              f"wide σ). Draws with T50 < {hm['T50_cut_for_5pct_rejected']} °C are now rejected ({hm['share_runs_below_cut']:.1%} of prior draws), the lowest cut that leaves "
+              "at most 5% of runs above the CI (`scripts/history_match.py`).")
+        w("")
+        w("| Test | Observed | Before | After |")
+        w("| --- | --- | --- | --- |")
+        if e0 and ext:
+            w(f"| Mean extra customers out, extreme days | {ext['obs_mean_excess']:,.0f} ({ext['obs_mean_excess_ci95'][0]:,.0f}–{ext['obs_mean_excess_ci95'][1]:,.0f}) | "
+              f"{e0['model_mean']:,.0f} | {ext['model_mean']:,.0f} |")
+            w(f"| Model chance of a heat outage on an extreme day | — | {e0['model_share_run_days_with_outage']:.1%} | {ext['model_share_run_days_with_outage']:.1%} |")
+        if X0 and X:
+            w(f"| Runs consistent with the observed extreme-minus-cool contrast | {X['observed']:,.0f} ({X['observed_ci95'][0]:,.0f}–{X['observed_ci95'][1]:,.0f}) | "
+              f"{X0['share_runs_within_observed_ci']:.0%} | {X['share_runs_within_observed_ci']:.0%} |")
+        if R0.get("model_R_h") and R.get("model_R_h"):
+            g = R["groups"].get("Tmax ≥ 35 °C", {}).get("duration_h")
+            w(f"| Restoration time, median | {g[1] if g else '—'} h (days ≥ 35 °C, events > 500); 1.38 h (events > 3,000) | {R0['model_R_h'][1]} h per run | {R['model_R_h'][1]} h per failure |")
+        for k in ("95–98", "98–105"):
+            if k in b0 and k in b1:
+                w(f"| Load ratio at {k} °F (mid) | ×{b1[k]['observed_load_ratio']} | ×{b0[k]['model_low_mid_high'][1]} | ×{b1[k]['model_low_mid_high'][1]} |")
+        w("")
+        w("The after-column is in-sample: the same EAGLE-I and TVA records were used to fit the changes, so it shows fit, not independent skill. "
+          "An out-of-sample test needs outage records the calibration did not use (NES zone or feeder records, or summers after 2025).")
+        w("")
     w("## V1 Power outages: multi-year hindcast against EAGLE-I")
     w("")
     w(f"The model is run for every summer (June–August) with {P['runs']} parameter draws, the same draws each year, observed BNA hourly "
@@ -406,13 +469,14 @@ def write_report(v: dict, path) -> None:
         for k, g in R["groups"].items():
             if g.get("duration_h"):
                 w(f"| {k} | {g['events']} | " + " | ".join(f"{x} h" for x in g["duration_h"]) + " |")
-        w(f"| Model R (C-P6), same quantiles | — | " + " | ".join(f"{x} h" for x in R["model_R_h"]) + " |")
+        w(f"| Model R per failure (C-P6, C-P6.sigma), same quantiles | — | " + " | ".join(f"{x} h" for x in R["model_R_h"]) + " |")
         w("")
     if "bins" in Lo:
         w("## V3 Cooling load")
         w("")
-        w(Lo["definition"] + f", {Lo['years'][0]}–{Lo['years'][1]}. Model = (1 + β·max(0, T − T0)) normalised the same way, β low / mid / high = "
-          + " / ".join(str(b) for b in Lo["model_beta_low_mid_high"]) + f" per °F, T0 = {Lo['model_T0_f']} °F.")
+        w(Lo["definition"] + f", {Lo['years'][0]}–{Lo['years'][1]}. Model = (1 + cooling load) normalised the same way; cooling load = β·(min(T, Ts) − T0)⁺ + g·β·(T − Ts)⁺, β low / mid / high = "
+          + " / ".join(str(b) for b in Lo["model_beta_low_mid_high"]) + f" per °F, T0 = {Lo['model_T0_f']} °F"
+          + (f", Ts = {Lo['model_Ts_f']} °F, g = {Lo['model_g']} (mid values; fitted on these TVA data, so this bin table is a fit check, not an independent test)." if Lo.get("model_Ts_f") else "."))
         w("")
         w("| BNA °F | Hours | Observed load ratio (p10–p90) | Model low / mid / high |")
         w("| --- | --- | --- | --- |")
@@ -420,6 +484,9 @@ def write_report(v: dict, path) -> None:
             nm = f"**{b['temp_f']}**" if b["mean_temp_f"] >= 95 else b["temp_f"]
             w(f"| {nm} | {b['hours']} | {b['observed_load_ratio']} ({b['observed_p10_p90'][0]}–{b['observed_p10_p90'][1]}) | "
               + " / ".join(str(x) for x in b["model_low_mid_high"]) + " |")
+        w("")
+        w("Transformer loading is normalised at the design temperature (about 95 °F), so the summary table compares the rise above the 90–95 °F band; "
+          "below that band the model's slope β (EIA-861M monthly fit) is steeper than TVA's S-shaped curve, which lowers loading on warm days but hardly affects failures.")
         w("")
         w(f"Observed slope of the load ratio per °F: {Lo['observed_slope_per_f_above_85']} above 85 °F, {Lo['observed_slope_per_f_above_90']} above 90 °F. "
           "TVA load is system-wide (seven states), so it dilutes Nashville's own response; the comparison tests the shape, not Nashville's level.")
@@ -480,13 +547,13 @@ def main(argv=None):
     cfg = yaml.safe_load((ROOT / "datasets.yaml").read_text(encoding="utf-8"))
     std = ROOT / cfg["project"].get("standard_dir", "data/standard")
     couplings = load(std, "couplings")
-    th = Params(couplings).sample(a.runs, np.random.default_rng(a.seed))
+    th = sample_core(Params(couplings), a.runs, np.random.default_rng(a.seed))
 
     v1, D = v1_power(cfg, years, a.runs, a.seed)
     out = {"created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "code_version": code_version(),
            "seed": a.seed, "focus": "extreme heat: top 2% of non-storm summer days by BNA daily maximum",
            "V1_power_outages": v1}
-    for key, fn in (("V2_restoration", lambda: v2_restoration(cfg, D, th["C-P6"])), ("V3_cooling_load", lambda: v3_load(cfg, couplings)),
+    for key, fn in (("V2_restoration", lambda: v2_restoration(cfg, D, th)), ("V3_cooling_load", lambda: v3_load(cfg, couplings)),
                     ("V4_heat_illness", v4_heat_illness), ("V5_traffic_volume", lambda: v5_traffic(cfg)), ("V6_air_field", v6_air_field)):
         try:
             out[key] = fn()

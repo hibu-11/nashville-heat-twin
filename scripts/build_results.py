@@ -59,6 +59,14 @@ def collect() -> dict:
                 "outage": x["share_runs_with_any_outage"], "pop_hours": x["pop_hours"]["mean"],
                 "ttc": x["time_to_care_min"]} for k, x in h["scenarios"].items()}})
     data["heatwaves"].sort(key=lambda h: h["label"])
+    # 【中文】验证：重新校准后（validation.json）与校准前（证据存档）对照，加上校准依据 / validation before and after
+    hm = read(ROOT / "twin/evidence/outage_history_match.json")
+    rs, ls = read(ROOT / "twin/evidence/eaglei_restoration.json"), read(ROOT / "twin/evidence/load_saturation.json")
+    data["checks"] = {"after": read(CORE / "validation.json"), "before": read(ROOT / "twin/evidence/validation_precalibration.json"),
+                      "history": {"share_rejected": hm["share_rejected"], "cut_c": hm["T50_cut_for_5pct_rejected"],
+                                  "share_below": hm["share_runs_below_cut"]} if hm else None,
+                      "calib": {"restoration": rs.get("lognormal_fit") if rs else None,
+                                "load": {"Ts_f": ls["Ts_f"], "g": ls["g"]} if ls else None}}
     return data
 
 

@@ -11,7 +11,7 @@ import pandas as pd
 import pytest
 
 from pipeline import care
-from pipeline.twin.core import CORE_PARAMS, KNOCKOUTS, fragility_from_ieee, simulate_core
+from pipeline.twin.core import CORE_PARAMS, KNOCKOUTS, cooling, fragility_from_ieee, simulate_core
 
 H, N = 72, 40
 
@@ -45,9 +45,9 @@ def params(n=N, seed=1, hot=True):
     """【中文】中值附近的参数；hot=True 时让变电站容易热失效，以便出现停电。C-P11 只用于 power="fragility"。
     Parameters near mid values; hot=True makes thermal failures likely. C-P11 is only used with power="fragility"."""
     rng = np.random.default_rng(seed)
-    base = {"C-P1": 0.024, "C-P1.T0": 75, "C-P1.Kd": 1.0 if hot else 0.6, "C-P1.Td": 93, "C-P2.dTOR": 55, "C-P2.dHR": 25,
+    base = {"C-P1": 0.024, "C-P1.T0": 75, "C-P1.Kd": 1.0 if hot else 0.6, "C-P1.Td": 93, "C-P1.Ts": 95, "C-P1.g": 0.23, "C-P2.dTOR": 55, "C-P2.dHR": 25,
             "C-P2.R": 4.5, "C-P2.n": 0.8, "C-P2.m": 0.8, "C-P2.tau": 3, "C-P3": 120 if hot else 160, "C-P3.sigma": 8,
-            "C-P11": 34 if hot else 45, "C-P11.sigma": 2, "C-P11.tau": 3, "C-P11.w": 0.48, "C-P6": 3, "C-P9.avail": 0.9, "C-P9.imp": 4000, "C-H1": 0.05, "C-H2": 0.3, "C-W2": 0.05, "C-W3": 10,
+            "C-P11": 34 if hot else 45, "C-P11.sigma": 2, "C-P11.tau": 3, "C-P11.w": 0.48, "C-P6": 3, "C-P6.sigma": 0, "C-P9.avail": 0.9, "C-P9.imp": 4000, "C-H1": 0.05, "C-H2": 0.3, "C-W2": 0.05, "C-W3": 10,
             "C-T2": 0.9, "C-T5": 0.5, "C-T8": 0.0176, "C-T11": 395, "C-T12": 0.0056, "C-B1": 12, "C-B2": 4, "C-B3": 22.5, "C-B4": 0.94, "C-H10": 28,
             "C-H11": 4e-6, "C-H11.a": 0.0086, "C-H12": 2, "C-H13": 0.05, "C-H14": 0.75, "C-H15": 1000, "C-H16": 30, "C-H18": 4}
     assert set(base) >= set(CORE_PARAMS)
@@ -112,6 +112,23 @@ def test_shortfall_draw_keeps_random_numbers_aligned():
 
 def test_repair_one_hour_reduces_outage():
     assert tot(run(off={"R07"}), "pop_hours").mean() <= tot(run(), "pop_hours").mean()
+
+
+def test_cooling_load_saturates_above_ts():
+    """【中文】Ts 以上制冷负荷斜率降为 g·β（C-P1.Ts、C-P1.g，2026-12-01）；g = 1 时回到线性。"""
+    TF = np.array([80.0, 95.0, 100.0, 105.0])
+    lin = cooling(TF, 0.024, 75.0, 95.0, 1.0)
+    sat = cooling(TF, 0.024, 75.0, 95.0, 0.23)
+    assert np.allclose(lin, 0.024 * (TF - 75))
+    assert np.allclose(sat[:2], lin[:2]) and np.all(sat[2:] < lin[2:])
+    assert np.isclose(sat[3] - sat[2], 0.23 * (lin[3] - lin[2]))
+
+
+def test_restoration_drawn_per_failure():
+    """【中文】σ > 0 时每次失效的恢复时长不同（对数正态），停电人·小时随之改变；σ = 0 时等于固定的中位数。"""
+    th = params()
+    th["C-P6.sigma"] = np.full(N, 1.0)
+    assert tot(run(th=th), "pop_hours").mean() != tot(run(), "pop_hours").mean()
 
 
 def test_supply_dependency_propagates():
