@@ -1,0 +1,617 @@
+{
+ "created": "2026-12-01T02:00:12+00:00",
+ "code_version": "git:1652622-dirty",
+ "seed": 20261027,
+ "focus": "extreme heat: top 2% of non-storm summer days by BNA daily maximum",
+ "V1_power_outages": {
+  "years": [
+   2015,
+   2016,
+   2017,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "excluded_years": [
+   2018
+  ],
+  "runs": 1000,
+  "per_year": {
+   "2015": {
+    "used": true,
+    "background_customers": 362.0,
+    "tmax_max_c": 36.1,
+    "non_storm_days": 71,
+    "sim_seconds": 97.0
+   },
+   "2016": {
+    "used": true,
+    "background_customers": 342.0,
+    "tmax_max_c": 36.1,
+    "non_storm_days": 56,
+    "sim_seconds": 95.7
+   },
+   "2017": {
+    "used": true,
+    "background_customers": 184.5,
+    "tmax_max_c": 36.1,
+    "non_storm_days": 69,
+    "sim_seconds": 95.4
+   },
+   "2018": {
+    "used": false,
+    "background_customers": 4.0,
+    "tmax_max_c": 36.7,
+    "non_storm_days": 60,
+    "sim_seconds": 94.6
+   },
+   "2019": {
+    "used": true,
+    "background_customers": 518.5,
+    "tmax_max_c": 35.6,
+    "non_storm_days": 59,
+    "sim_seconds": 95.3
+   },
+   "2020": {
+    "used": true,
+    "background_customers": 230.0,
+    "tmax_max_c": 36.7,
+    "non_storm_days": 56,
+    "sim_seconds": 96.1
+   },
+   "2021": {
+    "used": true,
+    "background_customers": 702.0,
+    "tmax_max_c": 36.1,
+    "non_storm_days": 74,
+    "sim_seconds": 96.3
+   },
+   "2022": {
+    "used": true,
+    "background_customers": 265.0,
+    "tmax_max_c": 37.8,
+    "non_storm_days": 69,
+    "sim_seconds": 95.5
+   },
+   "2023": {
+    "used": true,
+    "background_customers": 541.0,
+    "tmax_max_c": 36.7,
+    "non_storm_days": 63,
+    "sim_seconds": 96.8
+   },
+   "2024": {
+    "used": true,
+    "background_customers": 642.5,
+    "tmax_max_c": 38.9,
+    "non_storm_days": 80,
+    "sim_seconds": 96.4
+   },
+   "2025": {
+    "used": true,
+    "background_customers": 780.0,
+    "tmax_max_c": 37.2,
+    "non_storm_days": 70,
+    "sim_seconds": 95.7
+   }
+  },
+  "customers_total": 359052.0,
+  "classes_definition": {
+   "cool": "Tmax < 32 °C",
+   "warm": "32–35 °C",
+   "hot": "35 °C to 36.7 °C",
+   "extreme": "Tmax ≥ 36.7 °C (top 2% of non-storm summer days)"
+  },
+  "extreme_threshold_c": 36.7,
+  "classes": {
+   "cool": {
+    "days": 329,
+    "tmax_range_c": [
+     20.0,
+     31.7
+    ],
+    "obs_mean_excess": 702.5,
+    "obs_mean_excess_ci95": [
+     525.7,
+     884.1
+    ],
+    "obs_median_excess": 0.0,
+    "obs_share_days_over_1000": 0.277,
+    "model_mean": 1.6,
+    "model_5_95": [
+     0.0,
+     0.0
+    ],
+    "model_share_run_days_with_outage": 0.0
+   },
+   "warm": {
+    "days": 245,
+    "tmax_range_c": [
+     32.2,
+     34.4
+    ],
+    "obs_mean_excess": 622.9,
+    "obs_mean_excess_ci95": [
+     435.8,
+     827.8
+    ],
+    "obs_median_excess": 16.0,
+    "obs_share_days_over_1000": 0.237,
+    "model_mean": 17.7,
+    "model_5_95": [
+     0.0,
+     36.5
+    ],
+    "model_share_run_days_with_outage": 0.005
+   },
+   "hot": {
+    "days": 71,
+    "tmax_range_c": [
+     35.0,
+     36.1
+    ],
+    "obs_mean_excess": 1563.1,
+    "obs_mean_excess_ci95": [
+     633.4,
+     2813.0
+    ],
+    "obs_median_excess": -73.5,
+    "obs_share_days_over_1000": 0.268,
+    "model_mean": 187.2,
+    "model_5_95": [
+     0.0,
+     661.7
+    ],
+    "model_share_run_days_with_outage": 0.03
+   },
+   "extreme": {
+    "days": 22,
+    "tmax_range_c": [
+     36.7,
+     38.9
+    ],
+    "obs_mean_excess": 574.1,
+    "obs_mean_excess_ci95": [
+     31.5,
+     1204.9
+    ],
+    "obs_median_excess": -122.0,
+    "obs_share_days_over_1000": 0.273,
+    "model_mean": 1061.5,
+    "model_5_95": [
+     0.0,
+     4028.0
+    ],
+    "model_share_run_days_with_outage": 0.094
+   }
+  },
+  "extreme_minus_cool": {
+   "observed": -128.4,
+   "observed_ci95": [
+    -727.1,
+    556.1
+   ],
+   "model_median": 0.0,
+   "model_5_95": [
+    0.0,
+    4028.0
+   ],
+   "observed_percentile_in_model_runs": 0.0,
+   "share_runs_within_observed_ci": 0.846
+  },
+  "daily_spearman_non_storm": {
+   "rho": -0.039,
+   "lo": -0.121,
+   "hi": 0.038,
+   "n": 667,
+   "n_days": 667
+  },
+  "daily_spearman_hot_and_extreme": {
+   "rho": 0.139,
+   "lo": -0.071,
+   "hi": 0.363,
+   "n": 93,
+   "n_days": 93
+  },
+  "hourly_spearman_all": {
+   "rho": 0.05,
+   "lo": 0.027,
+   "hi": 0.074,
+   "n": 22080,
+   "n_days": 920
+  },
+  "hourly_spearman_non_storm": {
+   "rho": 0.033,
+   "lo": 0.008,
+   "hi": 0.053,
+   "n": 20147,
+   "n_days": 920
+  },
+  "hottest_days": [
+   {
+    "date": "2024-08-29",
+    "tmax_c": 38.9,
+    "obs_excess": -352,
+    "model_mean": 4080,
+    "model_p_any_outage": 0.206
+   },
+   {
+    "date": "2022-06-22",
+    "tmax_c": 37.8,
+    "obs_excess": 2687,
+    "model_mean": 1972,
+    "model_p_any_outage": 0.156
+   },
+   {
+    "date": "2024-08-28",
+    "tmax_c": 37.8,
+    "obs_excess": 1064,
+    "model_mean": 2649,
+    "model_p_any_outage": 0.186
+   },
+   {
+    "date": "2024-08-27",
+    "tmax_c": 37.8,
+    "obs_excess": -624,
+    "model_mean": 2279,
+    "model_p_any_outage": 0.159
+   },
+   {
+    "date": "2022-06-25",
+    "tmax_c": 37.2,
+    "obs_excess": -62,
+    "model_mean": 506,
+    "model_p_any_outage": 0.068
+   },
+   {
+    "date": "2024-07-13",
+    "tmax_c": 37.2,
+    "obs_excess": -338,
+    "model_mean": 550,
+    "model_p_any_outage": 0.072
+   },
+   {
+    "date": "2025-08-19",
+    "tmax_c": 37.2,
+    "obs_excess": -122,
+    "model_mean": 774,
+    "model_p_any_outage": 0.086
+   },
+   {
+    "date": "2024-07-04",
+    "tmax_c": 37.2,
+    "obs_excess": 822,
+    "model_mean": 1114,
+    "model_p_any_outage": 0.092
+   },
+   {
+    "date": "2024-07-15",
+    "tmax_c": 37.2,
+    "obs_excess": 3866,
+    "model_mean": 836,
+    "model_p_any_outage": 0.092
+   },
+   {
+    "date": "2023-08-23",
+    "tmax_c": 36.7,
+    "obs_excess": 2317,
+    "model_mean": 594,
+    "model_p_any_outage": 0.071
+   },
+   {
+    "date": "2024-07-14",
+    "tmax_c": 36.7,
+    "obs_excess": -608,
+    "model_mean": 841,
+    "model_p_any_outage": 0.087
+   },
+   {
+    "date": "2024-08-17",
+    "tmax_c": 36.7,
+    "obs_excess": 4026,
+    "model_mean": 547,
+    "model_p_any_outage": 0.059
+   },
+   {
+    "date": "2024-07-08",
+    "tmax_c": 36.7,
+    "obs_excess": -546,
+    "model_mean": 326,
+    "model_p_any_outage": 0.046
+   },
+   {
+    "date": "2024-08-26",
+    "tmax_c": 36.7,
+    "obs_excess": -336,
+    "model_mean": 642,
+    "model_p_any_outage": 0.062
+   },
+   {
+    "date": "2023-08-25",
+    "tmax_c": 36.7,
+    "obs_excess": 1680,
+    "model_mean": 1172,
+    "model_p_any_outage": 0.109
+   }
+  ],
+  "extreme_days_with_storms": {
+   "days": 3,
+   "obs_mean_excess": 6082.5
+  }
+ },
+ "V2_restoration": {
+  "definition": "EAGLE-I Davidson, summer non-storm events with > 500 customers above the 7-day median background (2018 excluded); duration in hours",
+  "quantiles": [
+   0.25,
+   0.5,
+   0.75,
+   0.9
+  ],
+  "groups": {
+   "Tmax < 35 °C": {
+    "events": 415,
+    "duration_h": [
+     0.5,
+     0.75,
+     1.75,
+     2.75
+    ]
+   },
+   "Tmax ≥ 35 °C": {
+    "events": 66,
+    "duration_h": [
+     0.25,
+     0.75,
+     1.75,
+     3.12
+    ]
+   }
+  },
+  "model_R_h": [
+   3.4,
+   4.97,
+   7.06,
+   8.83
+  ]
+ },
+ "V3_cooling_load": {
+  "definition": "TVA hourly demand (EIA-930, adjusted) on summer weekday afternoons 13–18 h, divided by each year's mean at 75–80 °F, binned by BNA air temperature",
+  "years": [
+   2015,
+   2025
+  ],
+  "bins": [
+   {
+    "temp_f": "75–80",
+    "hours": 394,
+    "mean_temp_f": 77.3,
+    "observed_load_ratio": 1.0,
+    "observed_p10_p90": [
+     0.902,
+     1.12
+    ],
+    "model_low_mid_high": [
+     0.997,
+     0.996,
+     0.994
+    ]
+   },
+   {
+    "temp_f": "80–85",
+    "hours": 893,
+    "mean_temp_f": 82.3,
+    "observed_load_ratio": 1.028,
+    "observed_p10_p90": [
+     0.928,
+     1.123
+    ],
+    "model_low_mid_high": [
+     1.076,
+     1.107,
+     1.166
+    ]
+   },
+   {
+    "temp_f": "85–90",
+    "hours": 1314,
+    "mean_temp_f": 87.2,
+    "observed_load_ratio": 1.108,
+    "observed_p10_p90": [
+     1.015,
+     1.203
+    ],
+    "model_low_mid_high": [
+     1.154,
+     1.217,
+     1.337
+    ]
+   },
+   {
+    "temp_f": "90–95",
+    "hours": 1139,
+    "mean_temp_f": 91.8,
+    "observed_load_ratio": 1.195,
+    "observed_p10_p90": [
+     1.098,
+     1.295
+    ],
+    "model_low_mid_high": [
+     1.228,
+     1.321,
+     1.497
+    ]
+   },
+   {
+    "temp_f": "95–98",
+    "hours": 241,
+    "mean_temp_f": 95.7,
+    "observed_load_ratio": 1.259,
+    "observed_p10_p90": [
+     1.175,
+     1.354
+    ],
+    "model_low_mid_high": [
+     1.29,
+     1.409,
+     1.633
+    ]
+   },
+   {
+    "temp_f": "98–105",
+    "hours": 42,
+    "mean_temp_f": 98.8,
+    "observed_load_ratio": 1.276,
+    "observed_p10_p90": [
+     1.223,
+     1.391
+    ],
+    "model_low_mid_high": [
+     1.339,
+     1.478,
+     1.74
+    ]
+   }
+  ],
+  "observed_slope_per_f_above_85": 0.0181,
+  "observed_slope_per_f_above_90": 0.016,
+  "hours_at_or_above_95f": 283,
+  "model_beta_low_mid_high": [
+   0.0166,
+   0.0238,
+   0.0381
+  ],
+  "model_T0_f": 75.0
+ },
+ "V4_heat_illness": {
+  "definition": "Annual Davidson heat-illness ED visits (TDH) against the model's visits from simulated indoor heat exposure; leave-one-year-out predictions",
+  "table": [
+   {
+    "year": 2014,
+    "observed": 188.0,
+    "loyo_predicted": 183.3,
+    "error_pct": -2.5,
+    "extreme_year": false
+   },
+   {
+    "year": 2015,
+    "observed": 207.0,
+    "loyo_predicted": 211.1,
+    "error_pct": 2.0,
+    "extreme_year": false
+   },
+   {
+    "year": 2016,
+    "observed": 320.0,
+    "loyo_predicted": 288.9,
+    "error_pct": -9.7,
+    "extreme_year": true
+   },
+   {
+    "year": 2017,
+    "observed": 214.0,
+    "loyo_predicted": 176.5,
+    "error_pct": -17.5,
+    "extreme_year": false
+   },
+   {
+    "year": 2018,
+    "observed": 308.0,
+    "loyo_predicted": 297.8,
+    "error_pct": -3.3,
+    "extreme_year": true
+   },
+   {
+    "year": 2019,
+    "observed": 281.0,
+    "loyo_predicted": 296.1,
+    "error_pct": 5.4,
+    "extreme_year": true
+   },
+   {
+    "year": 2020,
+    "observed": 160.0,
+    "loyo_predicted": 236.9,
+    "error_pct": 48.1,
+    "extreme_year": false
+   },
+   {
+    "year": 2021,
+    "observed": 194.0,
+    "loyo_predicted": 210.5,
+    "error_pct": 8.5,
+    "extreme_year": false
+   },
+   {
+    "year": 2022,
+    "observed": 300.0,
+    "loyo_predicted": 289.1,
+    "error_pct": -3.6,
+    "extreme_year": false
+   },
+   {
+    "year": 2023,
+    "observed": 223.0,
+    "loyo_predicted": 190.6,
+    "error_pct": -14.5,
+    "extreme_year": false
+   }
+  ],
+  "extreme_years": {
+   "years": [
+    2016,
+    2018,
+    2019
+   ],
+   "mean_abs_pct_error": 6.1,
+   "mean_signed_pct_error": -2.6
+  },
+  "other_years": {
+   "years": [
+    2014,
+    2015,
+    2017,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "mean_abs_pct_error": 13.8,
+   "mean_signed_pct_error": 2.9
+  },
+  "r2_in_sample": 0.753,
+  "q2_loyo": 0.659
+ },
+ "V5_traffic_volume": {
+  "definition": "FHWA TMAS stations in Davidson County, summer 2023 weekdays; daily volume divided by the station's median for that weekday",
+  "stations": 6,
+  "hot_days": 7,
+  "hot_day_ratio_mean": 0.998,
+  "hot_day_ratio_ci95": [
+   0.985,
+   1.01
+  ],
+  "other_day_ratio_mean": 0.988
+ },
+ "V6_air_field": {
+  "definition": "Cross-validated RMSE of the traverse-based air temperature field (PIPELINE_SPEC M-6), 2022 summer traverses",
+  "cv_rmse_c": {
+   "morning": 0.627,
+   "afternoon": 0.588,
+   "evening": 0.443
+  },
+  "traverse_mean_c": {
+   "morning": 18.65623811923645,
+   "afternoon": 33.46531079885784,
+   "evening": 31.1582526763455
+  }
+ },
+ "V7_water_and_hospitals": {
+  "observed_events": "No system-wide water service loss or heat-related hospital closure in Davidson County, 2015–2025, is known to the project; this has not been checked against Metro Water Services or hospital records.",
+  "model": "No run lost water service; hospital power closures are rare (hours per summer).",
+  "verdict": "Consistent but weak: the absence of events cannot test how likely they are."
+ }
+}
