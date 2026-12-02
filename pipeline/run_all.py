@@ -5,7 +5,8 @@
     python -m pipeline.run_all --from report   # 从某一步开始（前面的结果已在）
     python -m pipeline.run_all --only core extremes
 
-步骤：tests → core → extremes → (contrib、variants、heatwaves 可两两并行) → report → registry → atlas。
+步骤：tests → core → extremes → (contrib、variants、heatwaves、tiers、validate 可两两并行) → report → registry → atlas。
+validate 先跑下界（--lower），再跑主结果，使 data/standard/results/validation_runs.npz 是主结果的逐次运行。
 core 之后的三个模拟步骤互不依赖，--jobs 2（默认）时同时跑两个；内存 8 GB 时不建议超过 2。
 
 Runs every stage of the core results in dependency order; stops on the first failure.
@@ -41,13 +42,19 @@ def stages(quick: bool) -> dict:
         "contrib": [py + ["pipeline.contrib", "--runs", n(500, 40), "--scenarios", "2,4"]],
         "variants": [py + ["pipeline.contrib", "--variants", "--runs", n(300, 40), "--scenarios", "4"]],
         "heatwaves": hw,
-        "report": [py + ["pipeline.report"]],
+        # 【中文】三档报告：下界（加脆弱性筛选）、上界（风暴期恢复时长）、对照（未校准）/ calibration tiers
+        "tiers": [py + ["pipeline.core", "--runs", n(2000, 100), "--calibration", c, "--tag", f"calib_{c}"]
+                  for c in ("lower", "upper", "none")],
+        "validate": [py + ["pipeline.validate", "--lower", "--runs", n(300, 30)], py + ["pipeline.validate", "--runs", n(300, 30)]],
+        "report": [[sys.executable, str(ROOT / "scripts/calibration_tiers.py")], py + ["pipeline.report"],
+                   py + ["pipeline.validate", "--report-only"],
+                   [sys.executable, str(ROOT / "scripts/build_results.py")]],
         "registry": [py + ["pipeline.registry"]],
         "atlas": [[sys.executable, str(ROOT / "scripts/build_atlas.py")]],
     }
 
 
-ORDER = ["tests", "core", "extremes", ("contrib", "variants", "heatwaves"), "report", "registry", "atlas"]
+ORDER = ["tests", "core", "extremes", ("contrib", "variants", "heatwaves", "tiers", "validate"), "report", "registry", "atlas"]
 
 
 def run_stage(name: str, cmds: list, log) -> float:

@@ -67,6 +67,7 @@ def collect() -> dict:
                                   "share_below": hm["share_runs_below_cut"]} if hm else None,
                       "calib": {"restoration": rs.get("lognormal_fit") if rs else None,
                                 "load": {"Ts_f": ls["Ts_f"], "g": ls["g"]} if ls else None}}
+    data["tiers"] = read(CORE / "tiers.json")
     return data
 
 

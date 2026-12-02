@@ -10,28 +10,31 @@
 
 **气温驱动换成网格气温场。** 每个环节改由 NOAA URMA 2.5 km 逐小时 2 m 气温分析场驱动（`pipeline/temperature.py`，`scripts/fetch_urma.py` 下载 2014–2025 年 5–9 月覆盖县域的网格块），不再用 BNA 机场单站加 2022 走航修正。变电站取所在格点，供电分区和全县取面积加权平均。2023 年夏季机场所在格点与 BNA 实测相关 0.988、平均低 0.57 °C；全县平均比 BNA 低约 1 °C。URMA 同化了 BNA 等站点观测，两者并不独立。以后由专业大气模型（如城市 WRF）按同样的逐小时网格格式替换。雷暴标记（只用于剔除风暴日）仍来自 BNA 天气观测。负荷饱和、热病症系数 k、历史匹配门槛和实际热浪时段都按新气温重新拟合（2022 年热浪改为 7 月 20–24 日）。
 
-**按验证结果校准停电模块。** 分模块验证（[`VALIDATION.md`](VALIDATION.md)，2015–2025 年逐夏回算，极端 = 非风暴夏季日中全县平均日最高气温最高的 2%，≥ 35.8 °C，14 天）发现原参数下停电在极端高温时偏多偏长。改了三处，都用本地记录拟合：
+**按验证结果校准停电模块。** 分模块验证（[`VALIDATION.md`](VALIDATION.md)，2015–2025 年逐夏回算，极端 = 非风暴夏季日中全县平均日最高气温最高的 2%，≥ 35.8 °C，14 天）发现原参数下停电在极端高温时偏多偏长。主结果用前两处校准，第三处只用于下界，都用本地记录拟合：
 
 1. **恢复时长按每次失效抽样（C-P6、C-P6.sigma）**：对数正态，中位数 1.59 h、log 标准差 0.96，拟合 EAGLE-I 非风暴大停电（n = 278）；取代每次运行一个 Tri(1, 3, 12) h 的固定值。
 2. **制冷负荷饱和（C-P1.Ts、C-P1.g）**：TVA 夏季工作日下午负荷在全县平均约 95 °F 以上不再上升（g 取 0–0.3）。
-3. **变压器脆弱性的历史匹配（C-P3.T50min）**：等效气温脆弱性 T50 < 56.49 °C 的参数组合不再抽取（占原先抽样的 9%）。这一项直接删减停电尾部，证据只有 14 个极端日的县级数据，对研究极端情况可能过严，正在评估（校准敏感性运行 `--calibration`）。
+3. **变压器脆弱性的历史匹配（C-P3.T50min），只用于下界**：去掉等效气温脆弱性 T50 < 56.49 °C 的参数组合（占抽样的 9%）。证据只有 14 个极端日的县级数据，而被去掉的正是产生极端结果的参数，所以主结果保留它们（2026-12-02 起）。
 
-校准后 95% 的运行与观测的"极端日 − 凉爽日"停电对比一致（新气温下校准前 85%）；这是样本内拟合。主结果（运行 `core-20261201T224856Z-2de189cbd0`）：
+**三档报告**（`pipeline.core --calibration main|lower|upper|none`，`scripts/calibration_tiers.py` → RESULTS §11.0）：主结果 = 1 + 2；下界 = 主结果 + 3；上界 = 主结果 + 风暴期恢复时长（抢修不足）；未校准只作对照（已被验证否定）。+4 °C 最坏 1%：下界 21、主结果 58、上界 89 分钟；中位数 1.42–1.58 分钟。
 
-English: the core is now driven by the NOAA URMA 2.5 km hourly analysis instead of the BNA record plus traverse offsets, and the outage module is calibrated on 2015–2025 records (restoration per failure from EAGLE-I, cooling-load saturation above about 95 °F from TVA, rejection of fragility draws with T50 < 56.49 °C, 9% of prior draws). 95% of runs agree with the observed extreme-minus-cool contrast (85% before, same temperature); in-sample fit. The fragility filter removes part of the outage tail on weak evidence and is under review. Main results:
+主结果中 91% 的运行与观测的"极端日 − 凉爽日"停电对比一致（下界 95%，校准前 85%）；这是样本内拟合。主结果（运行 `core-20261202T032634Z-2de189cbd0`）：
+
+English: the core is now driven by the NOAA URMA 2.5 km hourly analysis instead of the BNA record plus traverse offsets, and the outage module is calibrated on 2015–2025 records (restoration per failure from EAGLE-I, cooling-load saturation above about 95 °F from TVA, and, for the lower bound only, rejection of fragility draws with T50 < 56.49 °C, 9% of prior draws). Results are reported as three tiers: main (restoration + load saturation), lower bound (+ fragility filter), upper bound (+ storm-period restoration); +4 °C worst 1% 21 / 58 / 89 min, median 1.42–1.58 min. In the main result 91% of runs agree with the observed extreme-minus-cool contrast (lower bound 95%, 85% before calibration); in-sample fit. Main results:
 
 | 指标 Output | +0 °C | +2 °C | +4 °C |
 | --- | --- | --- | --- |
-| 有停电的运行 runs with any outage | 10.6% | 19.5% | 29.8% |
-| 停电人·小时 person-hours without power (mean) | 5.8k | 27k | 90k |
-| 热病症超额就诊 excess heat-illness visits | 137 | 238 | 319 |
-| 设备用户就诊 device-user visits | 0.27 | 1.2 | 4.0 |
-| **就医时间 time to care, min, median (p95; mean)** | **1.25 (3.7; 1.56)** | **1.34 (4.2; 1.80)** | **1.42 (5.5; 2.11)** |
+| 有停电的运行 runs with any outage | 14.2% | 24.5% | 35.7% |
+| 停电人·小时 person-hours without power (mean) | 19k | 81k | 258k |
+| 热病症超额就诊 excess heat-illness visits | 136 | 237 | 319 |
+| 设备用户就诊 device-user visits | 1.0 | 4.0 | 12.6 |
+| **就医时间 time to care, min, median (p95; mean)** | **1.28 (4.0; 1.71)** | **1.39 (5.1; 2.13)** | **1.50 (8.1; 2.88)** |
+| 下界 lower bound | 1.25 (3.7; 1.56) | 1.34 (4.2; 1.80) | 1.42 (5.5; 2.11) |
 | 2026-11-20（BNA，未校准）former | 1.39 (4.8; 2.2) | 1.74 (19; 6.1) | 2.64 (135; 24) |
 
-【中文】解读：+4 °C 均值的 74% 来自热病症（敲除 R21），停电链约 25–27%；最坏 1% 的运行仍以设备用户为主（+21 分钟，72%）。下文 §6 的数字是 2026-11-20 的运行，保留作记录。
+【中文】解读：+4 °C 均值的 66% 来自热病症（敲除 R21），停电链约 31–35%；最坏 1% 的运行以设备用户为主（+58 分钟，其中 83%）。下文 §6 的数字是 2026-11-20 的运行，保留作记录。
 
-English reading: 74% of the +4 °C mean comes from heat illness (knockout R21) and about 25–27% from the outage chain; the worst 1% of runs are still driven by device users (+21 min, 72%). Numbers in §6 are from the 2026-11-20 run, kept for the record.
+English reading: 66% of the +4 °C mean comes from heat illness (knockout R21) and about 31–35% from the outage chain; the worst 1% of runs are driven by device users (+58 min, 83%). Numbers in §6 are from the 2026-11-20 run, kept for the record.
 
 ### 0.1 2026-11-20
 

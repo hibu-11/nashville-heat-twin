@@ -245,79 +245,79 @@ By-year Spearman ρ: 2015 -0.04, 2016 0.00, 2017 0.14, 2019 -0.27, 2020 0.04, 20
 
 ## 11. Core skeleton model
 
-Run `core-20261201T224856Z-2de189cbd0`: 2,000 Monte Carlo runs per scenario, links K1, K2, K3, K5, K6, K7, K8, K9, K10, K11; deferred D1, D2, D3, D5, D6, D7, D8, D9, D10, D12, D13; power model `load` (K2–K3), supply dependency off (D13). Selection and equations: [CORE_MODEL.md](CORE_MODEL.md). Population in zones 702,461 (65+ 89,379, below poverty 98,031).
+Run `core-20261202T032634Z-2de189cbd0`: 2,000 Monte Carlo runs per scenario, links K1, K2, K3, K5, K6, K7, K8, K9, K10, K11; deferred D1, D2, D3, D5, D6, D7, D8, D9, D10, D12, D13; power model `load` (K2–K3), supply dependency off (D13). Selection and equations: [CORE_MODEL.md](CORE_MODEL.md). Population in zones 702,461 (65+ 89,379, below poverty 98,031).
 
 Values are means per run unless marked median (p95; mean). Time to care is computed per ED visit on each run's peak day (pipeline.care): travel to the nearest open hospital plus waiting at per-hospital queues.
 
 | Output | +0 °C | +2 °C | +4 °C |
 | --- | --- | --- | --- |
-| Runs with any outage | 10.6% | 19.5% | 29.8% |
-| Thermal failures (core) | 0.54 | 2.34 | 7.75 |
+| Runs with any outage | 14.2% | 24.5% | 35.7% |
+| Thermal failures (core) | 1.72 | 7.03 | 22.66 |
 | Thermal failures + overload trips (full) | 22.00 | 154.41 | 772.63 |
-| Person-hours without power (core) | 5,841 | 26,511 | 89,661 |
+| Person-hours without power (core) | 19,410 | 81,379 | 258,127 |
 | Person-hours without power (full) | 776,836 | 6,016,354 | 29,991,519 |
-| Person-hours without AC due to outages | 5,480 | 24,842 | 84,080 |
-| Indoor heat person-hours from outages, all | 350 | 2,311 | 9,201 |
-| … aged 65+ | 42 | 296 | 1,169 |
-| … below poverty | 50 | 324 | 1,347 |
-| Background indoor heat person-hours (homes without AC) | 33,916,558 | 59,036,791 | 79,149,778 |
-| Highest indoor temperature in an AC home during an outage (°C) | 32.9 | 36.4 | 40.4 |
-| Hospital hours closed (core): all | 0.01 | 0.04 | 0.15 |
-| … from power (backup failed) | 0.01 | 0.04 | 0.15 |
+| Person-hours without AC due to outages | 18,272 | 76,612 | 242,824 |
+| Indoor heat person-hours from outages, all | 892 | 6,384 | 25,468 |
+| … aged 65+ | 105 | 770 | 3,179 |
+| … below poverty | 128 | 936 | 3,649 |
+| Background indoor heat person-hours (homes without AC) | 33,721,390 | 58,919,728 | 79,157,694 |
+| Highest indoor temperature in an AC home during an outage (°C) | 33.7 | 36.9 | 38.7 |
+| Hospital hours closed (core): all | 0.05 | 0.13 | 0.41 |
+| … from power (backup failed) | 0.05 | 0.13 | 0.41 |
 | … from water (on-site supply exhausted) | 0.00 | 0.00 | 0.00 |
 | Water-out hours (system) | 0.00 | 0.00 | 0.00 |
 | Runs with a TVA shortfall (deferred D12; only with --shortfall) | — | — | — |
-| K8 runs with degraded segments or hospital closures | 10.8% | 19.2% | 29.9% |
-| K8 hospital Δ population mean, min (p99) | 0.005 (0.07) | 0.012 (0.24) | 0.025 (0.72) |
-| K8 hospital largest cell increase p95, min | 0.8 | 1.7 | 3.1 |
-| K10 excess heat-illness ED visits (summer) | 136.8 | 238.0 | 318.9 |
-| K10 visits by ventilator and other device users (summer) | 0.3 | 1.2 | 4.0 |
-| K10 peak-day extra visits: heat illness / device users | 4.0 / 0.1 | 4.1 / 0.5 | 4.1 / 1.1 |
+| K8 runs with degraded segments or hospital closures | 14.5% | 24.6% | 36.1% |
+| K8 hospital Δ population mean, min (p99) | 0.009 (0.16) | 0.022 (0.53) | 0.035 (0.76) |
+| K8 hospital largest cell increase p95, min | 1.3 | 2.4 | 3.4 |
+| K10 excess heat-illness ED visits (summer) | 135.9 | 237.2 | 318.6 |
+| K10 visits by ventilator and other device users (summer) | 1.0 | 4.0 | 12.6 |
+| K10 peak-day extra visits: heat illness / device users | 4.0 / 0.4 | 4.1 / 1.0 | 4.1 / 2.1 |
 | Per ED visit: added travel (rerouting + congestion), min | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) |
-| Per ED visit: added congestion only, min | 0.000 (0.010; mean 0.000) | 0.000 (0.030; mean 0.010) | 0.000 (0.050; mean 0.010) |
+| Per ED visit: added congestion only, min | 0.000 (0.020; mean 0.010) | 0.000 (0.060; mean 0.010) | 0.000 (0.090; mean 0.020) |
 | Per ED visit: added delay from rutting (K11), min | 0.0000 (0.0000; mean 0.0000) | 0.0000 (0.0000; mean 0.0000) | 0.0000 (0.0000; mean 0.0000) |
-| Per ED visit: added waiting, min | 1.2 (3.7; mean 1.6) | 1.3 (4.2; mean 1.8) | 1.4 (5.5; mean 2.1) |
-| **Time to care per ED visit (travel + waiting), min** | **1.2 (3.7; mean 1.6)** | **1.3 (4.2; mean 1.8)** | **1.4 (5.5; mean 2.1)** |
+| Per ED visit: added waiting, min | 1.3 (4.0; mean 1.7) | 1.4 (5.0; mean 2.1) | 1.5 (7.8; mean 2.9) |
+| **Time to care per ED visit (travel + waiting), min** | **1.3 (4.0; mean 1.7)** | **1.4 (5.1; mean 2.1)** | **1.5 (8.1; mean 2.9)** |
 | Share of visits at hospitals at the queue cap (ρ = 0.95) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) |
 
-Validation: ρ(model, EAGLE-I) all hours 0.07 [-0.03, 0.15] (n = 2,208 h, 92 days); non-storm 0.04 [-0.04, 0.13] (n = 1,994 h, 92 days).
+Validation: ρ(model, EAGLE-I) all hours 0.11 [0.01, 0.20] (n = 2,208 h, 92 days); non-storm 0.06 [-0.03, 0.14] (n = 1,994 h, 92 days).
 
 | Parameter | Basis | ρ with person-hours without power | ρ with indoor heat person-hours from outages |
 | --- | --- | --- | --- |
-| `C-P3.sigma` sigma | assumption | 0.369 | 0.134 |
-| `C-P1.Kd` K_design | assumption | 0.319 | 0.103 |
-| `C-P3` theta_50 | assumption | -0.193 | -0.077 |
-| `C-P1.g` g | internal | -0.095 | -0.063 |
-| `C-P2.dHR` dTheta_H_R | standard | 0.081 | 0.051 |
-| `C-T5` phi_dark | literature | -0.077 | -0.026 |
-| `C-P2.dTOR` dTheta_TO_R | standard | 0.057 | 0.058 |
-| `C-B1` tau_b | literature | -0.049 | -0.117 |
+| `C-P1.Kd` K_design | assumption | 0.414 | 0.182 |
+| `C-P3.sigma` sigma | assumption | 0.371 | 0.143 |
+| `C-P3` theta_50 | assumption | -0.246 | -0.114 |
+| `C-P2.dHR` dTheta_H_R | standard | 0.122 | 0.049 |
+| `C-P2.dTOR` dTheta_TO_R | standard | 0.074 | 0.02 |
+| `C-P6.sigma` sigma_R | internal | 0.036 | 0.009 |
+| `C-B1` tau_b | literature | -0.035 | -0.116 |
+| `C-B3` T_set | literature | -0.034 | 0.023 |
 
 ### 11.1 Knockout contributions
 
-`python -m pipeline.contrib` (500 runs, 2026-12-01): share of time to care (mean per ED visit) lost when only that relation is switched off (negative = buffer). Series links share values; figures do not add up. Method: CORE_MODEL §4.2.
+`python -m pipeline.contrib` (500 runs, 2026-12-02): share of time to care (mean per ED visit) lost when only that relation is switched off (negative = buffer). Series links share values; figures do not add up. Method: CORE_MODEL §4.2.
 
 | Relation | Switched off | time to care +2 °C | time to care +4 °C | travel part (last) | waiting part (last) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| R01 | county-mean temperature everywhere (no spatial temperature field) | 2% | 1% | — | 1% |
-| R14 | dark signals keep full capacity (R14–R16 are in series, so one knockout covers all three) | 0% | 1% | — | 0% |
-| R17 | closed hospitals keep their patients and capacity (no rerouting, no capacity loss) | 0% | 1% | — | 1% |
-| R22 | extra care demand does not lengthen waiting | 100% | 99% | — | 100% |
-| R27 | rutting does not deepen with warming (no rutting delay) | 0% | 0% | — | 0% |
-| R02 | cooling load does not respond to temperature (load = base load) | 15% | 27% | — | 26% |
-| R03a | hot spot sees each station's period-mean ambient instead of the hourly value | 15% | 24% | — | 23% |
-| R03b | hot spot sees each run's period-mean cooling load instead of the hourly load | 15% | 27% | — | 26% |
-| R04 | no thermal failures (p = 0) | 15% | 27% | — | 26% |
-| R07 | a failed station returns after one hour | 14% | 25% | — | 25% |
-| R09 | water plants never lose power | 0% | 0% | — | 0% |
-| R10 | no storage buffer: water is lost as soon as every plant stops | 0% | 0% | — | 0% |
-| R11 | hospitals never lose function from a zone outage | -0% | 1% | — | 1% |
-| R12 | hospitals ignore water loss | 0% | 0% | — | 0% |
-| R13 | signals never go dark | 0% | 1% | — | 0% |
-| R18 | homes with AC keep their set point during outages | 0% | 0% | — | 0% |
-| R19 | indoor equilibrium is not driven by outdoor temperature (held at the AC set point) | 85% | 74% | — | 74% |
-| R21 | heat exposure does not raise heat-illness visits (k = 0) | 85% | 74% | — | 74% |
-| R24 | ventilator and other device users make no visits during outages | 15% | 26% | — | 26% |
+| R01 | county-mean temperature everywhere (no spatial temperature field) | 3% | 4% | 100% | 4% |
+| R14 | dark signals keep full capacity (R14–R16 are in series, so one knockout covers all three) | 0% | 1% | 0% | 0% |
+| R17 | closed hospitals keep their patients and capacity (no rerouting, no capacity loss) | -0% | 1% | 100% | 1% |
+| R22 | extra care demand does not lengthen waiting | 99% | 99% | 0% | 100% |
+| R27 | rutting does not deepen with warming (no rutting delay) | 0% | 0% | 0% | 0% |
+| R02 | cooling load does not respond to temperature (load = base load) | 21% | 35% | 100% | 35% |
+| R03a | hot spot sees each station's period-mean ambient instead of the hourly value | 21% | 30% | 100% | 30% |
+| R03b | hot spot sees each run's period-mean cooling load instead of the hourly load | 21% | 35% | 100% | 35% |
+| R04 | no thermal failures (p = 0) | 21% | 35% | 100% | 35% |
+| R07 | a failed station returns after one hour | 19% | 32% | 100% | 32% |
+| R09 | water plants never lose power | 0% | 0% | 0% | 0% |
+| R10 | no storage buffer: water is lost as soon as every plant stops | 0% | 0% | 0% | 0% |
+| R11 | hospitals never lose function from a zone outage | -0% | 1% | 100% | 1% |
+| R12 | hospitals ignore water loss | 0% | 0% | 0% | 0% |
+| R13 | signals never go dark | 0% | 1% | 0% | 0% |
+| R18 | homes with AC keep their set point during outages | 0% | -0% | 0% | -0% |
+| R19 | indoor equilibrium is not driven by outdoor temperature (held at the AC set point) | 79% | 66% | 0% | 66% |
+| R21 | heat exposure does not raise heat-illness visits (k = 0) | 79% | 66% | 0% | 66% |
+| R24 | ventilator and other device users make no visits during outages | 21% | 31% | 25% | 31% |
 
 ### 11.2 Line B assumption variants
 
@@ -325,14 +325,14 @@ Validation: ρ(model, EAGLE-I) all hours 0.07 [-0.03, 0.15] (n = 2,208 h, 92 day
 
 | Variant (+4 °C) | Time to care median, min | p95 | mean | Runs over 30 min | Device-user visits |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| base | 1.44 | 5.3 | 1.92 | 0.0% | 3.9 |
-| q = 0 (no device-user visits) | 1.3 | 3.4 | 1.51 | 0.0% | 0.0 |
-| q = 0.01 | 1.34 | 3.4 | 1.55 | 0.0% | 0.6 |
-| q = 0.15 | 1.48 | 10.0 | 2.62 | 0.0% | 8.9 |
-| ED slack (rho0 0.60, D0 1400, W0 20) | 0.23 | 0.8 | 0.3 | 0.0% | 3.9 |
-| ED stretched (rho0 0.85, D0 700, W0 45) | 10.82 | 36.6 | 15.21 | 6.3% | 3.9 |
-| queue cap 0.90 | 1.44 | 5.3 | 1.9 | 0.0% | 3.9 |
-| queue cap 0.98 | 1.44 | 5.3 | 1.92 | 0.0% | 3.9 |
+| base | 1.47 | 6.1 | 2.41 | 0.7% | 9.8 |
+| q = 0 (no device-user visits) | 1.32 | 3.4 | 1.55 | 0.0% | 0.0 |
+| q = 0.01 | 1.38 | 3.6 | 1.63 | 0.0% | 1.4 |
+| q = 0.15 | 1.62 | 16.5 | 4.17 | 2.0% | 21.7 |
+| ED slack (rho0 0.60, D0 1400, W0 20) | 0.25 | 1.0 | 0.36 | 0.0% | 9.8 |
+| ED stretched (rho0 0.85, D0 700, W0 45) | 11.52 | 60.3 | 19.25 | 10.7% | 9.8 |
+| queue cap 0.90 | 1.47 | 6.1 | 2.33 | 0.3% | 9.8 |
+| queue cap 0.98 | 1.47 | 6.1 | 2.57 | 0.7% | 9.8 |
 
 ### 11.3 Observed heat waves
 
@@ -340,16 +340,14 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 
 | Heat wave | Scenario | Runs with outage | Person-hours without power | Excess heat-illness visits | Device-user visits | Time to care median (p95), min |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 2022-07-19 – 2022-07-25 | +0 °C | 8.0% | 3,975 | 22.9 | 0.2 | 1.3 (3.8) |
-| 2022-07-19 – 2022-07-25 | +2 °C | 15.4% | 14,000 | 25.4 | 0.7 | 1.4 (4.2) |
-| 2022-06-20 – 2022-06-26 | +0 °C | 5.8% | 2,116 | 20.1 | 0.1 | 1.4 (3.8) |
-| 2022-06-20 – 2022-06-26 | +2 °C | 14.0% | 7,936 | 23.8 | 0.4 | 1.4 (4.2) |
-| 2023-08-21 – 2023-08-27 | +0 °C | 8.5% | 4,086 | 22.3 | 0.2 | 1.3 (3.6) |
-| 2023-08-21 – 2023-08-27 | +2 °C | 15.6% | 13,696 | 26.0 | 0.7 | 1.4 (4.2) |
-| 2024-08-25 – 2024-08-31 | +0 °C | 11.2% | 7,394 | 19.6 | 0.3 | 1.3 (3.7) |
-| 2024-08-25 – 2024-08-31 | +2 °C | 18.5% | 17,097 | 23.8 | 0.8 | 1.4 (4.3) |
-| 2025-08-14 – 2025-08-20 | +0 °C | 6.8% | 2,974 | 20.9 | 0.2 | 1.2 (3.5) |
-| 2025-08-14 – 2025-08-20 | +2 °C | 12.8% | 9,404 | 25.0 | 0.5 | 1.4 (3.9) |
+| 2022-07-19 – 2022-07-25 | +0 °C | 12.1% | 10,081 | 23.0 | 0.6 | 1.4 (3.8) |
+| 2022-07-19 – 2022-07-25 | +2 °C | 20.0% | 33,258 | 25.5 | 1.6 | 1.5 (4.7) |
+| 2023-08-21 – 2023-08-27 | +0 °C | 12.0% | 10,131 | 22.5 | 0.5 | 1.4 (3.9) |
+| 2023-08-21 – 2023-08-27 | +2 °C | 19.3% | 32,439 | 26.0 | 1.6 | 1.5 (4.8) |
+| 2024-08-25 – 2024-08-31 | +0 °C | 14.6% | 16,821 | 19.7 | 0.8 | 1.4 (4.0) |
+| 2024-08-25 – 2024-08-31 | +2 °C | 23.6% | 45,901 | 23.9 | 2.1 | 1.5 (5.1) |
+| 2025-08-14 – 2025-08-20 | +0 °C | 10.1% | 7,349 | 21.1 | 0.4 | 1.3 (3.5) |
+| 2025-08-14 – 2025-08-20 | +2 °C | 18.8% | 24,195 | 25.1 | 1.3 | 1.4 (4.5) |
 
 ### 11.4 What drives the extreme runs
 
@@ -359,99 +357,123 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 
 | Runs (by time to care) | Runs | Total | heat-illness visits | device-user visits | hospital closed (power) | hospital closed (water) | dark-signal congestion | rutting (K11) | Visits at capped hospitals |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| below p50 | 1000 | 0.9 | 0.85 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p50–75 | 500 | 1.7 | 1.59 | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p75–90 | 300 | 2.6 | 2.37 | 0.20 | 0.00 | 0.00 | 0.01 | 0.00 | 0% |
-| p90–95 | 100 | 3.7 | 3.21 | 0.45 | 0.00 | 0.00 | 0.02 | 0.00 | 0% |
-| p95–99 | 80 | 5.4 | 3.99 | 1.30 | 0.06 | 0.00 | 0.03 | 0.00 | 0% |
-| p99 and above | 20 | 17.2 | 2.11 | 10.15 | 4.87 | 0.00 | 0.06 | 0.00 | 1% |
+| below p50 | 1000 | 0.9 | 0.86 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p50–75 | 500 | 1.8 | 1.68 | 0.08 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p75–90 | 300 | 2.9 | 2.53 | 0.33 | 0.01 | 0.00 | 0.02 | 0.00 | 0% |
+| p90–95 | 100 | 4.3 | 3.12 | 1.14 | 0.04 | 0.00 | 0.03 | 0.00 | 0% |
+| p95–99 | 80 | 7.4 | 3.05 | 4.23 | 0.05 | 0.00 | 0.08 | 0.00 | 0% |
+| p99 and above | 20 | 29.9 | 2.67 | 22.13 | 5.01 | 0.00 | 0.11 | 0.00 | 2% |
 
 **+2 °C — upstream chain (medians)**
 
 | Variable | Middle 50% of runs | Worst 5% | Worst 1% |
 | --- | ---: | ---: | ---: |
-| thermal failures | 0 | 2 | 25.5 |
-| person-hours without power | 0 | 2.236e+04 | 3.006e+05 |
-| hospital hours closed (summer) | 0 | 0 | 0 |
-| peak-day heat-illness visits | 3.969 | 4.767 | 3.471 |
-| peak-day device-user visits | 0 | 1.639 | 12.09 |
+| thermal failures | 0 | 30 | 198.5 |
+| person-hours without power | 0 | 4.27e+05 | 1.996e+06 |
+| hospital hours closed (summer) | 0 | 0 | 1 |
+| peak-day heat-illness visits | 4.005 | 4.537 | 3.825 |
+| peak-day device-user visits | 0 | 8.129 | 22.95 |
 | peak-day open share of hospitals | 1 | 1 | 1 |
 | hospitals at the queue cap | 0 | 0 | 0 |
 | share of visits at hospitals at the cap | 0 | 0 | 0 |
-| K_design | 0.8397 | 0.8675 | 0.9206 |
-| theta_50 (°C) | 140.4 | 138.7 | 137.1 |
-| sigma (K) | 8.301 | 9.61 | 9.904 |
-| repair (h) | 1.591 | 1.589 | 1.636 |
-| q (visit probability) | 0.0663 | 0.0731 | 0.0808 |
-| battery (h) | 3.027 | 2.84 | 1.501 |
-| rho0 | 0.7357 | 0.7951 | 0.7685 |
-| D0 | 1,017 | 936.7 | 958.8 |
-| W0 (min) | 31.28 | 34.72 | 33.13 |
+| K_design | 0.844 | 0.9232 | 0.9594 |
+| theta_50 (°C) | 140 | 136.8 | 135.1 |
+| sigma (K) | 8.287 | 9.729 | 10.07 |
+| repair (h) | 1.592 | 1.588 | 1.564 |
+| q (visit probability) | 0.0654 | 0.0797 | 0.0863 |
+| battery (h) | 3.034 | 2.805 | 2.342 |
+| rho0 | 0.7392 | 0.7782 | 0.7614 |
+| D0 | 1,018 | 1,007 | 965.9 |
+| W0 (min) | 31.37 | 33.89 | 29.89 |
 
-**+2 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.914; 2,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
+**+2 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.916; 2,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
 
 | Parameter | Total effect [95% CI] | Share of explained spread | Main route |
 | --- | ---: | ---: | --- |
-| rho0 | +0.65 [+0.61, +0.68] | 71% | rho0 → Y (+0.65) |
-| W0 | +0.22 [+0.20, +0.23] | 8% | W0 → Y (+0.22) |
-| D0 | -0.20 [-0.22, -0.18] | 7% | D0 → Y (-0.20) |
-| k_heat | +0.19 [+0.17, +0.21] | 6% | k_heat → heat_peak → Y (+0.19) |
-| K_design | +0.12 [+0.11, +0.14] | 3% | K_design → failures → outage → device_peak → Y (+0.14) |
-| sigma | +0.12 [+0.11, +0.14] | 3% | sigma → failures → outage → device_peak → Y (+0.14) |
-| theta50 | -0.07 [-0.09, -0.06] | 1% | theta50 → failures → outage → device_peak → Y (-0.09) |
-| battery | -0.06 [-0.08, -0.05] | 1% | battery → device_peak → Y (-0.06) |
-| q | +0.03 [+0.02, +0.05] | 0% | q → device_peak → Y (+0.03) |
-| hosp_backup | +0.00 [-0.00, +0.01] | 0% | — (+0.00) |
-| cool_slope | -0.00 [-0.01, +0.01] | 0% | — (+0.00) |
-| repair | -0.00 [-0.01, +0.01] | 0% | — (+0.00) |
+| rho0 | +0.56 [+0.53, +0.59] | 63% | rho0 → Y (+0.56) |
+| K_design | +0.20 [+0.18, +0.21] | 8% | K_design → failures → outage → device_peak → Y (+0.23) |
+| W0 | +0.20 [+0.18, +0.21] | 8% | W0 → Y (+0.20) |
+| D0 | -0.19 [-0.20, -0.17] | 7% | D0 → Y (-0.19) |
+| k_heat | +0.16 [+0.14, +0.18] | 5% | k_heat → heat_peak → Y (+0.16) |
+| sigma | +0.16 [+0.14, +0.17] | 5% | sigma → failures → outage → device_peak → Y (+0.18) |
+| theta50 | -0.12 [-0.13, -0.10] | 3% | theta50 → failures → outage → device_peak → Y (-0.13) |
+| battery | -0.09 [-0.10, -0.07] | 1% | battery → device_peak → Y (-0.09) |
+| q | +0.05 [+0.03, +0.07] | 0% | q → device_peak → Y (+0.05) |
+| hosp_backup | +0.01 [+0.00, +0.01] | 0% | hosp_backup → hosp_closed → Y (+0.01) |
+| cool_slope | -0.01 [-0.02, +0.01] | 0% | cool_slope → failures → outage → device_peak → Y (-0.01) |
+| repair | +0.00 [-0.01, +0.01] | 0% | — (+0.00) |
 
 **+4 °C — minutes per ED visit by cause**
 
 | Runs (by time to care) | Runs | Total | heat-illness visits | device-user visits | hospital closed (power) | hospital closed (water) | dark-signal congestion | rutting (K11) | Visits at capped hospitals |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| below p50 | 1000 | 0.9 | 0.88 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p50–75 | 500 | 1.8 | 1.67 | 0.13 | 0.00 | 0.00 | 0.01 | 0.00 | 0% |
-| p75–90 | 300 | 3.0 | 2.44 | 0.50 | 0.01 | 0.00 | 0.01 | 0.00 | 0% |
-| p90–95 | 100 | 4.6 | 3.32 | 1.23 | 0.00 | 0.00 | 0.05 | 0.00 | 0% |
-| p95–99 | 80 | 8.1 | 2.92 | 5.06 | 0.04 | 0.00 | 0.05 | 0.00 | 0% |
-| p99 and above | 20 | 21.0 | 2.23 | 15.05 | 3.62 | 0.00 | 0.07 | 0.00 | 2% |
+| below p50 | 1000 | 0.9 | 0.90 | 0.03 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p50–75 | 500 | 1.9 | 1.73 | 0.20 | 0.00 | 0.00 | 0.01 | 0.00 | 0% |
+| p75–90 | 300 | 3.4 | 2.69 | 0.69 | 0.00 | 0.00 | 0.02 | 0.00 | 0% |
+| p90–95 | 100 | 6.0 | 2.91 | 2.94 | 0.05 | 0.00 | 0.07 | 0.00 | 0% |
+| p95–99 | 80 | 13.4 | 2.31 | 10.30 | 0.70 | 0.00 | 0.11 | 0.00 | 0% |
+| p99 and above | 20 | 58.0 | 3.20 | 48.16 | 6.52 | 0.00 | 0.10 | 0.00 | 4% |
 
 **+4 °C — upstream chain (medians)**
 
 | Variable | Middle 50% of runs | Worst 5% | Worst 1% |
 | --- | ---: | ---: | ---: |
-| thermal failures | 0 | 25 | 60.5 |
-| person-hours without power | 0 | 3.318e+05 | 9.494e+05 |
-| hospital hours closed (summer) | 0 | 0 | 2 |
-| peak-day heat-illness visits | 4.05 | 4.408 | 3.704 |
-| peak-day device-user visits | 0 | 9.099 | 18.29 |
+| thermal failures | 0 | 147.5 | 277.5 |
+| person-hours without power | 0 | 1.899e+06 | 3.377e+06 |
+| hospital hours closed (summer) | 0 | 0 | 1.5 |
+| peak-day heat-illness visits | 4.071 | 4.193 | 3.454 |
+| peak-day device-user visits | 0 | 16.01 | 32.75 |
 | peak-day open share of hospitals | 1 | 1 | 1 |
-| hospitals at the queue cap | 0 | 0 | 0 |
-| share of visits at hospitals at the cap | 0 | 0 | 0 |
-| K_design | 0.8378 | 0.8947 | 0.9151 |
-| theta_50 (°C) | 140.3 | 137.6 | 137.3 |
-| sigma (K) | 8.263 | 9.755 | 9.754 |
-| repair (h) | 1.591 | 1.603 | 1.597 |
-| q (visit probability) | 0.0651 | 0.0798 | 0.0893 |
-| battery (h) | 3.071 | 2.547 | 1.967 |
-| rho0 | 0.7388 | 0.7741 | 0.771 |
-| D0 | 1,014 | 982.7 | 973.8 |
-| W0 (min) | 31.41 | 33.07 | 33.45 |
+| hospitals at the queue cap | 0 | 0 | 1 |
+| share of visits at hospitals at the cap | 0 | 0 | 0.0264 |
+| K_design | 0.8432 | 0.9327 | 0.9543 |
+| theta_50 (°C) | 140.1 | 136.7 | 136.8 |
+| sigma (K) | 8.237 | 9.729 | 9.547 |
+| repair (h) | 1.593 | 1.589 | 1.584 |
+| q (visit probability) | 0.065 | 0.0833 | 0.104 |
+| battery (h) | 2.988 | 2.576 | 1.905 |
+| rho0 | 0.7408 | 0.763 | 0.7785 |
+| D0 | 1,017 | 1,005 | 1,016 |
+| W0 (min) | 31.31 | 33.14 | 30.89 |
 
-**+4 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.915; 2,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
+**+4 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.904; 2,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
 
 | Parameter | Total effect [95% CI] | Share of explained spread | Main route |
 | --- | ---: | ---: | --- |
-| rho0 | +0.57 [+0.55, +0.61] | 62% | rho0 → Y (+0.57) |
-| K_design | +0.20 [+0.18, +0.22] | 8% | K_design → failures → outage → device_peak → Y (+0.23) |
-| sigma | +0.20 [+0.18, +0.21] | 7% | sigma → failures → outage → device_peak → Y (+0.23) |
-| W0 | +0.19 [+0.17, +0.20] | 6% | W0 → Y (+0.19) |
-| D0 | -0.18 [-0.20, -0.17] | 6% | D0 → Y (-0.18) |
-| k_heat | +0.16 [+0.14, +0.17] | 5% | k_heat → heat_peak → Y (+0.16) |
-| theta50 | -0.12 [-0.14, -0.11] | 3% | theta50 → failures → outage → device_peak → Y (-0.14) |
-| battery | -0.11 [-0.12, -0.09] | 2% | battery → device_peak → Y (-0.11) |
-| q | +0.06 [+0.04, +0.08] | 1% | q → device_peak → Y (+0.06) |
-| repair | -0.01 [-0.01, +0.00] | 0% | repair → outage → device_peak → Y (-0.01) |
-| hosp_backup | +0.00 [+0.00, +0.01] | 0% | — (+0.00) |
-| cool_slope | +0.00 [-0.01, +0.01] | 0% | — (+0.00) |
+| rho0 | +0.48 [+0.46, +0.52] | 53% | rho0 → Y (+0.48) |
+| K_design | +0.26 [+0.24, +0.28] | 15% | K_design → failures → outage → device_peak → Y (+0.30) |
+| sigma | +0.20 [+0.18, +0.22] | 9% | sigma → failures → outage → device_peak → Y (+0.23) |
+| W0 | +0.16 [+0.14, +0.18] | 6% | W0 → Y (+0.16) |
+| D0 | -0.16 [-0.17, -0.14] | 6% | D0 → Y (-0.16) |
+| theta50 | -0.15 [-0.16, -0.13] | 5% | theta50 → failures → outage → device_peak → Y (-0.17) |
+| k_heat | +0.12 [+0.11, +0.14] | 4% | k_heat → heat_peak → Y (+0.12) |
+| battery | -0.10 [-0.12, -0.08] | 2% | battery → device_peak → Y (-0.10) |
+| q | +0.06 [+0.04, +0.07] | 1% | q → device_peak → Y (+0.06) |
+| hosp_backup | +0.01 [+0.00, +0.01] | 0% | hosp_backup → hosp_closed → Y (+0.01) |
+| repair | -0.00 [-0.01, +0.01] | 0% | — (+0.00) |
+| cool_slope | -0.00 [-0.01, +0.01] | 0% | — (+0.00) |
+
+### 11.0 Calibration tiers (main result, lower and upper bound)
+
+Extreme results are reported as a range. The **main result** uses the restoration time and load saturation fitted to local records (VALIDATION.md); the **lower bound** adds the history-matching fragility filter; the **upper bound** draws restoration from storm-period outages, when crews are stretched. The uncalibrated model is shown for reference only: validation rejected it. Added minutes per ED visit on each run's peak day. Worst 5% / worst 1% = mean over runs at or above the 95th / 99th percentile.
+
+**+0 °C**
+
+| Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Summers with an outage | Person-hours without power | Device-user visits |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Main result** | 1.28 | 4.0 | 1.71 | 6.9 | **15.3** | 14% | 19,410 | 1.0 |
+| Lower bound | 1.25 | 3.7 | 1.56 | 5.0 | 7.5 | 11% | 5,841 | 0.3 |
+| Upper bound | 1.32 | 4.4 | 1.88 | 9.4 | 23.9 | 14% | 42,435 | 1.6 |
+| Uncalibrated (rejected) | 1.34 | 5.0 | 2.31 | 17.1 | 49.0 | 18% | 50,803 | 3.0 |
+
+**+4 °C**
+
+| Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Summers with an outage | Person-hours without power | Device-user visits |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Main result** | 1.50 | 8.1 | 2.88 | 22.3 | **58.0** | 36% | 258,127 | 12.6 |
+| Lower bound | 1.42 | 5.5 | 2.11 | 10.6 | 21.0 | 30% | 89,661 | 4.0 |
+| Upper bound | 1.58 | 12.2 | 3.73 | 34.6 | 89.3 | 36% | 558,522 | 20.5 |
+| Uncalibrated (rejected) | 2.84 | 178.1 | 28.22 | 331.1 | 496.9 | 69% | 3,087,206 | 165.3 |
+
+Tier definitions: Main result: Fitted restoration time and load saturation; no fragility filter; Lower bound: Main + history-matching fragility filter (rejects draws whose hindcast outage contrast exceeds the observed CI); Upper bound: Main + restoration drawn from storm-period outages (crews stretched); Uncalibrated (rejected): Original parameters: 3× too long restoration, unbounded cooling load.
 

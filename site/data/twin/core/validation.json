@@ -1,6 +1,6 @@
 {
- "created": "2026-12-01T22:32:42+00:00",
- "code_version": "git:ae11b54-dirty",
+ "created": "2026-12-02T04:35:42+00:00",
+ "code_version": "git:4175c1a-dirty",
  "seed": 20261027,
  "focus": "extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)",
  "V1_power_outages": {
@@ -19,84 +19,84 @@
   "excluded_years": [
    2018
   ],
-  "runs": 1000,
+  "runs": 300,
   "per_year": {
    "2015": {
     "used": true,
     "background_customers": 368.5,
     "tmax_max_c": 34.6,
     "non_storm_days": 71,
-    "sim_seconds": 104.7
+    "sim_seconds": 45.4
    },
    "2016": {
     "used": true,
     "background_customers": 280.0,
     "tmax_max_c": 35.6,
     "non_storm_days": 56,
-    "sim_seconds": 104.7
+    "sim_seconds": 38.5
    },
    "2017": {
     "used": true,
     "background_customers": 184.5,
     "tmax_max_c": 35.8,
     "non_storm_days": 69,
-    "sim_seconds": 104.7
+    "sim_seconds": 37.9
    },
    "2018": {
     "used": false,
     "background_customers": 4.0,
     "tmax_max_c": 36.0,
     "non_storm_days": 60,
-    "sim_seconds": 106.7
+    "sim_seconds": 32.8
    },
    "2019": {
     "used": true,
     "background_customers": 662.0,
     "tmax_max_c": 35.1,
     "non_storm_days": 59,
-    "sim_seconds": 107.6
+    "sim_seconds": 32.9
    },
    "2020": {
     "used": true,
     "background_customers": 231.5,
     "tmax_max_c": 35.1,
     "non_storm_days": 56,
-    "sim_seconds": 105.4
+    "sim_seconds": 34.5
    },
    "2021": {
     "used": true,
     "background_customers": 422.0,
     "tmax_max_c": 35.1,
     "non_storm_days": 74,
-    "sim_seconds": 105.6
+    "sim_seconds": 38.4
    },
    "2022": {
     "used": true,
     "background_customers": 359.5,
     "tmax_max_c": 37.0,
     "non_storm_days": 69,
-    "sim_seconds": 107.0
+    "sim_seconds": 38.2
    },
    "2023": {
     "used": true,
     "background_customers": 566.0,
     "tmax_max_c": 36.3,
     "non_storm_days": 63,
-    "sim_seconds": 105.0
+    "sim_seconds": 39.3
    },
    "2024": {
     "used": true,
     "background_customers": 685.5,
     "tmax_max_c": 37.8,
     "non_storm_days": 80,
-    "sim_seconds": 108.6
+    "sim_seconds": 38.3
    },
    "2025": {
     "used": true,
     "background_customers": 404.0,
     "tmax_max_c": 36.2,
     "non_storm_days": 70,
-    "sim_seconds": 107.3
+    "sim_seconds": 38.1
    }
   },
   "customers_total": 359052.0,
@@ -121,10 +121,10 @@
     ],
     "obs_median_excess": 0.0,
     "obs_share_days_over_1000": 0.264,
-    "model_mean": 0.6,
+    "model_mean": 0.9,
     "model_5_95": [
      0.0,
-     0.0
+     0.2
     ],
     "model_share_run_days_with_outage": 0.0
    },
@@ -141,12 +141,12 @@
     ],
     "obs_median_excess": -75.5,
     "obs_share_days_over_1000": 0.221,
-    "model_mean": 26.3,
+    "model_mean": 43.0,
     "model_5_95": [
      0.0,
-     93.8
+     307.4
     ],
-    "model_share_run_days_with_outage": 0.007
+    "model_share_run_days_with_outage": 0.012
    },
    "hot": {
     "days": 20,
@@ -161,12 +161,12 @@
     ],
     "obs_median_excess": 998.8,
     "obs_share_days_over_1000": 0.5,
-    "model_mean": 134.5,
+    "model_mean": 225.9,
     "model_5_95": [
      0.0,
-     454.0
+     1744.6
     ],
-    "model_share_run_days_with_outage": 0.031
+    "model_share_run_days_with_outage": 0.057
    },
    "extreme": {
     "days": 14,
@@ -181,12 +181,12 @@
     ],
     "obs_median_excess": 268.2,
     "obs_share_days_over_1000": 0.429,
-    "model_mean": 193.9,
+    "model_mean": 314.9,
     "model_5_95": [
      0.0,
-     1021.1
+     2096.4
     ],
-    "model_share_run_days_with_outage": 0.043
+    "model_share_run_days_with_outage": 0.071
    }
   },
   "extreme_minus_cool": {
@@ -198,37 +198,37 @@
    "model_median": 0.0,
    "model_5_95": [
     0.0,
-    1020.5
+    2096.4
    ],
-   "observed_percentile_in_model_runs": 89.4,
-   "share_runs_within_observed_ci": 0.95,
-   "share_runs_above_observed_ci": 0.05
+   "observed_percentile_in_model_runs": 85.3,
+   "share_runs_within_observed_ci": 0.913,
+   "share_runs_above_observed_ci": 0.087
   },
   "daily_spearman_non_storm": {
-   "rho": -0.02,
-   "lo": -0.102,
-   "hi": 0.048,
+   "rho": -0.027,
+   "lo": -0.107,
+   "hi": 0.046,
    "n": 667,
    "n_days": 667
   },
   "daily_spearman_hot_and_extreme": {
-   "rho": -0.029,
-   "lo": -0.368,
-   "hi": 0.332,
+   "rho": 0.055,
+   "lo": -0.294,
+   "hi": 0.429,
    "n": 34,
    "n_days": 34
   },
   "hourly_spearman_all": {
-   "rho": 0.053,
-   "lo": 0.03,
-   "hi": 0.075,
+   "rho": 0.057,
+   "lo": 0.034,
+   "hi": 0.08,
    "n": 22080,
    "n_days": 920
   },
   "hourly_spearman_non_storm": {
-   "rho": 0.047,
-   "lo": 0.024,
-   "hi": 0.07,
+   "rho": 0.054,
+   "lo": 0.029,
+   "hi": 0.078,
    "n": 20147,
    "n_days": 920
   },
@@ -237,106 +237,106 @@
     "date": "2024-08-29",
     "tmax_c": 37.8,
     "obs_excess": -396,
-    "model_mean": 232,
-    "model_p_any_outage": 0.06
+    "model_mean": 491,
+    "model_p_any_outage": 0.11
    },
    {
     "date": "2024-08-28",
     "tmax_c": 37.2,
     "obs_excess": 1022,
-    "model_mean": 297,
-    "model_p_any_outage": 0.058
+    "model_mean": 517,
+    "model_p_any_outage": 0.067
    },
    {
     "date": "2022-06-22",
     "tmax_c": 37.0,
     "obs_excess": 2592,
-    "model_mean": 210,
-    "model_p_any_outage": 0.048
+    "model_mean": 402,
+    "model_p_any_outage": 0.077
    },
    {
     "date": "2024-08-27",
     "tmax_c": 36.9,
     "obs_excess": -666,
-    "model_mean": 339,
-    "model_p_any_outage": 0.054
+    "model_mean": 424,
+    "model_p_any_outage": 0.09
    },
    {
     "date": "2022-07-22",
     "tmax_c": 36.5,
     "obs_excess": 282,
-    "model_mean": 188,
-    "model_p_any_outage": 0.046
+    "model_mean": 349,
+    "model_p_any_outage": 0.07
    },
    {
     "date": "2023-08-25",
     "tmax_c": 36.3,
     "obs_excess": 1655,
-    "model_mean": 212,
-    "model_p_any_outage": 0.041
+    "model_mean": 382,
+    "model_p_any_outage": 0.073
    },
    {
     "date": "2025-08-19",
     "tmax_c": 36.2,
     "obs_excess": 254,
-    "model_mean": 165,
-    "model_p_any_outage": 0.04
+    "model_mean": 247,
+    "model_p_any_outage": 0.07
    },
    {
     "date": "2024-08-26",
     "tmax_c": 35.9,
     "obs_excess": -378,
-    "model_mean": 146,
-    "model_p_any_outage": 0.042
+    "model_mean": 170,
+    "model_p_any_outage": 0.06
    },
    {
     "date": "2017-07-22",
     "tmax_c": 35.8,
     "obs_excess": -40,
-    "model_mean": 165,
-    "model_p_any_outage": 0.04
+    "model_mean": 285,
+    "model_p_any_outage": 0.073
    },
    {
     "date": "2022-07-23",
     "tmax_c": 35.8,
     "obs_excess": 3396,
-    "model_mean": 199,
-    "model_p_any_outage": 0.037
+    "model_mean": 241,
+    "model_p_any_outage": 0.06
    },
    {
     "date": "2022-06-25",
     "tmax_c": 35.8,
     "obs_excess": -156,
-    "model_mean": 128,
-    "model_p_any_outage": 0.032
+    "model_mean": 144,
+    "model_p_any_outage": 0.067
    },
    {
     "date": "2023-08-24",
     "tmax_c": 35.8,
     "obs_excess": -497,
-    "model_mean": 179,
-    "model_p_any_outage": 0.04
+    "model_mean": 176,
+    "model_p_any_outage": 0.06
    },
    {
     "date": "2023-08-23",
     "tmax_c": 35.8,
     "obs_excess": 2292,
-    "model_mean": 106,
-    "model_p_any_outage": 0.032
+    "model_mean": 378,
+    "model_p_any_outage": 0.067
    },
    {
     "date": "2024-07-15",
     "tmax_c": 35.8,
     "obs_excess": 3824,
-    "model_mean": 150,
-    "model_p_any_outage": 0.039
+    "model_mean": 204,
+    "model_p_any_outage": 0.057
    },
    {
     "date": "2022-06-21",
     "tmax_c": 35.7,
     "obs_excess": -216,
-    "model_mean": 176,
-    "model_p_any_outage": 0.039
+    "model_mean": 270,
+    "model_p_any_outage": 0.06
    }
   ],
   "extreme_days_with_storms": {
@@ -601,16 +601,50 @@
   "other_day_ratio_mean": 0.989
  },
  "V6_air_field": {
-  "definition": "Cross-validated RMSE of the traverse-based air temperature field (PIPELINE_SPEC M-6), 2022 summer traverses",
-  "cv_rmse_c": {
-   "morning": 0.627,
-   "afternoon": 0.588,
-   "evening": 0.443
-  },
-  "traverse_mean_c": {
-   "morning": 18.65623811923645,
-   "afternoon": 33.46531079885784,
-   "evening": 31.1582526763455
+  "definition": "NOAA URMA 2.5 km hourly 2 m temperature at the nearest cell vs ASOS station observations, June–August 2015–2025; URMA assimilates these stations, so this checks consistency, not independent skill",
+  "stations": {
+   "BNA": {
+    "lat": 36.1189,
+    "lon": -86.6892,
+    "hours": 24218,
+    "in_model": true,
+    "bias_c": -0.43,
+    "rmse_c": 0.89,
+    "r": 0.984,
+    "hot_hours": 411,
+    "hot_bias_c": -0.39,
+    "hot_rmse_c": 0.88,
+    "hot_days": 128,
+    "hot_day_tmax_bias_c": -0.36
+   },
+   "JWN": {
+    "lat": 36.1824,
+    "lon": -86.8867,
+    "hours": 19262,
+    "in_model": false,
+    "bias_c": 0.3,
+    "rmse_c": 0.85,
+    "r": 0.985,
+    "hot_hours": 305,
+    "hot_bias_c": 0.0,
+    "hot_rmse_c": 0.92,
+    "hot_days": 95,
+    "hot_day_tmax_bias_c": -0.06
+   },
+   "MQY": {
+    "lat": 36.009,
+    "lon": -86.5201,
+    "hours": 23439,
+    "in_model": false,
+    "bias_c": 0.14,
+    "rmse_c": 0.88,
+    "r": 0.982,
+    "hot_hours": 339,
+    "hot_bias_c": -0.58,
+    "hot_rmse_c": 1.33,
+    "hot_days": 106,
+    "hot_day_tmax_bias_c": -0.4
+   }
   }
  },
  "V7_water_and_hospitals": {

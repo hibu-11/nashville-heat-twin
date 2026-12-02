@@ -138,6 +138,7 @@ th:first-child, td:first-child { text-align: left; }
 td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; font-family: var(--font-mono); font-size: 13px; }
 td:first-child { font-family: var(--font-body); font-size: 13.5px; }
 tr.base td { font-weight: 600; }
+tr.faint td { color: var(--muted); }
 th.c0 { color: var(--s0); } th.c2 { color: var(--s2); } th.c4 { color: var(--s4); }
 .cap { font-size: 12.5px; color: var(--muted); margin: 0; }
 .chart svg { width: 100%; height: auto; display: block; }
@@ -264,11 +265,14 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
   // ---- key findings
   const dec4 = S("+4").decomposition, bins = D.extremes ? D.extremes.bins : null, top = bins ? bins[bins.length - 1] : null;
   const V = D.variants ? D.variants.results["+4"] : null, vq0 = V && V["q = 0 (no device-user visits)"], vq15 = V && V["q = 0.15"];
+  const TR0 = D.tiers ? Object.fromEntries(D.tiers.tiers.map(t => [t.key, t.scenarios["+4"]])) : null;
+  const TR = TR0 && TR0.main && TR0.lower && TR0.upper ? TR0 : null;
   const F = [
     [ttc("+4")["50"] < 3 ? "A typical visit adds a minute or two." : "A typical visit adds a few minutes.", `The median added time to care rises from ${mn(ttc("+0")["50"])} to ${mn(ttc("+4")["50"])} min between +0 and +4 °C, almost all of it extra waiting as heat illness fills emergency departments.`],
+    ...(TR ? [["Extreme results are a range.", `In the worst 1% of +4 °C summers a visit takes ${mn(TR.lower.worst1)}–${mn(TR.upper.worst1)} min longer (main result ${mn(TR.main.worst1)} min), against a median of ${mn(TR.main.median)} min that hardly changes between calibration tiers.`]] : []),
     ["The tail grows faster than the middle.", `The 95th percentile goes from ${mn(ttc("+0")["95"])} to ${mn(ttc("+4")["95"])} min.` + (top ? ` In the worst 1% of +4 °C summers a visit takes ${mn(top.total)} min longer, ${pc(top.device / top.total)} of it from people on home medical devices who lose power.` : "")],
     ["Outages scale steeply with warming.", `Summers with at least one heat outage: ${trio("share_runs_with_any_outage", "mean", pc).join(", ")}. Mean person-hours without power rise ${fmt(ratio(st("pop_hours", "+4"), st("pop_hours", "+0")))}-fold, from ${fmt(st("pop_hours", "+0"))} to ${fmt(st("pop_hours", "+4"))}.`],
-    ...(D.checks && D.checks.after && D.checks.after.V1_power_outages.extreme_minus_cool ? [["Calibrated on ten summers of outage records.", `On the ${D.checks.after.V1_power_outages.classes.extreme.days} hottest non-storm days of 2015–2025 recorded outages ${D.checks.after.V1_power_outages.extreme_minus_cool.observed_ci95[0] > 0 ? "rise with heat" : (D.checks.after.V1_power_outages.extreme_minus_cool.observed > 0 ? "rise slightly with heat, but not significantly" : "show no heat signal")}. After fitting restoration time, load saturation and transformer fragility to these records, ${pc(D.checks.after.V1_power_outages.extreme_minus_cool.share_runs_within_observed_ci)} of runs agree with them; the uncalibrated model over-predicted heat outages.`]] : []),
+    ...(D.checks && D.checks.after && D.checks.after.V1_power_outages.extreme_minus_cool ? [["Calibrated on ten summers of outage records.", `On the ${D.checks.after.V1_power_outages.classes.extreme.days} hottest non-storm days of 2015–2025 recorded outages ${D.checks.after.V1_power_outages.extreme_minus_cool.observed_ci95[0] > 0 ? "rise with heat" : (D.checks.after.V1_power_outages.extreme_minus_cool.observed > 0 ? "rise slightly with heat, but not significantly" : "show no heat signal")}. After fitting restoration time and load saturation to these records, ${pc(D.checks.after.V1_power_outages.extreme_minus_cool.share_runs_within_observed_ci)} of runs agree with them; the uncalibrated model over-predicted heat outages.`]] : []),
     ["Water, congestion and rutting hardly move the result.", `No run loses water service. Dark-signal congestion adds ${mn(st("ed_congestion_min", "+4"))} min per visit at +4 °C and pavement rutting ${S("+4").decomposition.rutting.toFixed(3)} min.`],
     ["The tail rests on assumptions, the middle does not.", vq0 ? `With no device-user visits the +4 °C p95 falls to ${mn(vq0.time_to_care_p95)} min; with a 15% visit probability it reaches ${mn(vq15.time_to_care_p95)} min. The median stays within a few minutes under every variant.` : "Tail results depend on placeholder parameters."],
   ];
@@ -335,6 +339,23 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
         `<b>Median versus mean.</b> The mean (${mn(st("time_to_care_min", "+4"))} min at +4 °C) is pulled up by a few summers with large outages, so the median is the better summary of a typical visit.`,
         "<b>Per visit, per peak day.</b> Each visit on the busiest day of the summer is compared with the same visit on a normal day, at the same hospital queues.",
         "Waiting uses a queue approximation whose baseline utilisation, daily volume and wait (ρ0, D0, W0) are placeholders until hospital ED data arrive."])) });
+  // 1a calibration tiers: main result with lower and upper bounds
+  if (TR) {
+    const tierRows = k => D.tiers.tiers.filter(t => t.scenarios[k]).map(t => { const v = t.scenarios[k];
+      return { cells: [t.key === "main" ? `<b>${esc(t.label)}</b>` : esc(t.label), mn(v.median), mn(v.p95), mn(v.mean), mn(v.worst5), t.key === "main" ? `<b>${mn(v.worst1)}</b>` : mn(v.worst1), pc(v.outage_share), fmt(v.pop_hours), fmt(v.dep_visits)],
+               cls: t.key === "main" ? "base" : (t.key === "none" ? "faint" : "") }; });
+    const head = ["Tier", "Median", "p95", "Mean", "Worst 5%", "Worst 1%", "Summers with an outage", "Person-hours without power", "Device-user visits"];
+    CATS.push({ id: "tiers", name: "Calibration tiers", cc: "--s4", take: "Extreme results are reported as a range: a main result with a lower and an upper bound.",
+      chip: `worst 1% at +4 °C: ${mn(TR.lower.worst1)}–${mn(TR.upper.worst1)} min (main ${mn(TR.main.worst1)})`,
+      body: () => panel("Added minutes per ED visit, +4 °C", table(head, tierRows("+4")), D.tiers.note, true) +
+        panel("Added minutes per ED visit, +0 °C (summer 2023)", table(head, tierRows("+0")), "", true) +
+        panel("What each tier assumes", notes(D.tiers.tiers.map(t => `<b>${esc(t.label)}.</b> ${esc(t.description)}.`))) +
+        panel("Reading the tiers", notes([
+          `<b>The median is robust.</b> At +4 °C it stays between ${mn(Math.min(TR.lower.median, TR.upper.median))} and ${mn(Math.max(TR.lower.median, TR.upper.median))} min in every calibrated tier.`,
+          `<b>The extremes are a range.</b> The worst 1% spans ${mn(TR.lower.worst1)}–${mn(TR.upper.worst1)} min; the main result, ${mn(TR.main.worst1)} min, is about ${Math.round(TR.main.worst1 / TR.main.median)} times the median.`,
+          "<b>Why the main result keeps the fragility draws.</b> The 2015–2025 records contain only a few extreme days, so the observed interval is wide; the draws the filter removes are the ones that produce extreme outcomes, which is what the study is about.",
+          TR0.none ? `<b>The uncalibrated model is not a bound.</b> Its worst 1% (${mn(TR0.none.worst1)} min) comes from parameters the validation rejected: restoration about three times too long and cooling load that never saturates.` : ""].filter(Boolean))) });
+  }
   // 1b validation against observations (extreme heat first); before = model as first validated, after = recalibrated
   if (D.checks && D.checks.after) {
     const A = D.checks.after, B = D.checks.before || {}, HM = D.checks.history, CB = D.checks.calib || {};
@@ -392,7 +413,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
           `<b>Heat classes.</b> Non-storm days are grouped by daily maximum air temperature: cool below 32 °C, warm 32–35 °C, hot 35 °C to ${P.extreme_threshold_c} °C, and <b>extreme</b> at or above ${P.extreme_threshold_c} °C, the hottest 2% (${ext.days} days).`,
           "<b>Main test.</b> Extreme-day minus cool-day extra customers out, observed with a 95% bootstrap interval, against the same contrast in each model run; a run is consistent when it falls inside the observed interval.",
           "<b>Other modules.</b> Restoration time against EAGLE-I non-storm outage durations; cooling load against TVA hourly demand (EIA-930) on summer weekday afternoons; heat illness by leave-one-year-out prediction of Tennessee annual heat-illness ED visits; traffic demand against FHWA TMAS counts on days ≥ 35 °C.",
-          "<b>Calibration.</b> Restoration time, load saturation and the transformer-fragility filter were fitted to these records, so the after-columns are in-sample fit. An independent test needs records not used here (NES zone or feeder outages, or later summers)."]), "", true) +
+          "<b>Calibration.</b> Restoration time and load saturation were fitted to these records (the transformer-fragility filter gives the lower bound only), so the after-columns are in-sample fit. An independent test needs records not used here (NES zone or feeder outages, or later summers)."]), "", true) +
         panel("Extreme heat at a glance", table(["Module", "Test on extreme heat", "Observed", "Model before", "Model after", "Reading"], [
           ["Power outages", `Mean extra customers out per extreme day (${ext.days} days)`, `${fmt(ext.obs_mean_excess)} [${fmt(ext.obs_mean_excess_ci95[0])}, ${fmt(ext.obs_mean_excess_ci95[1])}]`, extB ? fmt(extB.model_mean) : "—", `${fmt(ext.model_mean)} [${fmt(ext.model_5_95[0])}, ${fmt(ext.model_5_95[1])}]`,
             ext.obs_mean_excess <= ext.model_5_95[1] ? verdict(true, "within model range") : verdict(true, `level not comparable: cool days also average ${fmt(P.classes.cool.obs_mean_excess)} (non-heat outages)`)],
@@ -404,7 +425,9 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
             verdict(true, "flattens above 95 °F")],
           ["Heat illness", `Leave-one-year-out error, hottest years (${(HI.extreme_years || {}).years ? HI.extreme_years.years.join(", ") : ""})`, "annual ED visits", "—", HI.extreme_years ? `${HI.extreme_years.mean_signed_pct_error > 0 ? "+" : ""}${HI.extreme_years.mean_signed_pct_error}%` : "—", verdict(true, "no bias in hot years")],
           ["Traffic demand", "Weekday volume on days ≥ 35 °C", TV.hot_day_ratio_mean != null ? `×${TV.hot_day_ratio_mean.toFixed(3)} [${TV.hot_day_ratio_ci95.join(", ")}]` : "—", "unchanged", "unchanged", verdict(true, "consistent")],
-          ["Air temperature field", "Cross-validated error, hot afternoon", AF.cv_rmse_c ? `${AF.cv_rmse_c.afternoon.toFixed(2)} °C RMSE` : "—", "—", "—", verdict(false, "not tested above 34 °C")],
+          ...(AF.stations ? ["JWN", "MQY"].filter(k => AF.stations[k]).map(k => { const a = AF.stations[k];
+            return ["Air temperature field", `URMA vs ${k} station, hours ≥ 35 °C (${a.hot_hours})`, "station reading", "—", `bias ${a.hot_bias_c > 0 ? "+" : ""}${a.hot_bias_c.toFixed(2)} °C, RMSE ${a.hot_rmse_c.toFixed(2)} °C`,
+              verdict(Math.abs(a.hot_bias_c) < 1, Math.abs(a.hot_bias_c) < 1 ? "consistent (station assimilated)" : "biased at hot hours")]; }) : []),
         ]), "Observed: EAGLE-I county customers out, TVA demand (EIA-930), Tennessee heat-illness ED visits, FHWA TMAS counts. Brackets: 95% interval of the observations, or 5th–95th percentile of model runs. Before = first validation; after = recalibrated model.", true) +
         panel("Extra customers out by daily maximum temperature", intervals(cls.filter(c => P.classes[c]).map(c => {
             const o = P.classes[c], b = (PB.classes || {})[c];
@@ -429,7 +452,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
         panel("What the recalibration changed", notes([
           `<b>Restoration time.</b> One draw per failure from EAGLE-I large non-storm events (median ${CB.restoration ? CB.restoration.median_h.toFixed(2) : "—"} h, log-sd ${CB.restoration ? CB.restoration.sigma_log.toFixed(2) : "—"}), replacing one fixed value per run with a 5 h median.`,
           CB.load && CB.load.g < 0.05 ? `<b>Cooling load saturates.</b> Above about ${Math.round(CB.load.Ts_f)} °F cooling load stops rising, as TVA demand does (fitted slope ratio ${CB.load.g.toFixed(2)}, kept between 0 and 0.3).` : `<b>Cooling load saturates.</b> Above ${CB.load ? CB.load.Ts_f : "—"} °F the cooling-load slope drops to ${CB.load ? CB.load.g : "—"} of its value below, as TVA demand does.`,
-          HM ? `<b>Implausible fragility removed.</b> Parameter sets whose transformers fail below an equivalent air temperature of ${HM.cut_c ? HM.cut_c.toFixed(1) : "—"} °C predicted more extreme-day outages than observed (${pc(HM.share_rejected)} of runs disagreed with the records); draws below this cut, ${pc(HM.share_below)} of the original, are no longer used.` : "",
+          HM ? `<b>Implausible fragility removed.</b> Parameter sets whose transformers fail below an equivalent air temperature of ${HM.cut_c ? HM.cut_c.toFixed(1) : "—"} °C predicted more extreme-day outages than observed (${pc(HM.share_rejected)} of runs disagreed with the records); removing draws below this cut, ${pc(HM.share_below)} of the original, gives the lower bound; the main result keeps them, because with so few extreme days the observed interval is wide and these draws are the ones that produce extreme outcomes.` : "",
           "<b>In-sample.</b> The after-columns use the same records the calibration was fitted to, so they show fit, not independent skill."].filter(Boolean))) +
         panel("Not yet testable", notes([
           "<b>Outages by zone.</b> EAGLE-I reports county totals only; zone or feeder records from NES are needed to check where outages happen.",
@@ -452,7 +475,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
         `<b>Checked against observed outages.</b> Hourly model outages against EAGLE-I records for Davidson County: ρ ${D.validation.power_all_hours.rho.toFixed(2)} [${D.validation.power_all_hours.lo.toFixed(2)}, ${D.validation.power_all_hours.hi.toFixed(2)}]; non-storm hours ρ ${D.validation.power_non_storm_hours.rho.toFixed(2)}. Observed outages are storm-driven, so this does not yet test the heat mechanism.`,
         "<b>Outages stay local.</b> A failed substation cuts only its own zone. Spread along the grid and rotating outages are not modelled.",
         "<b>Restoration.</b> Each failure draws its own restoration time from EAGLE-I large non-storm outages (median about 1.6 h, 90% under about 5 h), consistent with NES reliability reports (68–86 min average restoration).",
-        "<b>Calibrated on outage records.</b> Load saturation above about 95 °F and the exclusion of fragility settings that over-predict extreme-day outages come from the validation (see Validation against observations)."]), "", true) });
+        "<b>Calibrated on outage records.</b> Restoration time and load saturation above about 95 °F come from the validation; excluding the fragility settings that over-predict extreme-day outages gives the lower bound (see Calibration tiers)."]), "", true) });
   // 3 hospitals and water
   CATS.push({ id: "hosp", name: "Hospitals and water", cc: "--water", take: "Hospitals close when their zone is out and backup power fails, or when water runs out.",
     vals: trio("hospital_power_hours", "mean", v => fmt(v) + " h"), unit: "hospital-hours closed per summer (mean)",

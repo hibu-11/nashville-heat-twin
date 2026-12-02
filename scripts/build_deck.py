@@ -348,6 +348,8 @@ def build(out_dir: Path):
     V, Vb, HM = read(CORE / "validation.json"), read(EVID / "validation_precalibration.json"), read(EVID / "outage_history_match.json")
     LS, RS = read(EVID / "load_saturation.json"), read(EVID / "eaglei_restoration.json")
     V_ = read(CORE / "contrib_variants.json")
+    TI = read(CORE / "tiers.json")
+    T4 = {t["key"]: t["scenarios"]["+4"] for t in TI["tiers"]} if TI else {}
     sc = S["scenarios"]
     t0, t4 = sc["+0"]["time_to_care_min"], sc["+4"]["time_to_care_min"]
     top = E["scenarios"]["+4"]["bins"][-1]
@@ -440,7 +442,8 @@ def build(out_dir: Path):
     bullets(s, Inches(8.6), Inches(2.2), Inches(4.2), Inches(4.5), [
         ("Mostly waiting.", "Almost all added time is extra waiting in emergency departments."),
         ("Heat illness drives the middle.", "It needs no outage at all: hot homes without air conditioning."),
-        ("Outages drive the tail.", f"In the worst 1% of +4 °C summers a visit takes {top['total']:.0f} min longer, {top['device'] / top['total']:.0%} of it from home-device users who lose power."),
+        ("Outages drive the tail.", (f"In the worst 1% of +4 °C summers a visit takes {T4['lower']['worst1']:.0f}–{T4['upper']['worst1']:.0f} min longer (main {T4['main']['worst1']:.0f}), mostly from home-device users who lose power."
+                                     if {"main", "lower", "upper"} <= set(T4) else f"In the worst 1% of +4 °C summers a visit takes {top['total']:.0f} min longer, {top['device'] / top['total']:.0%} of it from home-device users who lose power.")),
         ("Water, congestion, rutting:", "about zero.")], size=15)
 
     # 6 drivers
@@ -494,11 +497,11 @@ def build(out_dir: Path):
          "The after-column is fitted to the same records (in-sample). An independent test needs NES zone or feeder outage records, or later summers.", size=12, color="muted")
 
     # 10 calibration
-    s = d.slide("Calibration: three changes, each fitted to local records", "The first validation showed outages under extreme heat that were too frequent and too long.", "Validation")
+    s = d.slide("Calibration: fitted to local records", "The first validation showed outages under extreme heat that were too frequent and too long. Two changes form the main result; a filter gives the lower bound.", "Validation")
     cards = [("Restoration time", f"Drawn per failure from EAGLE-I large non-storm outages (median {RS['lognormal_fit']['median_h']:.2f} h), replacing one value per run with a 5 h median.", "power"),
              ("Cooling-load saturation", (f"Above about {LS['Ts_f']:.0f} °F cooling load stops rising, as TVA demand does (fitted slope ratio {LS['g']:.2f}, kept at 0–0.3)." if LS['g'] < 0.05 else
                                    f"Above {LS['Ts_f']} °F the cooling-load slope drops to {LS['g']} of its value below, as TVA demand does."), "heat"),
-             ("Fragility filter", f"Transformer settings that fail below an equivalent {HM['T50_cut_for_5pct_rejected']:.1f} °C air temperature over-predicted extreme-day outages; they are no longer drawn ({HM['share_runs_below_cut']:.0%} of prior draws).", "device")]
+             ("Fragility filter (lower bound)", f"Transformer settings that fail below an equivalent {HM['T50_cut_for_5pct_rejected']:.1f} °C air temperature over-predicted extreme-day outages ({HM['share_runs_below_cut']:.0%} of draws). Removing them gives the lower bound; the main result keeps them.", "device")]
     for i, (h, t, col) in enumerate(cards):
         x = Inches(0.6 + 4.15 * i)
         box(s, x, Inches(2.1), Inches(3.9), Inches(0.1), col)
@@ -515,6 +518,24 @@ def build(out_dir: Path):
                 ["Person-hours without power (mean)", f"{o4['pop_hours']['mean'] / 1e6:.2f}M", f"{sc['+4']['pop_hours']['mean'] / 1e3:.0f}k"],
                 ["Device-user ED visits per summer", f"{o4['dep_visits']['mean']:.0f}", f"{sc['+4']['dep_visits']['mean']:.1f}"]]
         table(s, Inches(0.6), Inches(4.75), Inches(12.1), rows, col_w=[4.5, 3.8, 3.8], size=13, row_h=0.4)
+
+    # 10b calibration tiers
+    if {"main", "lower", "upper"} <= set(T4):
+        s = d.slide(f"Extreme results are a range: worst 1% {T4['lower']['worst1']:.0f}–{T4['upper']['worst1']:.0f} min at +4 °C",
+                    f"The median hardly moves ({min(T4['lower']['median'], T4['upper']['median']):.1f}–{max(T4['lower']['median'], T4['upper']['median']):.1f} min); the tail is reported as main result with lower and upper bounds.", "Validation")
+        rows = [["+4 °C, added min per ED visit", "Median", "p95", "Worst 5%", "Worst 1%", "Summers with outage", "Person-hours w/o power"]]
+        names = {"main": "Main result", "lower": "Lower bound", "upper": "Upper bound", "none": "Uncalibrated (rejected)"}
+        for k in ("lower", "main", "upper", "none"):
+            if k in T4:
+                v = T4[k]
+                rows.append([names[k], f"{v['median']:.2f}", f"{v['p95']:.1f}", f"{v['worst5']:.0f}", f"{v['worst1']:.0f}", f"{v['outage_share']:.0%}",
+                             f"{v['pop_hours'] / 1e6:.2f}M" if v["pop_hours"] >= 1e6 else f"{v['pop_hours'] / 1e3:.0f}k"])
+        table(s, Inches(0.6), Inches(2.1), Inches(12.1), rows, col_w=[3.4, 1.2, 1.2, 1.4, 1.4, 1.7, 1.8], size=14, row_h=0.5, hl_rows=(2,))
+        bullets(s, Inches(0.6), Inches(4.85), Inches(12.1), Inches(2.2), [
+            ("Main result:", "restoration time and load saturation fitted to EAGLE-I and TVA records."),
+            ("Lower bound:", "also drops transformer settings that over-predict extreme-day outages in the 2015–2025 hindcast."),
+            ("Upper bound:", "restoration drawn from storm-period outages, when repair crews are stretched."),
+            ("Uncalibrated:", "shown for reference only; validation rejected its parameters, so it is not a bound.")], size=14, gap=4)
 
     # 11 side studies
     s = d.slide("Side studies: does heat slow the roads?", "Three independent checks, kept outside the main model.", "Side studies")

@@ -298,6 +298,30 @@ def extremes_section(w, ex):
         w("")
 
 
+def tiers_section(w, path):
+    """【中文】11.0 三档报告：主结果、下界、上界、未校准对照（scripts/calibration_tiers.py）/ calibration tiers."""
+    x = read(path)
+    if not x:
+        return
+    w("### 11.0 Calibration tiers (main result, lower and upper bound)\n")
+    w("Extreme results are reported as a range. The **main result** uses the restoration time and load saturation fitted to local "
+      "records (VALIDATION.md); the **lower bound** adds the history-matching fragility filter; the **upper bound** draws restoration "
+      "from storm-period outages, when crews are stretched. The uncalibrated model is shown for reference only: validation rejected it. "
+      + x["note"] + "\n")
+    keys = [k for k in ("+0", "+4") if all(k in t["scenarios"] for t in x["tiers"])]
+    for k in keys:
+        w(f"**{k} °C**\n")
+        w("| Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Summers with an outage | Person-hours without power | Device-user visits |")
+        w("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for t in x["tiers"]:
+            v = t["scenarios"][k]
+            b = "**" if t["key"] == "main" else ""
+            w(f"| {b}{t['label']}{b} | {v['median']:.2f} | {v['p95']:.1f} | {v['mean']:.2f} | {n(v['worst5'], 1)} | {b}{n(v['worst1'], 1)}{b} | "
+              f"{v['outage_share']:.0%} | {n(v['pop_hours'])} | {n(v['dep_visits'], 1)} |")
+        w("")
+    w("Tier definitions: " + "; ".join(f"{t['label']}: {t['description']}" for t in x["tiers"]) + ".\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--summary", default=str(ROOT / "site/data/twin/results/summary.json"))
@@ -391,6 +415,7 @@ def main(argv=None):
     access_section(w, res / "access.json")
     calibration_section(w, res / "calibration.json")
     core_section(w, res.parent / "core" / "summary.json")
+    tiers_section(w, res.parent / "core" / "tiers.json")
     Path(a.out).write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {a.out}")
 

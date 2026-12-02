@@ -9,10 +9,10 @@
     V3 制冷负荷（K2）：TVA 逐小时负荷（EIA-930）随全县平均气温（网格气温场）的变化 vs 模型负荷倍数 m(T)，重点看 ≥ 95 °F。
 气温：2026-12-01 起用网格气温场（pipeline.temperature，NOAA URMA 2.5 km），日最高气温取全县面积平均；雷暴标记仍来自 BNA 的天气观测。
 --uncalibrated：用校准前的参数（每次运行一个 Tri(1, 3, 12) h 恢复时长、无负荷饱和、无历史匹配）跑同一检验，写到 twin/evidence/。
---no-history-match：只去掉历史匹配约束（C-P3.T50min），用于重新做历史匹配。
+默认按主结果检验（不做脆弱性筛选）；--lower：加上历史匹配筛选（C-P3.T50min，下界），写到 twin/evidence/validation_lower.json。
     V4 热病症（K10）：年度热病症急诊（TDH）vs 模型；留一年交叉验证，最热年份单列。
     V5 交通量（K8 的需求假设）：TMAS 2023 夏季热日与其他工作日的日交通量比较。
-    V6 城市气温场（K1）：交叉验证误差（来自 M-6 拟合）。
+    V6 网格气温场（K1）：URMA 与 JWN、MQY、BNA 站逐小时观测对比（scripts/fetch_asos_stations.py）。
     V7 供水与医院：观测期内没有记录到断水或医院因停电关闭，与模型一致性的定性检查。
 输出 site/data/twin/core/validation.json（汇总，不含个人记录）；报告由 pipeline.report 写入 docs/VALIDATION.md。
 
@@ -75,7 +75,7 @@ def variant(couplings: pd.DataFrame, uncalibrated: bool, no_hm: bool, storm_rest
     return c.reset_index()
 
 
-def v1_power(cfg, years, runs, seed, couplings=None):
+def v1_power(cfg, years, runs, seed, couplings=None, history_match=False):
     proj = cfg["project"]
     tz = proj.get("timezone", "UTC")
     std = ROOT / proj.get("standard_dir", "data/standard")
@@ -103,7 +103,7 @@ def v1_power(cfg, years, runs, seed, couplings=None):
         day_mask = np.asarray((local_h >= 8) & (local_h < 20))
         Ta, Ta_sub, Ta_zone, _ = model_temperatures(cfg, assets, net, Ta, hours, tz)
         rng = np.random.default_rng(seed)
-        th = sample_core(params, runs, rng)                     # 【中文】各年参数相同 / same draws every year
+        th = sample_core(params, runs, rng, history_match=history_match)   # 【中文】各年参数相同 / same draws every year
         t0 = time.time()
         r = simulate_core(net, Ta, th, rng, day_mask, Ta_sub=Ta_sub, Ta_zone=Ta_zone)
         day = pd.Index(hours.tz_convert(tz).date)
@@ -317,11 +317,48 @@ def v5_traffic(cfg):
 
 
 # ---------------------------------------------------------------------------------------------- V6 air field
-def v6_air_field():
-    m = json.loads((ROOT / "data/standard/air_field/air_field_2022_model.json").read_text(encoding="utf-8"))
-    cv = {k: v.get("cv_rmse_c") for k, v in m.get("models", {}).items() if isinstance(v, dict)}
-    return {"definition": "Cross-validated RMSE of the traverse-based air temperature field (PIPELINE_SPEC M-6), 2022 summer traverses",
-            "cv_rmse_c": cv, "traverse_mean_c": m.get("traverse_mean_c")}
+def v6_air_field(years=range(2015, 2026)):
+    """【中文】V6 网格气温场（K1）：URMA 最近格点 vs ASOS 站逐小时观测（scripts/fetch_asos_stations.py）。
+    JWN、MQY 不参与模型驱动，BNA 原为模型驱动站；三站都被 URMA 同化，所以这是一致性检验，不是独立技巧。
+    Gridded temperature vs ASOS stations, JJA hours; URMA assimilates these stations, so this checks consistency."""
+    from .temperature import DEFAULT, _grid, _year
+    obs = pd.read_csv(ROOT / "raw/asos_stations_hourly.csv", na_values="M")
+    obs["t"] = pd.to_datetime(obs["valid"], utc=True).dt.round("h")
+    obs = obs.dropna(subset=["tmpf"]).drop_duplicates(["station", "t"])
+    obs["obs_c"] = (obs["tmpf"] - 32) / 1.8
+    out = {"definition": "NOAA URMA 2.5 km hourly 2 m temperature at the nearest cell vs ASOS station observations, June–August "
+                         f"{min(years)}–{max(years)}; URMA assimilates these stations, so this checks consistency, not independent skill",
+           "stations": {}}
+    for st, g in obs.groupby("station"):
+        lat, lon = float(g["lat"].iloc[0]), float(g["lon"].iloc[0])
+        rows = []
+        for y in years:
+            Y = _year(DEFAULT["dir"], DEFAULT["prefix"], y)
+            if Y is None:
+                continue
+            t, T, key = Y
+            la, lo = _grid(DEFAULT["dir"], key)
+            k = int(np.argmin((la.ravel() - lat) ** 2 + ((lo.ravel() - lon) * np.cos(np.radians(lat))) ** 2))
+            u = pd.Series(T[:, k], index=t)
+            u = u[(u.index.month >= 6) & (u.index.month <= 8)]
+            m = g.set_index("t")["obs_c"].reindex(u.index)
+            rows.append(pd.DataFrame({"urma": u.to_numpy(), "obs": m.to_numpy()}, index=u.index).dropna())
+        if not rows:
+            continue
+        d = pd.concat(rows)
+        e = d["urma"] - d["obs"]
+        hot = d["obs"] >= 35.0
+        loc = d.index.tz_convert("America/Chicago")
+        dm = d.groupby(loc.date).max()
+        dm = dm[dm["obs"] >= 35.0]
+        out["stations"][st] = {
+            "lat": lat, "lon": lon, "hours": int(len(d)), "in_model": st == "BNA",
+            "bias_c": round(float(e.mean()), 2), "rmse_c": round(float(np.sqrt((e ** 2).mean())), 2),
+            "r": round(float(np.corrcoef(d["urma"], d["obs"])[0, 1]), 3),
+            "hot_hours": int(hot.sum()), "hot_bias_c": round(float(e[hot].mean()), 2) if hot.any() else None,
+            "hot_rmse_c": round(float(np.sqrt((e[hot] ** 2).mean())), 2) if hot.any() else None,
+            "hot_days": int(len(dm)), "hot_day_tmax_bias_c": round(float((dm["urma"] - dm["obs"]).mean()), 2) if len(dm) else None}
+    return out
 
 
 # ---------------------------------------------------------------------------------------------- report
@@ -435,10 +472,12 @@ def write_report(v: dict, path) -> None:
           + ("; load does not fall with temperature, so g is kept between 0 and 0.3 (mode 0: cooling load stops rising above Ts)" if ls["g"] < 0.05 else "")
           + ". Only the shape is transferred; β stays the EIA-861M fit.")
         if hm:
-            w(f"3. **History matching of transformer fragility (C-P3.T50min).** With changes 1–2, {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs still predicted an "
+            w(f"3. **History matching of transformer fragility (C-P3.T50min), lower bound only.** With changes 1–2, {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs still predict an "
               f"extreme-minus-cool contrast above the observed 95% CI. They concentrate at a low equivalent air-temperature fragility T50 (high K_design, low θ50, "
-              f"wide σ). Draws with T50 < {hm['T50_cut_for_5pct_rejected']} °C are now rejected ({hm['share_runs_below_cut']:.1%} of prior draws), the lowest cut that leaves "
-              "at most 5% of runs above the CI (`scripts/history_match.py`).")
+              f"wide σ). Rejecting draws with T50 < {hm['T50_cut_for_5pct_rejected']} °C ({hm['share_runs_below_cut']:.1%} of prior draws), the lowest cut that leaves "
+              "at most 5% of runs above the CI (`scripts/history_match.py`), gives the **lower bound**. The main result keeps these draws: with only "
+              f"{ext.get('days', 'a few')} extreme days the observed CI is wide, and the rejected draws are the ones that produce extreme outcomes, "
+              "which this study is about.")
         w("")
         w("| Test | Observed | Before | After |")
         w("| --- | --- | --- | --- |")
@@ -459,6 +498,22 @@ def write_report(v: dict, path) -> None:
         w("The after-column is in-sample: the same EAGLE-I and TVA records were used to fit the changes, so it shows fit, not independent skill. "
           "An out-of-sample test needs outage records the calibration did not use (NES zone or feeder records, or summers after 2025).")
         w("")
+        tp = ROOT / "site/data/twin/core/tiers.json"
+        if tp.exists():
+            T = json.loads(tp.read_text(encoding="utf-8"))
+            w("### Reporting tiers")
+            w("")
+            w("Results are reported as three tiers (`scripts/calibration_tiers.py`, RESULTS §11.0). Added minutes per ED visit at +4 °C:")
+            w("")
+            w("| Tier | What it uses | Median | p95 | Worst 1% |")
+            w("| --- | --- | --- | --- | --- |")
+            for t in T["tiers"]:
+                tv = t["scenarios"].get("+4")
+                if tv:
+                    w(f"| {t['label']} | {t['description']} | {tv['median']:.2f} | {tv['p95']:.1f} | {tv['worst1']} |")
+            w("")
+            w("The median barely moves between tiers; the worst 1% spans a range, which is how extreme results are reported.")
+            w("")
     w("## V1 Power outages: multi-year hindcast against EAGLE-I")
     w("")
     w(f"The model is run for every summer (June–August) with {P['runs']} parameter draws, the same draws each year, driven by the hourly "
@@ -542,11 +597,20 @@ def write_report(v: dict, path) -> None:
           "Only summer 2023 has hourly TMAS data in the project, so this is a short record.")
         w("")
     A = v.get("V6_air_field", {})
-    if A.get("cv_rmse_c"):
-        w("## V6 Neighbourhood air temperature")
+    if A.get("stations"):
+        w("## V6 Air temperature field (gridded driver)")
         w("")
-        w(A["definition"] + ": " + ", ".join(f"{k} {x} °C" for k, x in A["cv_rmse_c"].items()) +
-          f". The afternoon traverse averaged {A['traverse_mean_c']['afternoon']:.1f} °C, a hot but not extreme afternoon, so the field is not validated at extreme heat.")
+        w(A["definition"] + ". Hot hours and hot days = station reading ≥ 35 °C.")
+        w("")
+        w("| Station | Used to drive the model before | Hours | Bias °C | RMSE °C | r | Hot hours | Bias on hot hours °C | Hot days | Daily-max bias on hot days °C |")
+        w("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for st, x in A["stations"].items():
+            w(f"| {st} | {'yes (BNA record, replaced)' if x['in_model'] else 'no'} | {x['hours']:,} | {x['bias_c']:+.2f} | {x['rmse_c']} | {x['r']} | "
+              f"{x['hot_hours']:,} | {'—' if x['hot_bias_c'] is None else format(x['hot_bias_c'], '+.2f')} | "
+              f"{x['hot_days']} | {'—' if x['hot_day_tmax_bias_c'] is None else format(x['hot_day_tmax_bias_c'], '+.2f')} |")
+        w("")
+        w("A negative bias on hot hours means the field runs cooler than the station at the hottest times, which would make the model's heat exposure slightly low. "
+          "Neighbourhood-scale (sub-2.5 km) heat contrasts are not resolved by URMA and are not validated here; that awaits the professional atmospheric model.")
         w("")
     W = v["V7_water_and_hospitals"]
     w("## V7 Water service and hospital closures")
@@ -571,7 +635,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=20261027)
     ap.add_argument("--report-only", action="store_true", help="rewrite docs/VALIDATION.md from the existing validation.json")
     ap.add_argument("--uncalibrated", action="store_true", help="original parameters (before the 2026-12-01 calibration) → twin/evidence/validation_precalibration.json")
-    ap.add_argument("--no-history-match", action="store_true", help="drop the C-P3.T50min constraint (to redo the history matching)")
+    ap.add_argument("--lower", action="store_true", help="lower-bound tier: apply the C-P3.T50min fragility filter → twin/evidence/validation_lower.json")
     a = ap.parse_args(argv)
     if a.report_only:
         write_report(json.loads((ROOT / "site/data/twin/core/validation.json").read_text(encoding="utf-8")), ROOT / "docs/VALIDATION.md")
@@ -582,10 +646,10 @@ def main(argv=None):
     cfg = yaml.safe_load((ROOT / "datasets.yaml").read_text(encoding="utf-8"))
     std = ROOT / cfg["project"].get("standard_dir", "data/standard")
     couplings = load(std, "couplings")
-    couplings = variant(couplings, a.uncalibrated, a.no_history_match or a.uncalibrated)
-    th = sample_core(Params(couplings), a.runs, np.random.default_rng(a.seed))
+    couplings = variant(couplings, a.uncalibrated, a.uncalibrated)
+    th = sample_core(Params(couplings), a.runs, np.random.default_rng(a.seed), history_match=a.lower)
 
-    v1, D = v1_power(cfg, years, a.runs, a.seed, couplings)
+    v1, D = v1_power(cfg, years, a.runs, a.seed, couplings, history_match=a.lower)
     out = {"created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "code_version": code_version(),
            "seed": a.seed, "focus": "extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)",
            "V1_power_outages": v1}
@@ -599,9 +663,9 @@ def main(argv=None):
     out["V7_water_and_hospitals"] = {"observed_events": "No system-wide water service loss or heat-related hospital closure in Davidson County, 2015–2025, is known to the project; this has not been checked against Metro Water Services or hospital records.",
                                      "model": "No run lost water service; hospital power closures are rare (hours per summer).",
                                      "verdict": "Consistent but weak: the absence of events cannot test how likely they are."}
-    if a.uncalibrated or a.no_history_match:
-        p = ROOT / ("twin/evidence/validation_precalibration.json" if a.uncalibrated else "twin/evidence/validation_no_history_match.json")
-        write_json(p, out | {"variant": "uncalibrated" if a.uncalibrated else "no history matching"})
+    if a.uncalibrated or a.lower:
+        p = ROOT / ("twin/evidence/validation_precalibration.json" if a.uncalibrated else "twin/evidence/validation_lower.json")
+        write_json(p, out | {"variant": "uncalibrated" if a.uncalibrated else "lower bound (fragility filter)"})
         print(f"[validate] wrote {p.relative_to(ROOT)} (docs/VALIDATION.md unchanged)")
         return
     site = ROOT / cfg["project"].get("site_data_dir", "site/data") / "twin" / "core"

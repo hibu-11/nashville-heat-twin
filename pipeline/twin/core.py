@@ -114,13 +114,15 @@ def fragility_from_ieee(th: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return Ta_ + FRAGILITY_ANCHOR * sigT, sigT, np.clip(d("oil") / slope, 0, 1)
 
 
-def sample_core(params, n: int, rng: np.random.Generator, mode: str = "mc") -> dict:
+def sample_core(params, n: int, rng: np.random.Generator, mode: str = "mc", history_match: bool = False) -> dict:
     """【中文】按历史匹配抽参数（2026-12-01）：去掉等效气温脆弱性 T50（fragility_from_ieee）低于 C-P3.T50min 的抽样，
     即 2015–2025 回算中「极端日停电增量」高于观测置信区间的那类参数组合（scripts/history_match.py）。依次补抽直到够 n 个，
-    同一种子得到同一组参数。表中没有 C-P3.T50min 时等于 params.sample。
+    同一种子得到同一组参数。2026-12-01 起这个筛选只用于下界（history_match=True，pipeline.core --calibration lower）；
+    主结果不筛选（history_match=False，默认），等于 params.sample。
     Draws n parameter sets, rejecting those whose implied air-temperature fragility T50 lies below C-P3.T50min
-    (history matching against the 2015–2025 EAGLE-I hindcast). Same seed, same draws."""
-    if mode == "mid" or "C-P3.T50min" not in params.mid:
+    (history matching against the 2015–2025 EAGLE-I hindcast). Same seed, same draws. Since 2026-12-01 the filter is
+    applied only for the lower bound (history_match=True); the main result does not filter (default)."""
+    if not history_match or mode == "mid" or "C-P3.T50min" not in params.mid:
         return params.sample(n, rng, mode)
     parts, got = [], 0
     while got < n:

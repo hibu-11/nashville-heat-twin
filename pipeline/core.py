@@ -176,9 +176,10 @@ def main(argv=None):
     ap.add_argument("--temperature", choices=["grid", "bna"], default="grid",
                     help="air-temperature driver: gridded field (default, pipeline.temperature) or the former BNA series + traverse offsets")
     ap.add_argument("--outage-source", default="eaglei_davidson")
-    ap.add_argument("--calibration", choices=["full", "no-history-match", "none", "storm-restoration", "stress"], default="full",
-                    help="calibration variant (sensitivity): full (default), without the fragility filter, none (original parameters), "
-                         "restoration drawn from storm-period outages, or stress (no fragility filter + storm-period restoration)")
+    ap.add_argument("--calibration", choices=["main", "lower", "upper", "none"], default="main",
+                    help="calibration tier: main (default; fitted restoration + load saturation, no fragility filter), "
+                         "lower (adds the history-matching fragility filter C-P3.T50min), "
+                         "upper (main + restoration drawn from storm-period outages), none (original parameters, rejected)")
     ap.add_argument("--tag", default="", help="write to site/data/twin/core/<tag>/ (e.g. a heat-wave run) instead of the main core output")
     ap.add_argument("--power", choices=["load", "fragility"], default="load",
                     help="K2–K3 power model: base + cooling load → IEEE hot spot (default) or the two-parameter air-temperature "
@@ -201,13 +202,12 @@ def main(argv=None):
     core_spec = yaml.safe_load((ROOT / "twin" / "core.yaml").read_text(encoding="utf-8"))
 
     assets, deps, couplings = load(std, "assets"), load(std, "dependencies"), load(std, "couplings")
-    if args.calibration != "full":
-        # 【中文】校准敏感性：不同校准版本只写到 --tag 子目录 / calibration sensitivity runs go to a --tag folder
+    if args.calibration != "main":
+        # 【中文】三档报告：下界、上界（及对照）只写到 --tag 子目录 / lower and upper tiers go to a --tag folder
         if not args.tag:
-            sys.exit("--calibration other than 'full' needs --tag")
+            sys.exit("--calibration other than 'main' needs --tag")
         from .validate import variant
-        couplings = variant(couplings, args.calibration == "none", args.calibration in ("none", "no-history-match", "stress"),
-                            args.calibration in ("storm-restoration", "stress"))
+        couplings = variant(couplings, args.calibration == "none", args.calibration == "none", args.calibration == "upper")
     drivers, events = load(std, "drivers"), load(std, "events")
     build = json.loads((ROOT / proj.get("site_data_dir", "site/data") / "build.json").read_text(encoding="utf-8"))
     PARAMS = CORE_PARAMS + (FRAGILITY_PARAMS if args.power == "fragility" else []) + (SHORTFALL_PARAMS if args.shortfall else [])
@@ -240,7 +240,7 @@ def main(argv=None):
     sims, th0 = {}, None
     for dT in scen:
         rng = np.random.default_rng(args.seed)          # 【中文】公共随机数 / common random numbers
-        th = sample_core(params, args.runs, rng)
+        th = sample_core(params, args.runs, rng, history_match=args.calibration == "lower")
         th0 = th if dT == 0 else th0
         print(f"[core] {dT:+.0f} °C: {args.runs} runs …")
         # 【中文】系统缺口（原 K4）2026-11-20 起暂缓（D12），只在 --shortfall 时计算 / K4 shortfall only with --shortfall
