@@ -23,7 +23,8 @@ import yaml
 from scipy.stats import spearmanr
 
 from .build import ROOT
-from .cascade import air_field_temperatures, load
+from .cascade import load
+from .temperature import model_temperatures
 from .twin.cascade import Network
 from .twin.params import Params
 
@@ -62,6 +63,7 @@ def calibrate(argv=None):
     ap.add_argument("--years", default="2014-2023")
     ap.add_argument("--ed", default="raw/health/tn_hri_annual_ed.json")
     ap.add_argument("--out", default="twin/evidence/lineb_calibration.json")
+    ap.add_argument("--temperature", choices=["grid", "bna"], default="grid")
     a = ap.parse_args(argv)
     y0, y1 = (int(x) for x in a.years.split("-"))
 
@@ -85,11 +87,11 @@ def calibrate(argv=None):
     for y in range(y0, y1 + 1):
         hours = pd.date_range(pd.Timestamp(f"{y}-05-01", tz=tz), pd.Timestamp(f"{y}-09-30 23:00", tz=tz), freq="h").tz_convert("UTC")
         Ta = wide["air_temp_c"].reindex(hours).interpolate(limit_direction="both").to_numpy()
-        if np.isnan(Ta).all():
+        if np.isnan(Ta).all() and a.temperature == "bna":
             continue
         local_h = hours.tz_convert(tz).hour
         day_mask = np.asarray((local_h >= 8) & (local_h < 20))
-        Ta_sub, Ta_zone, _ = air_field_temperatures(cfg, assets, net, Ta, hours, tz, "on")
+        Ta, Ta_sub, Ta_zone, _ = model_temperatures(cfg, assets, net, Ta, hours, tz, a.temperature)
         sim = simulate_core(net, Ta, th, np.random.default_rng(y), day_mask, Ta_sub=Ta_sub, Ta_zone=Ta_zone,
                             shed=None, off=frozenset({"R04"}))          # 【中文】无停电 / no outages
         rows.append({"year": y, "hours": len(hours), "indoor_pop_hours": float(sim["totals"]["indoor_pop_hours"][0]),

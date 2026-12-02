@@ -6,7 +6,10 @@
     V1 电网停电（K2–K5）：逐年夏季回算 vs EAGLE-I Davidson 县停电户数；按日最高气温分档（凉、暖、热、极端），
        极端 = 非风暴夏季日中日最高气温最高的 2%；比较各档的停电增量、极端 − 凉爽对比、最热 15 天逐日对照。
     V2 恢复时长（C-P6）：EAGLE-I 停电事件时长，热日 vs 其他日，与模型每次失效的 R 分布比较。
-    V3 制冷负荷（K2）：TVA 逐小时负荷（EIA-930）随 BNA 气温的变化 vs 模型负荷倍数 m(T)，重点看 ≥ 95 °F。
+    V3 制冷负荷（K2）：TVA 逐小时负荷（EIA-930）随全县平均气温（网格气温场）的变化 vs 模型负荷倍数 m(T)，重点看 ≥ 95 °F。
+气温：2026-12-01 起用网格气温场（pipeline.temperature，NOAA URMA 2.5 km），日最高气温取全县面积平均；雷暴标记仍来自 BNA 的天气观测。
+--uncalibrated：用校准前的参数（每次运行一个 Tri(1, 3, 12) h 恢复时长、无负荷饱和、无历史匹配）跑同一检验，写到 twin/evidence/。
+--no-history-match：只去掉历史匹配约束（C-P3.T50min），用于重新做历史匹配。
     V4 热病症（K10）：年度热病症急诊（TDH）vs 模型；留一年交叉验证，最热年份单列。
     V5 交通量（K8 的需求假设）：TMAS 2023 夏季热日与其他工作日的日交通量比较。
     V6 城市气温场（K1）：交叉验证误差（来自 M-6 拟合）。
@@ -30,7 +33,8 @@ from scipy.stats import spearmanr
 
 from .adapters.base import write_json
 from .build import ROOT, code_version
-from .cascade import air_field_temperatures, load
+from .cascade import load
+from .temperature import county_hourly_warm, model_temperatures
 from .twin.cascade import Network, c_to_f
 from .twin.core import cooling, sample_core, simulate_core
 from .twin.params import Params
@@ -53,14 +57,33 @@ def heat_class(tmax, p_ext):
 
 
 # ---------------------------------------------------------------------------------------------- V1 power
-def v1_power(cfg, years, runs, seed):
+def variant(couplings: pd.DataFrame, uncalibrated: bool, no_hm: bool, storm_restoration: bool = False) -> pd.DataFrame:
+    """【中文】校准前参数 / 去掉历史匹配 / 恢复时长改用风暴期大停电分布（抢修力量不足的情形）
+    Original parameters, no history-matching constraint, or restoration drawn from storm-period outages."""
+    c = couplings.set_index("coupling_id").copy()
+    if storm_restoration:
+        # 【中文】EAGLE-I 风暴事件：中位 3.0 h、90% 分位 12.8 h → 对数正态 σ = ln(12.8/3.0)/1.2816 ≈ 1.13
+        c.loc["C-P6", ["param_low", "param_mid", "param_high"]] = [2.5, 3.0, 3.6]
+        c.loc["C-P6.sigma", ["param_low", "param_mid", "param_high"]] = [1.0, 1.13, 1.25]
+    if no_hm:
+        c = c.drop(index="C-P3.T50min", errors="ignore")
+    if uncalibrated:
+        c.loc["C-P6", ["param_low", "param_mid", "param_high"]] = [1.0, 3.0, 12.0]
+        c.loc["C-P6.sigma", ["param_low", "param_mid", "param_high"]] = [0.0, 0.0, 0.0]
+        c.loc["C-P1.Ts", ["param_low", "param_mid", "param_high"]] = [999.0, 999.0, 999.0]
+        c.loc["C-P1.g", ["param_low", "param_mid", "param_high"]] = [1.0, 1.0, 1.0]
+    return c.reset_index()
+
+
+def v1_power(cfg, years, runs, seed, couplings=None):
     proj = cfg["project"]
     tz = proj.get("timezone", "UTC")
     std = ROOT / proj.get("standard_dir", "data/standard")
     dep_cfg = next(d for d in cfg["datasets"] if d["kind"] == "dependency_rules")
     oc = next(d for d in cfg["datasets"] if d["id"] == "eaglei_davidson")
     n_cust = float(oc["customers_total"])
-    assets, deps, couplings = load(std, "assets"), load(std, "dependencies"), load(std, "couplings")
+    assets, deps = load(std, "assets"), load(std, "dependencies")
+    couplings = load(std, "couplings") if couplings is None else couplings
     drivers, events = load(std, "drivers"), load(std, "events")
     params, net = Params(couplings), Network(assets, deps, dep_cfg)
     pop_total = float(net.zone_pop.sum())
@@ -73,12 +96,12 @@ def v1_power(cfg, years, runs, seed):
         hours = pd.date_range(pd.Timestamp(f"{y}-06-01", tz=tz), pd.Timestamp(f"{y}-08-31", tz=tz) + pd.Timedelta(hours=23),
                               freq="h").tz_convert("UTC")
         w = bna.reindex(hours)
-        Ta = w["air_temp_c"].interpolate(limit_direction="both").to_numpy()
+        Ta = w["air_temp_c"].interpolate(limit_direction="both").to_numpy() if "air_temp_c" in w else np.zeros(len(hours))
         storm = pd.Series(w["thunder"].fillna(0).to_numpy()).rolling(7, center=True, min_periods=1).max().to_numpy() > 0
         obs = eagle.reindex(hours).fillna(0).to_numpy()
         local_h = hours.tz_convert(tz).hour
         day_mask = np.asarray((local_h >= 8) & (local_h < 20))
-        Ta_sub, Ta_zone, _ = air_field_temperatures(cfg, assets, net, Ta, hours, tz, "on")
+        Ta, Ta_sub, Ta_zone, _ = model_temperatures(cfg, assets, net, Ta, hours, tz)
         rng = np.random.default_rng(seed)
         th = sample_core(params, runs, rng)                     # 【中文】各年参数相同 / same draws every year
         t0 = time.time()
@@ -211,8 +234,8 @@ def v3_load(cfg, couplings):
     L = pd.Series(pd.to_numeric(e["Demand (MW) (Adjusted)"], errors="coerce").to_numpy(), index=t)
     std = ROOT / cfg["project"].get("standard_dir", "data/standard")
     drv = load(std, "drivers")
-    ta = drv[(drv["station_id"] == "BNA") & (drv["variable"] == "air_temp_c")].set_index("timestamp")["value"]
-    df = pd.DataFrame({"L": L, "T": c_to_f(ta.reindex(L.index).to_numpy())}, index=L.index).dropna()
+    ta = county_hourly_warm(L.index, cfg)                     # 【中文】全县平均网格气温 / county-mean gridded temperature
+    df = pd.DataFrame({"L": L, "T": c_to_f(ta.to_numpy())}, index=L.index).dropna()
     lt = df.index.tz_convert(tz)
     df = df[(lt.month.isin([6, 7, 8])) & (lt.hour >= 13) & (lt.hour <= 18) & (lt.day_of_week < 5)]   # 【中文】夏季工作日下午 / summer weekday afternoons
     df = df[df["L"] > 1000]
@@ -236,7 +259,7 @@ def v3_load(cfg, couplings):
     slope = np.polyfit(hot["T"], hot["Ln"], 1)[0] if len(hot) > 10 else None
     top = df[df["T"] >= 95]
     slope_top = np.polyfit(df[df["T"] >= 90]["T"], df[df["T"] >= 90]["Ln"], 1)[0] if (df["T"] >= 90).sum() > 10 else None
-    return {"definition": "TVA hourly demand (EIA-930, adjusted) on summer weekday afternoons 13–18 h, divided by each year's mean at 75–80 °F, binned by BNA air temperature",
+    return {"definition": "TVA hourly demand (EIA-930, adjusted) on summer weekday afternoons 13–18 h, divided by each year's mean at 75–80 °F, binned by county-mean air temperature (gridded field)",
             "years": [int(df["year"].min()), int(df["year"].max())], "bins": rows,
             "observed_slope_per_f_above_85": round(float(slope), 4) if slope is not None else None,
             "observed_slope_per_f_above_90": round(float(slope_top), 4) if slope_top is not None else None,
@@ -278,7 +301,8 @@ def v5_traffic(cfg):
     d = d[d["n"] >= 24 * d.groupby("system_id")["n"].transform("max") / 24 * 0.95]
     std = ROOT / cfg["project"].get("standard_dir", "data/standard")
     drv = load(std, "drivers")
-    ta = drv[(drv["station_id"] == "BNA") & (drv["variable"] == "air_temp_c")].set_index("timestamp")["value"]
+    hrs = pd.date_range(d["date"].min(), d["date"].max() + pd.Timedelta(hours=23), freq="h", tz=tz).tz_convert("UTC")
+    ta = county_hourly_warm(hrs, cfg)
     tm = ta.groupby(ta.index.tz_convert(tz).date).max()
     d["tmax"] = d["date"].dt.date.map(tm)
     d = d[d["date"].dt.day_of_week < 5].dropna()
@@ -317,7 +341,7 @@ def write_report(v: dict, path) -> None:
     w("# Validation of the core model")
     w("")
     w(f"Generated by `python -m pipeline.validate` ({v['created'][:10]}, code {v['code_version']}). Each module is tested against "
-      "the independent observations available for it. **Extreme heat** = the top 2% of non-storm summer days by BNA daily maximum "
+      "the independent observations available for it. **Extreme heat** = the top 2% of non-storm summer days by the county-mean daily maximum of the gridded air temperature (NOAA URMA 2.5 km) "
       f"(Tmax ≥ {P['extreme_threshold_c']} °C), pooled over {P['years'][0]}–{P['years'][-1]}"
       + (f" (excluded for EAGLE-I coverage gaps: {', '.join(map(str, P['excluded_years']))})" if P["excluded_years"] else "") + ".")
     w("")
@@ -374,14 +398,19 @@ def write_report(v: dict, path) -> None:
     w("### Reading")
     w("")
     if ext and cool:
-        w(f"- **No heat signal in observed outages, even on the hottest days.** On non-storm days the share of days with more than 1,000 extra customers out is "
+        sig = X and X["observed_ci95"][0] > 0
+        head = ("A heat signal in observed outages." if sig else
+                (f"Observed outages rise on the hottest days, but not significantly (extreme minus cool {X['observed']:+,.0f} customers, 95% CI {X['observed_ci95'][0]:,.0f} to {X['observed_ci95'][1]:,.0f})."
+                 if X and X["observed"] > 0 else "No heat signal in observed outages, even on the hottest days."))
+        w(f"- **{head}** On non-storm days the share of days with more than 1,000 extra customers out is "
           f"{cool['obs_share_days_over_1000']:.0%} when cool and {ext['obs_share_days_over_1000']:.0%} on extreme days; the model's chance of a heat outage rises from "
           f"{cool['model_share_run_days_with_outage']:.1%} to {ext['model_share_run_days_with_outage']:.1%}. With {ext['days']} extreme days a rise this small cannot be detected"
           + (f"; {X['share_runs_within_observed_ci']:.0%} of runs are consistent with the observed contrast." if X else "."))
     if pre:
+        xb = (pre["V1_power_outages"].get("extreme_minus_cool") or {}).get("share_runs_above_observed_ci")
         w("- **Before calibration the model's outage tail under extreme heat was too large.** Restoration took a median 5 h against "
-          "0.75–1.4 h observed, cooling load kept rising above 95 °F while TVA demand flattens, and 15% of runs predicted more extreme-day outages than observed. "
-          "The calibration below corrects all three.")
+          "0.75–1.4 h observed, cooling load kept rising above 95 °F while TVA demand flattens"
+          + (f", and {xb:.0%} of runs predicted more extreme-day outages than observed" if xb is not None else "") + ". The calibration below corrects all three.")
     w("- Heat illness, the source of the median result, has no bias in the hottest years, and traffic demand does not change on hot days.")
     w("")
     if pre:
@@ -392,15 +421,19 @@ def write_report(v: dict, path) -> None:
         b1 = {b["temp_f"]: b for b in Lo.get("bins", [])}
         w("## Calibration (2026-12-01)")
         w("")
-        w("The first validation run (kept in `twin/evidence/validation_precalibration.json`) showed three biases, all on the side of too many and too long "
-          "outages under extreme heat. Three changes were made, each fitted to local records:")
+        w("The model with its original parameters (`python -m pipeline.validate --uncalibrated`, kept in `twin/evidence/validation_precalibration.json`, "
+          "same temperature field) shows three biases, all on the side of too many and too long outages under extreme heat. Three changes were made, each fitted to local records:")
         w("")
-        w("1. **Restoration time per failure (C-P6, C-P6.sigma).** Each thermal failure draws its own restoration time from a lognormal fitted to EAGLE-I large "
-          "non-storm outages (> 3,000 customers, ≥ 30 min, n = 278; median 1.59 h, log-sd 0.96; `scripts/eaglei_restoration.py`). It replaces one fixed value "
+        lf = json.loads((ROOT / "twin/evidence/eaglei_restoration.json").read_text())["lognormal_fit"]
+        ls = json.loads((ROOT / "twin/evidence/load_saturation.json").read_text())
+        w(f"1. **Restoration time per failure (C-P6, C-P6.sigma).** Each thermal failure draws its own restoration time from a lognormal fitted to EAGLE-I large "
+          f"non-storm outages (> 3,000 customers, ≥ 30 min, n = {lf['events']}; median {lf['median_h']:.2f} h, log-sd {lf['sigma_log']:.2f}; `scripts/eaglei_restoration.py`). It replaces one fixed value "
           "per run drawn from Tri(1, 3, 12) h. Restoration is rounded stochastically to whole model hours with a 1 h minimum.")
-        w("2. **Cooling-load saturation (C-P1.Ts, C-P1.g).** Above Ts the cooling-load slope drops to g·β. A piecewise fit of TVA weekday-afternoon demand on "
-          "BNA temperature (T ≥ 85 °F, 2,736 hours) gives Ts = 94.75 °F (day bootstrap 94.0–98.0) and g = 0.23 (0–0.46; `scripts/fit_load_saturation.py`). "
-          "Only the shape is transferred; β stays the EIA-861M fit.")
+        w(f"2. **Cooling-load saturation (C-P1.Ts, C-P1.g).** Above Ts the cooling-load slope drops to g·β. A piecewise fit of TVA weekday-afternoon demand on "
+          f"county-mean temperature (T ≥ 85 °F, {ls['hours']:,} hours) gives Ts = {ls['Ts_f']} °F (day bootstrap {ls['Ts_f_5_50_95'][0]}–{ls['Ts_f_5_50_95'][2]}) and g = {ls['g']} "
+          f"(bootstrap 5–95% {ls['g_5_50_95'][0]}–{ls['g_5_50_95'][2]}; `scripts/fit_load_saturation.py`)"
+          + ("; load does not fall with temperature, so g is kept between 0 and 0.3 (mode 0: cooling load stops rising above Ts)" if ls["g"] < 0.05 else "")
+          + ". Only the shape is transferred; β stays the EIA-861M fit.")
         if hm:
             w(f"3. **History matching of transformer fragility (C-P3.T50min).** With changes 1–2, {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs still predicted an "
               f"extreme-minus-cool contrast above the observed 95% CI. They concentrate at a low equivalent air-temperature fragility T50 (high K_design, low θ50, "
@@ -428,8 +461,8 @@ def write_report(v: dict, path) -> None:
         w("")
     w("## V1 Power outages: multi-year hindcast against EAGLE-I")
     w("")
-    w(f"The model is run for every summer (June–August) with {P['runs']} parameter draws, the same draws each year, observed BNA hourly "
-      "temperature and the neighbourhood air-temperature field. Observed = EAGLE-I Davidson County customers out; each day's maximum minus "
+    w(f"The model is run for every summer (June–August) with {P['runs']} parameter draws, the same draws each year, driven by the hourly "
+      "gridded air temperature (NOAA URMA 2.5 km; substations take their cell, zones an area mean). Observed = EAGLE-I Davidson County customers out; each day's maximum minus "
       "that summer's background (median of cool non-storm days). Model = daily maximum share of people without power × "
       f"{P['customers_total']:,.0f} customers. Storm days (thunder at BNA within ±3 h) are left out because recorded outages are storm-driven.")
     w("")
@@ -478,7 +511,7 @@ def write_report(v: dict, path) -> None:
           + " / ".join(str(b) for b in Lo["model_beta_low_mid_high"]) + f" per °F, T0 = {Lo['model_T0_f']} °F"
           + (f", Ts = {Lo['model_Ts_f']} °F, g = {Lo['model_g']} (mid values; fitted on these TVA data, so this bin table is a fit check, not an independent test)." if Lo.get("model_Ts_f") else "."))
         w("")
-        w("| BNA °F | Hours | Observed load ratio (p10–p90) | Model low / mid / high |")
+        w("| County °F | Hours | Observed load ratio (p10–p90) | Model low / mid / high |")
         w("| --- | --- | --- | --- |")
         for b in Lo["bins"]:
             nm = f"**{b['temp_f']}**" if b["mean_temp_f"] >= 95 else b["temp_f"]
@@ -537,6 +570,8 @@ def main(argv=None):
     ap.add_argument("--runs", type=int, default=300)
     ap.add_argument("--seed", type=int, default=20261027)
     ap.add_argument("--report-only", action="store_true", help="rewrite docs/VALIDATION.md from the existing validation.json")
+    ap.add_argument("--uncalibrated", action="store_true", help="original parameters (before the 2026-12-01 calibration) → twin/evidence/validation_precalibration.json")
+    ap.add_argument("--no-history-match", action="store_true", help="drop the C-P3.T50min constraint (to redo the history matching)")
     a = ap.parse_args(argv)
     if a.report_only:
         write_report(json.loads((ROOT / "site/data/twin/core/validation.json").read_text(encoding="utf-8")), ROOT / "docs/VALIDATION.md")
@@ -547,11 +582,12 @@ def main(argv=None):
     cfg = yaml.safe_load((ROOT / "datasets.yaml").read_text(encoding="utf-8"))
     std = ROOT / cfg["project"].get("standard_dir", "data/standard")
     couplings = load(std, "couplings")
+    couplings = variant(couplings, a.uncalibrated, a.no_history_match or a.uncalibrated)
     th = sample_core(Params(couplings), a.runs, np.random.default_rng(a.seed))
 
-    v1, D = v1_power(cfg, years, a.runs, a.seed)
+    v1, D = v1_power(cfg, years, a.runs, a.seed, couplings)
     out = {"created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "code_version": code_version(),
-           "seed": a.seed, "focus": "extreme heat: top 2% of non-storm summer days by BNA daily maximum",
+           "seed": a.seed, "focus": "extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)",
            "V1_power_outages": v1}
     for key, fn in (("V2_restoration", lambda: v2_restoration(cfg, D, th)), ("V3_cooling_load", lambda: v3_load(cfg, couplings)),
                     ("V4_heat_illness", v4_heat_illness), ("V5_traffic_volume", lambda: v5_traffic(cfg)), ("V6_air_field", v6_air_field)):
@@ -563,6 +599,11 @@ def main(argv=None):
     out["V7_water_and_hospitals"] = {"observed_events": "No system-wide water service loss or heat-related hospital closure in Davidson County, 2015–2025, is known to the project; this has not been checked against Metro Water Services or hospital records.",
                                      "model": "No run lost water service; hospital power closures are rare (hours per summer).",
                                      "verdict": "Consistent but weak: the absence of events cannot test how likely they are."}
+    if a.uncalibrated or a.no_history_match:
+        p = ROOT / ("twin/evidence/validation_precalibration.json" if a.uncalibrated else "twin/evidence/validation_no_history_match.json")
+        write_json(p, out | {"variant": "uncalibrated" if a.uncalibrated else "no history matching"})
+        print(f"[validate] wrote {p.relative_to(ROOT)} (docs/VALIDATION.md unchanged)")
+        return
     site = ROOT / cfg["project"].get("site_data_dir", "site/data") / "twin" / "core"
     write_json(site / "validation.json", out)
     write_report(out, ROOT / "docs/VALIDATION.md")

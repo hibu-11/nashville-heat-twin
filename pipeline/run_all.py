@@ -21,9 +21,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .build import ROOT
 
-# 【中文】实际热浪：BNA 每年 5 日平均最高气温最高的一段，前后各加一天 / observed heat waves (hottest 5 days ± 1 day)
+# 【中文】实际热浪：每年 6–8 月全县平均日最高气温（网格气温场，pipeline.temperature）5 日均值最高的一段，前后各加一天
+# （2026-12-01 起；之前按 BNA 选，2022 年为 6 月 21–25 日）/ hottest 5 days of county-mean daily maximum (gridded field) ± 1 day
 HEATWAVES = {"hw2024aug": ("2024-08-25", "2024-08-31", "2024 Aug 26–30"),
-             "hw2022jun": ("2022-06-20", "2022-06-26", "2022 Jun 21–25"),
+             "hw2022jul": ("2022-07-19", "2022-07-25", "2022 Jul 20–24"),
              "hw2025aug": ("2025-08-14", "2025-08-20", "2025 Aug 15–19"),
              "hw2023aug": ("2023-08-21", "2023-08-27", "2023 Aug 22–26")}
 

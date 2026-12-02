@@ -22,14 +22,21 @@ selection_rule:
 links:
   - id: K1
     upstream: []
-    name_en: Urban air-temperature field
-    name_zh: 城市气温场
-    methods: [M-6]
+    name_en: Gridded hourly air-temperature field
+    name_zh: 网格化逐小时气温场
+    methods: []
     relations: []
     couplings: []
-    citations: [shandas2019, ho2014]
-    evidence_en: Traverse-based air-temperature models resolve intra-urban differences of several kelvin; every later link is driven by local air temperature.
-    evidence_zh: 基于走航测温的气温模型能分辨城市内部数开尔文的差异；后面每一环都由本地气温驱动。
+    citations: [noaa_urma]
+    evidence_en: >-
+      Since 2026-12-01 every link is driven by the NOAA URMA 2.5 km hourly 2 m temperature analysis (pipeline.temperature;
+      scripts/fetch_urma.py): substations take their grid cell, zones and the county an area-weighted mean. It replaces the
+      single BNA airport record and the 2022 traverse offsets (M-6). A professional atmospheric model (e.g. urban WRF) can
+      replace it by writing the same hourly grid format.
+    evidence_zh: >-
+      2026-12-01 起每一环都由 NOAA URMA 2.5 km 逐小时 2 m 气温分析场驱动（pipeline.temperature；scripts/fetch_urma.py）：
+      变电站取所在格点，供电分区和全县取面积加权平均。它取代 BNA 机场单站和 2022 走航修正（M-6）。以后按同样的逐小时网格格式
+      写入专业大气模型（如城市 WRF）的输出即可替换。
   - id: K2
     upstream: [K1]
     name_en: Local air temperature → cooling load; base load does not depend on temperature

@@ -3,7 +3,7 @@
 完整模型仍是 `python -m pipeline.cascade`（并保存在 git 分支 full-model / 标签 full-model-v1）。
 
     python -m pipeline.core [--runs 2000] [--seed 20261027] [--start 2023-06-01] [--end 2023-08-31]
-                            [--scenarios 0,2,4] [--air-field on|off]
+                            [--scenarios 0,2,4] [--temperature grid|bna]
 
 输出 data/standard/results/<run_id>/ 与 site/data/twin/core/（summary.json、timeseries.json、stress_hours.json）。
 stress_hours.json 与完整模型格式相同，可直接给 `python -m pipeline.access --stress …` 使用。
@@ -26,7 +26,8 @@ from scipy.stats import spearmanr
 from . import access, care, lineb
 from .adapters.base import write_json
 from .build import ROOT, code_version
-from .cascade import air_field_temperatures, load, river_inputs
+from .cascade import load, river_inputs
+from .temperature import model_temperatures
 from .twin.cascade import Network, c_to_f
 from .twin.core import CORE_PARAMS, FRAGILITY_PARAMS, SHORTFALL_PARAMS, cooling, sample_core, simulate_core
 from .twin.params import Params
@@ -172,8 +173,12 @@ def main(argv=None):
     ap.add_argument("--start", default="2023-06-01")
     ap.add_argument("--end", default="2023-08-31")
     ap.add_argument("--scenarios", default="0,2,4", help="uniform air-temperature offsets in °C; 0 must be included")
-    ap.add_argument("--air-field", choices=["on", "off"], default="on")
+    ap.add_argument("--temperature", choices=["grid", "bna"], default="grid",
+                    help="air-temperature driver: gridded field (default, pipeline.temperature) or the former BNA series + traverse offsets")
     ap.add_argument("--outage-source", default="eaglei_davidson")
+    ap.add_argument("--calibration", choices=["full", "no-history-match", "none", "storm-restoration", "stress"], default="full",
+                    help="calibration variant (sensitivity): full (default), without the fragility filter, none (original parameters), "
+                         "restoration drawn from storm-period outages, or stress (no fragility filter + storm-period restoration)")
     ap.add_argument("--tag", default="", help="write to site/data/twin/core/<tag>/ (e.g. a heat-wave run) instead of the main core output")
     ap.add_argument("--power", choices=["load", "fragility"], default="load",
                     help="K2–K3 power model: base + cooling load → IEEE hot spot (default) or the two-parameter air-temperature "
@@ -196,6 +201,13 @@ def main(argv=None):
     core_spec = yaml.safe_load((ROOT / "twin" / "core.yaml").read_text(encoding="utf-8"))
 
     assets, deps, couplings = load(std, "assets"), load(std, "dependencies"), load(std, "couplings")
+    if args.calibration != "full":
+        # 【中文】校准敏感性：不同校准版本只写到 --tag 子目录 / calibration sensitivity runs go to a --tag folder
+        if not args.tag:
+            sys.exit("--calibration other than 'full' needs --tag")
+        from .validate import variant
+        couplings = variant(couplings, args.calibration == "none", args.calibration in ("none", "no-history-match", "stress"),
+                            args.calibration in ("storm-restoration", "stress"))
     drivers, events = load(std, "drivers"), load(std, "events")
     build = json.loads((ROOT / proj.get("site_data_dir", "site/data") / "build.json").read_text(encoding="utf-8"))
     PARAMS = CORE_PARAMS + (FRAGILITY_PARAMS if args.power == "fragility" else []) + (SHORTFALL_PARAMS if args.shortfall else [])
@@ -213,7 +225,7 @@ def main(argv=None):
 
     params = Params(couplings)
     net = Network(assets, deps, dep_cfg)
-    Ta_sub, Ta_zone, air_info = air_field_temperatures(cfg, assets, net, Ta, hours, tz, args.air_field)
+    Ta, Ta_sub, Ta_zone, air_info = model_temperatures(cfg, assets, net, Ta, hours, tz, args.temperature)
     river = river_inputs(cfg, hours)
     print(f"[core] {len(net.sid)} substations, {len(net.zone_id)} zones, {int(net.U.sum())} supply edges, {len(hours)} hours")
 
@@ -281,9 +293,9 @@ def main(argv=None):
     run_id = f"core-{stamp:%Y%m%dT%H%M%SZ}-{phash}" + (f"-{args.tag}" if args.tag else "")
     run = {"run_id": run_id, "model": "core skeleton (docs/CORE_MODEL.md)", "created": stamp.isoformat(timespec="seconds"),
            "code_version": code_version(), "inputs_build_run_id": build.get("run_id"), "couplings_sha256": phash,
-           "seed": args.seed, "runs": args.runs, "period": [args.start, args.end], "timezone": tz,
+           "seed": args.seed, "runs": args.runs, "calibration": args.calibration, "period": [args.start, args.end], "timezone": tz,
            "scenarios_delta_c": scen, "power_model": args.power,
-           "shortfall": args.shortfall, "supply_dependency": args.supply_dependency, "rut_unit_min": round(CP["rut_unit"], 5), "air_field": air_info, "outage_source": args.outage_source, "hours": len(hours),
+           "shortfall": args.shortfall, "supply_dependency": args.supply_dependency, "rut_unit_min": round(CP["rut_unit"], 5), "temperature": air_info, "outage_source": args.outage_source, "hours": len(hours),
            "links": [k["id"] for k in core_spec["links"]], "deferred": [d["id"] for d in core_spec["deferred"]],
            "network": {"substations": len(net.sid), "zones": len(net.zone_id), "supply_edges": int(net.U.sum()),
                        "hospitals": len(net.hosp),

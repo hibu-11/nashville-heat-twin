@@ -62,7 +62,7 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | --- | ---: | ---: | ---: | ---: |
 | 77 variables | 60 | 10 | 5 | 2 |
 
-### K1 Urban air-temperature field / 城市气温场
+### K1 Gridded hourly air-temperature field / 网格化逐小时气温场
 
 可信度 Confidence：本环节输入最弱 weakest own input **T2** · 连同上游 including upstream **T2**
 
@@ -593,8 +593,8 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 - **HLT-27** — +0 / +2 / +4 °C 每个夏季 121 / 233 / 332 次（2026-11-11 全县运行）。 / 121 / 233 / 332 per summer at +0 / +2 / +4 °C (county run 2026-11-11).
 - **HLT-28** — 每个夏季 2.2 / 20 / 128 次（2026-11-20 结构）；依赖假设的就诊概率 q（T4）。 / 2.2 / 20 / 128 per summer (2026-11-20 structure); rests on the assumed visit probability q (T4).
 - **HLT-29** — 每个夏季 24 / 298 / 2,111 人·小时。 / 24 / 298 / 2,111 per summer.
-- **HLT-30** — Mean +1.6 / +1.9 / +2.2 min (median 1.3 / 1.4 / 1.5; 2026-12-01 recalibrated structure); depends on T4 queue assumptions. / Mean +2.2 / +6.1 / +24 min (median 1.4 / 1.7 / 2.6; 2026-11-20 structure); rests on T4 queueing assumptions.
-- **HLT-31** — Common endpoint of lines A and B (pipeline.care): added minutes per ED visit, median (p95; mean) 1.33 (3.9; 1.65) / 1.43 (4.3; 1.88) / 1.50 (5.3; 2.17) at +0/+2/+4 °C (run core-20261201T182328Z, after the 2026-12-01 calibration on EAGLE-I and TVA records; before: 1.39 (4.8; 2.2) / 1.74 (19; 6.1) / 2.64 (135; 24)). / Common endpoint of lines A and B (pipeline.care): median (p95; mean) +1.4 (4.8; 2.2) / +1.7 (19; 6.1) / +2.6 (135; 24) min (2026-11-20 structure: no supply dependency) per ED visit at +0/+2/+4 °C.
+- **HLT-30** — Mean +1.6 / +1.8 / +2.1 min (median 1.25 / 1.34 / 1.42; 2026-12-01 gridded temperature and recalibration); depends on T4 queue assumptions. / Mean +2.2 / +6.1 / +24 min (median 1.4 / 1.7 / 2.6; 2026-11-20 structure); rests on T4 queueing assumptions.
+- **HLT-31** — Common endpoint of lines A and B (pipeline.care): added minutes per ED visit, median (p95; mean) 1.25 (3.7; 1.56) / 1.34 (4.2; 1.80) / 1.42 (5.5; 2.11) at +0/+2/+4 °C (run core-20261201T224856Z, NOAA URMA gridded temperature, after the 2026-12-01 calibration on EAGLE-I and TVA records; before: 1.39 (4.8; 2.2) / 1.74 (19; 6.1) / 2.64 (135; 24)). / Common endpoint of lines A and B (pipeline.care): median (p95; mean) +1.4 (4.8; 2.2) / +1.7 (19; 6.1) / +2.6 (135; 24) min (2026-11-20 structure: no supply dependency) per ED visit at +0/+2/+4 °C.
 - **HLT-32** — 每次运行就医时间增量的 Shapley 分解（pipeline.care、pipeline.extremes）。+4 °C 最坏 1% 的运行增加 487 分钟，其中 460 分钟来自设备用户就诊；医院断水和车辙为 0。 / Shapley decomposition of each run's added time per ED visit (pipeline.care, pipeline.extremes). At +4 °C the worst 1% of runs add 487 min, 460 of them from device-user visits; hospital water and rutting 0.
 
 ### Population 人口

@@ -1,183 +1,127 @@
 {
   "runs": 1000,
-  "observed_contrast": -128.4,
+  "observed_contrast": 217.1,
   "observed_ci95": [
-    -727.1,
-    556.1
+    -555.0,
+    1031.0
   ],
-  "share_rejected": 0.108,
+  "share_rejected": 0.082,
   "params": [
     {
       "param": "T50",
-      "spearman_with_contrast": -0.494,
+      "spearman_with_contrast": -0.474,
       "accepted_5_50_95": [
-        51.041,
-        60.966,
-        74.281
+        55.841,
+        68.333,
+        83.284
       ],
       "rejected_5_50_95": [
-        40.869,
-        51.704,
-        60.2
+        40.479,
+        57.209,
+        65.6
       ]
     },
     {
       "param": "C-P1.Kd",
-      "spearman_with_contrast": 0.468,
+      "spearman_with_contrast": 0.433,
       "accepted_5_50_95": [
-        0.741,
-        0.841,
-        0.936
+        0.743,
+        0.843,
+        0.94
       ],
       "rejected_5_50_95": [
-        0.842,
+        0.836,
         0.927,
-        0.981
+        0.979
       ]
     },
     {
       "param": "C-P3.sigma",
-      "spearman_with_contrast": 0.431,
+      "spearman_with_contrast": 0.417,
       "accepted_5_50_95": [
-        6.098,
-        8.116,
-        10.605
+        6.118,
+        8.134,
+        10.67
       ],
       "rejected_5_50_95": [
-        7.771,
-        9.845,
-        11.324
+        7.843,
+        9.97,
+        11.377
       ]
     },
     {
       "param": "C-P3",
-      "spearman_with_contrast": -0.367,
+      "spearman_with_contrast": -0.334,
       "accepted_5_50_95": [
-        133.637,
-        140.428,
-        146.902
+        133.819,
+        140.363,
+        146.854
       ],
       "rejected_5_50_95": [
-        132.435,
-        136.787,
-        142.146
-      ]
-    },
-    {
-      "param": "C-P2.dHR",
-      "spearman_with_contrast": 0.093,
-      "accepted_5_50_95": [
-        21.682,
-        24.961,
-        28.126
-      ],
-      "rejected_5_50_95": [
-        22.424,
-        25.463,
-        28.496
+        132.085,
+        136.115,
+        142.687
       ]
     },
     {
       "param": "C-P2.dTOR",
       "spearman_with_contrast": 0.091,
       "accepted_5_50_95": [
-        51.611,
-        54.943,
-        58.337
+        51.641,
+        54.953,
+        58.389
       ],
       "rejected_5_50_95": [
-        51.819,
-        55.411,
-        59.049
+        51.753,
+        55.48,
+        59.002
+      ]
+    },
+    {
+      "param": "C-P2.dHR",
+      "spearman_with_contrast": 0.084,
+      "accepted_5_50_95": [
+        21.68,
+        24.975,
+        28.116
+      ],
+      "rejected_5_50_95": [
+        22.47,
+        25.526,
+        28.574
+      ]
+    },
+    {
+      "param": "C-P1.g",
+      "spearman_with_contrast": 0.055,
+      "accepted_5_50_95": [
+        0.007,
+        0.084,
+        0.228
+      ],
+      "rejected_5_50_95": [
+        0.008,
+        0.093,
+        0.236
       ]
     },
     {
       "param": "C-P2.R",
       "spearman_with_contrast": -0.052,
       "accepted_5_50_95": [
-        3.473,
-        4.514,
+        3.483,
+        4.511,
         5.556
       ],
       "rejected_5_50_95": [
-        3.472,
-        4.481,
-        5.504
-      ]
-    },
-    {
-      "param": "C-P1.g",
-      "spearman_with_contrast": 0.048,
-      "accepted_5_50_95": [
-        0.069,
-        0.226,
-        0.384
-      ],
-      "rejected_5_50_95": [
-        0.065,
-        0.234,
-        0.378
-      ]
-    },
-    {
-      "param": "C-P1.Ts",
-      "spearman_with_contrast": 0.026,
-      "accepted_5_50_95": [
-        94.386,
-        95.446,
-        97.189
-      ],
-      "rejected_5_50_95": [
-        94.352,
-        95.364,
-        97.119
-      ]
-    },
-    {
-      "param": "C-P1.Td",
-      "spearman_with_contrast": -0.025,
-      "accepted_5_50_95": [
-        93.714,
-        94.975,
-        96.361
-      ],
-      "rejected_5_50_95": [
-        93.321,
-        94.899,
-        96.406
-      ]
-    },
-    {
-      "param": "C-P2.tau",
-      "spearman_with_contrast": -0.022,
-      "accepted_5_50_95": [
-        2.319,
-        3.009,
-        3.671
-      ],
-      "rejected_5_50_95": [
-        2.349,
-        2.986,
-        3.616
-      ]
-    },
-    {
-      "param": "C-P6.sigma",
-      "spearman_with_contrast": 0.02,
-      "accepted_5_50_95": [
-        0.896,
-        0.957,
-        1.016
-      ],
-      "rejected_5_50_95": [
-        0.901,
-        0.955,
-        1.016
+        3.389,
+        4.5,
+        5.518
       ]
     },
     {
       "param": "C-P1",
-      "spearman_with_contrast": -0.019,
+      "spearman_with_contrast": -0.037,
       "accepted_5_50_95": [
         0.019,
         0.026,
@@ -186,21 +130,77 @@
       "rejected_5_50_95": [
         0.019,
         0.025,
-        0.034
+        0.033
+      ]
+    },
+    {
+      "param": "C-P1.Td",
+      "spearman_with_contrast": -0.021,
+      "accepted_5_50_95": [
+        93.715,
+        94.974,
+        96.357
+      ],
+      "rejected_5_50_95": [
+        93.308,
+        94.9,
+        96.463
+      ]
+    },
+    {
+      "param": "C-P6.sigma",
+      "spearman_with_contrast": 0.018,
+      "accepted_5_50_95": [
+        0.896,
+        0.956,
+        1.015
+      ],
+      "rejected_5_50_95": [
+        0.904,
+        0.961,
+        1.023
+      ]
+    },
+    {
+      "param": "C-P2.tau",
+      "spearman_with_contrast": -0.011,
+      "accepted_5_50_95": [
+        2.323,
+        3.009,
+        3.661
+      ],
+      "rejected_5_50_95": [
+        2.308,
+        2.986,
+        3.497
       ]
     },
     {
       "param": "C-P6",
-      "spearman_with_contrast": 0.01,
+      "spearman_with_contrast": 0.007,
       "accepted_5_50_95": [
-        1.497,
+        1.496,
         1.596,
-        1.693
+        1.691
       ],
       "rejected_5_50_95": [
-        1.493,
+        1.495,
         1.591,
         1.69
+      ]
+    },
+    {
+      "param": "C-P1.Ts",
+      "spearman_with_contrast": 0.0,
+      "accepted_5_50_95": [
+        93.42,
+        94.867,
+        96.162
+      ],
+      "rejected_5_50_95": [
+        93.333,
+        94.797,
+        96.084
       ]
     }
   ],
@@ -208,75 +208,75 @@
     {
       "T50_c": [
         39.01,
-        51.52
+        56.79
       ],
-      "share_rejected": 0.5
+      "share_rejected": 0.39
     },
     {
       "T50_c": [
-        51.52,
-        54.1
+        56.79,
+        60.18
       ],
-      "share_rejected": 0.21
+      "share_rejected": 0.23
     },
     {
       "T50_c": [
-        54.1,
-        56.21
+        60.18,
+        62.84
       ],
-      "share_rejected": 0.19
+      "share_rejected": 0.08
     },
     {
       "T50_c": [
-        56.21,
-        58.05
+        62.84,
+        65.15
+      ],
+      "share_rejected": 0.05
+    },
+    {
+      "T50_c": [
+        65.15,
+        67.23
+      ],
+      "share_rejected": 0.04
+    },
+    {
+      "T50_c": [
+        67.23,
+        69.84
       ],
       "share_rejected": 0.03
     },
     {
       "T50_c": [
-        58.05,
-        60.04
-      ],
-      "share_rejected": 0.09
-    },
-    {
-      "T50_c": [
-        60.04,
-        61.92
-      ],
-      "share_rejected": 0.03
-    },
-    {
-      "T50_c": [
-        61.92,
-        63.95
-      ],
-      "share_rejected": 0.01
-    },
-    {
-      "T50_c": [
-        63.95,
-        66.82
-      ],
-      "share_rejected": 0.02
-    },
-    {
-      "T50_c": [
-        66.82,
-        70.59
+        69.84,
+        72.33
       ],
       "share_rejected": 0.0
     },
     {
       "T50_c": [
-        70.59,
-        85.84
+        72.33,
+        75.25
+      ],
+      "share_rejected": 0.0
+    },
+    {
+      "T50_c": [
+        75.25,
+        79.35
+      ],
+      "share_rejected": 0.0
+    },
+    {
+      "T50_c": [
+        79.35,
+        93.18
       ],
       "share_rejected": 0.0
     }
   ],
-  "T50_cut_for_5pct_rejected": 53.47,
-  "share_runs_below_cut": 0.174,
+  "T50_cut_for_5pct_rejected": 56.49,
+  "share_runs_below_cut": 0.09,
   "note": "Contrast = mean model excess customers out on extreme days minus cool days, per run, 2015\u20132025 hindcast (2018 excluded)."
 }

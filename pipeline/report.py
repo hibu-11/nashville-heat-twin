@@ -249,7 +249,7 @@ def core_section(w, path):
     hw = sorted(path.parent.glob("hw*/summary.json"))
     if hw:
         w("### 11.3 Observed heat waves\n")
-        w("Hottest five days of the summer at BNA, with one day before and after; +0 °C uses observed temperatures.\n")
+        w("Hottest five days of the summer by county-mean daily maximum (gridded air temperature), with one day before and after; +0 °C uses observed temperatures.\n")
         w("| Heat wave | Scenario | Runs with outage | Person-hours without power | Excess heat-illness visits | Device-user visits | Time to care median (p95), min |")
         w("| --- | --- | ---: | ---: | ---: | ---: | ---: |")
         for f_ in hw:

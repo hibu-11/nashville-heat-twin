@@ -1079,7 +1079,7 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     }
     if (HEATWAVES && HEATWAVES.length) {
       h += `<h3>Observed heat waves<span class="zh">实际热浪</span></h3>
-        <p>Each period is the hottest five days of its summer at BNA, with one day before and after; +0 °C uses the observed temperatures.<span class="zh">每段为该年夏季 BNA 最热的连续 5 天，前后各加一天；+0 °C 为实测气温。</span></p>
+        <p>Each period is the hottest five days of its summer by county-mean daily maximum (2.5 km gridded air temperature), with one day before and after; +0 °C uses the observed temperatures.<span class="zh">每段为该年夏季全县平均日最高气温（2.5 km 网格气温）最热的连续 5 天，前后各加一天；+0 °C 为实测气温。</span></p>
         <div class="tblwrap"><table><thead><tr><th>Heat wave<span class="zh"> 热浪</span></th><th>scenario</th><th>runs with outage</th><th>person-hours without power</th><th>excess heat-illness visits</th><th>device-user visits</th><th>time to care median / p95 min</th></tr></thead><tbody>` +
         HEATWAVES.map(w => Object.entries(w.scenarios).map(([s, v]) => `<tr><td>${esc(w.label)}</td><td>${s} °C</td><td>${pc(v.share_runs_with_any_outage)}</td><td>${fmt(v.pop_hours)}</td><td>${fmt(v.heat_visits_excess)}</td><td>${fmt(v.dep_visits)}</td><td>${fmt(v.ttc_median)} / ${fmt(v.ttc_p95)}</td></tr>`).join("")).join("") +
         `</tbody></table></div>`;

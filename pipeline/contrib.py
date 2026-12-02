@@ -24,7 +24,8 @@ import yaml
 from . import access
 from .adapters.base import write_json
 from .build import ROOT
-from .cascade import air_field_temperatures, load, river_inputs
+from .cascade import load, river_inputs
+from .temperature import model_temperatures
 from . import care
 from .core import access_runs, lineb_inputs, time_to_care
 from .twin.cascade import Network
@@ -33,7 +34,7 @@ from .twin.params import Params
 
 # 【中文】在 pipeline.core 层面处理的敲除 / knockouts handled outside simulate_core
 OUTER = {
-    "R01": "local temperature = background (airport) series everywhere (no urban field)",
+    "R01": "county-mean temperature everywhere (no spatial temperature field)",
     "R14": "dark signals keep full capacity (R14–R16 are in series, so one knockout covers all three)",
     "R17": "closed hospitals keep their patients and capacity (no rerouting, no capacity loss)",
     "R22": "extra care demand does not lengthen waiting",
@@ -121,7 +122,7 @@ def main(argv=None):
     day_mask = np.asarray((local_h >= 8) & (local_h < 20))
     params = Params(couplings)
     net = Network(assets, deps, dep_cfg)
-    Ta_sub, Ta_zone, _ = air_field_temperatures(cfg, assets, net, Ta, hours, tz, "on")
+    Ta, Ta_sub, Ta_zone, _ = model_temperatures(cfg, assets, net, Ta, hours, tz)
     river = river_inputs(cfg, hours)
     actx = access.prepare(cfg, std, assets, deps, drivers, params, verbose=False)
     LB = lineb_inputs(assets, net, hours, tz)
