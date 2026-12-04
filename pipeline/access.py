@@ -91,6 +91,8 @@ def prepare(cfg: dict, std: Path, assets=None, deps=None, drivers=None, params=N
                           ("dialysis", "dialysis", ac.get("dialysis_min", 15)),
                           ("ems", "osm_fire_stations", ac.get("ems_min", 8))):
         d = by(sid)
+        if key == "hospital":   # 【中文】只有设急诊的医院（CMS Emergency Services）/ only hospitals with an emergency department
+            d = d[[json.loads(x or "{}").get("Emergency Services", "Yes") == "Yes" for x in d["attributes"]]]
         pts = d.geometry.representative_point()
         nodes = traffic.snap(net, np.c_[pts.x, pts.y], max_m=ac.get("snap_m", 500))
         dest[key] = {"ids": list(d["asset_id"]), "nodes": nodes, "thr": thr}

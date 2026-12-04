@@ -299,27 +299,59 @@ def extremes_section(w, ex):
 
 
 def tiers_section(w, path):
-    """【中文】11.0 三档报告：主结果、下界、上界、未校准对照（scripts/calibration_tiers.py）/ calibration tiers."""
+    """【中文】11.0 三档报告：主结果、风暴期恢复（上档）、极端档、未校准对照（scripts/calibration_tiers.py）/ calibration tiers."""
     x = read(path)
     if not x:
         return
-    w("### 11.0 Calibration tiers (main result, lower and upper bound)\n")
-    w("Extreme results are reported as a range. The **main result** uses the restoration time and load saturation fitted to local "
-      "records (VALIDATION.md); the **lower bound** adds the history-matching fragility filter; the **upper bound** draws restoration "
-      "from storm-period outages, when crews are stretched. The uncalibrated model is shown for reference only: validation rejected it. "
+    w("### 11.0 Calibration tiers (main, storm-stretched restoration, extreme)\n")
+    w("The study is about the harm from extreme heat, so tails are reported first. The **main result** uses evidence-based parameters "
+      "(restoration and load saturation fitted to local records, VALIDATION.md; transformer, water, indoor and ED parameters from data and literature). "
+      "The **storm-stretched** tier draws restoration from storm-period outages, when crews are stretched. The **extreme** tier starts from "
+      "pessimistic transformer settings, keeps only draws whose 2015–2025 hindcast agrees with recorded outages (history matching), and uses "
+      "storm-period restoration: the worst case the records cannot rule out. The uncalibrated model is shown for reference only: validation rejected it. "
       + x["note"] + "\n")
     keys = [k for k in ("+0", "+4") if all(k in t["scenarios"] for t in x["tiers"])]
     for k in keys:
         w(f"**{k} °C**\n")
-        w("| Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Summers with an outage | Person-hours without power | Device-user visits |")
-        w("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        w("| Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Worst 0.1% | Summers with an outage | Person-hours without power | Device-user visits |")
+        w("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for t in x["tiers"]:
             v = t["scenarios"][k]
             b = "**" if t["key"] == "main" else ""
             w(f"| {b}{t['label']}{b} | {v['median']:.2f} | {v['p95']:.1f} | {v['mean']:.2f} | {n(v['worst5'], 1)} | {b}{n(v['worst1'], 1)}{b} | "
-              f"{v['outage_share']:.0%} | {n(v['pop_hours'])} | {n(v['dep_visits'], 1)} |")
+              f"{n(v.get('worst01'), 1)} | {v['outage_share']:.0%} | {n(v['pop_hours'])} | {n(v['dep_visits'], 1)} |")
         w("")
     w("Tier definitions: " + "; ".join(f"{t['label']}: {t['description']}" for t in x["tiers"]) + ".\n")
+
+
+def extreme_section(w, path):
+    """【中文】11.0a 极端情景：整个夏季、实际热浪、热浪 + 最热日雷暴停电（scripts/extreme_scenarios.py）/ extreme scenarios."""
+    x = read(path)
+    if not x:
+        return
+    w("### 11.0a Extreme scenarios: season, real heat waves and compound storm events\n")
+    w(x["note"] + "\n")
+    ev = x.get("storm_evidence") or {}
+    if ev:
+        ps = ev.get("peak_share_hot_thunder", {})
+        w(f"Storm evidence (EAGLE-I Davidson, NOAA BNA): {ev.get('hot_days')} hot days (≥ 91 °F), {ev.get('hot_days_with_thunder')} with thunder "
+          f"({ev.get('share_hot_days_with_thunder', 0):.0%}); peak share of customers out on those days median {ps.get('p50', 0):.2%}, "
+          f"p90 {ps.get('p90', 0):.1%}, max {ps.get('max', 0):.1%}.\n")
+    for k in ("+0", "+4"):
+        rows = [r for r in x["rows"] if k in r["scenarios"]]
+        if not rows:
+            continue
+        w(f"**{k} °C** (added minutes per ED visit; worst-1% cause shares: heat illness / device users / hospital power)\n")
+        w("| Scenario | Runs | Median | p95 | p99 | p99.9 | Worst 1% | Worst 0.1% | Device-user visits | Hospital hours without power | Worst-1% causes |")
+        w("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for r in rows:
+            v = r["scenarios"][k]
+            c = v.get("worst1_causes") or {}
+            tot = sum((c.get(q) or 0) for q in ("heat", "device", "power", "water", "congestion")) or 1
+            mix = " / ".join(f"{(c.get(q) or 0) / tot:.0%}" for q in ("heat", "device", "power")) if c else "—"
+            w(f"| {r['label']} | {r['runs']:,} | {v['median']:.2f} | {v['p95']:.1f} | {n(v.get('p99'), 1)} | {n(v.get('p999'), 1)} | "
+              f"**{n(v.get('worst1'), 1)}** | {n(v.get('worst01'), 1)} | {n(v['dep_visits_mean'], 1)} | {n(v['hospital_power_hours_mean'], 2)} | {mix} |")
+        w("")
 
 
 def main(argv=None):
@@ -416,6 +448,7 @@ def main(argv=None):
     calibration_section(w, res / "calibration.json")
     core_section(w, res.parent / "core" / "summary.json")
     tiers_section(w, res.parent / "core" / "tiers.json")
+    extreme_section(w, res.parent / "core" / "extreme_scenarios.json")
     Path(a.out).write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {a.out}")
 

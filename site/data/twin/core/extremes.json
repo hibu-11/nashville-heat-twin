@@ -1,15 +1,15 @@
 {
- "run_id": "core-20261202T032634Z-2de189cbd0",
+ "run_id": "core-20261203T192408Z-99d3393730",
  "scenarios": {
   "+2": {
    "bins": [
     {
      "bin": "below p50",
-     "runs": 1000,
-     "total": 0.89,
+     "runs": 5000,
+     "total": 0.9,
      "share_visits_at_cap": 0.0,
-     "heat": 0.86,
-     "device": 0.02,
+     "heat": 0.9,
+     "device": 0.0,
      "power": 0.0,
      "water": 0.0,
      "congestion": 0.0,
@@ -17,11 +17,11 @@
     },
     {
      "bin": "p50–75",
-     "runs": 500,
-     "total": 1.76,
+     "runs": 2500,
+     "total": 1.64,
      "share_visits_at_cap": 0.0,
-     "heat": 1.68,
-     "device": 0.08,
+     "heat": 1.63,
+     "device": 0.0,
      "power": 0.0,
      "water": 0.0,
      "congestion": 0.0,
@@ -29,50 +29,50 @@
     },
     {
      "bin": "p75–90",
-     "runs": 300,
-     "total": 2.89,
+     "runs": 1500,
+     "total": 2.3,
      "share_visits_at_cap": 0.0,
-     "heat": 2.53,
-     "device": 0.33,
-     "power": 0.01,
+     "heat": 2.3,
+     "device": 0.0,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.02,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p90–95",
-     "runs": 100,
-     "total": 4.34,
+     "runs": 500,
+     "total": 3.07,
      "share_visits_at_cap": 0.0,
-     "heat": 3.12,
-     "device": 1.14,
-     "power": 0.04,
+     "heat": 3.07,
+     "device": 0.0,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.03,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p95–99",
-     "runs": 80,
-     "total": 7.42,
+     "runs": 400,
+     "total": 4.02,
      "share_visits_at_cap": 0.0,
-     "heat": 3.05,
-     "device": 4.23,
-     "power": 0.05,
+     "heat": 4.01,
+     "device": 0.01,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.08,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p99 and above",
-     "runs": 20,
-     "total": 29.91,
-     "share_visits_at_cap": 0.018,
-     "heat": 2.67,
-     "device": 22.13,
-     "power": 5.01,
+     "runs": 100,
+     "total": 6.08,
+     "share_visits_at_cap": 0.017,
+     "heat": 5.93,
+     "device": 0.15,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.11,
+     "congestion": 0.0,
      "rutting": 0.0
     }
    ],
@@ -80,109 +80,126 @@
     {
      "variable": "thermal failures",
      "middle 50%": 0.0,
-     "worst 5%": 30.0,
-     "worst 1%": 198.5
+     "worst 5%": 0.0,
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "person-hours without power",
      "middle 50%": 0.0,
-     "worst 5%": 426982.5,
-     "worst 1%": 1995863.0
+     "worst 5%": 0.0,
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "hospital hours closed (summer)",
      "middle 50%": 0.0,
      "worst 5%": 0.0,
-     "worst 1%": 1.0
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "peak-day heat-illness visits",
-     "middle 50%": 4.0052,
-     "worst 5%": 4.537,
-     "worst 1%": 3.8248
+     "middle 50%": 9.7816,
+     "worst 5%": 19.4887,
+     "worst 1%": 22.5336,
+     "worst 0.1%": 26.2599
     },
     {
      "variable": "peak-day device-user visits",
      "middle 50%": 0.0,
-     "worst 5%": 8.1288,
-     "worst 1%": 22.9505
+     "worst 5%": 0.0,
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "peak-day open share of hospitals",
      "middle 50%": 1.0,
      "worst 5%": 1.0,
-     "worst 1%": 1.0
+     "worst 1%": 1.0,
+     "worst 0.1%": 1.0
     },
     {
      "variable": "hospitals at the queue cap",
-     "middle 50%": 0.0,
-     "worst 5%": 0.0,
-     "worst 1%": 0.0
+     "middle 50%": 3.0,
+     "worst 5%": 3.0,
+     "worst 1%": 3.0,
+     "worst 0.1%": 3.5
     },
     {
      "variable": "share of visits at hospitals at the cap",
      "middle 50%": 0.0,
      "worst 5%": 0.0,
-     "worst 1%": 0.0
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0366
     },
     {
      "variable": "K_design",
-     "middle 50%": 0.844,
-     "worst 5%": 0.9232,
-     "worst 1%": 0.9594
+     "middle 50%": 0.7486,
+     "worst 5%": 0.754,
+     "worst 1%": 0.7692,
+     "worst 0.1%": 0.7485
     },
     {
      "variable": "theta_50 (°C)",
-     "middle 50%": 140.0419,
-     "worst 5%": 136.8194,
-     "worst 1%": 135.0564
+     "middle 50%": 162.364,
+     "worst 5%": 163.2697,
+     "worst 1%": 162.5966,
+     "worst 0.1%": 159.9634
     },
     {
      "variable": "sigma (K)",
-     "middle 50%": 8.2875,
-     "worst 5%": 9.7287,
-     "worst 1%": 10.0665
+     "middle 50%": 11.7765,
+     "worst 5%": 11.7866,
+     "worst 1%": 11.8996,
+     "worst 0.1%": 11.7525
     },
     {
      "variable": "repair (h)",
      "middle 50%": 1.592,
-     "worst 5%": 1.5876,
-     "worst 1%": 1.5642
+     "worst 5%": 1.5893,
+     "worst 1%": 1.5905,
+     "worst 0.1%": 1.6047
     },
     {
      "variable": "q (visit probability)",
-     "middle 50%": 0.0654,
-     "worst 5%": 0.0797,
-     "worst 1%": 0.0863
+     "middle 50%": 0.0489,
+     "worst 5%": 0.0497,
+     "worst 1%": 0.0498,
+     "worst 0.1%": 0.0538
     },
     {
      "variable": "battery (h)",
-     "middle 50%": 3.034,
-     "worst 5%": 2.8046,
-     "worst 1%": 2.3425
+     "middle 50%": 3.1265,
+     "worst 5%": 3.0003,
+     "worst 1%": 3.1294,
+     "worst 0.1%": 2.0145
     },
     {
      "variable": "rho0",
-     "middle 50%": 0.7392,
-     "worst 5%": 0.7782,
-     "worst 1%": 0.7614
+     "middle 50%": 0.7923,
+     "worst 5%": 0.8342,
+     "worst 1%": 0.8462,
+     "worst 0.1%": 0.8423
     },
     {
      "variable": "D0",
-     "middle 50%": 1017.8223,
-     "worst 5%": 1006.9875,
-     "worst 1%": 965.8673
+     "middle 50%": 1730.8598,
+     "worst 5%": 1722.8829,
+     "worst 1%": 1709.8968,
+     "worst 0.1%": 1711.5275
     },
     {
-     "variable": "W0 (min)",
-     "middle 50%": 31.3729,
-     "worst 5%": 33.8937,
-     "worst 1%": 29.8916
+     "variable": "Wb (min)",
+     "middle 50%": 36.2967,
+     "worst 5%": 38.2115,
+     "worst 1%": 37.9426,
+     "worst 0.1%": 38.7336
     }
    ],
    "path": {
     "outcome": "log(1 + time to care per ED visit, min)",
-    "runs": 2000,
+    "runs": 10000,
     "equations": {
      "failures": [
       "K_design",
@@ -214,524 +231,446 @@
       "outage",
       "rho0",
       "D0",
-      "W0"
+      "Wb"
      ]
     },
     "r2": {
-     "failures": 0.5,
-     "outage": 0.794,
-     "hosp_closed": 0.133,
-     "device_peak": 0.61,
-     "heat_peak": 0.218,
-     "Y": 0.916
+     "failures": 0.068,
+     "outage": 0.771,
+     "hosp_closed": 0.029,
+     "device_peak": 0.206,
+     "heat_peak": 0.208,
+     "Y": 0.971
     },
     "coefficients": [
      {
       "from": "K_design",
       "to": "failures",
-      "beta": 0.495,
+      "beta": 0.186,
       "ci95": [
-       0.466,
-       0.519
+       0.168,
+       0.201
       ]
      },
      {
       "from": "cool_slope",
       "to": "failures",
-      "beta": -0.014,
+      "beta": -0.012,
       "ci95": [
-       -0.042,
-       0.015
+       -0.032,
+       0.007
       ]
      },
      {
       "from": "theta50",
       "to": "failures",
-      "beta": -0.294,
+      "beta": -0.123,
       "ci95": [
-       -0.325,
-       -0.263
+       -0.136,
+       -0.109
       ]
      },
      {
       "from": "sigma",
       "to": "failures",
-      "beta": 0.397,
+      "beta": 0.136,
       "ci95": [
-       0.372,
-       0.426
+       0.117,
+       0.153
       ]
      },
      {
       "from": "failures",
       "to": "outage",
-      "beta": 0.891,
+      "beta": 0.878,
       "ci95": [
-       0.882,
+       0.854,
        0.9
       ]
      },
      {
       "from": "repair",
       "to": "outage",
-      "beta": 0.001,
+      "beta": -0.0,
       "ci95": [
-       -0.019,
-       0.023
+       -0.009,
+       0.008
       ]
      },
      {
       "from": "outage",
       "to": "hosp_closed",
-      "beta": 0.355,
+      "beta": 0.17,
       "ci95": [
-       0.313,
-       0.394
+       0.0,
+       0.255
       ]
      },
      {
       "from": "hosp_backup",
       "to": "hosp_closed",
-      "beta": 0.086,
+      "beta": 0.009,
       "ci95": [
-       0.045,
-       0.127
+       0.0,
+       0.016
       ]
      },
      {
       "from": "outage",
       "to": "device_peak",
-      "beta": 0.767,
+      "beta": 0.452,
       "ci95": [
-       0.744,
-       0.789
+       0.386,
+       0.523
       ]
      },
      {
       "from": "q",
       "to": "device_peak",
-      "beta": 0.078,
+      "beta": 0.014,
       "ci95": [
-       0.051,
-       0.105
+       -0.002,
+       0.028
       ]
      },
      {
       "from": "battery",
       "to": "device_peak",
-      "beta": -0.127,
+      "beta": -0.042,
       "ci95": [
-       -0.151,
-       -0.103
+       -0.054,
+       -0.027
       ]
      },
      {
       "from": "k_heat",
       "to": "heat_peak",
-      "beta": 0.467,
+      "beta": 0.456,
       "ci95": [
-       0.431,
-       0.501
+       0.443,
+       0.471
       ]
      },
      {
       "from": "outage",
       "to": "heat_peak",
-      "beta": -0.023,
+      "beta": 0.003,
       "ci95": [
-       -0.062,
-       0.021
+       -0.015,
+       0.022
       ]
      },
      {
       "from": "device_peak",
       "to": "Y",
-      "beta": 0.669,
+      "beta": 0.065,
       "ci95": [
-       0.605,
-       0.724
+       0.033,
+       0.096
       ]
      },
      {
       "from": "heat_peak",
       "to": "Y",
-      "beta": 0.346,
+      "beta": 0.887,
       "ci95": [
-       0.318,
-       0.377
+       0.88,
+       0.894
       ]
      },
      {
       "from": "hosp_closed",
       "to": "Y",
-      "beta": 0.097,
+      "beta": 0.005,
       "ci95": [
-       0.032,
-       0.166
+       -0.012,
+       0.036
       ]
      },
      {
       "from": "outage",
       "to": "Y",
-      "beta": -0.094,
+      "beta": -0.003,
       "ci95": [
-       -0.12,
-       -0.067
+       -0.009,
+       0.002
       ]
      },
      {
       "from": "rho0",
       "to": "Y",
-      "beta": 0.561,
+      "beta": 0.364,
       "ci95": [
-       0.529,
-       0.595
+       0.356,
+       0.372
       ]
      },
      {
       "from": "D0",
       "to": "Y",
-      "beta": -0.188,
+      "beta": -0.066,
       "ci95": [
-       -0.201,
-       -0.174
+       -0.07,
+       -0.063
       ]
      },
      {
-      "from": "W0",
+      "from": "Wb",
       "to": "Y",
-      "beta": 0.195,
+      "beta": 0.199,
       "ci95": [
-       0.177,
-       0.213
+       0.194,
+       0.205
       ]
      }
     ],
     "effects": [
      {
-      "variable": "rho0",
-      "kind": "parameter",
-      "total": 0.561,
-      "ci95": [
-       0.529,
-       0.595
-      ],
-      "direct": 0.561,
-      "routes": [
-       {
-        "route": "rho0 → Y",
-        "effect": 0.561
-       }
-      ],
-      "share_of_explained": 0.627
-     },
-     {
-      "variable": "K_design",
-      "kind": "parameter",
-      "total": 0.197,
-      "ci95": [
-       0.177,
-       0.214
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "K_design → failures → outage → device_peak → Y",
-        "effect": 0.227
-       },
-       {
-        "route": "K_design → failures → outage → Y",
-        "effect": -0.042
-       },
-       {
-        "route": "K_design → failures → outage → hosp_closed → Y",
-        "effect": 0.015
-       }
-      ],
-      "share_of_explained": 0.077
-     },
-     {
-      "variable": "W0",
-      "kind": "parameter",
-      "total": 0.195,
-      "ci95": [
-       0.177,
-       0.213
-      ],
-      "direct": 0.195,
-      "routes": [
-       {
-        "route": "W0 → Y",
-        "effect": 0.195
-       }
-      ],
-      "share_of_explained": 0.076
-     },
-     {
-      "variable": "D0",
-      "kind": "parameter",
-      "total": -0.188,
-      "ci95": [
-       -0.201,
-       -0.174
-      ],
-      "direct": -0.188,
-      "routes": [
-       {
-        "route": "D0 → Y",
-        "effect": -0.188
-       }
-      ],
-      "share_of_explained": 0.07
-     },
-     {
       "variable": "k_heat",
       "kind": "parameter",
-      "total": 0.162,
+      "total": 0.405,
       "ci95": [
-       0.143,
-       0.183
+       0.391,
+       0.419
       ],
       "direct": 0.0,
       "routes": [
        {
         "route": "k_heat → heat_peak → Y",
-        "effect": 0.162
+        "effect": 0.405
        }
       ],
-      "share_of_explained": 0.052
+      "share_of_explained": 0.482
      },
      {
-      "variable": "sigma",
+      "variable": "rho0",
       "kind": "parameter",
-      "total": 0.158,
+      "total": 0.364,
       "ci95": [
-       0.142,
-       0.174
+       0.356,
+       0.372
+      ],
+      "direct": 0.364,
+      "routes": [
+       {
+        "route": "rho0 → Y",
+        "effect": 0.364
+       }
+      ],
+      "share_of_explained": 0.389
+     },
+     {
+      "variable": "Wb",
+      "kind": "parameter",
+      "total": 0.199,
+      "ci95": [
+       0.194,
+       0.205
+      ],
+      "direct": 0.199,
+      "routes": [
+       {
+        "route": "Wb → Y",
+        "effect": 0.199
+       }
+      ],
+      "share_of_explained": 0.116
+     },
+     {
+      "variable": "D0",
+      "kind": "parameter",
+      "total": -0.066,
+      "ci95": [
+       -0.07,
+       -0.063
+      ],
+      "direct": -0.066,
+      "routes": [
+       {
+        "route": "D0 → Y",
+        "effect": -0.066
+       }
+      ],
+      "share_of_explained": 0.013
+     },
+     {
+      "variable": "K_design",
+      "kind": "parameter",
+      "total": 0.005,
+      "ci95": [
+       0.002,
+       0.008
       ],
       "direct": 0.0,
       "routes": [
        {
-        "route": "sigma → failures → outage → device_peak → Y",
-        "effect": 0.182
-       },
-       {
-        "route": "sigma → failures → outage → Y",
-        "effect": -0.033
-       },
-       {
-        "route": "sigma → failures → outage → hosp_closed → Y",
-        "effect": 0.012
+        "route": "K_design → failures → outage → device_peak → Y",
+        "effect": 0.005
        }
       ],
-      "share_of_explained": 0.05
+      "share_of_explained": 0.0
      },
      {
       "variable": "theta50",
       "kind": "parameter",
-      "total": -0.117,
+      "total": -0.003,
       "ci95": [
-       -0.133,
-       -0.101
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "theta50 → failures → outage → device_peak → Y",
-        "effect": -0.134
-       },
-       {
-        "route": "theta50 → failures → outage → Y",
-        "effect": 0.025
-       },
-       {
-        "route": "theta50 → failures → outage → hosp_closed → Y",
-        "effect": -0.009
-       }
-      ],
-      "share_of_explained": 0.027
-     },
-     {
-      "variable": "battery",
-      "kind": "parameter",
-      "total": -0.085,
-      "ci95": [
-       -0.104,
-       -0.065
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "battery → device_peak → Y",
-        "effect": -0.085
-       }
-      ],
-      "share_of_explained": 0.014
-     },
-     {
-      "variable": "q",
-      "kind": "parameter",
-      "total": 0.052,
-      "ci95": [
-       0.034,
-       0.073
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "q → device_peak → Y",
-        "effect": 0.052
-       }
-      ],
-      "share_of_explained": 0.005
-     },
-     {
-      "variable": "hosp_backup",
-      "kind": "parameter",
-      "total": 0.008,
-      "ci95": [
-       0.002,
-       0.015
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "hosp_backup → hosp_closed → Y",
-        "effect": 0.008
-       }
-      ],
-      "share_of_explained": 0.0
-     },
-     {
-      "variable": "cool_slope",
-      "kind": "parameter",
-      "total": -0.005,
-      "ci95": [
-       -0.017,
-       0.006
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "cool_slope → failures → outage → device_peak → Y",
-        "effect": -0.006
-       }
-      ],
-      "share_of_explained": 0.0
-     },
-     {
-      "variable": "repair",
-      "kind": "parameter",
-      "total": 0.0,
-      "ci95": [
-       -0.009,
-       0.01
+       -0.005,
+       -0.001
       ],
       "direct": 0.0,
       "routes": [],
       "share_of_explained": 0.0
      },
      {
+      "variable": "sigma",
+      "kind": "parameter",
+      "total": 0.003,
+      "ci95": [
+       0.001,
+       0.006
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "battery",
+      "kind": "parameter",
+      "total": -0.003,
+      "ci95": [
+       -0.005,
+       -0.001
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "q",
+      "kind": "parameter",
+      "total": 0.001,
+      "ci95": [
+       -0.0,
+       0.002
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "cool_slope",
+      "kind": "parameter",
+      "total": -0.0,
+      "ci95": [
+       -0.001,
+       0.0
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "repair",
+      "kind": "parameter",
+      "total": -0.0,
+      "ci95": [
+       -0.0,
+       0.0
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "hosp_backup",
+      "kind": "parameter",
+      "total": 0.0,
+      "ci95": [
+       -0.0,
+       0.0
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "heat_peak",
+      "kind": "mediator",
+      "total": 0.887,
+      "ci95": [
+       0.88,
+       0.894
+      ],
+      "direct": 0.887,
+      "routes": [
+       {
+        "route": "heat_peak → Y",
+        "effect": 0.887
+       }
+      ]
+     },
+     {
       "variable": "device_peak",
       "kind": "mediator",
-      "total": 0.669,
+      "total": 0.065,
       "ci95": [
-       0.605,
-       0.724
+       0.033,
+       0.096
       ],
-      "direct": 0.669,
+      "direct": 0.065,
       "routes": [
        {
         "route": "device_peak → Y",
-        "effect": 0.669
+        "effect": 0.065
        }
       ]
      },
      {
       "variable": "outage",
       "kind": "mediator",
-      "total": 0.445,
+      "total": 0.029,
       "ci95": [
-       0.41,
-       0.477
+       0.01,
+       0.049
       ],
-      "direct": -0.094,
+      "direct": -0.003,
       "routes": [
        {
         "route": "outage → device_peak → Y",
-        "effect": 0.513
-       },
-       {
-        "route": "outage → Y",
-        "effect": -0.094
-       },
-       {
-        "route": "outage → hosp_closed → Y",
-        "effect": 0.034
-       },
-       {
-        "route": "outage → heat_peak → Y",
-        "effect": -0.008
+        "effect": 0.029
        }
       ]
      },
      {
       "variable": "failures",
       "kind": "mediator",
-      "total": 0.397,
+      "total": 0.026,
       "ci95": [
-       0.366,
-       0.427
+       0.008,
+       0.043
       ],
       "direct": 0.0,
       "routes": [
        {
         "route": "failures → outage → device_peak → Y",
-        "effect": 0.458
-       },
-       {
-        "route": "failures → outage → Y",
-        "effect": -0.084
-       },
-       {
-        "route": "failures → outage → hosp_closed → Y",
-        "effect": 0.031
-       },
-       {
-        "route": "failures → outage → heat_peak → Y",
-        "effect": -0.007
-       }
-      ]
-     },
-     {
-      "variable": "heat_peak",
-      "kind": "mediator",
-      "total": 0.346,
-      "ci95": [
-       0.318,
-       0.377
-      ],
-      "direct": 0.346,
-      "routes": [
-       {
-        "route": "heat_peak → Y",
-        "effect": 0.346
+        "effect": 0.026
        }
       ]
      },
      {
       "variable": "hosp_closed",
       "kind": "mediator",
-      "total": 0.097,
+      "total": 0.005,
       "ci95": [
-       0.032,
-       0.166
+       -0.012,
+       0.036
       ],
-      "direct": 0.097,
+      "direct": 0.005,
       "routes": [
        {
         "route": "hosp_closed → Y",
-        "effect": 0.097
+        "effect": 0.005
        }
       ]
      }
@@ -743,11 +682,11 @@
    "bins": [
     {
      "bin": "below p50",
-     "runs": 1000,
-     "total": 0.94,
+     "runs": 5000,
+     "total": 1.35,
      "share_visits_at_cap": 0.0,
-     "heat": 0.9,
-     "device": 0.03,
+     "heat": 1.34,
+     "device": 0.0,
      "power": 0.0,
      "water": 0.0,
      "congestion": 0.0,
@@ -755,62 +694,62 @@
     },
     {
      "bin": "p50–75",
-     "runs": 500,
-     "total": 1.95,
+     "runs": 2500,
+     "total": 2.37,
      "share_visits_at_cap": 0.0,
-     "heat": 1.73,
-     "device": 0.2,
+     "heat": 2.37,
+     "device": 0.0,
      "power": 0.0,
      "water": 0.0,
-     "congestion": 0.01,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p75–90",
-     "runs": 300,
-     "total": 3.41,
+     "runs": 1500,
+     "total": 3.34,
      "share_visits_at_cap": 0.0,
-     "heat": 2.69,
-     "device": 0.69,
+     "heat": 3.33,
+     "device": 0.0,
      "power": 0.0,
      "water": 0.0,
-     "congestion": 0.02,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p90–95",
-     "runs": 100,
-     "total": 5.97,
+     "runs": 500,
+     "total": 4.47,
      "share_visits_at_cap": 0.0,
-     "heat": 2.91,
-     "device": 2.94,
-     "power": 0.05,
+     "heat": 4.47,
+     "device": 0.0,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.07,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p95–99",
-     "runs": 80,
-     "total": 13.42,
-     "share_visits_at_cap": 0.002,
-     "heat": 2.31,
-     "device": 10.3,
-     "power": 0.7,
+     "runs": 400,
+     "total": 5.93,
+     "share_visits_at_cap": 0.01,
+     "heat": 5.9,
+     "device": 0.03,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.11,
+     "congestion": 0.0,
      "rutting": 0.0
     },
     {
      "bin": "p99 and above",
-     "runs": 20,
-     "total": 57.98,
-     "share_visits_at_cap": 0.035,
-     "heat": 3.2,
-     "device": 48.16,
-     "power": 6.52,
+     "runs": 100,
+     "total": 8.48,
+     "share_visits_at_cap": 0.033,
+     "heat": 8.35,
+     "device": 0.12,
+     "power": 0.0,
      "water": 0.0,
-     "congestion": 0.1,
+     "congestion": 0.0,
      "rutting": 0.0
     }
    ],
@@ -818,109 +757,126 @@
     {
      "variable": "thermal failures",
      "middle 50%": 0.0,
-     "worst 5%": 147.5,
-     "worst 1%": 277.5
+     "worst 5%": 0.0,
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "person-hours without power",
      "middle 50%": 0.0,
-     "worst 5%": 1898544.0,
-     "worst 1%": 3377421.0
+     "worst 5%": 0.0,
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "hospital hours closed (summer)",
      "middle 50%": 0.0,
      "worst 5%": 0.0,
-     "worst 1%": 1.5
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "peak-day heat-illness visits",
-     "middle 50%": 4.0713,
-     "worst 5%": 4.193,
-     "worst 1%": 3.4537
+     "middle 50%": 13.5116,
+     "worst 5%": 25.1488,
+     "worst 1%": 28.8693,
+     "worst 0.1%": 33.1718
     },
     {
      "variable": "peak-day device-user visits",
      "middle 50%": 0.0,
-     "worst 5%": 16.0124,
-     "worst 1%": 32.752
+     "worst 5%": 0.0,
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0
     },
     {
      "variable": "peak-day open share of hospitals",
      "middle 50%": 1.0,
      "worst 5%": 1.0,
-     "worst 1%": 1.0
+     "worst 1%": 1.0,
+     "worst 0.1%": 1.0
     },
     {
      "variable": "hospitals at the queue cap",
-     "middle 50%": 0.0,
-     "worst 5%": 0.0,
-     "worst 1%": 1.0
+     "middle 50%": 3.0,
+     "worst 5%": 3.0,
+     "worst 1%": 3.0,
+     "worst 0.1%": 4.0
     },
     {
      "variable": "share of visits at hospitals at the cap",
      "middle 50%": 0.0,
      "worst 5%": 0.0,
-     "worst 1%": 0.0264
+     "worst 1%": 0.0,
+     "worst 0.1%": 0.0749
     },
     {
      "variable": "K_design",
-     "middle 50%": 0.8432,
-     "worst 5%": 0.9327,
-     "worst 1%": 0.9543
+     "middle 50%": 0.7483,
+     "worst 5%": 0.753,
+     "worst 1%": 0.7549,
+     "worst 0.1%": 0.7485
     },
     {
      "variable": "theta_50 (°C)",
-     "middle 50%": 140.1437,
-     "worst 5%": 136.6633,
-     "worst 1%": 136.8401
+     "middle 50%": 162.417,
+     "worst 5%": 163.295,
+     "worst 1%": 161.8578,
+     "worst 0.1%": 159.0336
     },
     {
      "variable": "sigma (K)",
-     "middle 50%": 8.2369,
-     "worst 5%": 9.7287,
-     "worst 1%": 9.5469
+     "middle 50%": 11.7783,
+     "worst 5%": 11.7894,
+     "worst 1%": 11.6338,
+     "worst 0.1%": 12.3583
     },
     {
      "variable": "repair (h)",
-     "middle 50%": 1.5927,
-     "worst 5%": 1.5888,
-     "worst 1%": 1.5836
+     "middle 50%": 1.5922,
+     "worst 5%": 1.5881,
+     "worst 1%": 1.592,
+     "worst 0.1%": 1.6158
     },
     {
      "variable": "q (visit probability)",
-     "middle 50%": 0.065,
-     "worst 5%": 0.0833,
-     "worst 1%": 0.104
+     "middle 50%": 0.0485,
+     "worst 5%": 0.0499,
+     "worst 1%": 0.0497,
+     "worst 0.1%": 0.0631
     },
     {
      "variable": "battery (h)",
-     "middle 50%": 2.9877,
-     "worst 5%": 2.5758,
-     "worst 1%": 1.9048
+     "middle 50%": 3.1264,
+     "worst 5%": 2.9768,
+     "worst 1%": 3.022,
+     "worst 0.1%": 2.0762
     },
     {
      "variable": "rho0",
-     "middle 50%": 0.7408,
-     "worst 5%": 0.763,
-     "worst 1%": 0.7785
+     "middle 50%": 0.7924,
+     "worst 5%": 0.8368,
+     "worst 1%": 0.8384,
+     "worst 0.1%": 0.8274
     },
     {
      "variable": "D0",
-     "middle 50%": 1016.8839,
-     "worst 5%": 1005.2077,
-     "worst 1%": 1016.298
+     "middle 50%": 1731.1028,
+     "worst 5%": 1721.5305,
+     "worst 1%": 1705.9316,
+     "worst 0.1%": 1678.342
     },
     {
-     "variable": "W0 (min)",
-     "middle 50%": 31.3105,
-     "worst 5%": 33.1431,
-     "worst 1%": 30.8878
+     "variable": "Wb (min)",
+     "middle 50%": 36.3504,
+     "worst 5%": 37.9936,
+     "worst 1%": 38.5674,
+     "worst 0.1%": 40.2642
     }
    ],
    "path": {
     "outcome": "log(1 + time to care per ED visit, min)",
-    "runs": 2000,
+    "runs": 10000,
     "equations": {
      "failures": [
       "K_design",
@@ -952,401 +908,328 @@
       "outage",
       "rho0",
       "D0",
-      "W0"
+      "Wb"
      ]
     },
     "r2": {
-     "failures": 0.61,
-     "outage": 0.799,
-     "hosp_closed": 0.175,
-     "device_peak": 0.633,
-     "heat_peak": 0.218,
-     "Y": 0.904
+     "failures": 0.117,
+     "outage": 0.796,
+     "hosp_closed": 0.04,
+     "device_peak": 0.212,
+     "heat_peak": 0.255,
+     "Y": 0.973
     },
     "coefficients": [
      {
       "from": "K_design",
       "to": "failures",
-      "beta": 0.557,
+      "beta": 0.244,
       "ci95": [
-       0.531,
-       0.581
+       0.227,
+       0.258
       ]
      },
      {
       "from": "cool_slope",
       "to": "failures",
-      "beta": -0.005,
+      "beta": -0.003,
       "ci95": [
-       -0.032,
-       0.021
+       -0.023,
+       0.017
       ]
      },
      {
       "from": "theta50",
       "to": "failures",
-      "beta": -0.319,
+      "beta": -0.159,
       "ci95": [
-       -0.346,
-       -0.29
+       -0.172,
+       -0.146
       ]
      },
      {
       "from": "sigma",
       "to": "failures",
-      "beta": 0.43,
+      "beta": 0.18,
       "ci95": [
-       0.403,
-       0.458
+       0.165,
+       0.197
       ]
      },
      {
       "from": "failures",
       "to": "outage",
-      "beta": 0.894,
+      "beta": 0.892,
       "ci95": [
-       0.886,
-       0.902
+       0.879,
+       0.907
       ]
      },
      {
       "from": "repair",
       "to": "outage",
-      "beta": -0.007,
+      "beta": -0.009,
       "ci95": [
-       -0.028,
-       0.014
+       -0.019,
+       -0.001
       ]
      },
      {
       "from": "outage",
       "to": "hosp_closed",
-      "beta": 0.41,
+      "beta": 0.198,
       "ci95": [
-       0.375,
-       0.439
+       0.14,
+       0.254
       ]
      },
      {
       "from": "hosp_backup",
       "to": "hosp_closed",
-      "beta": 0.082,
+      "beta": 0.017,
       "ci95": [
-       0.043,
-       0.122
+       0.004,
+       0.029
       ]
      },
      {
       "from": "outage",
       "to": "device_peak",
-      "beta": 0.781,
+      "beta": 0.458,
       "ci95": [
-       0.765,
-       0.799
+       0.408,
+       0.508
       ]
      },
      {
       "from": "q",
       "to": "device_peak",
-      "beta": 0.072,
+      "beta": 0.017,
       "ci95": [
-       0.048,
-       0.095
+       -0.001,
+       0.033
       ]
      },
      {
       "from": "battery",
       "to": "device_peak",
-      "beta": -0.131,
+      "beta": -0.041,
       "ci95": [
-       -0.157,
-       -0.106
+       -0.054,
+       -0.026
       ]
      },
      {
       "from": "k_heat",
       "to": "heat_peak",
-      "beta": 0.467,
+      "beta": 0.505,
       "ci95": [
-       0.432,
-       0.5
+       0.492,
+       0.519
       ]
      },
      {
       "from": "outage",
       "to": "heat_peak",
-      "beta": -0.003,
+      "beta": -0.004,
       "ci95": [
-       -0.044,
-       0.036
+       -0.021,
+       0.014
       ]
      },
      {
       "from": "device_peak",
       "to": "Y",
-      "beta": 0.766,
+      "beta": 0.06,
       "ci95": [
-       0.714,
-       0.815
+       0.039,
+       0.08
       ]
      },
      {
       "from": "heat_peak",
       "to": "Y",
-      "beta": 0.266,
+      "beta": 0.871,
       "ci95": [
-       0.243,
-       0.295
+       0.863,
+       0.879
       ]
      },
      {
       "from": "hosp_closed",
       "to": "Y",
-      "beta": 0.102,
+      "beta": 0.004,
       "ci95": [
-       0.06,
-       0.15
+       -0.003,
+       0.019
       ]
      },
      {
       "from": "outage",
       "to": "Y",
-      "beta": -0.118,
+      "beta": -0.002,
       "ci95": [
-       -0.143,
-       -0.092
+       -0.007,
+       0.003
       ]
      },
      {
       "from": "rho0",
       "to": "Y",
-      "beta": 0.484,
+      "beta": 0.4,
       "ci95": [
-       0.456,
-       0.515
+       0.392,
+       0.407
       ]
      },
      {
       "from": "D0",
       "to": "Y",
-      "beta": -0.157,
+      "beta": -0.072,
       "ci95": [
-       -0.175,
-       -0.14
+       -0.075,
+       -0.068
       ]
      },
      {
-      "from": "W0",
+      "from": "Wb",
       "to": "Y",
-      "beta": 0.162,
+      "beta": 0.208,
       "ci95": [
-       0.145,
-       0.178
+       0.203,
+       0.213
       ]
      }
     ],
     "effects": [
      {
-      "variable": "rho0",
-      "kind": "parameter",
-      "total": 0.484,
-      "ci95": [
-       0.456,
-       0.515
-      ],
-      "direct": 0.484,
-      "routes": [
-       {
-        "route": "rho0 → Y",
-        "effect": 0.484
-       }
-      ],
-      "share_of_explained": 0.528
-     },
-     {
-      "variable": "K_design",
-      "kind": "parameter",
-      "total": 0.26,
-      "ci95": [
-       0.241,
-       0.278
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "K_design → failures → outage → device_peak → Y",
-        "effect": 0.298
-       },
-       {
-        "route": "K_design → failures → outage → Y",
-        "effect": -0.059
-       },
-       {
-        "route": "K_design → failures → outage → hosp_closed → Y",
-        "effect": 0.021
-       }
-      ],
-      "share_of_explained": 0.152
-     },
-     {
-      "variable": "sigma",
-      "kind": "parameter",
-      "total": 0.2,
-      "ci95": [
-       0.183,
-       0.218
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "sigma → failures → outage → device_peak → Y",
-        "effect": 0.23
-       },
-       {
-        "route": "sigma → failures → outage → Y",
-        "effect": -0.045
-       },
-       {
-        "route": "sigma → failures → outage → hosp_closed → Y",
-        "effect": 0.016
-       }
-      ],
-      "share_of_explained": 0.09
-     },
-     {
-      "variable": "W0",
-      "kind": "parameter",
-      "total": 0.162,
-      "ci95": [
-       0.145,
-       0.178
-      ],
-      "direct": 0.162,
-      "routes": [
-       {
-        "route": "W0 → Y",
-        "effect": 0.162
-       }
-      ],
-      "share_of_explained": 0.059
-     },
-     {
-      "variable": "D0",
-      "kind": "parameter",
-      "total": -0.157,
-      "ci95": [
-       -0.175,
-       -0.14
-      ],
-      "direct": -0.157,
-      "routes": [
-       {
-        "route": "D0 → Y",
-        "effect": -0.157
-       }
-      ],
-      "share_of_explained": 0.056
-     },
-     {
-      "variable": "theta50",
-      "kind": "parameter",
-      "total": -0.149,
-      "ci95": [
-       -0.164,
-       -0.134
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "theta50 → failures → outage → device_peak → Y",
-        "effect": -0.17
-       },
-       {
-        "route": "theta50 → failures → outage → Y",
-        "effect": 0.034
-       },
-       {
-        "route": "theta50 → failures → outage → hosp_closed → Y",
-        "effect": -0.012
-       }
-      ],
-      "share_of_explained": 0.05
-     },
-     {
       "variable": "k_heat",
       "kind": "parameter",
-      "total": 0.124,
+      "total": 0.44,
       "ci95": [
-       0.108,
-       0.143
+       0.427,
+       0.454
       ],
       "direct": 0.0,
       "routes": [
        {
         "route": "k_heat → heat_peak → Y",
-        "effect": 0.124
+        "effect": 0.44
        }
       ],
-      "share_of_explained": 0.035
+      "share_of_explained": 0.481
      },
      {
-      "variable": "battery",
+      "variable": "rho0",
       "kind": "parameter",
-      "total": -0.1,
+      "total": 0.4,
       "ci95": [
-       -0.122,
-       -0.079
+       0.392,
+       0.407
+      ],
+      "direct": 0.4,
+      "routes": [
+       {
+        "route": "rho0 → Y",
+        "effect": 0.4
+       }
+      ],
+      "share_of_explained": 0.398
+     },
+     {
+      "variable": "Wb",
+      "kind": "parameter",
+      "total": 0.208,
+      "ci95": [
+       0.203,
+       0.213
+      ],
+      "direct": 0.208,
+      "routes": [
+       {
+        "route": "Wb → Y",
+        "effect": 0.208
+       }
+      ],
+      "share_of_explained": 0.108
+     },
+     {
+      "variable": "D0",
+      "kind": "parameter",
+      "total": -0.072,
+      "ci95": [
+       -0.075,
+       -0.068
+      ],
+      "direct": -0.072,
+      "routes": [
+       {
+        "route": "D0 → Y",
+        "effect": -0.072
+       }
+      ],
+      "share_of_explained": 0.013
+     },
+     {
+      "variable": "K_design",
+      "kind": "parameter",
+      "total": 0.005,
+      "ci95": [
+       0.002,
+       0.009
       ],
       "direct": 0.0,
       "routes": [
        {
-        "route": "battery → device_peak → Y",
-        "effect": -0.1
-       }
-      ],
-      "share_of_explained": 0.023
-     },
-     {
-      "variable": "q",
-      "kind": "parameter",
-      "total": 0.055,
-      "ci95": [
-       0.036,
-       0.075
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "q → device_peak → Y",
-        "effect": 0.055
-       }
-      ],
-      "share_of_explained": 0.007
-     },
-     {
-      "variable": "hosp_backup",
-      "kind": "parameter",
-      "total": 0.008,
-      "ci95": [
-       0.004,
-       0.015
-      ],
-      "direct": 0.0,
-      "routes": [
-       {
-        "route": "hosp_backup → hosp_closed → Y",
-        "effect": 0.008
+        "route": "K_design → failures → outage → device_peak → Y",
+        "effect": 0.006
        }
       ],
       "share_of_explained": 0.0
      },
      {
-      "variable": "repair",
+      "variable": "sigma",
       "kind": "parameter",
-      "total": -0.004,
+      "total": 0.004,
       "ci95": [
-       -0.014,
-       0.008
+       0.001,
+       0.006
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "theta50",
+      "kind": "parameter",
+      "total": -0.003,
+      "ci95": [
+       -0.006,
+       -0.001
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "battery",
+      "kind": "parameter",
+      "total": -0.002,
+      "ci95": [
+       -0.004,
+       -0.001
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "q",
+      "kind": "parameter",
+      "total": 0.001,
+      "ci95": [
+       -0.0,
+       0.002
       ],
       "direct": 0.0,
       "routes": [],
@@ -1355,110 +1238,113 @@
      {
       "variable": "cool_slope",
       "kind": "parameter",
-      "total": -0.002,
+      "total": -0.0,
       "ci95": [
-       -0.015,
-       0.01
+       -0.001,
+       0.0
       ],
       "direct": 0.0,
       "routes": [],
       "share_of_explained": 0.0
      },
      {
+      "variable": "repair",
+      "kind": "parameter",
+      "total": -0.0,
+      "ci95": [
+       -0.001,
+       -0.0
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "hosp_backup",
+      "kind": "parameter",
+      "total": 0.0,
+      "ci95": [
+       -0.0,
+       0.0
+      ],
+      "direct": 0.0,
+      "routes": [],
+      "share_of_explained": 0.0
+     },
+     {
+      "variable": "heat_peak",
+      "kind": "mediator",
+      "total": 0.871,
+      "ci95": [
+       0.863,
+       0.879
+      ],
+      "direct": 0.871,
+      "routes": [
+       {
+        "route": "heat_peak → Y",
+        "effect": 0.871
+       }
+      ]
+     },
+     {
       "variable": "device_peak",
       "kind": "mediator",
-      "total": 0.766,
+      "total": 0.06,
       "ci95": [
-       0.714,
-       0.815
+       0.039,
+       0.08
       ],
-      "direct": 0.766,
+      "direct": 0.06,
       "routes": [
        {
         "route": "device_peak → Y",
-        "effect": 0.766
+        "effect": 0.06
        }
       ]
      },
      {
       "variable": "outage",
       "kind": "mediator",
-      "total": 0.521,
+      "total": 0.023,
       "ci95": [
-       0.495,
-       0.547
+       0.007,
+       0.04
       ],
-      "direct": -0.118,
+      "direct": -0.002,
       "routes": [
        {
         "route": "outage → device_peak → Y",
-        "effect": 0.598
-       },
-       {
-        "route": "outage → Y",
-        "effect": -0.118
-       },
-       {
-        "route": "outage → hosp_closed → Y",
-        "effect": 0.042
+        "effect": 0.027
        }
       ]
      },
      {
       "variable": "failures",
       "kind": "mediator",
-      "total": 0.466,
+      "total": 0.021,
       "ci95": [
-       0.441,
-       0.49
+       0.006,
+       0.035
       ],
       "direct": 0.0,
       "routes": [
        {
         "route": "failures → outage → device_peak → Y",
-        "effect": 0.535
-       },
-       {
-        "route": "failures → outage → Y",
-        "effect": -0.106
-       },
-       {
-        "route": "failures → outage → hosp_closed → Y",
-        "effect": 0.038
-       }
-      ]
-     },
-     {
-      "variable": "heat_peak",
-      "kind": "mediator",
-      "total": 0.266,
-      "ci95": [
-       0.243,
-       0.295
-      ],
-      "direct": 0.266,
-      "routes": [
-       {
-        "route": "heat_peak → Y",
-        "effect": 0.266
+        "effect": 0.024
        }
       ]
      },
      {
       "variable": "hosp_closed",
       "kind": "mediator",
-      "total": 0.102,
+      "total": 0.004,
       "ci95": [
-       0.06,
-       0.15
+       -0.003,
+       0.019
       ],
-      "direct": 0.102,
-      "routes": [
-       {
-        "route": "hosp_closed → Y",
-        "effect": 0.102
-       }
-      ]
+      "direct": 0.004,
+      "routes": []
      }
     ],
     "note": "Standardised OLS along the model's causal order; parameters are sampled independently, so total² approximates each parameter's share of the explained spread. A linear summary of a non-linear model."

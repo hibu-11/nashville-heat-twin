@@ -1,0 +1,878 @@
+{
+ "note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile. Compound runs place a thunderstorm outage at 16:00 on the hottest day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I.",
+ "storm_evidence": {
+  "hot_days": 379,
+  "hot_days_with_thunder": 121,
+  "share_hot_days_with_thunder": 0.319,
+  "peak_share_hot_thunder": {
+   "p10": 0.00024,
+   "p25": 0.00086,
+   "p50": 0.00396,
+   "p75": 0.01169,
+   "p90": 0.02687,
+   "p95": 0.03341,
+   "p99": 0.1002,
+   "max": 0.11886,
+   "mean": 0.01053
+  },
+  "peak_customers_hot_thunder_top5": [
+   42676,
+   38135,
+   27338,
+   24171,
+   21019
+  ]
+ },
+ "rows": [
+  {
+   "tag": "main",
+   "label": "Summer 2023, main result",
+   "kind": "season",
+   "run_id": "core-20261203T192408Z-99d3393730",
+   "runs": 10000,
+   "period": [
+    "2023-06-01",
+    "2023-08-31"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.8,
+     "p95": 2.17,
+     "p99": 3.16,
+     "p999": 4.67,
+     "mean": 0.94,
+     "max": 5.76,
+     "outage_share": 0.006,
+     "pop_hours_mean": 140,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.0,
+     "max_air_temp_c": 36.3,
+     "worst1_causes": {
+      "heat": 3.799,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 2.79,
+     "worst1": 3.8,
+     "worst01": 5.1
+    },
+    "+2": {
+     "median": 1.36,
+     "p95": 3.42,
+     "p99": 5.03,
+     "p999": 7.41,
+     "mean": 1.58,
+     "max": 11.77,
+     "outage_share": 0.015,
+     "pop_hours_mean": 531,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.02,
+     "max_air_temp_c": 38.3,
+     "worst1_causes": {
+      "heat": 5.934,
+      "device": 0.145,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.002
+     },
+     "worst5": 4.43,
+     "worst1": 6.08,
+     "worst01": 8.79
+    },
+    "+4": {
+     "median": 1.98,
+     "p95": 5.01,
+     "p99": 7.42,
+     "p999": 9.74,
+     "mean": 2.31,
+     "max": 12.41,
+     "outage_share": 0.029,
+     "pop_hours_mean": 1624,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.06,
+     "max_air_temp_c": 40.3,
+     "worst1_causes": {
+      "heat": 8.355,
+      "device": 0.121,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 6.44,
+     "worst1": 8.48,
+     "worst01": 10.9
+    }
+   }
+  },
+  {
+   "tag": "calib_extreme",
+   "label": "Summer 2023, extreme tier",
+   "kind": "season",
+   "run_id": "core-20261203T230200Z-8c77779bfd-calib_extreme",
+   "runs": 4000,
+   "period": [
+    "2023-06-01",
+    "2023-08-31"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.81,
+     "p95": 2.22,
+     "p99": 3.24,
+     "p999": 7.92,
+     "mean": 0.96,
+     "max": 15.23,
+     "outage_share": 0.1,
+     "pop_hours_mean": 12852,
+     "pop_hours_p95": 38674,
+     "hospital_power_hours_mean": 0.02,
+     "dep_visits_mean": 0.33,
+     "max_air_temp_c": 36.3,
+     "worst1_causes": {
+      "heat": 3.296,
+      "device": 1.369,
+      "power": 0.35,
+      "water": 0.0,
+      "congestion": 0.033
+     },
+     "worst5": 3.09,
+     "worst1": 5.05,
+     "worst01": 10.92
+    },
+    "+2": {
+     "median": 1.39,
+     "p95": 3.68,
+     "p99": 5.81,
+     "p999": 11.85,
+     "mean": 1.67,
+     "max": 24.79,
+     "outage_share": 0.192,
+     "pop_hours_mean": 50356,
+     "pop_hours_p95": 260324,
+     "hospital_power_hours_mean": 0.08,
+     "dep_visits_mean": 1.33,
+     "max_air_temp_c": 38.3,
+     "worst1_causes": {
+      "heat": 4.025,
+      "device": 3.194,
+      "power": 1.896,
+      "water": 0.0,
+      "congestion": 0.05
+     },
+     "worst5": 5.31,
+     "worst1": 9.17,
+     "worst01": 19.14
+    },
+    "+4": {
+     "median": 2.09,
+     "p95": 5.85,
+     "p99": 9.83,
+     "p999": 20.97,
+     "mean": 2.56,
+     "max": 31.95,
+     "outage_share": 0.307,
+     "pop_hours_mean": 176494,
+     "pop_hours_p95": 916682,
+     "hospital_power_hours_mean": 0.24,
+     "dep_visits_mean": 4.6,
+     "max_air_temp_c": 40.3,
+     "worst1_causes": {
+      "heat": 4.055,
+      "device": 6.178,
+      "power": 3.763,
+      "water": 0.0,
+      "congestion": 0.091
+     },
+     "worst5": 8.57,
+     "worst1": 14.09,
+     "worst01": 25.77
+    }
+   }
+  },
+  {
+   "tag": "hw2024aug",
+   "label": "Heat wave 2024 Aug 26–30",
+   "kind": "heatwave",
+   "run_id": "core-20261203T193631Z-99d3393730-hw2024aug",
+   "runs": 2000,
+   "period": [
+    "2024-08-25",
+    "2024-08-31"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.78,
+     "p95": 2.05,
+     "p99": 3.12,
+     "p999": 4.75,
+     "mean": 0.89,
+     "max": 6.09,
+     "outage_share": 0.003,
+     "pop_hours_mean": 201,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.0,
+     "max_air_temp_c": 37.8,
+     "worst1_causes": {
+      "heat": 3.762,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 2.7,
+     "worst1": 3.76,
+     "worst01": 5.48
+    },
+    "+2": {
+     "median": 1.33,
+     "p95": 3.19,
+     "p99": 4.89,
+     "p999": 7.05,
+     "mean": 1.52,
+     "max": 9.21,
+     "outage_share": 0.011,
+     "pop_hours_mean": 376,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.01,
+     "max_air_temp_c": 39.8,
+     "worst1_causes": {
+      "heat": 5.931,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 4.24,
+     "worst1": 5.93,
+     "worst01": 8.43
+    },
+    "+4": {
+     "median": 1.93,
+     "p95": 4.67,
+     "p99": 7.18,
+     "p999": 10.12,
+     "mean": 2.23,
+     "max": 10.78,
+     "outage_share": 0.021,
+     "pop_hours_mean": 585,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.02,
+     "max_air_temp_c": 41.8,
+     "worst1_causes": {
+      "heat": 8.289,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 6.14,
+     "worst1": 8.29,
+     "worst01": 10.48
+    }
+   }
+  },
+  {
+   "tag": "hw2024aug_storm",
+   "label": "Heat wave 2024 Aug 26–30 + storm on the hottest day",
+   "kind": "compound",
+   "run_id": "core-20261203T200915Z-99d3393730-hw2024aug_storm",
+   "runs": 2000,
+   "period": [
+    "2024-08-25",
+    "2024-08-31"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.86,
+     "p95": 2.56,
+     "p99": 4.81,
+     "p999": 15.25,
+     "mean": 1.08,
+     "max": 18.6,
+     "outage_share": 0.403,
+     "pop_hours_mean": 31780,
+     "pop_hours_p95": 182674,
+     "hospital_power_hours_mean": 0.06,
+     "dep_visits_mean": 0.9,
+     "max_air_temp_c": 37.8,
+     "worst1_causes": {
+      "heat": 1.859,
+      "device": 4.169,
+      "power": 2.461,
+      "water": 0.0,
+      "congestion": 0.25
+     },
+     "worst5": 4.36,
+     "worst1": 8.74,
+     "worst01": 17.22
+    },
+    "+2": {
+     "median": 1.43,
+     "p95": 3.74,
+     "p99": 6.45,
+     "p999": 16.31,
+     "mean": 1.72,
+     "max": 20.52,
+     "outage_share": 0.407,
+     "pop_hours_mean": 31955,
+     "pop_hours_p95": 184823,
+     "hospital_power_hours_mean": 0.07,
+     "dep_visits_mean": 0.9,
+     "max_air_temp_c": 39.8,
+     "worst1_causes": {
+      "heat": 3.559,
+      "device": 3.774,
+      "power": 2.509,
+      "water": 0.0,
+      "congestion": 0.203
+     },
+     "worst5": 5.76,
+     "worst1": 10.05,
+     "worst01": 18.92
+    },
+    "+4": {
+     "median": 2.05,
+     "p95": 5.24,
+     "p99": 8.29,
+     "p999": 16.8,
+     "mean": 2.44,
+     "max": 22.82,
+     "outage_share": 0.415,
+     "pop_hours_mean": 32164,
+     "pop_hours_p95": 184823,
+     "hospital_power_hours_mean": 0.07,
+     "dep_visits_mean": 0.91,
+     "max_air_temp_c": 41.8,
+     "worst1_causes": {
+      "heat": 5.793,
+      "device": 3.342,
+      "power": 2.189,
+      "water": 0.0,
+      "congestion": 0.172
+     },
+     "worst5": 7.49,
+     "worst1": 11.5,
+     "worst01": 20.54
+    }
+   }
+  },
+  {
+   "tag": "hw2022jul",
+   "label": "Heat wave 2022 Jul 20–24",
+   "kind": "heatwave",
+   "run_id": "core-20261203T194243Z-99d3393730-hw2022jul",
+   "runs": 2000,
+   "period": [
+    "2022-07-19",
+    "2022-07-25"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.87,
+     "p95": 2.26,
+     "p99": 3.31,
+     "p999": 5.47,
+     "mean": 1.01,
+     "max": 7.55,
+     "outage_share": 0.004,
+     "pop_hours_mean": 142,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.0,
+     "max_air_temp_c": 36.5,
+     "worst1_causes": {
+      "heat": 4.179,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 2.98,
+     "worst1": 4.18,
+     "worst01": 6.56
+    },
+    "+2": {
+     "median": 1.43,
+     "p95": 3.47,
+     "p99": 5.11,
+     "p999": 8.74,
+     "mean": 1.66,
+     "max": 16.26,
+     "outage_share": 0.007,
+     "pop_hours_mean": 391,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.01,
+     "max_air_temp_c": 38.5,
+     "worst1_causes": {
+      "heat": 6.267,
+      "device": 0.038,
+      "power": 0.678,
+      "water": 0.0,
+      "congestion": 0.003
+     },
+     "worst5": 4.7,
+     "worst1": 6.99,
+     "worst01": 12.96
+    },
+    "+4": {
+     "median": 2.05,
+     "p95": 5.04,
+     "p99": 7.6,
+     "p999": 10.61,
+     "mean": 2.38,
+     "max": 17.33,
+     "outage_share": 0.019,
+     "pop_hours_mean": 603,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.02,
+     "max_air_temp_c": 40.5,
+     "worst1_causes": {
+      "heat": 8.505,
+      "device": 0.039,
+      "power": 0.68,
+      "water": 0.0,
+      "congestion": 0.003
+     },
+     "worst5": 6.64,
+     "worst1": 9.23,
+     "worst01": 14.47
+    }
+   }
+  },
+  {
+   "tag": "hw2022jul_storm",
+   "label": "Heat wave 2022 Jul 20–24 + storm on the hottest day",
+   "kind": "compound",
+   "run_id": "core-20261203T201853Z-99d3393730-hw2022jul_storm",
+   "runs": 2000,
+   "period": [
+    "2022-07-19",
+    "2022-07-25"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.95,
+     "p95": 2.65,
+     "p99": 4.4,
+     "p999": 11.47,
+     "mean": 1.14,
+     "max": 15.04,
+     "outage_share": 0.404,
+     "pop_hours_mean": 31908,
+     "pop_hours_p95": 182674,
+     "hospital_power_hours_mean": 0.03,
+     "dep_visits_mean": 0.89,
+     "max_air_temp_c": 36.5,
+     "worst1_causes": {
+      "heat": 2.382,
+      "device": 4.034,
+      "power": 0.391,
+      "water": 0.0,
+      "congestion": 0.226
+     },
+     "worst5": 3.99,
+     "worst1": 7.03,
+     "worst01": 13.33
+    },
+    "+2": {
+     "median": 1.52,
+     "p95": 3.84,
+     "p99": 6.09,
+     "p999": 12.79,
+     "mean": 1.79,
+     "max": 17.29,
+     "outage_share": 0.406,
+     "pop_hours_mean": 32158,
+     "pop_hours_p95": 184823,
+     "hospital_power_hours_mean": 0.04,
+     "dep_visits_mean": 0.9,
+     "max_air_temp_c": 38.5,
+     "worst1_causes": {
+      "heat": 4.659,
+      "device": 3.523,
+      "power": 0.719,
+      "water": 0.0,
+      "congestion": 0.162
+     },
+     "worst5": 5.58,
+     "worst1": 9.06,
+     "worst01": 16.77
+    },
+    "+4": {
+     "median": 2.15,
+     "p95": 5.37,
+     "p99": 8.5,
+     "p999": 13.13,
+     "mean": 2.52,
+     "max": 18.23,
+     "outage_share": 0.413,
+     "pop_hours_mean": 32370,
+     "pop_hours_p95": 184823,
+     "hospital_power_hours_mean": 0.04,
+     "dep_visits_mean": 0.91,
+     "max_air_temp_c": 40.5,
+     "worst1_causes": {
+      "heat": 6.369,
+      "device": 3.337,
+      "power": 0.722,
+      "water": 0.0,
+      "congestion": 0.156
+     },
+     "worst5": 7.36,
+     "worst1": 10.59,
+     "worst01": 17.78
+    }
+   }
+  },
+  {
+   "tag": "hw2025aug",
+   "label": "Heat wave 2025 Aug 15–19",
+   "kind": "heatwave",
+   "run_id": "core-20261203T195001Z-99d3393730-hw2025aug",
+   "runs": 2000,
+   "period": [
+    "2025-08-14",
+    "2025-08-20"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.6,
+     "p95": 1.69,
+     "p99": 2.64,
+     "p999": 3.73,
+     "mean": 0.7,
+     "max": 4.95,
+     "outage_share": 0.003,
+     "pop_hours_mean": 65,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.0,
+     "max_air_temp_c": 36.2,
+     "worst1_causes": {
+      "heat": 3.101,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 2.24,
+     "worst1": 3.1,
+     "worst01": 4.44
+    },
+    "+2": {
+     "median": 1.13,
+     "p95": 2.74,
+     "p99": 4.24,
+     "p999": 6.39,
+     "mean": 1.3,
+     "max": 15.24,
+     "outage_share": 0.007,
+     "pop_hours_mean": 326,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.01,
+     "max_air_temp_c": 38.2,
+     "worst1_causes": {
+      "heat": 4.907,
+      "device": 0.037,
+      "power": 0.676,
+      "water": 0.0,
+      "congestion": 0.003
+     },
+     "worst5": 3.76,
+     "worst1": 5.62,
+     "worst01": 11.75
+    },
+    "+4": {
+     "median": 1.71,
+     "p95": 4.06,
+     "p99": 6.4,
+     "p999": 9.89,
+     "mean": 1.97,
+     "max": 16.18,
+     "outage_share": 0.016,
+     "pop_hours_mean": 526,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.01,
+     "max_air_temp_c": 40.2,
+     "worst1_causes": {
+      "heat": 7.251,
+      "device": 0.038,
+      "power": 0.678,
+      "water": 0.0,
+      "congestion": 0.003
+     },
+     "worst5": 5.52,
+     "worst1": 7.97,
+     "worst01": 13.05
+    }
+   }
+  },
+  {
+   "tag": "hw2025aug_storm",
+   "label": "Heat wave 2025 Aug 15–19 + storm on the hottest day",
+   "kind": "compound",
+   "run_id": "core-20261203T202606Z-99d3393730-hw2025aug_storm",
+   "runs": 2000,
+   "period": [
+    "2025-08-14",
+    "2025-08-20"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.68,
+     "p95": 2.12,
+     "p99": 4.22,
+     "p999": 14.38,
+     "mean": 0.89,
+     "max": 23.2,
+     "outage_share": 0.403,
+     "pop_hours_mean": 30831,
+     "pop_hours_p95": 172869,
+     "hospital_power_hours_mean": 0.02,
+     "dep_visits_mean": 0.89,
+     "max_air_temp_c": 36.2,
+     "worst1_causes": {
+      "heat": 1.271,
+      "device": 4.192,
+      "power": 3.189,
+      "water": 0.0,
+      "congestion": 0.272
+     },
+     "worst5": 4.03,
+     "worst1": 8.92,
+     "worst01": 20.23
+    },
+    "+2": {
+     "median": 1.23,
+     "p95": 3.28,
+     "p99": 5.94,
+     "p999": 17.05,
+     "mean": 1.5,
+     "max": 23.53,
+     "outage_share": 0.406,
+     "pop_hours_mean": 31091,
+     "pop_hours_p95": 173094,
+     "hospital_power_hours_mean": 0.03,
+     "dep_visits_mean": 0.9,
+     "max_air_temp_c": 38.2,
+     "worst1_causes": {
+      "heat": 2.613,
+      "device": 3.761,
+      "power": 3.866,
+      "water": 0.0,
+      "congestion": 0.226
+     },
+     "worst5": 5.42,
+     "worst1": 10.47,
+     "worst01": 20.51
+    },
+    "+4": {
+     "median": 1.84,
+     "p95": 4.67,
+     "p99": 7.79,
+     "p999": 18.06,
+     "mean": 2.18,
+     "max": 23.87,
+     "outage_share": 0.411,
+     "pop_hours_mean": 31292,
+     "pop_hours_p95": 173094,
+     "hospital_power_hours_mean": 0.03,
+     "dep_visits_mean": 0.91,
+     "max_air_temp_c": 40.2,
+     "worst1_causes": {
+      "heat": 4.605,
+      "device": 3.663,
+      "power": 3.086,
+      "water": 0.0,
+      "congestion": 0.185
+     },
+     "worst5": 6.98,
+     "worst1": 11.54,
+     "worst01": 21.1
+    }
+   }
+  },
+  {
+   "tag": "hw2023aug",
+   "label": "Heat wave 2023 Aug 22–26",
+   "kind": "heatwave",
+   "run_id": "core-20261203T195839Z-99d3393730-hw2023aug",
+   "runs": 2000,
+   "period": [
+    "2023-08-21",
+    "2023-08-27"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.81,
+     "p95": 2.1,
+     "p99": 3.21,
+     "p999": 4.95,
+     "mean": 0.93,
+     "max": 6.49,
+     "outage_share": 0.003,
+     "pop_hours_mean": 47,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.0,
+     "dep_visits_mean": 0.0,
+     "max_air_temp_c": 36.3,
+     "worst1_causes": {
+      "heat": 3.894,
+      "device": 0.0,
+      "power": 0.0,
+      "water": 0.0,
+      "congestion": 0.0
+     },
+     "worst5": 2.79,
+     "worst1": 3.89,
+     "worst01": 5.83
+    },
+    "+2": {
+     "median": 1.37,
+     "p95": 3.28,
+     "p99": 5.01,
+     "p999": 7.96,
+     "mean": 1.57,
+     "max": 15.71,
+     "outage_share": 0.009,
+     "pop_hours_mean": 393,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.01,
+     "max_air_temp_c": 38.3,
+     "worst1_causes": {
+      "heat": 5.913,
+      "device": 0.037,
+      "power": 0.676,
+      "water": 0.0,
+      "congestion": 0.003
+     },
+     "worst5": 4.47,
+     "worst1": 6.63,
+     "worst01": 12.51
+    },
+    "+4": {
+     "median": 1.97,
+     "p95": 4.78,
+     "p99": 7.46,
+     "p999": 10.25,
+     "mean": 2.29,
+     "max": 16.71,
+     "outage_share": 0.019,
+     "pop_hours_mean": 613,
+     "pop_hours_p95": 0,
+     "hospital_power_hours_mean": 0.01,
+     "dep_visits_mean": 0.02,
+     "max_air_temp_c": 40.3,
+     "worst1_causes": {
+      "heat": 8.193,
+      "device": 0.039,
+      "power": 0.679,
+      "water": 0.0,
+      "congestion": 0.003
+     },
+     "worst5": 6.39,
+     "worst1": 8.92,
+     "worst01": 13.99
+    }
+   }
+  },
+  {
+   "tag": "hw2023aug_storm",
+   "label": "Heat wave 2023 Aug 22–26 + storm on the hottest day",
+   "kind": "compound",
+   "run_id": "core-20261203T203304Z-99d3393730-hw2023aug_storm",
+   "runs": 2000,
+   "period": [
+    "2023-08-21",
+    "2023-08-27"
+   ],
+   "scenarios": {
+    "+0": {
+     "median": 0.9,
+     "p95": 2.66,
+     "p99": 5.11,
+     "p999": 15.67,
+     "mean": 1.14,
+     "max": 18.88,
+     "outage_share": 0.403,
+     "pop_hours_mean": 31626,
+     "pop_hours_p95": 182674,
+     "hospital_power_hours_mean": 0.06,
+     "dep_visits_mean": 0.89,
+     "max_air_temp_c": 36.3,
+     "worst1_causes": {
+      "heat": 1.962,
+      "device": 4.033,
+      "power": 2.769,
+      "water": 0.0,
+      "congestion": 0.229
+     },
+     "worst5": 4.55,
+     "worst1": 8.99,
+     "worst01": 17.4
+    },
+    "+2": {
+     "median": 1.48,
+     "p95": 3.94,
+     "p99": 6.78,
+     "p999": 16.4,
+     "mean": 1.79,
+     "max": 20.86,
+     "outage_share": 0.406,
+     "pop_hours_mean": 31972,
+     "pop_hours_p95": 184823,
+     "hospital_power_hours_mean": 0.07,
+     "dep_visits_mean": 0.9,
+     "max_air_temp_c": 38.3,
+     "worst1_causes": {
+      "heat": 3.583,
+      "device": 3.682,
+      "power": 3.193,
+      "water": 0.0,
+      "congestion": 0.204
+     },
+     "worst5": 6.08,
+     "worst1": 10.66,
+     "worst01": 19.15
+    },
+    "+4": {
+     "median": 2.1,
+     "p95": 5.48,
+     "p99": 8.65,
+     "p999": 16.9,
+     "mean": 2.52,
+     "max": 22.9,
+     "outage_share": 0.414,
+     "pop_hours_mean": 32192,
+     "pop_hours_p95": 184823,
+     "hospital_power_hours_mean": 0.07,
+     "dep_visits_mean": 0.91,
+     "max_air_temp_c": 40.3,
+     "worst1_causes": {
+      "heat": 5.991,
+      "device": 3.074,
+      "power": 2.873,
+      "water": 0.0,
+      "congestion": 0.172
+     },
+     "worst5": 7.81,
+     "worst1": 12.11,
+     "worst01": 20.65
+    }
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-01T22:12:50+00:00",
- "code_version": "git:ae11b54-dirty",
+ "built_at": "2026-12-03T17:59:06+00:00",
+ "code_version": "git:7903ea1-dirty",
  "config_sha256": "7583c94952aed607",
  "python": "3.14.4",
  "packages": {
@@ -81,7 +81,7 @@
   },
   "hospitals": {
    "status": "cached",
-   "fingerprint": "720c193d9b676c7a"
+   "fingerprint": "3c5a4b23953c99f0"
   },
   "dialysis": {
    "status": "cached",
@@ -121,17 +121,17 @@
   },
   "twin_couplings": {
    "status": "built",
-   "fingerprint": "f3f36b01c2908897"
+   "fingerprint": "c8ba71cb16480772"
   },
   "twin_dependencies": {
    "status": "cached",
-   "fingerprint": "cc11b8532c502fa3"
+   "fingerprint": "6fcb655df53238a0"
   }
  },
  "tables": {
-  "assets": 396727,
-  "dependencies": 11579,
-  "couplings": 68,
+  "assets": 396728,
+  "dependencies": 11619,
+  "couplings": 69,
   "exposures": 2971780,
   "events": 96683,
   "drivers": 537337,
@@ -165,5 +165,5 @@
   ]
  },
  "chain_check": true,
- "run_id": "20261201T221250Z-fbf086fb"
+ "run_id": "20261203T175906Z-1ae2364d"
 }

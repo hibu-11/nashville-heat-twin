@@ -50,7 +50,7 @@ English: confidence is separate from availability. Status says whether data can 
 | Economy 经济 | · | · | · | 4 | · | · | 4 |
 | Model controls 模型控制 | · | · | · | · | · | 4 | 4 |
 | **变量合计 Variables** | **57** | **19** | **16** | **66** | **33** | **4** | **195** |
-| **参数 Couplings** | 0 | 30 | 20 | 18 | · | · | 68 |
+| **参数 Couplings** | 0 | 33 | 27 | 9 | · | · | 69 |
 
 ## 2. 骨架模型所需变量 Core skeleton variables
 
@@ -102,7 +102,7 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | PWR-12 | Top-oil rise over ambient<br>顶层油温升 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 | PWR-13 | Winding hot-spot temperature<br>绕组热点温度 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 | PWR-14 | Hourly thermal failure probability<br>逐小时热失效概率 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
-| PWR-15 | Hot-spot fragility median and dispersion<br>热点温度易损性中位数与离散度 | parameter | ✅ in_model | T4 | couplings: ieee_c5791_2011, shinozuka2000 | ⬜ assumed value 假设值 | Fit to failure records (M-17) |
+| PWR-15 | Hot-spot fragility median and dispersion<br>热点温度易损性中位数与离散度 | parameter | ✅ in_model | T4 | couplings: chojnacki2021, ieee_c5791_2011, oommen2001, pjm_maac_xfmr, saki2025, sce2006 | ⬜ literature-informed placeholder 文献推断占位 | Fit to failure records (M-17) |
 
 ### K5 Failed substation → outage of the zone it serves for a restoration time drawn per failure / 失效的变电站 → 它供电的分区停电；每次失效各抽一个恢复时长
 
@@ -112,7 +112,7 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PWR-01 | Substation location type and voltage<br>变电站位置、类型和电压 | attribute | ✅ in_model | T1 | osm_substations | ✅ have 已有 | NES / TVA asset GIS |
 | PWR-17 | Energised state<br>带电状态 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
-| PWR-18 | Repair duration after failure<br>失效后修复时长 | parameter | ✅ in_model | T2 | couplings: eaglei2023 | ✅ have 已有 | NES restoration records (M-16) |
+| PWR-18 | Repair duration after failure<br>失效后修复时长 | parameter | ✅ in_model | T2 | couplings: eaglei2023, nes_eia861 | ✅ have 已有 | NES restoration records (M-16) |
 | PWR-20 | Feeder / service territory polygons<br>馈线 / 供电区域多边形 | attribute | 🔒 restricted | T4 | Voronoi of serving stations (R-P3) | 🔒 needs partner 需合作 | NES feeder GIS |
 | PWR-28 | Zone outage state and outage duration so far<br>分区停电状态与已停电时长 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 | POP-01 | Total population<br>总人口 | attribute | ✅ in_model | T1 | zcta_population | ✅ have 已有 | Block-group counts (POP-07) |
@@ -142,7 +142,7 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | WAT-11 | Water service lost<br>供水中断状态 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 | HLT-01 | Hospitals (type; emergency services)<br>医院（类型；急诊） | attribute | ✅ in_model | T1 | hospitals | ✅ have 已有 | CMS Provider Data |
 | HLT-03 | Hospital backup power failure on demand<br>医院备用电源失效概率 | parameter | ✅ in_model | T2 | couplings: cms2016, hhs_oig_sandy2014, irvinbarnwell2020, klinger2014, marqusee2020 | ✅ have 已有 | Facility generator test logs |
-| HLT-09 | On-site water supply of a hospital<br>医院院内储水可维持时长 | parameter | ✅ in_model | T4 | couplings: cms2016 | ⬜ assumed value 假设值 | Hospital emergency plans; Metro Water |
+| HLT-09 | On-site water supply of a hospital<br>医院院内储水可维持时长 | parameter | ✅ in_model | T4 | couplings: aspr_tracie_jackson2022, aspr_tracie_tanks2018, cdc_awwa_hospital_water2019, cms2016 | ⬜ literature-informed placeholder 文献推断占位 | Hospital emergency plans; Metro Water |
 | HLT-20 | Facility loss of service<br>设施服务中断 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 
 ### K8 Zone outage → dark traffic signals → link capacity → travel time to hospitals / 分区停电 → 信号灯熄灭 → 路段通行能力下降 → 到医院的行程时间
@@ -183,8 +183,8 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CLM-19 | Urban air temperature field<br>城市气温场（空间化气温） | state | ✅ derived | T2 | air_field_2022 | ✅ have 已有 | M-6 calibrated on CLM-20 |
 | BLD-04 | Share of homes with air conditioning<br>有空调住户比例 | attribute | ✅ in_model | T2 | couplings: census_lace2023, eia_recs2020 | ✅ have 已有 | Census LACE tract estimates (spatial AC share) |
-| BLD-08 | Building thermal time constant<br>建筑热时间常数 | parameter | ✅ in_model | T3 | couplings: leigh2014, stone2023, sun2020, wijesuriya2024 | ⬜ literature-informed placeholder 文献推断占位 | EnergyPlus / ResStock archetypes for Nashville housing; indoor sensor records |
-| BLD-09 | Internal + solar gain temperature lift<br>内部与太阳得热造成的温升 | parameter | ✅ in_model | T3 | couplings: leigh2014, stone2023, sun2020 | ⬜ literature-informed placeholder 文献推断占位 | EnergyPlus archetypes |
+| BLD-08 | Building thermal time constant<br>建筑热时间常数 | parameter | ✅ in_model | T3 | couplings: stone2021, wang2021thermostat, wijesuriya2024 | ⬜ literature-informed placeholder 文献推断占位 | EnergyPlus / ResStock archetypes for Nashville housing; indoor sensor records |
+| BLD-09 | Internal + solar gain temperature lift<br>内部与太阳得热造成的温升 | parameter | ✅ in_model | T3 | couplings: larsen2023safe, nguyen2014indoor, uejio2016 | ⬜ literature-informed placeholder 文献推断占位 | EnergyPlus archetypes |
 | BLD-12 | Air-conditioning set point<br>空调设定温度 | parameter | ✅ in_model | T2 | couplings: eia_recs2020, stone2023, wijesuriya2024 | ✅ have 已有 | Residential energy surveys (RECS) |
 | PWR-28 | Zone outage state and outage duration so far<br>分区停电状态与已停电时长 | state | ✅ derived | inherit | — | ✅ have 已有 | - |
 | HLT-22 | Indoor air temperature<br>室内气温 | state | ✅ derived | inherit | — | ✅ have 已有 | M-32 |
@@ -240,12 +240,12 @@ English: variables used by the core links K1–K9 of [`twin/core.yaml`](../twin/
 | 1 | HLT-17 | Electricity-dependent Medicare beneficiaries<br>依赖电力医疗设备的 Medicare 受益人 | K10 | 🟡 on Drive 在手 | HHS emPOWER Map |
 | 1 | PWR-03 | Transformer rated capacity<br>变压器额定容量 | K2 | 🔒 needs partner 需合作 | NES / TVA nameplate data |
 | 1 | PWR-04 | Design (peak) load of a substation<br>变电站设计（峰值）负荷 | K2 | ⬜ placeholder 占位 | NES SCADA peak loads |
-| 1 | PWR-15 | Hot-spot fragility median and dispersion<br>热点温度易损性中位数与离散度 | K3 | ⬜ assumed value 假设值 | Fit to failure records (M-17) |
+| 1 | PWR-15 | Hot-spot fragility median and dispersion<br>热点温度易损性中位数与离散度 | K3 | ⬜ literature-informed placeholder 文献推断占位 | Fit to failure records (M-17) |
 | 1 | PWR-20 | Feeder / service territory polygons<br>馈线 / 供电区域多边形 | K5 | 🔒 needs partner 需合作 | NES feeder GIS |
 | 1 | WAT-04 | Storage volume<br>储水容量 | K6 | 🟡 public 可公开获取 | Metro Water |
 | 2 | BLD-09 | Internal + solar gain temperature lift<br>内部与太阳得热造成的温升 | K9 | ⬜ literature-informed placeholder 文献推断占位 | EnergyPlus archetypes |
 | 2 | HLT-02 | Hospital beds and ED capacity<br>医院床位与急诊容量 | K10 | 🟡 public 可公开获取 | CMS Hospital Cost Reports / AHA (restricted) |
-| 2 | HLT-09 | On-site water supply of a hospital<br>医院院内储水可维持时长 | K7 | ⬜ assumed value 假设值 | Hospital emergency plans; Metro Water |
+| 2 | HLT-09 | On-site water supply of a hospital<br>医院院内储水可维持时长 | K7 | ⬜ literature-informed placeholder 文献推断占位 | Hospital emergency plans; Metro Water |
 | 2 | HLT-13 | Baseline daily mortality<br>基线日死亡数 | K10 | 🟡 public 可公开获取 | CDC WONDER (monthly public; daily restricted NCHS) |
 | 2 | HLT-18 | Home medical device battery duration<br>家用医疗设备电池续航 | K10 | ⬜ placeholder 占位 | Device specifications |
 | 2 | TRN-07 | Signal battery backup (share without battery; battery hours)<br>信号灯备用电池（无电池比例；电池时长） | K8 | ⬜ literature-informed placeholder 文献推断占位 | Metro Public Works UPS inventory |

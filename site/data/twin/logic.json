@@ -8,21 +8,21 @@
   "R-P2_placeholder_feeds": 12,
   "mv_vertices": 141235,
   "zones": 112,
-  "edges": 11579,
+  "edges": 11619,
   "by_rule": {
-   "R-A1": 53,
+   "R-A1": 54,
    "R-P1": 438,
    "R-P1b": 80,
    "R-P2": 12,
    "R-P3": 112,
-   "R-P4": 1512,
+   "R-P4": 1513,
    "R-P4b": 268,
    "R-T1": 6148,
    "R-T2": 828,
-   "R-W1": 504,
-   "R-W2": 1624
+   "R-W1": 513,
+   "R-W2": 1653
   },
-  "placeholder_share": 0.348
+  "placeholder_share": 0.35
  },
  "links": [
   {
@@ -33,7 +33,7 @@
    "coupling_id": "C-H1",
    "gate": "series",
    "placeholder": "yes",
-   "n": 11
+   "n": 12
   },
   {
    "from_system": "power",
@@ -193,7 +193,7 @@
    "coupling_id": "C-A1",
    "gate": "series",
    "placeholder": "no",
-   "n": 53
+   "n": 54
   },
   {
    "from_system": "transportation",
@@ -223,7 +223,7 @@
    "coupling_id": "C-W1",
    "gate": "redundant",
    "placeholder": "yes",
-   "n": 504
+   "n": 513
   },
   {
    "from_system": "water",
@@ -233,7 +233,7 @@
    "coupling_id": "C-W3",
    "gate": "redundant",
    "placeholder": "yes",
-   "n": 1624
+   "n": 1653
   }
  ],
  "asset_counts": [
@@ -250,7 +250,7 @@
   {
    "system": "health",
    "asset_type": "hospital",
-   "n": 12
+   "n": 13
   },
   {
    "system": "health",

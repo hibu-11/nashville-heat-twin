@@ -45,7 +45,7 @@ def decomposition_summary(ed: dict) -> dict:
     """【中文】按就医时间排序分组（全部、中间 50%、最坏 5%、最坏 1%），每组各原因的平均分钟数 / mean minutes by cause."""
     t, dc = ed["time"], ed["decomp"]
     groups = {"all": np.ones(len(t), bool), "middle50": (t >= np.percentile(t, 25)) & (t <= np.percentile(t, 75)),
-              "top5": t >= np.percentile(t, 95), "top1": t >= np.percentile(t, 99)}
+              "top5": t >= np.percentile(t, 95), "top1": t >= np.percentile(t, 99), "top01": t >= np.percentile(t, 99.9)}
     out = {}
     for g, m in groups.items():
         out[g] = {k: round(float(dc[k][m].mean()), 3) for k in DECOMP_KEYS} | {
@@ -147,6 +147,29 @@ def lineb_inputs(assets, net, hours, tz):
             "day": pd.factorize(hours.tz_convert(tz).date)[0]}
 
 
+def compound_storm(net, Ta_zone, hours, tz, N, rng) -> dict:
+    """【中文】复合事件：热浪中最热的一天（全县平均日最高气温最高）当地 16:00 来一场雷暴。每次运行从 Davidson 高温雷暴日的
+    峰值停电比例（EAGLE-I，twin/evidence/hot_storm_outages.json）抽一个比例 f，每座供电站以概率 f 停电，
+    停电时长按风暴期用户恢复时长（中位 3.0 h，σ 1.13；EAGLE-I 风暴事件）抽样。
+
+    Compound event: a thunderstorm at 16:00 local on the hottest day; each run draws the share of customers out from
+    hot-day storm peaks in Davidson EAGLE-I, each serving station goes out with that probability, and stays out for a
+    storm-period restoration time (median 3.0 h, sigma 1.13)."""
+    ev = json.loads((ROOT / "twin/evidence/hot_storm_outages.json").read_text(encoding="utf-8"))
+    pool = np.asarray(ev["samples_peak_share_hot_thunder"], float)
+    loc = hours.tz_convert(tz)
+    daymax = pd.Series(np.asarray(Ta_zone).mean(1), index=loc).groupby(loc.date).max()
+    hot_day = daymax.idxmax()
+    start = int(np.flatnonzero((loc.date == hot_day) & (loc.hour == 16))[0])
+    S = len(net.sid)
+    f = rng.choice(pool, N)
+    hit = (rng.random((N, S)) < f[:, None]) & net.subs["serving"].to_numpy()[None, :]
+    dur = np.maximum(1, np.round(3.0 * np.exp(1.13 * rng.standard_normal((N, S))))).astype(int)
+    print(f"[core] compound storm on {hot_day} 16:00: customer share drawn from {len(pool)} hot-day storm peaks "
+          f"(median {np.median(pool):.2%}, max {pool.max():.1%}); {hit.sum(1).mean():.1f} stations out per run on average")
+    return {"start": start, "hit": hit, "dur": dur, "day": str(hot_day), "share": f}
+
+
 def time_to_care(cp, sim, th, acc, off=frozenset(), decompose=False, dT=0.0):
     """【中文】就医时间（每次急诊就诊的路程 + 等待增量）；decompose=True 时附上 Shapley 分解。见 pipeline.care。
     K11 车辙（M-49）：情景升温 dT 使车辙加深 → 路面变粗糙 → 车速下降，增量可加，与拥堵一样单独列出（敲除 R27）。
@@ -176,10 +199,14 @@ def main(argv=None):
     ap.add_argument("--temperature", choices=["grid", "bna"], default="grid",
                     help="air-temperature driver: gridded field (default, pipeline.temperature) or the former BNA series + traverse offsets")
     ap.add_argument("--outage-source", default="eaglei_davidson")
-    ap.add_argument("--calibration", choices=["main", "lower", "upper", "none"], default="main",
+    ap.add_argument("--calibration", choices=["main", "lower", "upper", "extreme", "none"], default="main",
                     help="calibration tier: main (default; fitted restoration + load saturation, no fragility filter), "
                          "lower (adds the history-matching fragility filter C-P3.T50min), "
-                         "upper (main + restoration drawn from storm-period outages), none (original parameters, rejected)")
+                         "upper (main + restoration drawn from storm-period outages), extreme (pessimistic transformer "
+                         "priors filtered by history matching + storm restoration), none (original parameters, rejected)")
+    ap.add_argument("--compound", action="store_true",
+                    help="compound event: a thunderstorm outage on the hottest day (16:00 local), customer share drawn from "
+                         "hot-day storm outages in Davidson EAGLE-I (twin/evidence/hot_storm_outages.json), storm-period restoration")
     ap.add_argument("--tag", default="", help="write to site/data/twin/core/<tag>/ (e.g. a heat-wave run) instead of the main core output")
     ap.add_argument("--power", choices=["load", "fragility"], default="load",
                     help="K2–K3 power model: base + cooling load → IEEE hot spot (default) or the two-parameter air-temperature "
@@ -207,7 +234,10 @@ def main(argv=None):
         if not args.tag:
             sys.exit("--calibration other than 'main' needs --tag")
         from .validate import variant
-        couplings = variant(couplings, args.calibration == "none", args.calibration == "none", args.calibration == "upper")
+        couplings = variant(couplings, args.calibration == "none", args.calibration == "none", args.calibration == "upper",
+                            extreme=args.calibration == "extreme")
+    if args.compound and not args.tag:
+        sys.exit("--compound needs --tag")
     drivers, events = load(std, "drivers"), load(std, "events")
     build = json.loads((ROOT / proj.get("site_data_dir", "site/data") / "build.json").read_text(encoding="utf-8"))
     PARAMS = CORE_PARAMS + (FRAGILITY_PARAMS if args.power == "fragility" else []) + (SHORTFALL_PARAMS if args.shortfall else [])
@@ -240,15 +270,17 @@ def main(argv=None):
     sims, th0 = {}, None
     for dT in scen:
         rng = np.random.default_rng(args.seed)          # 【中文】公共随机数 / common random numbers
-        th = sample_core(params, args.runs, rng, history_match=args.calibration == "lower")
+        th = sample_core(params, args.runs, rng, history_match=args.calibration in ("lower", "extreme"))
         th0 = th if dT == 0 else th0
         print(f"[core] {dT:+.0f} °C: {args.runs} runs …")
         # 【中文】系统缺口（原 K4）2026-11-20 起暂缓（D12），只在 --shortfall 时计算 / K4 shortfall only with --shortfall
         shed = adequacy_shed(river, Ta, th, dT) if args.shortfall else None
+        storm_ev = compound_storm(net, Ta_zone if Ta_zone is not None else np.repeat(Ta[:, None], len(net.zone_id), 1),
+                                  hours, tz, args.runs, np.random.default_rng(args.seed + 7)) if args.compound else None
         sims[dT] = simulate_core(net, Ta + dT, th, rng, day_mask,
                                  Ta_sub=None if Ta_sub is None else Ta_sub + dT,
                                  Ta_zone=None if Ta_zone is None else Ta_zone + dT, shed=shed, lineb=LB, power=args.power,
-                                 supply_dependency=args.supply_dependency)
+                                 supply_dependency=args.supply_dependency, storm=storm_ev)
         sims[dT]["runs_with_shed"] = None if shed is None else round(float((shed.max(1) > 0).mean()), 4)
         sims[dT]["access"] = access_runs(actx, net, sims[dT], th, hours, tz)
         # 【中文】就医时间：每次急诊就诊的路程（含改道与拥堵）+ 分医院的等待增量 / per ED visit travel + waiting
@@ -287,7 +319,9 @@ def main(argv=None):
             s: {k: v[k]["mean"] for k in COMPARE if k in v} | {"overload": v["overload"]["mean"]}
             for s, v in fs["scenarios"].items()}}
 
-    q = lambda a: {p: round(float(np.percentile(a, p)), 2) for p in (5, 50, 95)} | {"mean": round(float(np.mean(a)), 2)}  # noqa: E731
+    # 【中文】尾部（2026-12-03）：加 p99、p99.9 与最大值 / tail percentiles added
+    q = lambda a: {p: round(float(np.percentile(a, p)), 2) for p in (5, 50, 95, 99, 99.9)} | {  # noqa: E731
+        "mean": round(float(np.mean(a)), 2), "max": round(float(np.max(a)), 2)}
     stamp = dt.datetime.now(dt.timezone.utc)
     phash = hashlib.sha256(couplings.to_csv(index=False).encode()).hexdigest()[:10]
     run_id = f"core-{stamp:%Y%m%dT%H%M%SZ}-{phash}" + (f"-{args.tag}" if args.tag else "")
@@ -295,7 +329,7 @@ def main(argv=None):
            "code_version": code_version(), "inputs_build_run_id": build.get("run_id"), "couplings_sha256": phash,
            "seed": args.seed, "runs": args.runs, "calibration": args.calibration, "period": [args.start, args.end], "timezone": tz,
            "scenarios_delta_c": scen, "power_model": args.power,
-           "shortfall": args.shortfall, "supply_dependency": args.supply_dependency, "rut_unit_min": round(CP["rut_unit"], 5), "temperature": air_info, "outage_source": args.outage_source, "hours": len(hours),
+           "shortfall": args.shortfall, "compound": args.compound, "supply_dependency": args.supply_dependency, "rut_unit_min": round(CP["rut_unit"], 5), "temperature": air_info, "outage_source": args.outage_source, "hours": len(hours),
            "links": [k["id"] for k in core_spec["links"]], "deferred": [d["id"] for d in core_spec["deferred"]],
            "network": {"substations": len(net.sid), "zones": len(net.zone_id), "supply_edges": int(net.U.sum()),
                        "hospitals": len(net.hosp),

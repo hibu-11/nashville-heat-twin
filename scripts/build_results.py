@@ -1,5 +1,5 @@
 """
-【中文】生成成果展示页面（纯英文）：把骨架模型结果、敲除贡献、极端运行、假设情景和实际热浪注入模板，
+【中文】生成成果展示页面（纯英文）：把骨架模型结果、敲除贡献、极端运行、假设情景、实际热浪、复合事件与三档结果注入模板，
 写出 site/results.html。页面上的数字在加载时从注入的数据计算，模型重跑后再执行本脚本即可。
     .venv/bin/python scripts/build_results.py
 
@@ -68,6 +68,7 @@ def collect() -> dict:
                       "calib": {"restoration": rs.get("lognormal_fit") if rs else None,
                                 "load": {"Ts_f": ls["Ts_f"], "g": ls["g"]} if ls else None}}
     data["tiers"] = read(CORE / "tiers.json")
+    data["extreme_scen"] = read(CORE / "extreme_scenarios.json")
     return data
 
 

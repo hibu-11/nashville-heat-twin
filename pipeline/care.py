@@ -3,8 +3,10 @@
 - 路程：每个人口网格到各医院的正常路程（当地 17:00 的交通）；医院在高峰日关闭（停电或断水）的那部分时间，
   该网格的病人改去下一家开放的医院（按关闭小时的比例分配）。信号灯熄灭造成的拥堵增量由 pipeline.core.access_runs
   单独给出后加上。
-- 等待：每家医院的日常就诊量 = 全县 D0 × 其服务范围的人口比例；利用率 ρ_h = 当天负荷 / (日常负荷 / ρ0 × 开放比例)，
-  上限 0.95；等待 W_h = W0·ρ_h/(1−ρ_h)。
+- 等待：只有设急诊的医院接诊。每家医院的日常就诊量 = 高峰日总量 D0 × 该院实测年急诊量占比（twin/evidence/ed_volumes.json，
+  JAR 2024 / CMS），分到其服务范围的网格；基线利用率 ρ0_h = ρ0^(1/rel_h)（rel_h = 每间诊室接诊量相对平均）；
+  利用率 ρ_h = 当天负荷 / (日常负荷 / ρ0_h × 开放比例)，上限 0.95；等待 W_h = W0·ρ_h/(1−ρ_h)，
+  W0 由观测平均基线等待 Wb（NHAMCS）反推，使各院基线等待按就诊量加权平均 = Wb。
 - 就医时间增量 = 高峰日每次急诊就诊的平均（路程 + 等待）− 该就诊者正常情况下的（路程 + 等待）。
   就诊包括日常就诊和 B 线新增就诊（热病症、呼吸机等设备用户）。
 - 分解（decompose）：把增量按四个因素做 Shapley 分解——热病症新增就诊、设备用户新增就诊、医院停电关闭、
@@ -40,9 +42,40 @@ def _hospital_times(ctx: dict, net, edges, hour_local: int) -> np.ndarray:
     return T
 
 
+def ed_hospitals(net, assets=None):
+    """【中文】哪些医院有急诊（CMS "Emergency Services"），以及各医院年急诊量（twin/evidence/ed_volumes.json，来自
+    scripts/cms_ed.py 和补充来源）。没有 assets 时全部视为有急诊、无实测量。
+
+    Which hospitals have an emergency department (CMS "Emergency Services") and their annual ED volumes
+    (twin/evidence/ed_volumes.json, from scripts/cms_ed.py plus supplementary sources)."""
+    import json
+    from pathlib import Path
+    nH = len(net.hosp)
+    if assets is None:
+        return np.ones(nH, bool), None, np.ones(nH)
+    attrs = assets.set_index("asset_id")["attributes"]
+    ed = np.array([json.loads(attrs.get(h, "{}") or "{}").get("Emergency Services", "Yes") == "Yes" for h in net.hosp])
+    f = Path(__file__).resolve().parents[1] / "twin/evidence/ed_volumes.json"
+    if not f.exists():
+        return ed, None, np.ones(nH)
+    vols = json.loads(f.read_text())["annual_ed_visits"]
+    rec = [vols.get(h.split(":", 1)[1], {}) for h in net.hosp]
+    vol = np.array([float(x.get("value", 0.0)) for x in rec]) * ed
+    ru = np.array([x.get("relative_utilisation") or np.nan for x in rec], float)
+    known = np.isfinite(ru) & (vol > 0)
+    rbar = (vol[known] * ru[known]).sum() / vol[known].sum() if known.any() else 1.0
+    rel = np.where(known, ru / rbar, 1.0)    # 【中文】相对拥挤度，未知的取平均 / relative crowding, unknown = average
+    missing = [h for h, e, x in zip(net.hosp, ed, vol) if e and x <= 0]
+    if missing:
+        raise ValueError(f"ED hospitals without an annual volume in {f.name}: {missing}")
+    return ed, vol, rel
+
+
 def prepare(ctx: dict, net, assets=None, hour_local: int = 17) -> dict:
     """【中文】网格 × 医院的正常路程矩阵、网格所属分区 / travel matrix cells × hospitals and cell zones."""
     T = _hospital_times(ctx, net, ctx["edges"], hour_local)
+    ed, vol, rel = ed_hospitals(net, assets)
+    T[:, ~ed] = np.inf                       # 【中文】没有急诊的医院不接收急诊病人 / hospitals without an ED take no ED patients
     cells = ctx["cells"]
     zidx = {z: i for i, z in enumerate(net.zone_id)}
     cz = np.array([zidx.get(z, -1) for z in cells.get("zone", pd.Series([None] * len(cells)))])
@@ -50,11 +83,14 @@ def prepare(ctx: dict, net, assets=None, hour_local: int = 17) -> dict:
     reach = np.isfinite(T).any(1) & (cz >= 0)
     zone_pop = np.bincount(cz[reach], weights=pop[reach], minlength=len(net.zone_id))
     T, cz, pop = T[reach], cz[reach], pop[reach]
-    order = np.argsort(T, axis=1)
     share = pop / pop.sum()
+    T = np.where(np.isfinite(T), T, 1e6)    # 【中文】不可达记为极大值，避免 0 × inf / unreachable as a large finite time
+    order = np.argsort(T, axis=1)
     cp = {"T": T, "order": order, "Tsorted": np.take_along_axis(T, order, axis=1), "cz": cz, "pop": pop,
           "share": share, "zone_pop": zone_pop, "L0": np.bincount(order[:, 0], weights=share, minlength=T.shape[1]),
-          "reach": reach}
+          "reach": reach, "ed": ed, "rel": rel}
+    if vol is not None:
+        cp["vshare"] = vol / vol.sum()
     cp["rut_unit"] = rut_unit(ctx, net, cp, hour_local)
     return cp
 
@@ -71,32 +107,47 @@ def rut_unit(ctx: dict, net, cp: dict, hour_local: int = 17, dv: float = 1.0) ->
     v = e["speed_mph"].to_numpy(float)
     slow = np.maximum(v - dv * e["rut_in"].to_numpy(float), 1.0)
     T2 = _hospital_times(ctx, net, e.assign(t0_min=e["length_m"] / (slow * traffic.MPH) / 60.0), hour_local)[cp["reach"]]
+    T2[:, ~cp.get("ed", np.ones(T2.shape[1], bool))] = np.inf
     return float((cp["share"] * (np.min(T2, axis=1) - cp["Tsorted"][:, 0])).sum())
 
 
-def _one(cp: dict, D0: float, rho0: float, W0: float, closed_h: np.ndarray, extra_zone: np.ndarray,
+def _one(cp: dict, D0: float, rho0: float, Wb: float, closed_h: np.ndarray, extra_zone: np.ndarray,
          off=frozenset(), detail: bool = False):
     """【中文】一次运行：每次急诊就诊的平均路程与等待增量 / one run: added travel and waiting per ED visit."""
     order, cz, pop, share, L0 = cp["order"], cp["cz"], cp["pop"], cp["share"], cp["L0"]
     nH = order.shape[1]
     o = np.clip(1 - closed_h / 24.0, 0, 1) if "R17" not in off else np.ones(nH)
+    o = o * cp.get("ed", np.ones(nH, bool))
     O = o[order]
     stay = np.cumprod(np.c_[np.ones(len(O)), 1 - O[:, :-1]], axis=1)
     wgt = O * stay
     tot = wgt.sum(1, keepdims=True)
     wgt = np.where(tot > 0, wgt / np.maximum(tot, 1e-12), 0.0)
     extra = extra_zone[cz] * pop / np.maximum(cp["zone_pop"][cz], 1e-9)   # 【中文】分区新增就诊按人口分到网格
-    dem = D0 * share + extra
-    load = np.bincount(order.ravel(), weights=(wgt * dem[:, None]).ravel(), minlength=nH)
-    cap = D0 * L0 / rho0 * o
-    # 【中文】没有日常服务范围的医院（L0 = 0）按最小的正常容量计，避免改道病人遇到虚构的满负荷
-    # hospitals with no normal catchment get the smallest normal capacity, so rerouted patients do not meet a fictitious full queue
-    cap = np.where(L0 > 0, cap, D0 * L0[L0 > 0].min() / rho0 * o)
+    v = cp.get("vshare", L0)                # 【中文】各医院日常急诊量占比（CMS 实测；没有时用服务范围人口）/ normal ED volume share
+    near = order[:, 0]
+    # 【中文】日常就诊按医院实测量分到其服务范围内的网格（按人口）；没有服务范围的医院的就诊量作为固定外来负荷
+    # normal visits: each hospital's observed volume spread over its catchment cells by population; hospitals without a
+    # catchment carry their volume as a fixed outside load (it leaves with the hospital when it closes)
+    base = D0 * share * np.where(L0[near] > 0, v[near] / np.maximum(L0[near], 1e-12), 0.0)
+    ext = D0 * np.where(L0 > 0, 0.0, v) * o
+    dem = base + extra
+    load = np.bincount(order.ravel(), weights=(wgt * dem[:, None]).ravel(), minlength=nH) + ext
+    # 【中文】各医院基线利用率：ρ0_h = ρ0^(1/rel_h)，rel_h = 每间诊室接诊量相对平均（JAR 2024 / ACEP）；保持 < 1
+    # per-hospital baseline utilisation rho0_h = rho0^(1/rel_h), rel_h = visits per room relative to the mean; stays below 1
+    r0 = rho0 ** (1.0 / cp.get("rel", np.ones(nH)))
+    # 【中文】排队尺度 W0 由观测的平均基线等待 Wb 反推 / queue scale W0 from the observed mean baseline wait Wb
+    W0 = Wb / max(float((v * r0 / (1 - r0)).sum()), 1e-9)
+    cap = D0 * v / r0 * o
+    # 【中文】没有日常量的急诊医院按最小的正常容量计，避免改道病人遇到虚构的满负荷
+    # an ED hospital with no normal volume gets the smallest normal capacity, so rerouted patients do not meet a fictitious full queue
+    cap = np.where(v > 0, cap, D0 * v[v > 0].min() / r0 * o)
     rho = np.where(cap > 0, np.minimum(RHO_MAX, load / np.maximum(cap, 1e-12)), RHO_MAX)
     W = W0 * rho / (1 - rho)
-    base_w = W0 * rho0 / (1 - rho0)
+    Wbase = W0 * r0 / (1 - r0)
+    base_w = Wbase[near]                                          # 【中文】就诊者平时去的医院 / the visitor's usual hospital
     if "R22" in off:                                              # 【中文】需求不增加等待 / demand does not lengthen waiting
-        W = np.where(cap > 0, base_w, W)
+        W = np.where(cap > 0, Wbase, W)
     Wk = W[order]
     # 【中文】每位就诊者与自己的正常情况比较 / each visitor is compared with their own normal trip and wait
     lost = tot[:, 0] <= 0
@@ -108,7 +159,7 @@ def _one(cp: dict, D0: float, rho0: float, W0: float, closed_h: np.ndarray, extr
         return travel, wait
     at_cap = rho >= RHO_MAX - 1e-9
     v_h = np.bincount(order.ravel(), weights=(wgt * dem[:, None]).ravel(), minlength=nH)
-    return travel, wait, {"rho": rho, "load": load, "cap": cap, "normal": D0 * L0, "open": o,
+    return travel, wait, {"rho": rho, "rho0": r0, "W0": W0, "load": load, "cap": cap, "normal": D0 * v, "open": o,
                           "share_visits_at_cap": float(v_h[at_cap].sum() / v_h.sum()), "n_at_cap": int(at_cap.sum())}
 
 

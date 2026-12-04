@@ -348,7 +348,7 @@ def build(out_dir: Path):
     V, Vb, HM = read(CORE / "validation.json"), read(EVID / "validation_precalibration.json"), read(EVID / "outage_history_match.json")
     LS, RS = read(EVID / "load_saturation.json"), read(EVID / "eaglei_restoration.json")
     V_ = read(CORE / "contrib_variants.json")
-    TI = read(CORE / "tiers.json")
+    TI, XS = read(CORE / "tiers.json"), read(CORE / "extreme_scenarios.json")
     T4 = {t["key"]: t["scenarios"]["+4"] for t in TI["tiers"]} if TI else {}
     sc = S["scenarios"]
     t0, t4 = sc["+0"]["time_to_care_min"], sc["+4"]["time_to_care_min"]
@@ -430,9 +430,10 @@ def build(out_dir: Path):
             ["Electricity-dependent residents", "HHS emPOWER", "T1"],
             ["Population, poverty, age", "Census ACS by ZIP", "T1"],
             ["Roads and traffic", "FHWA HPMS 2024, TMAS counts", "T1"],
-            ["Transformer loading and fragility", "IEEE C57.91 typical values; no utility data", "T4"],
-            ["ED baseline and device-user visits", "Assumed ranges", "T4"]]
-    table(s, Inches(0.6), Inches(1.95), Inches(12.1), rows, col_w=[3.8, 7.3, 1.0], size=13, row_h=0.4, hl_rows=(9, 10))
+            ["Storm outages on hot days", "EAGLE-I + NOAA thunder records (compound events)", "T2"],
+            ["Transformer loading and fragility", "IEEE C57.91 limits, utility reports, failure studies; no NES data", "T3"],
+            ["ED baseline and device-user visits", "TN Joint Annual Report 2024, CMS; device visits from blackout studies", "T2–T3"]]
+    table(s, Inches(0.6), Inches(1.95), Inches(12.1), rows, col_w=[3.8, 7.3, 1.0], size=13, row_h=0.38, hl_rows=(10, 11))
     text(s, Inches(0.6), Inches(6.62), Inches(12), Inches(0.35), "Shaded rows are the weakest links; they set most of the uncertainty in the results.", size=12, color="muted")
 
     # 5 headline
@@ -441,10 +442,35 @@ def build(out_dir: Path):
     picture(s, f_ttc, Inches(0.6), Inches(2.05), w=Inches(7.6))
     bullets(s, Inches(8.6), Inches(2.2), Inches(4.2), Inches(4.5), [
         ("Mostly waiting.", "Almost all added time is extra waiting in emergency departments."),
-        ("Heat illness drives the middle.", "It needs no outage at all: hot homes without air conditioning."),
-        ("Outages drive the tail.", (f"In the worst 1% of +4 °C summers a visit takes {T4['lower']['worst1']:.0f}–{T4['upper']['worst1']:.0f} min longer (main {T4['main']['worst1']:.0f}), mostly from home-device users who lose power."
-                                     if {"main", "lower", "upper"} <= set(T4) else f"In the worst 1% of +4 °C summers a visit takes {top['total']:.0f} min longer, {top['device'] / top['total']:.0%} of it from home-device users who lose power.")),
+        ("Heat illness drives the middle and the tail.", f"In the worst 1% of +4 °C summers a visit takes {T4['main']['worst1'] if 'main' in T4 else top['total']:.1f} min longer, {top['heat'] / top['total']:.0%} of it from heat-illness patients crowding EDs."),
+        ("Tails, not averages.", f"p99 {t4['99']:.1f} min, p99.9 {t4['99.9']:.1f} min at +4 °C (+0 °C: {t0['99']:.1f}, {t0['99.9']:.1f})."),
         ("Water, congestion, rutting:", "about zero.")], size=15)
+
+    # 5b extreme scenarios
+    if XS:
+        rows4 = [r for r in XS["rows"] if "+4" in r["scenarios"]]
+        comp = [r for r in rows4 if r["kind"] == "compound"]
+        hw = [r for r in rows4 if r["kind"] == "heatwave"]
+        wc = max(comp, key=lambda r: r["scenarios"]["+4"].get("worst01") or 0) if comp else None
+        wh = max(hw, key=lambda r: r["scenarios"]["+4"].get("worst01") or 0) if hw else None
+        s = d.slide("Extremes: a storm on the hottest day sets the worst cases" if wc else "Extreme scenarios",
+                    (f"Worst 0.1% at +4 °C: {wh['scenarios']['+4']['worst01']:.0f} min for a heat wave alone, {wc['scenarios']['+4']['worst01']:.0f} min with a storm outage on its hottest afternoon."
+                     if wc and wh else "Tail statistics by scenario."), "Results")
+        rows = [["+4 °C, added min per ED visit", "Median", "p95", "p99", "p99.9", "Worst 1%", "Worst 0.1%", "Worst-1% causes: heat / devices / hosp. power"]]
+        for r in rows4:
+            v = r["scenarios"]["+4"]
+            c = v.get("worst1_causes") or {}
+            tot = sum((c.get(k) or 0) for k in ("heat", "device", "power", "water", "congestion")) or 1
+            lab = r["label"].replace("Heat wave ", "").replace(" + storm on the hottest day", " + storm").replace("Summer 2023, ", "Summer 2023 ")
+            rows.append([lab, f"{v['median']:.1f}", f"{v['p95']:.1f}", f"{v['p99']:.1f}", f"{v['p999']:.1f}", f"{v['worst1']:.1f}", f"{v['worst01']:.1f}",
+                         " / ".join(f"{(c.get(k) or 0) / tot:.0%}" for k in ("heat", "device", "power")) if c else "—"])
+        table(s, Inches(0.6), Inches(1.95), Inches(12.1), rows, col_w=[3.4, 0.9, 0.9, 0.9, 0.9, 1.1, 1.2, 2.8], size=11, row_h=0.36,
+              hl_rows=tuple(i + 1 for i, r in enumerate(rows4) if r["kind"] == "compound"))
+        ev = XS.get("storm_evidence") or {}
+        ps = ev.get("peak_share_hot_thunder", {})
+        text(s, Inches(0.6), Inches(6.45), Inches(12.1), Inches(0.5),
+             f"Compound runs: a thunderstorm outage at 16:00 on the hottest day, its size drawn from Davidson storm outages on hot days (EAGLE-I; {ev.get('share_hot_days_with_thunder', 0):.0%} of hot days had thunder; "
+             f"peak share median {ps.get('p50', 0):.1%}, max {ps.get('max', 0):.0%}). Heat waves: hottest five days of each summer. Worst 0.1% of 2,000 runs = 2 runs.", size=11, color="muted")
 
     # 6 drivers
     s = d.slide("What drives the added time", "Switch one link off at a time (left) or split each summer's minutes by cause (right).", "Results")
@@ -453,9 +479,10 @@ def build(out_dir: Path):
     text(s, Inches(0.6), Inches(6.35), Inches(12.2), Inches(0.6), "Links in one chain share the same effect, so shares do not add up. Same random numbers in every run.", size=12, color="muted")
 
     # 7 outages
-    s = d.slide("Outages grow steeply with warming", f"Mean person-hours without power rise {sc['+4']['pop_hours']['mean'] / max(sc['+0']['pop_hours']['mean'], 1):.0f}-fold from +0 to +4 °C.", "Results")
+    s = d.slide("Heat alone rarely takes out the grid", f"Summers with a heat outage: {sc['+0']['share_runs_with_any_outage']:.1%} at +0 °C, {sc['+4']['share_runs_with_any_outage']:.1%} at +4 °C; storms, not heat, cause most recorded outages.", "Results")
     picture(s, f_out, Inches(0.6), Inches(2.0), w=Inches(7.8))
     bullets(s, Inches(8.8), Inches(2.2), Inches(4.0), Inches(4.4), [
+        ("Evidence-based transformers.", "Loading and fragility from IEEE limits and failure studies; consistent with no heat signal in 2015–2025 outage records."),
         ("Local outages.", "A failed substation blacks out only its own zone, for its restoration time."),
         ("Hospitals rarely close.", f"About {sc['+4']['hospital_power_hours']['mean']:.2f} hospital-hours per summer at +4 °C across {S['network']['hospitals']} hospitals."),
         ("Water never fails.", "Plants have standby generators and storage covers 9–11 hours.")], size=15)
@@ -497,11 +524,11 @@ def build(out_dir: Path):
          "The after-column is fitted to the same records (in-sample). An independent test needs NES zone or feeder outage records, or later summers.", size=12, color="muted")
 
     # 10 calibration
-    s = d.slide("Calibration: fitted to local records", "The first validation showed outages under extreme heat that were too frequent and too long. Two changes form the main result; a filter gives the lower bound.", "Validation")
+    s = d.slide("Calibration: fitted to local records", "The first validation showed outages under extreme heat that were too frequent and too long. Two fits and evidence-based transformer settings form the main result.", "Validation")
     cards = [("Restoration time", f"Drawn per failure from EAGLE-I large non-storm outages (median {RS['lognormal_fit']['median_h']:.2f} h), replacing one value per run with a 5 h median.", "power"),
              ("Cooling-load saturation", (f"Above about {LS['Ts_f']:.0f} °F cooling load stops rising, as TVA demand does (fitted slope ratio {LS['g']:.2f}, kept at 0–0.3)." if LS['g'] < 0.05 else
                                    f"Above {LS['Ts_f']} °F the cooling-load slope drops to {LS['g']} of its value below, as TVA demand does."), "heat"),
-             ("Fragility filter (lower bound)", f"Transformer settings that fail below an equivalent {HM['T50_cut_for_5pct_rejected']:.1f} °C air temperature over-predicted extreme-day outages ({HM['share_runs_below_cut']:.0%} of draws). Removing them gives the lower bound; the main result keeps them.", "device")]
+             ("Transformer settings from evidence", f"IEEE limits and failure studies; {HM['share_rejected']:.0%} of hindcast runs over-predict extreme-day outages, so the history-matching filter does not bind. It is used for the extreme tier.", "device")]
     for i, (h, t, col) in enumerate(cards):
         x = Inches(0.6 + 4.15 * i)
         box(s, x, Inches(2.1), Inches(3.9), Inches(0.1), col)
@@ -520,21 +547,21 @@ def build(out_dir: Path):
         table(s, Inches(0.6), Inches(4.75), Inches(12.1), rows, col_w=[4.5, 3.8, 3.8], size=13, row_h=0.4)
 
     # 10b calibration tiers
-    if {"main", "lower", "upper"} <= set(T4):
-        s = d.slide(f"Extreme results are a range: worst 1% {T4['lower']['worst1']:.0f}–{T4['upper']['worst1']:.0f} min at +4 °C",
-                    f"The median hardly moves ({min(T4['lower']['median'], T4['upper']['median']):.1f}–{max(T4['lower']['median'], T4['upper']['median']):.1f} min); the tail is reported as main result with lower and upper bounds.", "Validation")
-        rows = [["+4 °C, added min per ED visit", "Median", "p95", "Worst 5%", "Worst 1%", "Summers with outage", "Person-hours w/o power"]]
-        names = {"main": "Main result", "lower": "Lower bound", "upper": "Upper bound", "none": "Uncalibrated (rejected)"}
-        for k in ("lower", "main", "upper", "none"):
+    if {"main", "extreme"} <= set(T4):
+        s = d.slide(f"Worst case the records allow: worst 1% {T4['extreme']['worst1']:.0f} min at +4 °C (main {T4['main']['worst1']:.0f})",
+                    f"The median hardly moves ({min(v['median'] for k, v in T4.items() if k != 'none'):.1f}–{max(v['median'] for k, v in T4.items() if k != 'none'):.1f} min); the tails are reported for the main result and two pessimistic tiers.", "Validation")
+        rows = [["+4 °C, added min per ED visit", "Median", "p95", "Worst 5%", "Worst 1%", "Worst 0.1%", "Summers with outage", "Person-hours w/o power"]]
+        names = {"main": "Main result", "upper": "Storm-stretched restoration", "extreme": "Extreme tier", "none": "Uncalibrated (rejected)"}
+        for k in ("main", "upper", "extreme", "none"):
             if k in T4:
                 v = T4[k]
-                rows.append([names[k], f"{v['median']:.2f}", f"{v['p95']:.1f}", f"{v['worst5']:.0f}", f"{v['worst1']:.0f}", f"{v['outage_share']:.0%}",
+                rows.append([names[k], f"{v['median']:.2f}", f"{v['p95']:.1f}", f"{v['worst5']:.1f}", f"{v['worst1']:.1f}", f"{v['worst01']:.1f}" if v.get("worst01") is not None else "—", f"{v['outage_share']:.0%}",
                              f"{v['pop_hours'] / 1e6:.2f}M" if v["pop_hours"] >= 1e6 else f"{v['pop_hours'] / 1e3:.0f}k"])
-        table(s, Inches(0.6), Inches(2.1), Inches(12.1), rows, col_w=[3.4, 1.2, 1.2, 1.4, 1.4, 1.7, 1.8], size=14, row_h=0.5, hl_rows=(2,))
+        table(s, Inches(0.6), Inches(2.1), Inches(12.1), rows, col_w=[3.2, 1.1, 1.1, 1.3, 1.3, 1.3, 1.5, 1.3], size=14, row_h=0.5, hl_rows=(1, 3))
         bullets(s, Inches(0.6), Inches(4.85), Inches(12.1), Inches(2.2), [
-            ("Main result:", "restoration time and load saturation fitted to EAGLE-I and TVA records."),
-            ("Lower bound:", "also drops transformer settings that over-predict extreme-day outages in the 2015–2025 hindcast."),
-            ("Upper bound:", "restoration drawn from storm-period outages, when repair crews are stretched."),
+            ("Main result:", "evidence-based parameters; restoration and load saturation fitted to EAGLE-I and TVA records."),
+            ("Storm-stretched restoration:", "restoration drawn from storm-period outages, when repair crews are stretched."),
+            ("Extreme tier:", "pessimistic transformer settings kept only where the 2015–2025 hindcast agrees with recorded outages, plus storm restoration."),
             ("Uncalibrated:", "shown for reference only; validation rejected its parameters, so it is not a bound.")], size=14, gap=4)
 
     # 11 side studies
@@ -549,16 +576,16 @@ def build(out_dir: Path):
          "Conclusion: extreme heat does not lengthen trips to hospitals through crashes or pavement damage in any measurable way. A Nashville-observed test needs TDOT RDS, NPMRDS or WeGo AVL data (requests drafted).", size=15)
 
     # 12 progress
-    s = d.slide("Progress so far", "From a data prototype to a calibrated, validated model in six weeks.", "Status")
+    s = d.slide("Progress so far", "From a data prototype to a calibrated, validated model focused on extremes in six weeks.", "Status")
     tl = [("Oct 23", "Data platform", "layers, assets, open data"), ("Oct 27", "Cascade model v0", "power → water → roads"),
           ("Nov 3", "Core model", "evidence-based main chain"), ("Nov 11", "County + line B", "heat illness, ED waiting"),
           ("Nov 17", "Extremes", "worst-summer analysis"), ("Nov 27", "Results pages", "atlas, results site"),
-          ("Dec 1", "Validation", "calibration, 2.5 km temperature")]
+          ("Dec 1", "Validation", "calibration, 2.5 km temperature"), ("Dec 3", "Tails", "evidence, extremes, compound storms")]
     y0 = Inches(3.35)
     ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(1.4), y0, Inches(12.1), y0)
     ln.line.color.rgb, ln.line.width = rgb(C["rule"]), Pt(3)
     for i, (dte, h, t) in enumerate(tl):
-        x = Inches(1.4 + 1.78 * i)
+        x = Inches(1.4 + 10.7 / (len(tl) - 1) * i)
         box(s, x - Inches(0.11), y0 - Inches(0.11), Inches(0.22), Inches(0.22), "s4" if i == len(tl) - 1 else "ink", shape=MSO_SHAPE.OVAL)
         text(s, x - Inches(0.9), y0 - Inches(0.8), Inches(1.8), Inches(0.4), dte, size=14, bold=True, color="s4" if i == len(tl) - 1 else "ink", align=PP_ALIGN.CENTER)
         text(s, x - Inches(0.85), y0 + Inches(0.25), Inches(1.7), Inches(1.2), [[(h, {"bold": True, "size": 14})], [(t, {"size": 12, "color": "muted"})]], align=PP_ALIGN.CENTER)
@@ -568,11 +595,11 @@ def build(out_dir: Path):
 
     # 13 challenges
     s = d.slide("Challenges and blockers", "Most remaining uncertainty is a data-access problem, not a modelling one.", "Status")
-    items = [("No utility data.", "NES transformer loading, ratings and zone or feeder outage records are not public; outage links stay at T4 and validation is county-level only."),
+    items = [("No utility data.", "NES transformer loading, ratings and zone or feeder outage records are not public; transformer settings are transferred (T3) and validation is county-level only."),
              ("Recorded outages are storm-driven.", f"On {ext['days']} extreme days the heat signal in EAGLE-I is weak and not significant, so heat failures cannot be separated from other outages; calibration is in-sample."),
-             ("Emergency-department baseline unknown.", "Daily ED volumes and waits (ρ0, D0, W0) are assumed; a stretched baseline raises the +4 °C p95 to " +
-              (f"{V_['results']['+4']['ED stretched (rho0 0.85, D0 700, W0 45)']['time_to_care_p95']:.0f} min." if V_ else "much higher values.")),
-             ("Device-user behaviour unknown.", "The chance an outage sends a home-device user to the ED is a placeholder; it sets the tail."),
+             ("Emergency-department baseline partly transferred.", "ED volumes and rooms are local (JAR 2024), utilisation level and q come from other studies; a stretched baseline raises the +4 °C p95 to " +
+              (f"{V_['results']['+4']['ED stretched (rho0 0.88, D0 1590, Wb 45)']['time_to_care_p95']:.0f} min." if V_ else "much higher values.")),
+             ("Device-user behaviour unknown.", "The chance an outage sends a home-device user to the ED is transferred from blackout studies (T3); it sets the compound-event tail."),
              ("Traffic speeds need agency access.", "TDOT RDS, NPMRDS and WeGo AVL require data agreements."),
              ("Temperature.", "Moved from one airport station to a 2.5 km grid; a city-scale atmospheric model is still to come.")]
     bullets(s, Inches(0.6), Inches(2.0), Inches(12.2), Inches(4.9), items, size=15, gap=10)
@@ -580,10 +607,10 @@ def build(out_dir: Path):
     # 14 next steps
     s = d.slide("Next steps", "Ordered by how much each step reduces uncertainty.", "Status")
     rows = [["Step", "What it settles", "Needs"],
-            ["Send data requests (NES, Metro Water, hospitals, TDOT/GNRC, WeGo)", "Outage zones, fragility, ED baseline, speeds", "Advisor sign-off; drafts ready"],
+            ["Send data requests (TDH, NFD EMS, Highland Rim HCC, emPOWER, NES)", "Daily ED load, heat-illness and device visits, offload times", "Advisor review; brief version ready"],
             ["Replace the 2.5 km grid with an urban atmospheric model", "Street-scale heat, future heat waves", "Model output in the hourly grid format"],
             ["Independent validation", "Out-of-sample skill", "NES records or summer 2026"],
-            ["ED baseline from CMS and state data", "Size of the tail", "CMS OP-18b, TN hospital reports"],
+            ["Compound heat + storm scenarios at scale", "Worst cases beyond heat alone", "NES outage records with cause codes"],
             ["Climate scenarios beyond uniform warming", "Heat-wave shape and duration", "Downscaled projections"],
             ["Write-up", "Report and paper", "—"]]
     table(s, Inches(0.6), Inches(2.0), Inches(12.1), rows, col_w=[5.3, 3.6, 3.2], size=13, row_h=0.6, hl_rows=(1,))
@@ -595,7 +622,7 @@ def build(out_dir: Path):
         ("Relation atlas (every link, equation, source):", SITE + "architecture/relation-atlas-en.html"),
         ("Map viewer:", SITE),
         ("Code and documentation:", "github.com/hibu-11/nashville-heat-twin (docs/CORE_MODEL.md, docs/VALIDATION.md, docs/DATA_CATALOG.md)"),
-        ("Reproduce:", "python -m pipeline.run_all (about 1 hour); python -m pipeline.validate (about 20 min)")], size=16, gap=14)
+        ("Reproduce:", "python -m pipeline.run_all (about 4–5 hours with 10,000 core runs); python -m pipeline.validate (about 20 min)")], size=16, gap=14)
     text(s, Inches(0.6), Inches(6.3), Inches(12.2), Inches(0.5), f"Figures from model run {S['run_id']}.", size=11, color="muted")
 
     path = out_dir / "Heat_Twin_Project_Update.pptx"

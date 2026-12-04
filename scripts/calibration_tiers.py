@@ -16,14 +16,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "site/data/twin/core"
-TIERS = [("main", "Main result", "", "Fitted restoration time and load saturation; no fragility filter"),
-         ("lower", "Lower bound", "calib_lower", "Main + history-matching fragility filter (rejects draws whose hindcast outage contrast exceeds the observed CI)"),
-         ("upper", "Upper bound", "calib_upper", "Main + restoration drawn from storm-period outages (crews stretched)"),
-         ("none", "Uncalibrated (rejected)", "calib_none", "Original parameters: 3× too long restoration, unbounded cooling load")]
+TIERS = [("main", "Main result", "", "Evidence-based parameters (2026-12-03): fitted restoration and load saturation; transformer, water, indoor and ED parameters from data and literature"),
+         ("upper", "Storm-stretched restoration", "calib_upper", "Main + restoration drawn from storm-period outages (crews stretched)"),
+         ("extreme", "Extreme (worst case consistent with observations)", "calib_extreme", "Pessimistic transformer priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K), filtered by history matching against 2015–2025 outages, with storm-period restoration"),
+         ("none", "Uncalibrated (rejected)", "calib_none", "Original parameters: 3× too long restoration, unbounded cooling load, pessimistic transformer priors without the history-matching filter")]
 
 
 def main():
-    out = {"note": "Added minutes per ED visit on each run's peak day. Worst 5% / worst 1% = mean over runs at or above the 95th / 99th percentile.",
+    out = {"note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile.",
            "tiers": []}
     for key, label, tag, desc in TIERS:
         s_p = CORE / tag / "summary.json"
@@ -39,6 +39,7 @@ def main():
                 "median": x["time_to_care_min"]["50"], "p95": x["time_to_care_min"]["95"], "mean": x["time_to_care_min"]["mean"],
                 "worst5": None if t is None else round(float(t[t >= np.percentile(t, 95)].mean()), 1),
                 "worst1": None if t is None else round(float(t[t >= np.percentile(t, 99)].mean()), 1),
+                "worst01": None if t is None else round(float(t[t >= np.percentile(t, 99.9)].mean()), 1),
                 "outage_share": x["share_runs_with_any_outage"], "pop_hours": round(x["pop_hours"]["mean"]),
                 "dep_visits": x["dep_visits"]["mean"], "share_visits_at_cap": x["share_visits_at_cap"]["mean"]}
         out["tiers"].append(row)

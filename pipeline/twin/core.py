@@ -13,7 +13,7 @@
     K8  分区停电 → 信号灯熄灭 → 路段通行能力下降 → 到医院的行程时间
                                                               Eq. 11, 16, M-28, M-29  C-T2, C-T3, C-T5, C-T6.*
         （本函数记录每次运行降级路段最多的小时的状态；行程时间由 pipeline.core 调用 pipeline.access 计算）
-    K9  停电 → 失去空调 → 室内温度（一阶 RC）→ 室内高温暴露    M-32, M-33 C-B1–B4, C-H10
+    K9  停电 → 失去空调 → 室内温度（一阶 RC）→ 室内高温暴露    M-32, M-33 C-B1–B5, C-H10
     K10 B 线：高温暴露 → 热病症 → 就医需求；分区停电 → 呼吸机等设备用户 → 就医需求  M-47  C-H11–C-H16
 
 与完整模型（pipeline/twin/cascade.py）相比去掉：同电压站之间的负荷转移与过载跳闸（C-P4，Motter–Lai）、
@@ -64,7 +64,7 @@ LOAD_PARAMS = ["C-P1", "C-P1.T0", "C-P1.Ts", "C-P1.g", "C-P1.Kd", "C-P1.Td", "C-
 FRAGILITY_PARAMS = ["C-P11", "C-P11.sigma", "C-P11.tau", "C-P11.w"]
 SHORTFALL_PARAMS = ["C-P9.avail", "C-P9.imp"]
 CORE_PARAMS = LOAD_PARAMS + ["C-P6", "C-P6.sigma", "C-H1", "C-H18", "C-W2", "C-W3",
-                             "C-T2", "C-T5", "C-T8", "C-T11", "C-T12", "C-B1", "C-B2", "C-B3", "C-B4", "C-H10",
+                             "C-T2", "C-T5", "C-T8", "C-T11", "C-T12", "C-B1", "C-B2", "C-B3", "C-B4", "C-B5", "C-H10",
                              "C-H11", "C-H11.a", "C-H12", "C-H13", "C-H14", "C-H15", "C-H16"]
 IEEE_PARAMS = LOAD_PARAMS + SHORTFALL_PARAMS          # 【中文】兼容旧名 / former name
 
@@ -136,7 +136,7 @@ def sample_core(params, n: int, rng: np.random.Generator, mode: str = "mc", hist
 def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Generator, day_mask: np.ndarray,
                   Ta_sub: np.ndarray | None = None, Ta_zone: np.ndarray | None = None,
                   shed: np.ndarray | None = None, off: frozenset = frozenset(), lineb: dict | None = None,
-                  power: str = "load", supply_dependency: bool = False) -> dict:
+                  power: str = "load", supply_dependency: bool = False, storm: dict | None = None) -> dict:
     """【中文】主循环。Ta_c (H,)：BNA 逐小时气温；Ta_sub (H, S) / Ta_zone (H, Z)：本地气温（K1），不给时用 Ta_c；
     day_mask (H,)：当地 08:00–20:00 为 True（K9 白天得热）；shed (N, H)：系统缺口造成的轮流停电比例（K4）。
 
@@ -195,7 +195,13 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
 
     # K9 室内温度：有空调住户（停电时自由升温）与无空调住户（始终自由升温）/ indoor temperature
     tau_b, gain, T_set, f_ac, T_thr = col("C-B1"), col("C-B2"), col("C-B3"), col("C-B4"), col("C-H10")
+    beta_b = col("C-B5")
     decay = np.exp(-1.0 / tau_b)
+    # 【中文】平衡温度 T_eq = 室外 24 h 均温 + β·(当前室外 − 24 h 均温) + 得热温升（实测斜率 0.16–0.41）
+    # equilibrium T_eq = trailing 24-h mean outdoor + beta * (outdoor - that mean) + gain (measured slopes 0.16-0.41)
+    _cs = np.cumsum(np.vstack([np.zeros((1, Z)), Ta_zone]), axis=0)
+    _n = np.minimum(np.arange(1, H + 1), 24)[:, None]
+    Ta_bar = (_cs[1:] - _cs[np.maximum(np.arange(1, H + 1) - 24, 0)]) / _n
     Tin_ac = np.repeat(T_set, Z, axis=1)                       # 【中文】起始：空调设定温度 / start at set point
     Tin_no = None
     zs = net.zone_sub
@@ -232,7 +238,7 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
                                     "max_subs_down", "ac_loss_pop_hours", "indoor_pop_hours",
                                     "indoor_outage_pop_hours", "indoor_outage_elderly_hours",
                                     "indoor_outage_poverty_hours", "indoor_no_ac_pop_hours",
-                                    "dep_visits", "heat_visits_excess")}
+                                    "dep_visits", "heat_visits_excess", "indoor_pop_degree_hours")}
 
     for h in range(H):
         if power == "fragility":
@@ -267,6 +273,9 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
         # K5：失效或被切除的站停电；供电依赖（向下游传播）2026-11-20 起暂缓（D13），supply_dependency=True 时恢复
         # K5: failed or shed stations are out; propagation down the topology is deferred (D13)
         up = ~failed & ~shed_now
+        if storm is not None:           # 【中文】复合事件：雷暴停电 / compound event: storm outage
+            k = h - storm["start"]
+            up &= ~(storm["hit"] & (k >= 0) & (k < storm["dur"]))
         for _ in range(S if (supply_dependency and "R08" not in off) else 0):
             nxt = up & (~net.has_supply[None, :] | ((up.astype(float) @ net.U) > 0))
             if (nxt == up).all():
@@ -321,7 +330,8 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
             snap_deg[better], snap_h[better] = deg[better], hl[better]
 
         # K9：室内温度 T_in = T_eq + (T_in − T_eq)·e^(−1/τ_b)，T_eq = θ_A + 得热温升 / indoor RC step
-        Teq = np.repeat(T_set, Z, axis=1) if "R19" in off else Ta_zone[h][None, :] + np.where(day_mask[h], gain, 1.0)
+        Teq = (np.repeat(T_set, Z, axis=1) if "R19" in off
+               else Ta_bar[h][None, :] + beta_b * (Ta_zone[h] - Ta_bar[h])[None, :] + gain)
         Tin_no = Teq if Tin_no is None else Teq + (Tin_no - Teq) * decay
         Tin_ac = np.where(zdown & ("R18" not in off), Teq + (Tin_ac - Teq) * decay, T_set)
         hot_ac = zdown & (Tin_ac >= T_thr)                 # 【中文】有空调住户只在停电时可能超阈值
@@ -332,6 +342,7 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
         tot["indoor_outage_elderly_hours"] += (e_out * eld).sum(1)
         tot["indoor_outage_poverty_hours"] += (e_out * pov).sum(1)
         tot["indoor_no_ac_pop_hours"] += ((1 - f_ac) * hot_no * pop).sum(1)
+        tot["indoor_pop_degree_hours"] += ((f_ac * hot_ac * (Tin_ac - T_thr) + (1 - f_ac) * np.maximum(Tin_no - T_thr, 0)) * pop).sum(1)
         out["indoor_out_pop"][h] = (e_out * pop).sum(1).mean()
         if lb:
             # 【中文】呼吸机等设备用户：停电持续到电池耗尽时，以概率 q 就医（每次停电一次）/ device users
@@ -339,8 +350,9 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
             age = np.where(zdown, age + 1, 0)
             hit = zdown & (age_prev < hb) & (age >= hb)
             dep = np.zeros(N) if "R24" in off else (hit * zone_dep).sum(1) * q[:, 0]
-            # 【中文】热病症就诊的超额部分 = k × 当小时高温暴露人·小时 / excess heat-illness visits
-            expo_z = e_out * pop + (1 - f_ac) * hot_no * pop                   # 【中文】分区暴露 / exposure by zone
+            # 【中文】热病症就诊的超额部分 = k × 当小时超阈值的人·度·小时（2026-12-03 起按超出程度计，越热越重）
+            # excess heat-illness visits = k * person-degree-hours above the threshold (since 2026-12-03: hotter counts more)
+            expo_z = (e_out * np.maximum(Tin_ac - T_thr, 0) + (1 - f_ac) * np.maximum(Tin_no - T_thr, 0)) * pop
             heat_z = k_heat * expo_z
             dep_z = np.zeros((N, Z)) if "R24" in off else hit * zone_dep * q
             heat = heat_z.sum(1)

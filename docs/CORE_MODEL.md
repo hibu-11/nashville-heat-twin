@@ -4,6 +4,30 @@
 
 ## 0. 结构调整 Structure revisions
 
+### 0.00 2026-12-03：证据参数、极端档与复合事件 Evidence parameters, extreme tier and compound events
+
+【中文】研究重点是极端高温的危害，所以结果按尾部报告（p99、p99.9、最坏 1% / 0.1%）。本次改动：
+
+- **参数换成数据和文献值。** 急诊排队：各医院急诊量与诊室数来自 2024 年田纳西医院年报（JAR）和 CMS，只有设急诊的 10 家医院接收病人，新增 Saint Thomas Midtown 院区；ρ0 0.70/0.80/0.88，D0 1590/1730/1875，Wb 25/38/45 分钟。变压器：K_design 0.55–0.95、θ50 150–180 °C、σ 8–15 K（IEEE C57.91 限值、电力公司负荷报告、失效研究）。室内热：τ_b 4/10/24 h、ΔT_gain 0.5/2/4 K，新增室外日较差阻尼 β_b（C-B5）。医院储水 2/8/48 h。
+- **中暑剂量改为超阈值人·度·小时**并重新拟合（R² 0.67，ρ 0.73），原来的人·小时在热浪中饱和，抹平了热浪强度的差别。
+- **历史匹配不再起作用**：证据先验下 300 次回算中 0% 超出观测区间。改为用于**极端档**：悲观变压器先验 + 历史匹配筛选 + 风暴期恢复时长，即记录无法排除的最坏情况（93% 的运行与观测一致）。原"下界"档取消。
+- **实际热浪 +0 / +2 / +4 °C**（2022 年 7 月、2023/2024/2025 年 8 月），以及**复合事件**：热浪最热日 16:00 雷暴停电，停电比例从 Davidson 高温雷暴日的 EAGLE-I 经验分布抽样（379 个 ≥ 91 °F 的日子，32% 有雷暴；峰值停电比例中位数 0.40%，最大 11.9%）。
+- 主运行 10,000 次（`core-20261203T192408Z-99d3393730`），各档 4,000 次，热浪各 2,000 次。
+
+English: parameters now come from data and literature (ED queue from the 2024 Joint Annual Report and CMS, ED-only hospitals plus the Saint Thomas Midtown campus; transformer settings from IEEE limits and failure studies; indoor heat, hospital water). Heat-illness dose is person-degree-hours above the indoor threshold (refit R² 0.67). History matching no longer binds under evidence priors and now defines the extreme tier (pessimistic priors + filter + storm restoration; 93% of runs consistent with records); the lower tier is dropped. Real heat waves run at +0/+2/+4 °C, and compound events add a thunderstorm outage at 16:00 on the hottest day, sized from Davidson EAGLE-I storm peaks on hot days.
+
+| +4 °C，每次急诊就诊增加分钟 added min per ED visit | 中位数 median | p95 | p99 | p99.9 | 最坏 1% worst 1% | 最坏 0.1% worst 0.1% |
+| --- | --- | --- | --- | --- | --- | --- |
+| 整个夏季，主结果 summer, main (10,000) | 1.98 | 5.0 | 7.4 | 9.7 | 8.5 | 10.9 |
+| 整个夏季，极端档 summer, extreme tier (4,000) | 2.09 | 5.8 | 9.8 | 21.0 | 14.1 | 25.8 |
+| 热浪（四次的范围）heat wave alone (range over four) | 1.7–2.0 | 4.1–5.0 | 6.4–7.6 | 9.9–10.6 | 8.0–9.2 | 10.5–14.5 |
+| 热浪 + 最热日雷暴 heat wave + storm (range over four) | 1.8–2.1 | 4.7–5.5 | 7.8–8.7 | 13.1–18.1 | 10.6–12.1 | 17.8–21.1 |
+| 2026-12-02 主结果（旧参数）former main | 1.50 | 8.1 | — | — | 58 | — |
+
+【中文】解读：+0 → +4 °C 中位数 0.80 → 1.98 分钟，几乎全是中暑就诊挤占急诊。单纯高温几乎不造成停电（+4 °C 有停电的夏季 2.9%），最坏 1% 的 98% 来自中暑；极端值来自三处：中暑强度（热浪更热）、极端档的悲观变压器（最坏 1% 14 分钟）和最热日雷暴停电（最坏 0.1% 约 18–21 分钟，其中设备用户和医院停电占一半左右）。旧结果的长尾（58 分钟）来自设备用户，而那些参数现在被数据否定。
+
+English reading: the median rises from 0.80 to 1.98 min, almost all ED waiting from heat illness. Heat alone rarely causes outages (2.9% of +4 °C summers); 98% of the worst 1% is heat illness. Extremes come from heat-illness intensity, the extreme tier (worst 1% 14 min) and storms on the hottest day (worst 0.1% about 18–21 min, roughly half from device users and hospital power loss). The former 58-min tail came from device users under parameters the evidence now rules out.
+
 ### 0.0 2026-12-01：网格气温驱动与按验证结果校准 Gridded temperature driver and calibration on the validation
 
 【中文】两处改动，都在 2026-12-01：
@@ -65,7 +89,7 @@ English reading: 66% of the +4 °C mean comes from heat illness (knockout R21) a
 - **流程。** `python -m pipeline.run_all` 一条命令按顺序跑完测试、骨架、极端分析、敲除、情景、热浪、报告、登记检查和关系图集。
 
 **English:**
-- **Medical facilities are hospitals only.** Dialysis centres and nursing homes leave the core (deferred D10; code stays in the full model). Hospitals depend on power and water: a hospital closes when its zone is out and backup fails, or when system water loss outlasts its on-site supply (C-H18, T4 placeholder); closed hours reduce ED capacity in proportion and send patients to the next open hospital.
+- **Medical facilities are hospitals only.** Dialysis centres and nursing homes leave the core (deferred D10; code stays in the full model). Hospitals depend on power and water: a hospital closes when its zone is out and backup fails, or when system water loss outlasts its on-site supply (C-H18, 2 / 8 / 48 h, T3 since 2026-12-03); closed hours reduce ED capacity in proportion and send patients to the next open hospital.
 - **Line B splits heat illness from care demand.** Care demand has two sources: heat illness (exposure → heat illness → demand) and users of ventilators and other home devices who lose power (zone outage → device users → demand).
 - **Time to care is decomposed by cause.** Each run's increase is split by Shapley decomposition over heat-illness visits, device-user visits, hospital power and hospital water, with congestion separate (`pipeline/care.py`); `python -m pipeline.extremes` summarises it by severity and runs a path analysis (§4.6).
 - **Workflow.** `python -m pipeline.run_all` runs tests, core, extremes, knockouts, variants, heat waves, report, registry and atlas in order.
@@ -147,7 +171,7 @@ flowchart LR
 | K6 | 水厂失电 → 储水耗尽 / plant power loss → storage exhausted | Eq. 13 | C-W1, C-W2, C-W3 | rinaldi2001, klise2017 |
 | K7 | 医院：停电且备用失效，或断水超过院内储水 / hospitals: power with backup, water beyond on-site supply | Eq. 11 | C-H1, C-H18 | cms2016, marqusee2020, irvinbarnwell2020 |
 | K8 | 信号灯熄灭 → 通行能力 → 到医院的行程时间；医院关闭 → 改道 / dark signals → capacity → travel time; closures → rerouting | Eq. 11, 16, M-28, M-29 | C-T2, C-T3, C-T5, C-T6.* | rinaldi2001, ouyang2014, hcm2022, bpr1964 |
-| K9 | 失去空调 → 室内温度 → 暴露 / loss of AC → indoor heat exposure | M-32, M-33 | C-B1–C-B4, C-H10 | stone2023, sun2020 |
+| K9 | 失去空调 → 室内温度 → 暴露 / loss of AC → indoor heat exposure | M-32, M-33 | C-B1–C-B5, C-H10 | stone2021, wang2021thermostat, nguyen2014indoor |
 | K10 | B 线：高温暴露 → 热病症 → 就医需求；分区停电 → 呼吸机等设备用户 → 就医需求；需求 → 急诊等待 / line B: heat illness and device users → care demand → ED waiting | M-47 | C-H11–C-H16 | tdh_hri_ed, hhs_empower, lin2011 |
 | K11 | 路面高温 → 车辙 → 平整度 → 车速 → 到医院的路程（2026-11-20）/ pavement heat → rutting → roughness → speed → travel to hospitals | M-49 | C-T8, C-T11, C-T12 | fhwa_hpms2024, wang2014roughness |
 
@@ -201,8 +225,9 @@ E^{noAC}=\sum_t\sum_z (1-f_{AC})\,\mathrm{pop}_z\,\mathbf 1\big[T^{noAC}_{in,z}(
 
 | 参数 Parameter | 符号 Symbol | 低 / 中 / 高 Low / mid / high | 依据 Basis |
 | --- | --- | --- | --- |
-| C-B1 | $`\tau_b`$ (h) | 5 / 12 / 40 | literature-informed placeholder (wijesuriya2024, sun2020, leigh2014) |
-| C-B2 | $`\Delta T_{gain}`$ (K) | 2 / 4 / 7 | literature-informed placeholder (sun2020, leigh2014) |
+| C-B1 | $`\tau_b`$ (h) | 4 / 10 / 24 | literature, T3 (2026-12-03: nguyen2014indoor, quinn2014, whitenewsome2012; earlier wijesuriya2024, sun2020) |
+| C-B2 | $`\Delta T_{gain}`$ (K) | 0.5 / 2 / 4 | literature, T3 (2026-12-03: nguyen2014indoor, quinn2014, uejio2016) |
+| C-B5 | $`\beta_b`$ | 0.15 / 0.25 / 0.45 | damping of the outdoor swing around its trailing 24-h mean, T3 (2026-12-03: nguyen2014indoor, quinn2014) |
 | C-B3 | $`T_{set}`$ (°C) | 21 / 22.5 / 24.5 | literature (eia_recs2020) |
 | C-B4 | $`f_{AC}`$ | 0.90 / 0.94 / 0.98 | literature (eia_recs2020, census_lace2023) |
 | C-H10 | $`T_{thr}`$ (°C) | 26 / 28 / 32 | literature (meade2024, huizenga2024) |

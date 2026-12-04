@@ -48,7 +48,7 @@ def params(n=N, seed=1, hot=True):
     base = {"C-P1": 0.024, "C-P1.T0": 75, "C-P1.Kd": 1.0 if hot else 0.6, "C-P1.Td": 93, "C-P1.Ts": 95, "C-P1.g": 0.23, "C-P2.dTOR": 55, "C-P2.dHR": 25,
             "C-P2.R": 4.5, "C-P2.n": 0.8, "C-P2.m": 0.8, "C-P2.tau": 3, "C-P3": 120 if hot else 160, "C-P3.sigma": 8,
             "C-P11": 34 if hot else 45, "C-P11.sigma": 2, "C-P11.tau": 3, "C-P11.w": 0.48, "C-P6": 3, "C-P6.sigma": 0, "C-P9.avail": 0.9, "C-P9.imp": 4000, "C-H1": 0.05, "C-H2": 0.3, "C-W2": 0.05, "C-W3": 10,
-            "C-T2": 0.9, "C-T5": 0.5, "C-T8": 0.0176, "C-T11": 395, "C-T12": 0.0056, "C-B1": 12, "C-B2": 4, "C-B3": 22.5, "C-B4": 0.94, "C-H10": 28,
+            "C-T2": 0.9, "C-T5": 0.5, "C-T8": 0.0176, "C-T11": 395, "C-T12": 0.0056, "C-B1": 12, "C-B2": 4, "C-B3": 22.5, "C-B5": 0.25, "C-B4": 0.94, "C-H10": 28,
             "C-H11": 4e-6, "C-H11.a": 0.0086, "C-H12": 2, "C-H13": 0.05, "C-H14": 0.75, "C-H15": 1000, "C-H16": 30, "C-H18": 4}
     assert set(base) >= set(CORE_PARAMS)
     return {k: np.full(n, float(v)) * (1 + 0.05 * rng.standard_normal(n) * (k in ("C-P1.Kd", "C-P3", "C-P11"))) for k, v in base.items()}

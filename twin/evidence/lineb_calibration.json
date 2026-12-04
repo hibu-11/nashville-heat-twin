@@ -16,85 +16,86 @@
     {
       "year": 2014,
       "hours": 3672,
-      "indoor_pop_hours": 47630755.1,
+      "indoor_pop_hours": 32864596.9,
       "visits": 188.0
     },
     {
       "year": 2015,
       "hours": 3672,
-      "indoor_pop_hours": 53420414.2,
+      "indoor_pop_hours": 71262228.9,
       "visits": 207.0
     },
     {
       "year": 2016,
       "hours": 3672,
-      "indoor_pop_hours": 73516827.0,
+      "indoor_pop_hours": 89764672.5,
       "visits": 320.0
     },
     {
       "year": 2017,
       "hours": 3672,
-      "indoor_pop_hours": 46727019.2,
+      "indoor_pop_hours": 48222913.9,
       "visits": 214.0
     },
     {
       "year": 2018,
       "hours": 3672,
-      "indoor_pop_hours": 77282232.8,
+      "indoor_pop_hours": 90943410.7,
       "visits": 308.0
     },
     {
       "year": 2019,
       "hours": 3672,
-      "indoor_pop_hours": 68855775.6,
+      "indoor_pop_hours": 71488224.3,
       "visits": 281.0
     },
     {
       "year": 2020,
       "hours": 3672,
-      "indoor_pop_hours": 53152048.0,
+      "indoor_pop_hours": 54175479.0,
       "visits": 160.0
     },
     {
       "year": 2021,
       "hours": 3672,
-      "indoor_pop_hours": 49466254.2,
+      "indoor_pop_hours": 57100090.5,
       "visits": 194.0
     },
     {
       "year": 2022,
       "hours": 3672,
-      "indoor_pop_hours": 68691306.3,
+      "indoor_pop_hours": 112934750.5,
       "visits": 300.0
     },
     {
       "year": 2023,
       "hours": 3672,
-      "indoor_pop_hours": 43753917.5,
+      "indoor_pop_hours": 49152535.7,
       "visits": 223.0
     }
   ],
-  "model": "annual visits = a_season + k \u00b7 indoor heat person-hours",
-  "a_season": 4.4,
-  "k_per_person_hour": 4.036e-06,
-  "k_se": 7.79e-07,
-  "a_per_hour": 0.001198,
+  "model": "annual visits = a_season + k \u00b7 indoor heat person-degree-hours above the threshold (column indoor_pop_hours holds the degree-hours since 2026-12-03)",
+  "a_season": 108.55,
+  "k_per_person_hour": 1.932e-06,
+  "k_per_person_degree_hour": 1.932e-06,
+  "k_se": 4.76e-07,
+  "a_per_hour": 0.02956,
   "season_hours": 3672.0,
-  "r2": 0.771,
+  "r2": 0.673,
   "spearman": {
-    "rho": 0.636,
-    "p": 0.048
+    "rho": 0.733,
+    "p": 0.016
   },
   "leave_one_year_out": {
-    "rmse_visits": 31.8,
-    "mean_abs_pct_error": 11.8,
-    "q2": 0.659,
-    "k_min": 3.76e-06,
-    "k_max": 4.62e-06
+    "rmse_visits": 38.8,
+    "mean_abs_pct_error": 15.9,
+    "q2": 0.491,
+    "k_min": 1.74e-06,
+    "k_max": 2.37e-06
   },
   "without_2020": {
-    "k": 3.79e-06,
-    "r2": 0.874,
+    "k": 1.77e-06,
+    "r2": 0.716,
     "n": 9
   },
   "caveat": "Ten annual points; exposure is simulated indoor heat (homes without AC dominate), not observed. 2020 visits are low (COVID-19)."

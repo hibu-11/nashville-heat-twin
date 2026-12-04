@@ -186,9 +186,9 @@ VARIANTS = {
     "q = 0 (no device-user visits)": {"C-H13": 0.0},
     "q = 0.01": {"C-H13": 0.01},
     "q = 0.15": {"C-H13": 0.15},
-    "ED slack (rho0 0.60, D0 1400, W0 20)": {"C-H14": 0.60, "C-H15": 1400, "C-H16": 20},
-    "ED stretched (rho0 0.85, D0 700, W0 45)": {"C-H14": 0.85, "C-H15": 700, "C-H16": 45},
-    # 【中文】排队上限：利用率封顶值决定满负荷医院的等待（0.95 → W0 × 19）/ the utilisation cap sets the wait at full hospitals
+    "ED slack (rho0 0.70, D0 1875, Wb 25)": {"C-H14": 0.70, "C-H15": 1875, "C-H16": 25},
+    "ED stretched (rho0 0.88, D0 1590, Wb 45)": {"C-H14": 0.88, "C-H15": 1590, "C-H16": 45},
+    # 【中文】排队上限：利用率封顶值决定满负荷医院的等待（0.95 → W0 × 19，W0 由 Wb 反推）/ the utilisation cap sets the wait at full hospitals
     "queue cap 0.90": {"_rho_max": 0.90},
     "queue cap 0.98": {"_rho_max": 0.98},
 }

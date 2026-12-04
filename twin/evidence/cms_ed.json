@@ -1,0 +1,197 @@
+{
+ "source": "CMS Provider Data, Timely and Effective Care - Hospital (dataset yv7e-xc69), file of 2026-10-19",
+ "url": "https://data.cms.gov/provider-data/sites/default/files/resources/0437b5494ac61507ad90f2af6b8085a7_1792599910/Timely_and_Effective_Care-Hospital.csv",
+ "period": {
+  "EDV": "01/01/2024–12/31/2024",
+  "OP_18a": "01/01/2025–12/31/2025",
+  "OP_18b": "01/01/2025–12/31/2025",
+  "OP_18c": "01/01/2025–12/31/2025",
+  "OP_22": "01/01/2024–12/31/2024",
+  "OP_23": "01/01/2025–12/31/2025"
+ },
+ "hospitals": {
+  "440006": {
+   "name": "TRISTAR SKYLINE MEDICAL CENTER",
+   "emergency_services": "Yes",
+   "EDV": "high",
+   "OP_18a": 185.0,
+   "OP_18a_n": 433.0,
+   "OP_18b": 177.0,
+   "OP_18b_n": 397.0,
+   "OP_18c": 391.0,
+   "OP_18c_n": 27.0,
+   "OP_22": 1.0,
+   "ed_patients": 56787.0,
+   "OP_23": 69.0
+  },
+  "440039": {
+   "name": "VANDERBILT UNIVERSITY MEDICAL CENTER",
+   "emergency_services": "Yes",
+   "EDV": "very high",
+   "OP_18a": 279.0,
+   "OP_18a_n": 386.0,
+   "OP_18b": 267.0,
+   "OP_18b_n": 355.0,
+   "OP_18c": 471.0,
+   "OP_18c_n": 30.0,
+   "OP_22": 1.0,
+   "ed_patients": 140484.0,
+   "OP_23": 8.0
+  },
+  "440082": {
+   "name": "ASCENSION SAINT THOMAS HOSPITAL",
+   "emergency_services": "Yes",
+   "EDV": "Not Available",
+   "OP_18a": 193.0,
+   "OP_18a_n": 803.0,
+   "OP_18b": 192.0,
+   "OP_18b_n": 764.0,
+   "OP_18c": 213.0,
+   "OP_18c_n": 36.0,
+   "OP_22": null,
+   "ed_patients": null,
+   "OP_23": 50.0
+  },
+  "440111": {
+   "name": "METRO NASHVILLE GENERAL HOSPITAL",
+   "emergency_services": "Yes",
+   "EDV": "medium",
+   "OP_18a": 130.0,
+   "OP_18a_n": 434.0,
+   "OP_18b": 121.0,
+   "OP_18b_n": 391.0,
+   "OP_18c": 284.0,
+   "OP_18c_n": 33.0,
+   "OP_22": 1.0,
+   "ed_patients": 27524.0,
+   "OP_23": null
+  },
+  "440150": {
+   "name": "TRISTAR SUMMIT MEDICAL CENTER",
+   "emergency_services": "Yes",
+   "EDV": "very high",
+   "OP_18a": 143.0,
+   "OP_18a_n": 446.0,
+   "OP_18b": 136.0,
+   "OP_18b_n": 422.0,
+   "OP_18c": 968.0,
+   "OP_18c_n": 17.0,
+   "OP_22": 0.0,
+   "ed_patients": 68816.0,
+   "OP_23": 74.0
+  },
+  "440161": {
+   "name": "TRISTAR CENTENNIAL MEDICAL CENTER",
+   "emergency_services": "Yes",
+   "EDV": "very high",
+   "OP_18a": 120.0,
+   "OP_18a_n": 447.0,
+   "OP_18b": 118.0,
+   "OP_18b_n": 418.0,
+   "OP_18c": 218.0,
+   "OP_18c_n": 26.0,
+   "OP_22": 1.0,
+   "ed_patients": 77093.0,
+   "OP_23": null
+  },
+  "440194": {
+   "name": "TRISTAR HENDERSONVILLE MEDICAL CENTER",
+   "emergency_services": "Yes",
+   "EDV": "high",
+   "OP_18a": 170.0,
+   "OP_18a_n": 443.0,
+   "OP_18b": 161.0,
+   "OP_18b_n": 403.0,
+   "OP_18c": 641.0,
+   "OP_18c_n": 23.0,
+   "OP_22": 1.0,
+   "ed_patients": 50535.0,
+   "OP_23": 55.0
+  },
+  "440197": {
+   "name": "TRISTAR SOUTHERN HILLS MEDICAL CENTER",
+   "emergency_services": "Yes",
+   "EDV": "high",
+   "OP_18a": 121.0,
+   "OP_18a_n": 434.0,
+   "OP_18b": 114.0,
+   "OP_18b_n": 390.0,
+   "OP_18c": 210.0,
+   "OP_18c_n": 24.0,
+   "OP_22": 0.0,
+   "ed_patients": 59110.0,
+   "OP_23": 67.0
+  },
+  "440218": {
+   "name": "SAINT THOMAS HOSPITAL FOR SPINAL SURGERY",
+   "emergency_services": "No",
+   "EDV": "Not Available",
+   "OP_18a": null,
+   "OP_18a_n": null,
+   "OP_18b": null,
+   "OP_18b_n": null,
+   "OP_18c": null,
+   "OP_18c_n": null,
+   "OP_22": null,
+   "ed_patients": null,
+   "OP_23": null
+  },
+  "444014": {
+   "name": "MIDDLE TN MENTAL HEALTH INSTITUTE",
+   "emergency_services": "No",
+   "note": "not in the CMS file"
+  },
+  "44018F": {
+   "name": "VA MIDDLE TENNESSEE HEALTHCARE SYSTEM",
+   "emergency_services": "Yes",
+   "note": "not in the CMS file"
+  },
+  "444030": {
+   "name": "ASCENSION SAINT THOMAS BEHAVIORAL HEALTH HOSPITAL",
+   "emergency_services": "No",
+   "note": "not in the CMS file"
+  }
+ },
+ "summary": {
+  "ed_patients_reported": 480349.0,
+  "ed_patients_per_day_reported": 1312.4289617486338,
+  "hospitals_with_volume": [
+   "440006",
+   "440039",
+   "440111",
+   "440150",
+   "440161",
+   "440194",
+   "440197"
+  ],
+  "op18b_volume_weighted_min": 175.33409250357553
+ },
+ "national": {
+  "OP_18b": {
+   "n": 4077,
+   "p25": 119.0,
+   "median": 149.0,
+   "p75": 188.0
+  },
+  "OP_22": {
+   "n": 3806,
+   "p25": 1.0,
+   "median": 1.0,
+   "p75": 2.0
+  }
+ },
+ "tennessee": {
+  "OP_18b": {
+   "n": 90,
+   "p25": 129.0,
+   "median": 160.5,
+   "p75": 190.5
+  },
+  "OP_22": {
+   "n": 83,
+   "p25": 1.0,
+   "median": 1.0,
+   "p75": 2.0
+  }
+ }
+}

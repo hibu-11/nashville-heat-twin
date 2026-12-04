@@ -6,8 +6,8 @@
   -86.516,
   36.405
  ],
- "built_at": "2026-12-01T22:12+00:00",
- "run_id": "20261201T221250Z-fbf086fb",
+ "built_at": "2026-12-03T17:59+00:00",
+ "run_id": "20261203T175906Z-1ae2364d",
  "timezone": "America/Chicago",
  "heatwave": {
   "name": "July 2023 heat window",
@@ -320,7 +320,7 @@
     "Hospital Type": "Type",
     "Emergency Services": "Emergency services"
    },
-   "count": 12,
+   "count": 13,
    "fill_color": "#b8432f"
   },
   {

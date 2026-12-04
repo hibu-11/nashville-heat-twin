@@ -513,3 +513,173 @@ salamanca2014:
   doi: 10.1002/2013JD021225
   year: 2014
   verified: Crossref metadata checked 2026-11-20. Phoenix simulations; air-conditioning waste heat raises night-time urban air temperature by up to about 1 °C.
+nhamcs2022_ed:
+  apa: 'National Center for Health Statistics. (2024). National Hospital Ambulatory Medical Care Survey: 2022 emergency department summary tables. Centers for Disease Control and Prevention.'
+  url: https://www.cdc.gov/nchs/data/nhamcs/web_tables/2022-nhamcs-ed-web-tables-508.pdf
+  year: 2024
+  verified: 'PDF read 2026-12-03; Table 3 footnote 1 (PDF p.6) — median wait to see a physician, APRN or PA 16.0 min, mean 38.1 min.'
+cms_tec2026:
+  apa: 'Centers for Medicare & Medicaid Services. Timely and Effective Care – Hospital (dataset yv7e-xc69) and Veterans Health Administration Timely and Effective Care (ptds-r8im), Provider Data Catalog, October 2026 release.'
+  url: https://data.cms.gov/provider-data/dataset/yv7e-xc69
+  year: 2026
+  verified: 'File downloaded 2026-12-03 (raw/cms_ed/, scripts/cms_ed.py → twin/evidence/cms_ed.json); OP-22 denominator = ED patients, OP-18b = median arrival-to-departure (min).'
+tn_jar2024_con:
+  apa: 'Tennessee Health Facilities Commission. (2026). Certificate of Need application CN2602-004, Saint Thomas West – Fairview, Attachment 1N Revised, Table 1B2 (2024 Hospital Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp. 116–117).'
+  url: https://www.tn.gov/content/dam/tn/hfc/documents/CN2602-004_St_Thomas_West_Fairview.pdf
+  year: 2026
+  verified: 'PDF read 2026-12-03 (Attachment 1N Revised p.13); ED visits, treatment rooms and ACEP visits-per-room ranges by hospital; values copied to twin/evidence/ed_volumes.json.'
+mccarthy2009:
+  apa: 'McCarthy, M. L., Zeger, S. L., Ding, R., Levin, S. R., Desmond, J. S., Lee, J., & Aronsky, D. (2009). Crowding delays treatment and lengthens emergency department length of stay, even among high-acuity patients. Annals of Emergency Medicine, 54(4), 492-503.e4. https://doi.org/10.1016/j.annemergmed.2009.03.006'
+  doi: 10.1016/j.annemergmed.2009.03.006
+  year: 2009
+  verified: Crossref metadata checked 2026-12-03; abstract (Results) read.
+forster2003:
+  apa: 'Forster, A. J., Stiell, I., Wells, G., Lee, A. J., & van Walraven, C. (2003). The effect of hospital occupancy on emergency department length of stay and patient disposition. Academic Emergency Medicine, 10(2), 127-133. https://doi.org/10.1197/aemj.10.2.127'
+  doi: 10.1197/aemj.10.2.127
+  year: 2003
+  verified: Crossref metadata checked 2026-12-03; abstract read.
+mccarthy2008:
+  apa: 'McCarthy, M. L., Zeger, S. L., Ding, R., Aronsky, D., Hoot, N. R., & Kelen, G. D. (2008). The challenge of predicting demand for emergency department services. Academic Emergency Medicine, 15(4), 337-346. https://doi.org/10.1111/j.1553-2712.2008.00083.x'
+  doi: 10.1111/j.1553-2712.2008.00083.x
+  year: 2008
+  verified: Crossref metadata checked 2026-12-03; abstract read (hourly arrivals approximately Poisson).
+wettstein2024:
+  apa: 'Wettstein, Z. S., Hall, J., Buck, C., Mitchell, S. H., & Hess, J. J. (2024). Impacts of the 2021 heat dome on emergency department visits, hospitalizations, and health system operations in three hospitals in Seattle, Washington. JACEP Open, 5(1), e13098. https://doi.org/10.1002/emp2.13098'
+  doi: 10.1002/emp2.13098
+  year: 2024
+  verified: Crossref metadata checked 2026-12-03; full text read (Sections 3.2, 3.5).
+greenwald2004:
+  apa: 'Greenwald, P. W., Rutherford, A. F., Green, R. A., & Giglio, J. (2004). Emergency department visits for home medical device failure during the 2003 North America blackout. Academic Emergency Medicine, 11(7), 786-789. https://doi.org/10.1197/j.aem.2003.12.032'
+  doi: 10.1197/j.aem.2003.12.032
+  year: 2004
+  verified: Crossref metadata checked 2026-12-03; abstract read.
+prezant2005:
+  apa: 'Prezant, D. J., Clair, J., Belyaev, S., Alleyne, D., Banauch, G. I., Davitt, M., et al. (2005). Effects of the August 2003 blackout on the New York City healthcare delivery system: A lesson for disaster preparedness. Critical Care Medicine, 33(Suppl.), S96-S101. https://doi.org/10.1097/01.ccm.0000150956.90030.23'
+  doi: 10.1097/01.ccm.0000150956.90030.23
+  year: 2005
+  verified: Crossref metadata checked 2026-12-03; abstract read.
+dominianni2018:
+  apa: 'Dominianni, C., Lane, K., Johnson, S., Ito, K., & Matte, T. (2018). Health impacts of citywide and localized power outages in New York City. Environmental Health Perspectives, 126(6), 067003. https://doi.org/10.1289/EHP2154'
+  doi: 10.1289/EHP2154
+  year: 2018
+  verified: Crossref metadata checked 2026-12-03; abstract read.
+desalvo2014:
+  apa: 'DeSalvo, K. B., Lurie, N., Finne, K., Worrall, C., Bogdanov, A., Dinkler, A., et al. (2014). Using Medicare data to identify individuals who are electricity dependent to improve disaster preparedness and response. American Journal of Public Health, 104(7), 1160-1164. https://doi.org/10.2105/AJPH.2014.302009'
+  doi: 10.2105/AJPH.2014.302009
+  year: 2014
+  verified: Crossref metadata checked 2026-12-03; abstract read.
+noaa_engwx_nashville:
+  apa: 'National Climatic Data Center. Engineering Weather Data: Nashville, Tennessee (WMO 723270), design criteria 1973–1996.'
+  url: https://www.ncei.noaa.gov/
+  year: 2000
+  verified: 'PDF read 2026-12-03, p.1 Design Criteria Data: cooling dry-bulb 0.4% 95 °F, 1% 92 °F, 2% 90 °F; median extreme high 96 °F; 77 h/yr above 93 °F.'
+pjm_maac_xfmr:
+  apa: PJM Interconnection. Guide for determination of power transformer ratings (MAAC transformer rating guide).
+  url: https://www.pjm.com/
+  year: 2019
+  verified: PDF read 2026-12-03, pp.8–9 (summer planning ambient 30 °C normal, 35 °C emergency) and p.17 (absolute limits 180 °C hot spot, 110 °C top oil; some members cap hot spot at 140 °C for bubbling).
+oommen2001:
+  apa: Oommen, T. V., & Lindgren, S. R. (2001). Bubble evolution from transformer overload. 2001 IEEE/PES Transmission and Distribution Conference and Exposition, 1, 137-142. https://doi.org/10.1109/TDC.2001.971223
+  doi: 10.1109/TDC.2001.971223
+  year: 2001
+  verified: Crossref metadata checked 2026-12-03; bubbling near 140 °C at 2% paper moisture (secondary sources).
+saki2025:
+  apa: Saki, S., Sofia, G., Kar, B., & Anagnostou, E. N. (2025). A multi-year analysis of the impact of heatwaves and compound weather events on power outages. Scientific Reports, 15(1), 30846. https://doi.org/10.1038/s41598-025-15065-x
+  doi: 10.1038/s41598-025-15065-x
+  year: 2025
+  verified: Crossref metadata checked 2026-12-03; Tables 1–2 (median heat-wave outage 5 h, 16 customers), Fig. 1 (few heat-wave outages in the Southeast).
+chojnacki2021:
+  apa: Chojnacki, A. Ł. (2021). Ambient temperature as the reason for MV/LV power transformer damage. Archives of Electrical Engineering, 70(4), 979-990. https://doi.org/10.24425/aee.2021.138273
+  doi: 10.24425/aee.2021.138273
+  year: 2021
+  verified: Crossref metadata checked 2026-12-03; full text read (Sec. 4).
+sce2006:
+  apa: Southern California Edison. (2006, July 24–26). Press releases on the July 2006 heat storm (transformer failures); CPUC Decision D.07-07-041 (PG&E heat-wave costs).
+  url: https://www.cpuc.ca.gov/
+  year: 2006
+  verified: Secondary and trade-press accounts read 2026-12-03 (>725 failures on Jul 24, ~1,000 by Jul 25, of ~700,000 units); T3.
+cdc_awwa_hospital_water2019:
+  apa: Centers for Disease Control and Prevention, U.S. Environmental Protection Agency, & American Water Works Association. (2019). Emergency water supply planning guide for hospitals and healthcare facilities (2019 update).
+  url: https://stacks.cdc.gov/view/cdc/79838
+  year: 2019
+  verified: 'PDF read 2026-12-03: p.8 (capabilities degraded 67–99% within 2 h of water loss; recorded outages 12–48 h), pp.17–18 Table 7.2-1 (500-bed example 1.2–4.6 d with a 2 MG tank), p.50 (central energy plant ~half of campus water).'
+aspr_tracie_jackson2022:
+  apa: 'ASPR TRACIE. (2023). Crisis in Mississippi: The emergency management and hospital response to the City of Jackson''s water outage.'
+  url: https://asprtracie.hhs.gov/documents/crisis-in-mississippi-the-emergency-management-and-hospital-response-to-the-city-of-jacksons-water-outage.pdf
+  year: 2023
+  verified: PDF read 2026-12-03, pp.3–5 (elevated tanks and wells; one hospital closed; HVAC runs on water).
+aspr_tracie_tanks2018:
+  apa: 'ASPR TRACIE. (2018). Technical assistance response: Hospital water storage tanks.'
+  url: https://asprtracie.hhs.gov/documents/aspr-tracie-ta-water-storage-tanks-redacted.pdf
+  year: 2018
+  verified: PDF read 2026-12-03, pp.2–3 (plan for 96 h; rooftop tanks minimal; water-cooled medical air).
+wang2021thermostat:
+  apa: Wang, Z., Hong, T., & Li, H. (2021). Informing the planning of rotating power outages in heat waves through data analytics of connected smart thermostats for residential buildings. Environmental Research Letters, 16(7), 074003. https://doi.org/10.1088/1748-9326/ac092f
+  doi: 10.1088/1748-9326/ac092f
+  year: 2021
+  verified: Crossref metadata checked 2026-12-03; abstract and Secs. 2, 4.1 read (outages ≤ ~2 h in heat waves; older homes reach 80 °F in 1–2 h, newer 4–5 h per author interview).
+nguyen2014indoor:
+  apa: Nguyen, J. L., Schwartz, J., & Dockery, D. W. (2014). The relationship between indoor and outdoor temperature, apparent temperature, relative humidity, and absolute humidity. Indoor Air, 24(1), 103-112. https://doi.org/10.1111/ina.12052
+  doi: 10.1111/ina.12052
+  year: 2014
+  verified: Crossref metadata checked 2026-12-03; slope 0.41 above 12.7 °C outdoor (Results).
+whitenewsome2012:
+  apa: 'White-Newsome, J. L., Sánchez, B. N., Jolliet, O., Zhang, Z., Parker, E. A., Dvonch, J. T., & O''Neill, M. S. (2012). Climate change and health: Indoor heat exposure in vulnerable populations. Environmental Research, 112, 20-27. https://doi.org/10.1016/j.envres.2011.10.008'
+  doi: 10.1016/j.envres.2011.10.008
+  year: 2012
+  verified: Crossref metadata checked 2026-12-03; Table 2 slopes 0.27 (no central AC), brick 0.20, vinyl 0.45.
+quinn2014:
+  apa: Quinn, A., Tamerius, J. D., Perzanowski, M., Jacobson, J. S., Goldstein, I., Acosta, L., & Shaman, J. (2014). Predicting indoor heat exposure risk during extreme heat events. Science of the Total Environment, 490, 686-693. https://doi.org/10.1016/j.scitotenv.2014.05.039
+  doi: 10.1016/j.scitotenv.2014.05.039
+  year: 2014
+  verified: Crossref metadata checked 2026-12-03; Table 1 (slope 0.20 same day + 0.085 lag 1).
+uejio2016:
+  apa: Uejio, C. K., Tamerius, J. D., Vredenburg, J., Asaeda, G., Isaacs, D. A., Braun, J., Quinn, A., & Freese, J. P. (2016). Summer indoor heat exposure and respiratory and cardiovascular distress calls in New York City, NY, U.S. Indoor Air, 26(4), 594-604. https://doi.org/10.1111/ina.12227
+  doi: 10.1111/ina.12227
+  year: 2016
+  verified: Crossref metadata checked 2026-12-03; Table 3 (night indoor +2.8 °C over outdoor, day −1.7 °C; slope 0.16).
+larsen2023safe:
+  apa: Larsen, L., Gronlund, C. J., Ketenci, K. C., Harlan, S. L., Hondula, D. M., Stone, B., Jr., & O'Neill, M. S. (2023). Safe at home? Journal of the American Planning Association, 89(3), 363-375. https://doi.org/10.1080/01944363.2022.2087724
+  doi: 10.1080/01944363.2022.2087724
+  year: 2023
+  verified: 'Crossref metadata checked 2026-12-03; numbers from the accepted manuscript on NSF PAR (Appendix C Atlanta: 05:00 indoor +2.3 °C, 17:00 −4.5 °C).'
+stone2021:
+  apa: 'Stone, B., Jr., Mallen, E., Rajput, M., Gronlund, C. J., Broadbent, A. M., Krayenhoff, E. S., et al. (2021). Compound climate and infrastructure events: How electrical grid failure alters heat wave risk. Environmental Science & Technology, 55(10), 6957-6964. https://doi.org/10.1021/acs.est.1c00024'
+  doi: 10.1021/acs.est.1c00024
+  year: 2021
+  verified: Crossref metadata checked 2026-12-03; Sec. 3.2 read.
+nrel_dist_loading:
+  apa: National Renewable Energy Laboratory. Distribution transformer loading practices reported by utilities (secondhand summary).
+  url: https://www.nrel.gov/
+  year: 2023
+  verified: 'Secondhand via search results 2026-12-03 (most common peak loading 45–55% of rating; rural co-ops about 80%); NREL page unreachable, no page locator; T3.'
+molinari2017:
+  apa: Molinari, N. A. M., Chen, B., Krishna, N., & Morris, T. (2017). Who's at risk when the power goes out? The at-home electricity-dependent population in the United States, 2012. Journal of Public Health Management and Practice, 23(2), 152-159. https://doi.org/10.1097/PHH.0000000000000345
+  doi: 10.1097/PHH.0000000000000345
+  year: 2017
+  verified: Crossref metadata checked 2026-12-03; Table 1 (oxygen concentrators 99.1% of oxygen/ventilator users) and text (portable concentrators 2–4 h, 8–12 h with extra batteries).
+katabami2022:
+  apa: Katabami, K., et al. (2022). Hospitalisation of home-ventilator patients during the 2018 Hokkaido blackout. Journal of the Japanese Society for Homecare and Emergency Medicine, 5(2), 1-7. https://doi.org/10.50941/jjshem.5.2_1
+  doi: 10.50941/jjshem.5.2_1
+  year: 2022
+  verified: DOI resolves via doi.org (JaLC, not in Crossref), 2026-12-03; abstract read (230 patients, 147 not admitted; 24-h users PR 9.07).
+dean2026:
+  apa: 'Dean, M. D., & Asmussen, K. E. (2026). Classifying energy insecurity among households with medical devices through latent class analysis. Environmental Research: Health, 4(1), 015014. https://doi.org/10.1088/2752-5309/ae4ac8'
+  doi: 10.1088/2752-5309/ae4ac8
+  year: 2026
+  verified: Crossref metadata checked 2026-12-03; Table 1 (20.7% of medical-device households have a backup generator).
+casey2021dme:
+  apa: Casey, J. A., Mango, M., Mullendore, S., Kiang, M. V., Hernández, D., Li, B. H., et al. (2021). Trends from 2008 to 2018 in electricity-dependent durable medical equipment rentals and sociodemographic disparities. Epidemiology, 32(3), 327-335. https://doi.org/10.1097/EDE.0000000000001333
+  doi: 10.1097/EDE.0000000000001333
+  year: 2021
+  verified: Crossref metadata checked 2026-12-03.
+eia_recs2020_micro:
+  apa: U.S. Energy Information Administration. (2023). 2020 Residential Energy Consumption Survey public-use microdata (recs2020_public_v7.csv).
+  url: https://www.eia.gov/consumption/residential/data/2020/
+  year: 2023
+  verified: 'Own weighted tabulation 2026-12-03 (NWEIGHT; MEDICALDEV = 1 and BACKUP = 1): US 20.0% (n 2,616), Tennessee 11.5% (n 82).'
+nes_eia861:
+  apa: U.S. Energy Information Administration. Form EIA-861 annual electric power industry report, Reliability and Distribution Systems files, 2015–2024 (Nashville Electric Service, utility 13216).
+  url: https://www.eia.gov/electricity/data/eia861/
+  year: 2025
+  verified: Files downloaded 2026-12-03 (raw/local/, scripts/local_evidence.py → twin/evidence/local_infrastructure.json); CAIDI without major event days 68–86 min.

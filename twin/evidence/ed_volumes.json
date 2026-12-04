@@ -1,0 +1,144 @@
+{
+ "description": "Annual emergency-department visits per modelled hospital (main campus), used as each hospital's share of normal ED load, and relative utilisation = visits per treatment room / midpoint of the ACEP design range, used to spread baseline utilisation across hospitals (pipeline/care.py). Main campuses use the 2024 Joint Annual Report; CMS OP-22 counts are higher for TriStar hospitals because they include freestanding EDs under the same CCN.",
+ "annual_ed_visits": {
+  "440039": {
+   "name": "Vanderbilt University Medical Center (incl. Monroe Carell Jr. Children's)",
+   "value": 127906,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "cms_op22_patients_2024": 140484,
+   "ed_rooms": 125,
+   "visits_per_room": 1023,
+   "acep_visits_per_room": [
+    1204,
+    1585
+   ],
+   "relative_utilisation": 0.734
+  },
+  "440161": {
+   "name": "TriStar Centennial",
+   "value": 65040,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "cms_op22_patients_2024": 77093,
+   "ed_rooms": 41,
+   "visits_per_room": 1586,
+   "acep_visits_per_room": [
+    1250,
+    1628
+   ],
+   "relative_utilisation": 1.102
+  },
+  "440150": {
+   "name": "TriStar Summit",
+   "value": 46946,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "cms_op22_patients_2024": 68816,
+   "ed_rooms": 36,
+   "visits_per_room": 1304,
+   "acep_visits_per_room": [
+    1250,
+    1613
+   ],
+   "relative_utilisation": 0.911
+  },
+  "440197": {
+   "name": "TriStar Southern Hills",
+   "value": 36743,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "cms_op22_patients_2024": 59110,
+   "ed_rooms": 21,
+   "visits_per_room": 1750,
+   "acep_visits_per_room": [
+    1212,
+    1600
+   ],
+   "relative_utilisation": 1.244
+  },
+  "440006": {
+   "name": "TriStar Skyline",
+   "value": 55924,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "cms_op22_patients_2024": 56787,
+   "ed_rooms": 63,
+   "visits_per_room": 888,
+   "acep_visits_per_room": [
+    1277,
+    1622
+   ],
+   "relative_utilisation": 0.612
+  },
+  "440194": {
+   "name": "TriStar Hendersonville",
+   "value": 50535,
+   "year": 2024,
+   "source": "CMS yv7e-xc69, OP-22 denominator",
+   "tier": "T1",
+   "note": "Not in Table 1B2 (Sumner County); CMS OP-22 used, no room count"
+  },
+  "440111": {
+   "name": "Nashville General",
+   "value": 25819,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "cms_op22_patients_2024": 27524,
+   "ed_rooms": 30,
+   "visits_per_room": 861,
+   "acep_visits_per_room": [
+    1200,
+    1429
+   ],
+   "relative_utilisation": 0.655
+  },
+  "440082": {
+   "name": "Ascension Saint Thomas West (4220 Harding Rd)",
+   "value": 37452,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117)",
+   "tier": "T2",
+   "ed_rooms": 27,
+   "visits_per_room": 1387,
+   "acep_visits_per_room": [
+    1212,
+    1600
+   ],
+   "relative_utilisation": 0.987
+  },
+  "440082-MT": {
+   "name": "Ascension Saint Thomas Midtown (2000 Church St)",
+   "value": 58656,
+   "year": 2024,
+   "source": "TN Health Facilities Commission, CON application CN2602-004, Attachment 1N Revised p.13, Table 1B2 (2024 Joint Annual Reports; ACEP Emergency Department Design, 2nd ed., pp.116-117); campus added by scripts/add_hospital_campuses.py",
+   "tier": "T2",
+   "ed_rooms": 32,
+   "visits_per_room": 1833,
+   "acep_visits_per_room": [
+    1277,
+    1622
+   ],
+   "relative_utilisation": 1.265
+  },
+  "44018F": {
+   "name": "VA Middle Tennessee Healthcare System (Nashville)",
+   "value": 21372,
+   "year": 2024,
+   "source": "CMS Veterans Health Administration Timely and Effective Care (ptds-r8im), OP-22 denominator; veterans only",
+   "tier": "T2",
+   "note": "Veterans only; no room count"
+  }
+ },
+ "urls": {
+  "cms_hospital": "https://data.cms.gov/provider-data/dataset/yv7e-xc69",
+  "cms_vha": "https://data.cms.gov/provider-data/dataset/ptds-r8im",
+  "con_cn2602_004": "https://www.tn.gov/content/dam/tn/hfc/documents/CN2602-004_St_Thomas_West_Fairview.pdf"
+ }
+}

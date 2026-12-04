@@ -33,20 +33,26 @@ HEATWAVES = {"hw2024aug": ("2024-08-25", "2024-08-31", "2024 Aug 26–30"),
 def stages(quick: bool) -> dict:
     n = (lambda full, q: str(q if quick else full))  # noqa: E731
     py = [sys.executable, "-u", "-m"]
-    hw = [py + ["pipeline.core", "--runs", n(1000, 60), "--scenarios", "0,2", "--start", a, "--end", b, "--tag", tag]
+    # 【中文】实际热浪：+0 / +2 / +4 °C；再加复合事件（最热那天下午雷暴停电）/ heat waves at +0/+2/+4 °C, plus compound storms
+    hw = [py + ["pipeline.core", "--runs", n(2000, 60), "--scenarios", "0,2,4", "--start", a, "--end", b, "--tag", tag]
           for tag, (a, b, _) in HEATWAVES.items()]
+    hw += [py + ["pipeline.core", "--runs", n(2000, 60), "--scenarios", "0,2,4", "--start", a, "--end", b, "--tag", f"{tag}_storm",
+                 "--compound"] for tag, (a, b, _) in HEATWAVES.items()]
     return {
         "tests": [py + ["pytest", "-q", "tests"]],
-        "core": [py + ["pipeline.core", "--runs", n(2000, 100)]],
+        "core": [py + ["pipeline.core", "--runs", n(10000, 100)]],
         "extremes": [py + ["pipeline.extremes", "--boot", n(500, 50)]],
         "contrib": [py + ["pipeline.contrib", "--runs", n(500, 40), "--scenarios", "2,4"]],
         "variants": [py + ["pipeline.contrib", "--variants", "--runs", n(300, 40), "--scenarios", "4"]],
         "heatwaves": hw,
-        # 【中文】三档报告：下界（加脆弱性筛选）、上界（风暴期恢复时长）、对照（未校准）/ calibration tiers
-        "tiers": [py + ["pipeline.core", "--runs", n(2000, 100), "--calibration", c, "--tag", f"calib_{c}"]
-                  for c in ("lower", "upper", "none")],
-        "validate": [py + ["pipeline.validate", "--lower", "--runs", n(300, 30)], py + ["pipeline.validate", "--runs", n(300, 30)]],
-        "report": [[sys.executable, str(ROOT / "scripts/calibration_tiers.py")], py + ["pipeline.report"],
+        # 【中文】分档（2026-12-03）：风暴期恢复、极端档（悲观先验 + 历史匹配 + 风暴期恢复）、对照（未校准）。
+        # 下界（只加历史匹配）在证据先验下与主结果相同，不再单独运行。
+        # tiers: storm-stretched restoration, extreme (pessimistic priors + history matching + storm restoration), uncalibrated
+        "tiers": [py + ["pipeline.core", "--runs", n(4000, 100), "--calibration", c, "--tag", f"calib_{c}"]
+                  for c in ("upper", "extreme", "none")],
+        "validate": [py + ["pipeline.validate", "--extreme", "--runs", n(300, 30)], py + ["pipeline.validate", "--runs", n(300, 30)]],
+        "report": [[sys.executable, str(ROOT / "scripts/calibration_tiers.py")],
+                   [sys.executable, str(ROOT / "scripts/extreme_scenarios.py")], py + ["pipeline.report"],
                    py + ["pipeline.validate", "--report-only"],
                    [sys.executable, str(ROOT / "scripts/build_results.py")]],
         "registry": [py + ["pipeline.registry"]],

@@ -94,7 +94,7 @@ def calibrate(argv=None):
         Ta, Ta_sub, Ta_zone, _ = model_temperatures(cfg, assets, net, Ta, hours, tz, a.temperature)
         sim = simulate_core(net, Ta, th, np.random.default_rng(y), day_mask, Ta_sub=Ta_sub, Ta_zone=Ta_zone,
                             shed=None, off=frozenset({"R04"}))          # 【中文】无停电 / no outages
-        rows.append({"year": y, "hours": len(hours), "indoor_pop_hours": float(sim["totals"]["indoor_pop_hours"][0]),
+        rows.append({"year": y, "hours": len(hours), "indoor_pop_hours": float(sim["totals"]["indoor_pop_degree_hours"][0]),
                      "visits": float(visits.get(y, np.nan))})
     df = pd.DataFrame(rows).dropna()
     X = np.c_[np.ones(len(df)), df["indoor_pop_hours"]]
@@ -121,8 +121,8 @@ def calibrate(argv=None):
     no2020 = {"k": float(f"{b20[1]:.3g}"), "r2": round(float(1 - e20.var() / yv[m].var()), 3), "n": int(m.sum())}
     out = {"source": "Tennessee Department of Health heat-illness ED visits, Davidson, by year (tdh_hri_ed); simulated indoor heat exposure with mid parameters and no outages (core model, May–September)",
            "years": df["year"].tolist(), "table": df.round(1).to_dict(orient="records"),
-           "model": "annual visits = a_season + k · indoor heat person-hours",
-           "a_season": round(float(b[0]), 2), "k_per_person_hour": float(f"{b[1]:.4g}"), "k_se": float(f"{np.sqrt(cov[1, 1]):.3g}"),
+           "model": "annual visits = a_season + k · indoor heat person-degree-hours above the threshold (column indoor_pop_hours holds the degree-hours since 2026-12-03)",
+           "a_season": round(float(b[0]), 2), "k_per_person_hour": float(f"{b[1]:.4g}"), "k_per_person_degree_hour": float(f"{b[1]:.4g}"), "k_se": float(f"{np.sqrt(cov[1, 1]):.3g}"),
            "a_per_hour": float(f"{b[0] / H:.4g}"), "season_hours": H,
            "r2": round(float(1 - e.var() / yv.var()), 3), "spearman": {"rho": round(float(rho), 3), "p": round(float(p), 3)},
            "leave_one_year_out": loo, "without_2020": no2020,

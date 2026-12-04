@@ -28,12 +28,12 @@ CHAIN = [("thermal failures", "tot:thermal"), ("person-hours without power", "to
          ("peak-day device-user visits", "tot:peak_day_dep_visits"), ("peak-day open share of hospitals", "tot:peak_day_open_share"),
          ("hospitals at the queue cap", "ed:hospitals_at_cap"), ("share of visits at hospitals at the cap", "ed:share_visits_at_cap"),
          ("K_design", "th:C-P1.Kd"), ("theta_50 (°C)", "th:C-P3"), ("sigma (K)", "th:C-P3.sigma"), ("repair (h)", "th:C-P6"),
-         ("q (visit probability)", "th:C-H13"), ("battery (h)", "th:C-H12"), ("rho0", "th:C-H14"), ("D0", "th:C-H15"), ("W0 (min)", "th:C-H16")]
+         ("q (visit probability)", "th:C-H13"), ("battery (h)", "th:C-H12"), ("rho0", "th:C-H14"), ("D0", "th:C-H15"), ("Wb (min)", "th:C-H16")]
 
 # 【中文】通径模型：外生参数 → 中介变量 → 结局，按模型的因果顺序 / path model in the model's causal order
 EXO = {"K_design": "th:C-P1.Kd", "cool_slope": "th:C-P1", "theta50": "th:C-P3", "sigma": "th:C-P3.sigma", "repair": "th:C-P6",
        "hosp_backup": "th:C-H1", "q": "th:C-H13", "battery": "th:C-H12", "k_heat": "th:C-H11",
-       "rho0": "th:C-H14", "D0": "th:C-H15", "W0": "th:C-H16"}
+       "rho0": "th:C-H14", "D0": "th:C-H15", "Wb": "th:C-H16"}
 MED = {"failures": ("tot:thermal", True), "outage": ("tot:pop_hours", True), "hosp_closed": ("tot:hospital_hours", True),
        "device_peak": ("tot:peak_day_dep_visits", True), "heat_peak": ("tot:peak_day_heat_visits", False)}
 EQ = {"failures": ["K_design", "cool_slope", "theta50", "sigma"],
@@ -41,7 +41,7 @@ EQ = {"failures": ["K_design", "cool_slope", "theta50", "sigma"],
       "hosp_closed": ["outage", "hosp_backup"],
       "device_peak": ["outage", "q", "battery"],
       "heat_peak": ["k_heat", "outage"],
-      "Y": ["device_peak", "heat_peak", "hosp_closed", "outage", "rho0", "D0", "W0"]}
+      "Y": ["device_peak", "heat_peak", "hosp_closed", "outage", "rho0", "D0", "Wb"]}
 
 
 def load_runs(run_id: str, scen: str) -> dict | None:
@@ -69,7 +69,8 @@ def decomposition_bins(d: dict) -> list:
 def chain(d: dict) -> list:
     t = d["ed:time"]
     groups = {"middle 50%": (t >= np.percentile(t, 25)) & (t <= np.percentile(t, 75)),
-              "worst 5%": t >= np.percentile(t, 95), "worst 1%": t >= np.percentile(t, 99)}
+              "worst 5%": t >= np.percentile(t, 95), "worst 1%": t >= np.percentile(t, 99),
+              "worst 0.1%": t >= np.percentile(t, 99.9)}
     rows = []
     for label, k in CHAIN:
         if k not in d:

@@ -57,10 +57,26 @@ def heat_class(tmax, p_ext):
 
 
 # ---------------------------------------------------------------------------------------------- V1 power
-def variant(couplings: pd.DataFrame, uncalibrated: bool, no_hm: bool, storm_restoration: bool = False) -> pd.DataFrame:
-    """【中文】校准前参数 / 去掉历史匹配 / 恢复时长改用风暴期大停电分布（抢修力量不足的情形）
-    Original parameters, no history-matching constraint, or restoration drawn from storm-period outages."""
+# 【中文】极端档（2026-12-03）：2026-12-03 之前的悲观变压器先验（设计负载率高、50% 失效热点温度低），
+# 再用历史匹配筛掉与 2015–2025 观测不符的运行（C-P3.T50min，按这组先验得出），恢复时长用风暴期分布
+# extreme tier: the pessimistic pre-2026-12-03 transformer priors, filtered by history matching (C-P3.T50min, derived
+# for these priors) and with storm-period restoration — the worst case not contradicted by observations
+PESSIMISTIC_FRAGILITY = {"C-P1.Kd": [0.70, 0.85, 1.00], "C-P1.Td": [93.0, 95.0, 97.0],
+                         "C-P3": [130.0, 140.0, 150.0], "C-P3.sigma": [5.0, 8.0, 12.0]}
+
+
+def variant(couplings: pd.DataFrame, uncalibrated: bool, no_hm: bool, storm_restoration: bool = False,
+            extreme: bool = False) -> pd.DataFrame:
+    """【中文】校准前参数 / 去掉历史匹配 / 恢复时长改用风暴期大停电分布（抢修力量不足的情形）/ 极端档
+    Original parameters, no history-matching constraint, restoration drawn from storm-period outages, or the extreme tier."""
     c = couplings.set_index("coupling_id").copy()
+    if extreme:
+        storm_restoration = True
+        for k, v in PESSIMISTIC_FRAGILITY.items():
+            c.loc[k, ["param_low", "param_mid", "param_high"]] = v
+    if uncalibrated:
+        for k, v in PESSIMISTIC_FRAGILITY.items():
+            c.loc[k, ["param_low", "param_mid", "param_high"]] = v
     if storm_restoration:
         # 【中文】EAGLE-I 风暴事件：中位 3.0 h、90% 分位 12.8 h → 对数正态 σ = ln(12.8/3.0)/1.2816 ≈ 1.13
         c.loc["C-P6", ["param_low", "param_mid", "param_high"]] = [2.5, 3.0, 3.6]
@@ -472,12 +488,16 @@ def write_report(v: dict, path) -> None:
           + ("; load does not fall with temperature, so g is kept between 0 and 0.3 (mode 0: cooling load stops rising above Ts)" if ls["g"] < 0.05 else "")
           + ". Only the shape is transferred; β stays the EIA-861M fit.")
         if hm:
-            w(f"3. **History matching of transformer fragility (C-P3.T50min), lower bound only.** With changes 1–2, {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs still predict an "
-              f"extreme-minus-cool contrast above the observed 95% CI. They concentrate at a low equivalent air-temperature fragility T50 (high K_design, low θ50, "
-              f"wide σ). Rejecting draws with T50 < {hm['T50_cut_for_5pct_rejected']} °C ({hm['share_runs_below_cut']:.1%} of prior draws), the lowest cut that leaves "
-              "at most 5% of runs above the CI (`scripts/history_match.py`), gives the **lower bound**. The main result keeps these draws: with only "
-              f"{ext.get('days', 'a few')} extreme days the observed CI is wide, and the rejected draws are the ones that produce extreme outcomes, "
-              "which this study is about.")
+            w(f"3. **Transformer fragility from evidence, checked by history matching (C-P3.T50min).** The transformer priors now come from IEEE C57.91 limits, "
+              "utility loading reports and failure studies (C-P1.Kd, C-P1.Td, C-P3, C-P3.sigma in `twin/couplings.csv`). "
+              + (f"With these priors {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs predict an extreme-minus-cool contrast above the observed 95% CI, "
+                 f"so the history-matching filter (reject T50 < {hm['T50_cut_for_5pct_rejected']} °C, `scripts/history_match.py`) removes "
+                 f"{hm['share_runs_below_cut']:.1%} of draws and does not bind. " if hm['share_rejected'] <= 0.05 else
+                 f"With these priors {hm['share_rejected']:.1%} of {hm['runs']:,} hindcast runs predict an extreme-minus-cool contrast above the observed 95% CI; "
+                 f"rejecting T50 < {hm['T50_cut_for_5pct_rejected']} °C ({hm['share_runs_below_cut']:.1%} of draws) brings this to at most 5%. ")
+              + "The filter is kept for the **extreme tier**, which starts from pessimistic priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K) and keeps only "
+              "the draws still consistent with 2015–2025 outages (`python -m pipeline.validate --extreme` → `twin/evidence/validation_extreme.json`). "
+              f"With only {ext.get('days', 'a few')} extreme days the observed CI is wide, so the extreme tier is the worst case the records cannot rule out.")
         w("")
         w("| Test | Observed | Before | After |")
         w("| --- | --- | --- | --- |")
@@ -503,7 +523,7 @@ def write_report(v: dict, path) -> None:
             T = json.loads(tp.read_text(encoding="utf-8"))
             w("### Reporting tiers")
             w("")
-            w("Results are reported as three tiers (`scripts/calibration_tiers.py`, RESULTS §11.0). Added minutes per ED visit at +4 °C:")
+            w(f"Results are reported as {len(T['tiers'])} tiers (`scripts/calibration_tiers.py`, RESULTS §11.0); the uncalibrated row is a rejected reference. Added minutes per ED visit at +4 °C:")
             w("")
             w("| Tier | What it uses | Median | p95 | Worst 1% |")
             w("| --- | --- | --- | --- | --- |")
@@ -512,7 +532,7 @@ def write_report(v: dict, path) -> None:
                 if tv:
                     w(f"| {t['label']} | {t['description']} | {tv['median']:.2f} | {tv['p95']:.1f} | {tv['worst1']} |")
             w("")
-            w("The median barely moves between tiers; the worst 1% spans a range, which is how extreme results are reported.")
+            w("The median barely moves between tiers; the tails differ, and the extreme tier is the reported worst case consistent with the outage records.")
             w("")
     w("## V1 Power outages: multi-year hindcast against EAGLE-I")
     w("")
@@ -620,7 +640,7 @@ def write_report(v: dict, path) -> None:
     w("## Not yet testable")
     w("")
     w("- **Spatial (zone-level) outages.** EAGLE-I is a county total, so the model's zone pattern cannot be checked; NES outage records by feeder or zone are needed.")
-    w("- **ED waiting and the queue cap** (ρ0, D0, W0): needs hospital ED volumes or CMS ED timeliness measures by day.")
+    w("- **ED waiting and the queue cap** (ρ0, D0, Wb): annual volumes, room counts and national waits are now used (JAR 2024, CMS, NHAMCS); daily ED volumes and waits for Davidson would test the peak-day load and the queue shape.")
     w("- **Device-user ED visits** (q, battery time): needs outage-linked visit records (emPOWER or hospital data).")
     w("- **Indoor temperature during outages** (τ_b, ΔT_gain): needs indoor sensor data from homes that lost power in heat.")
     w("- **Hospital backup failure, signal batteries, water plant standby power**: no failure records available.")
@@ -636,6 +656,7 @@ def main(argv=None):
     ap.add_argument("--report-only", action="store_true", help="rewrite docs/VALIDATION.md from the existing validation.json")
     ap.add_argument("--uncalibrated", action="store_true", help="original parameters (before the 2026-12-01 calibration) → twin/evidence/validation_precalibration.json")
     ap.add_argument("--lower", action="store_true", help="lower-bound tier: apply the C-P3.T50min fragility filter → twin/evidence/validation_lower.json")
+    ap.add_argument("--extreme", action="store_true", help="extreme tier: pessimistic transformer priors + C-P3.T50min filter + storm restoration → twin/evidence/validation_extreme.json")
     a = ap.parse_args(argv)
     if a.report_only:
         write_report(json.loads((ROOT / "site/data/twin/core/validation.json").read_text(encoding="utf-8")), ROOT / "docs/VALIDATION.md")
@@ -646,10 +667,11 @@ def main(argv=None):
     cfg = yaml.safe_load((ROOT / "datasets.yaml").read_text(encoding="utf-8"))
     std = ROOT / cfg["project"].get("standard_dir", "data/standard")
     couplings = load(std, "couplings")
-    couplings = variant(couplings, a.uncalibrated, a.uncalibrated)
-    th = sample_core(Params(couplings), a.runs, np.random.default_rng(a.seed), history_match=a.lower)
+    couplings = variant(couplings, a.uncalibrated, a.uncalibrated, extreme=a.extreme)
+    hm = a.lower or a.extreme
+    th = sample_core(Params(couplings), a.runs, np.random.default_rng(a.seed), history_match=hm)
 
-    v1, D = v1_power(cfg, years, a.runs, a.seed, couplings, history_match=a.lower)
+    v1, D = v1_power(cfg, years, a.runs, a.seed, couplings, history_match=hm)
     out = {"created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "code_version": code_version(),
            "seed": a.seed, "focus": "extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)",
            "V1_power_outages": v1}
@@ -663,9 +685,12 @@ def main(argv=None):
     out["V7_water_and_hospitals"] = {"observed_events": "No system-wide water service loss or heat-related hospital closure in Davidson County, 2015–2025, is known to the project; this has not been checked against Metro Water Services or hospital records.",
                                      "model": "No run lost water service; hospital power closures are rare (hours per summer).",
                                      "verdict": "Consistent but weak: the absence of events cannot test how likely they are."}
-    if a.uncalibrated or a.lower:
-        p = ROOT / ("twin/evidence/validation_precalibration.json" if a.uncalibrated else "twin/evidence/validation_lower.json")
-        write_json(p, out | {"variant": "uncalibrated" if a.uncalibrated else "lower bound (fragility filter)"})
+    if a.uncalibrated or a.lower or a.extreme:
+        name, label = (("validation_precalibration", "uncalibrated") if a.uncalibrated else
+                       ("validation_extreme", "extreme tier (pessimistic priors + fragility filter + storm restoration)") if a.extreme
+                       else ("validation_lower", "lower bound (fragility filter)"))
+        p = ROOT / f"twin/evidence/{name}.json"
+        write_json(p, out | {"variant": label})
         print(f"[validate] wrote {p.relative_to(ROOT)} (docs/VALIDATION.md unchanged)")
         return
     site = ROOT / cfg["project"].get("site_data_dir", "site/data") / "twin" / "core"
