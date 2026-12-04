@@ -147,7 +147,7 @@ def lineb_inputs(assets, net, hours, tz):
             "day": pd.factorize(hours.tz_convert(tz).date)[0]}
 
 
-def compound_storm(net, Ta_zone, hours, tz, N, rng) -> dict:
+def compound_storm(net, Ta_zone, hours, tz, N, rng, kind: str = "hot") -> dict:
     """【中文】复合事件：热浪中最热的一天（全县平均日最高气温最高）当地 16:00 来一场雷暴。每次运行从 Davidson 高温雷暴日的
     峰值停电比例（EAGLE-I，twin/evidence/hot_storm_outages.json）抽一个比例 f，每座供电站以概率 f 停电，
     停电时长按风暴期用户恢复时长（中位 3.0 h，σ 1.13；EAGLE-I 风暴事件）抽样。
@@ -155,19 +155,31 @@ def compound_storm(net, Ta_zone, hours, tz, N, rng) -> dict:
     Compound event: a thunderstorm at 16:00 local on the hottest day; each run draws the share of customers out from
     hot-day storm peaks in Davidson EAGLE-I, each serving station goes out with that probability, and stays out for a
     storm-period restoration time (median 3.0 h, sigma 1.13)."""
-    ev = json.loads((ROOT / "twin/evidence/hot_storm_outages.json").read_text(encoding="utf-8"))
-    pool = np.asarray(ev["samples_peak_share_hot_thunder"], float)
     loc = hours.tz_convert(tz)
     daymax = pd.Series(np.asarray(Ta_zone).mean(1), index=loc).groupby(loc.date).max()
     hot_day = daymax.idxmax()
     start = int(np.flatnonzero((loc.date == hot_day) & (loc.hour == 16))[0])
     S = len(net.sid)
-    f = rng.choice(pool, N)
+    if kind == "derecho2020":
+        # 【中文】压力测试（2026-12-04）：2020 年 5 月 3 日强风暴的规模（Davidson 用户的 34.5%）与恢复曲线（EAGLE-I）。
+        # 每座供电站以该比例停电，停电时长从实测恢复曲线（每户停电时长的经验生存函数）抽样，中位约 43 h。
+        # stress test: the 3 May 2020 derecho's share of customers out and its restoration curve from EAGLE-I
+        ev = json.loads((ROOT / "twin/evidence/derecho_2020.json").read_text(encoding="utf-8"))
+        surv = np.asarray(ev["survival_hourly"], float)
+        f = np.full(N, ev["peak_share"])
+        u = rng.random((N, S)) * surv[0]          # 【中文】逆变换：S(t) ≥ u 的最后一小时 / inverse of the survival curve
+        dur = np.maximum(1, (surv[None, None, :] > u[..., None]).sum(-1)).astype(int)
+        label = f"derecho-scale outage ({ev['peak_share']:.1%} of customers, median restoration {ev['hours_to_half']} h)"
+    else:
+        ev = json.loads((ROOT / "twin/evidence/hot_storm_outages.json").read_text(encoding="utf-8"))
+        pool = np.asarray(ev["samples_peak_share_hot_thunder"], float)
+        f = rng.choice(pool, N)
+        dur = np.maximum(1, np.round(3.0 * np.exp(1.13 * rng.standard_normal((N, S))))).astype(int)
+        label = f"customer share drawn from {len(pool)} hot-day storm peaks (median {np.median(pool):.2%}, max {pool.max():.1%})"
     hit = (rng.random((N, S)) < f[:, None]) & net.subs["serving"].to_numpy()[None, :]
-    dur = np.maximum(1, np.round(3.0 * np.exp(1.13 * rng.standard_normal((N, S))))).astype(int)
-    print(f"[core] compound storm on {hot_day} 16:00: customer share drawn from {len(pool)} hot-day storm peaks "
-          f"(median {np.median(pool):.2%}, max {pool.max():.1%}); {hit.sum(1).mean():.1f} stations out per run on average")
-    return {"start": start, "hit": hit, "dur": dur, "day": str(hot_day), "share": f}
+    print(f"[core] compound storm on {hot_day} 16:00: {label}; {hit.sum(1).mean():.1f} stations out per run on average, "
+          f"mean duration {dur[hit].mean() if hit.any() else 0:.1f} h")
+    return {"start": start, "hit": hit, "dur": dur, "day": str(hot_day), "share": f, "kind": kind}
 
 
 def time_to_care(cp, sim, th, acc, off=frozenset(), decompose=False, dT=0.0):
@@ -207,6 +219,9 @@ def main(argv=None):
     ap.add_argument("--compound", action="store_true",
                     help="compound event: a thunderstorm outage on the hottest day (16:00 local), customer share drawn from "
                          "hot-day storm outages in Davidson EAGLE-I (twin/evidence/hot_storm_outages.json), storm-period restoration")
+    ap.add_argument("--storm", choices=["hot", "derecho2020"], default="hot",
+                    help="compound storm kind: hot = hot-day thunderstorm peaks (default); derecho2020 = stress test with the "
+                         "3 May 2020 derecho's size and restoration curve (twin/evidence/derecho_2020.json)")
     ap.add_argument("--tag", default="", help="write to site/data/twin/core/<tag>/ (e.g. a heat-wave run) instead of the main core output")
     ap.add_argument("--power", choices=["load", "fragility"], default="load",
                     help="K2–K3 power model: base + cooling load → IEEE hot spot (default) or the two-parameter air-temperature "
@@ -276,7 +291,7 @@ def main(argv=None):
         # 【中文】系统缺口（原 K4）2026-11-20 起暂缓（D12），只在 --shortfall 时计算 / K4 shortfall only with --shortfall
         shed = adequacy_shed(river, Ta, th, dT) if args.shortfall else None
         storm_ev = compound_storm(net, Ta_zone if Ta_zone is not None else np.repeat(Ta[:, None], len(net.zone_id), 1),
-                                  hours, tz, args.runs, np.random.default_rng(args.seed + 7)) if args.compound else None
+                                  hours, tz, args.runs, np.random.default_rng(args.seed + 7), args.storm) if args.compound else None
         sims[dT] = simulate_core(net, Ta + dT, th, rng, day_mask,
                                  Ta_sub=None if Ta_sub is None else Ta_sub + dT,
                                  Ta_zone=None if Ta_zone is None else Ta_zone + dT, shed=shed, lineb=LB, power=args.power,
@@ -329,7 +344,7 @@ def main(argv=None):
            "code_version": code_version(), "inputs_build_run_id": build.get("run_id"), "couplings_sha256": phash,
            "seed": args.seed, "runs": args.runs, "calibration": args.calibration, "period": [args.start, args.end], "timezone": tz,
            "scenarios_delta_c": scen, "power_model": args.power,
-           "shortfall": args.shortfall, "compound": args.compound, "supply_dependency": args.supply_dependency, "rut_unit_min": round(CP["rut_unit"], 5), "temperature": air_info, "outage_source": args.outage_source, "hours": len(hours),
+           "shortfall": args.shortfall, "compound": args.compound, "storm": args.storm if args.compound else None, "supply_dependency": args.supply_dependency, "rut_unit_min": round(CP["rut_unit"], 5), "temperature": air_info, "outage_source": args.outage_source, "hours": len(hours),
            "links": [k["id"] for k in core_spec["links"]], "deferred": [d["id"] for d in core_spec["deferred"]],
            "network": {"substations": len(net.sid), "zones": len(net.zone_id), "supply_edges": int(net.U.sum()),
                        "hospitals": len(net.hosp),

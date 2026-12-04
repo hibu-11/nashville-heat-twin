@@ -1,46 +1,118 @@
 {
- "note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile.",
+ "note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile; 95% intervals from resampling runs (pipeline/tails.py).",
  "tiers": [
   {
    "key": "main",
    "label": "Main result",
    "description": "Evidence-based parameters (2026-12-03): fitted restoration and load saturation; transformer, water, indoor and ED parameters from data and literature",
-   "run_id": "core-20261203T192408Z-99d3393730",
+   "run_id": "core-20261204T200433Z-403712e12b",
    "runs": 10000,
    "scenarios": {
     "+0": {
-     "median": 0.8,
-     "p95": 2.17,
-     "mean": 0.94,
-     "worst5": 2.8,
-     "worst1": 3.8,
-     "worst01": 5.1,
+     "median": 1.03,
+     "p95": 3.03,
+     "mean": 1.25,
+     "worst5": 4.1,
+     "worst1": 5.8,
+     "worst01": 8.1,
+     "p99": 4.7,
+     "p999": 6.9,
+     "ci": {
+      "worst5": [
+       3.9,
+       4.2
+      ],
+      "worst1": [
+       5.5,
+       6.1
+      ],
+      "worst01": [
+       7.2,
+       9.0
+      ],
+      "p99": [
+       4.5,
+       5.0
+      ],
+      "p999": [
+       6.6,
+       7.7
+      ]
+     },
      "outage_share": 0.006,
-     "pop_hours": 140,
+     "pop_hours": 147,
      "dep_visits": 0.0,
      "share_visits_at_cap": 0.0
     },
     "+2": {
-     "median": 1.36,
-     "p95": 3.42,
-     "mean": 1.58,
-     "worst5": 4.4,
-     "worst1": 6.1,
-     "worst01": 8.8,
-     "outage_share": 0.015,
-     "pop_hours": 531,
+     "median": 1.79,
+     "p95": 5.14,
+     "mean": 2.18,
+     "worst5": 6.7,
+     "worst1": 9.2,
+     "worst01": 12.2,
+     "p99": 7.8,
+     "p999": 11.2,
+     "ci": {
+      "worst5": [
+       6.5,
+       6.9
+      ],
+      "worst1": [
+       8.8,
+       9.6
+      ],
+      "worst01": [
+       11.3,
+       12.9
+      ],
+      "p99": [
+       7.5,
+       8.0
+      ],
+      "p999": [
+       10.3,
+       11.6
+      ]
+     },
+     "outage_share": 0.014,
+     "pop_hours": 451,
      "dep_visits": 0.02,
      "share_visits_at_cap": 0.0
     },
     "+4": {
-     "median": 1.98,
-     "p95": 5.01,
-     "mean": 2.31,
-     "worst5": 6.4,
-     "worst1": 8.5,
-     "worst01": 10.9,
-     "outage_share": 0.029,
-     "pop_hours": 1624,
+     "median": 2.71,
+     "p95": 7.71,
+     "mean": 3.27,
+     "worst5": 9.6,
+     "worst1": 12.4,
+     "worst01": 15.2,
+     "p99": 10.7,
+     "p999": 14.5,
+     "ci": {
+      "worst5": [
+       9.4,
+       9.8
+      ],
+      "worst1": [
+       11.9,
+       12.8
+      ],
+      "worst01": [
+       14.6,
+       15.7
+      ],
+      "p99": [
+       10.3,
+       11.2
+      ],
+      "p999": [
+       13.4,
+       15.0
+      ]
+     },
+     "outage_share": 0.03,
+     "pop_hours": 1691,
      "dep_visits": 0.06,
      "share_visits_at_cap": 0.0
     }
@@ -50,43 +122,115 @@
    "key": "upper",
    "label": "Storm-stretched restoration",
    "description": "Main + restoration drawn from storm-period outages (crews stretched)",
-   "run_id": "core-20261203T204900Z-061aca4863-calib_upper",
-   "runs": 4000,
+   "run_id": "core-20261204T233538Z-6c24a4a6e7-calib_upper",
+   "runs": 2000,
    "scenarios": {
     "+0": {
-     "median": 0.79,
-     "p95": 2.15,
-     "mean": 0.93,
-     "worst5": 2.8,
-     "worst1": 4.0,
-     "worst01": 7.0,
-     "outage_share": 0.006,
-     "pop_hours": 548,
+     "median": 1.04,
+     "p95": 2.87,
+     "mean": 1.23,
+     "worst5": 4.0,
+     "worst1": 5.8,
+     "worst01": 9.5,
+     "p99": 4.6,
+     "p999": 7.8,
+     "ci": {
+      "worst5": [
+       3.6,
+       4.3
+      ],
+      "worst1": [
+       5.0,
+       6.6
+      ],
+      "worst01": [
+       6.1,
+       10.6
+      ],
+      "p99": [
+       4.2,
+       5.0
+      ],
+      "p999": [
+       5.6,
+       10.6
+      ]
+     },
+     "outage_share": 0.007,
+     "pop_hours": 119,
      "dep_visits": 0.01,
      "share_visits_at_cap": 0.0
     },
     "+2": {
-     "median": 1.35,
-     "p95": 3.41,
-     "mean": 1.57,
-     "worst5": 4.4,
-     "worst1": 6.0,
-     "worst01": 9.0,
-     "outage_share": 0.015,
-     "pop_hours": 1297,
-     "dep_visits": 0.03,
+     "median": 1.79,
+     "p95": 4.81,
+     "mean": 2.13,
+     "worst5": 6.5,
+     "worst1": 9.2,
+     "worst01": 12.1,
+     "p99": 7.6,
+     "p999": 10.6,
+     "ci": {
+      "worst5": [
+       6.0,
+       6.9
+      ],
+      "worst1": [
+       8.2,
+       9.9
+      ],
+      "worst01": [
+       9.9,
+       13.0
+      ],
+      "p99": [
+       6.9,
+       8.5
+      ],
+      "p999": [
+       9.1,
+       13.0
+      ]
+     },
+     "outage_share": 0.016,
+     "pop_hours": 517,
+     "dep_visits": 0.02,
      "share_visits_at_cap": 0.0
     },
     "+4": {
-     "median": 1.97,
-     "p95": 5.06,
-     "mean": 2.3,
-     "worst5": 6.3,
-     "worst1": 8.3,
-     "worst01": 10.5,
+     "median": 2.68,
+     "p95": 7.31,
+     "mean": 3.19,
+     "worst5": 9.3,
+     "worst1": 12.3,
+     "worst01": 14.9,
+     "p99": 10.6,
+     "p999": 13.9,
+     "ci": {
+      "worst5": [
+       8.8,
+       9.8
+      ],
+      "worst1": [
+       11.4,
+       13.1
+      ],
+      "worst01": [
+       13.3,
+       15.0
+      ],
+      "p99": [
+       10.0,
+       11.3
+      ],
+      "p999": [
+       12.7,
+       15.0
+      ]
+     },
      "outage_share": 0.03,
-     "pop_hours": 3658,
-     "dep_visits": 0.1,
+     "pop_hours": 1788,
+     "dep_visits": 0.06,
      "share_visits_at_cap": 0.0
     }
    }
@@ -95,43 +239,115 @@
    "key": "extreme",
    "label": "Extreme (worst case consistent with observations)",
    "description": "Pessimistic transformer priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K), filtered by history matching against 2015–2025 outages, with storm-period restoration",
-   "run_id": "core-20261203T230200Z-8c77779bfd-calib_extreme",
-   "runs": 4000,
+   "run_id": "core-20261204T225037Z-a485b4b1b7-calib_extreme",
+   "runs": 10000,
    "scenarios": {
     "+0": {
-     "median": 0.81,
-     "p95": 2.22,
-     "mean": 0.96,
-     "worst5": 3.1,
-     "worst1": 5.0,
-     "worst01": 10.9,
-     "outage_share": 0.1,
-     "pop_hours": 12852,
-     "dep_visits": 0.33,
+     "median": 1.06,
+     "p95": 3.1,
+     "mean": 1.29,
+     "worst5": 4.4,
+     "worst1": 7.1,
+     "worst01": 15.3,
+     "p99": 5.0,
+     "p999": 10.4,
+     "ci": {
+      "worst5": [
+       4.2,
+       4.6
+      ],
+      "worst1": [
+       6.4,
+       8.1
+      ],
+      "worst01": [
+       10.7,
+       21.2
+      ],
+      "p99": [
+       4.6,
+       5.3
+      ],
+      "p999": [
+       8.1,
+       11.8
+      ]
+     },
+     "outage_share": 0.098,
+     "pop_hours": 12268,
+     "dep_visits": 0.3,
      "share_visits_at_cap": 0.0
     },
     "+2": {
-     "median": 1.39,
-     "p95": 3.68,
-     "mean": 1.67,
-     "worst5": 5.3,
-     "worst1": 9.2,
-     "worst01": 19.1,
-     "outage_share": 0.192,
-     "pop_hours": 50356,
-     "dep_visits": 1.33,
+     "median": 1.85,
+     "p95": 5.38,
+     "mean": 2.27,
+     "worst5": 7.5,
+     "worst1": 11.2,
+     "worst01": 19.3,
+     "p99": 8.7,
+     "p999": 13.3,
+     "ci": {
+      "worst5": [
+       7.2,
+       7.8
+      ],
+      "worst1": [
+       10.4,
+       12.1
+      ],
+      "worst01": [
+       14.7,
+       24.5
+      ],
+      "p99": [
+       8.1,
+       9.0
+      ],
+      "p999": [
+       12.3,
+       16.1
+      ]
+     },
+     "outage_share": 0.194,
+     "pop_hours": 51141,
+     "dep_visits": 1.28,
      "share_visits_at_cap": 0.0
     },
     "+4": {
-     "median": 2.09,
-     "p95": 5.85,
-     "mean": 2.56,
-     "worst5": 8.6,
-     "worst1": 14.1,
-     "worst01": 25.8,
-     "outage_share": 0.307,
-     "pop_hours": 176494,
-     "dep_visits": 4.6,
+     "median": 2.82,
+     "p95": 8.52,
+     "mean": 3.52,
+     "worst5": 11.2,
+     "worst1": 16.0,
+     "worst01": 29.2,
+     "p99": 12.6,
+     "p999": 20.5,
+     "ci": {
+      "worst5": [
+       10.8,
+       11.6
+      ],
+      "worst1": [
+       14.8,
+       17.3
+      ],
+      "worst01": [
+       22.3,
+       35.2
+      ],
+      "p99": [
+       11.8,
+       13.1
+      ],
+      "p999": [
+       17.0,
+       26.2
+      ]
+     },
+     "outage_share": 0.302,
+     "pop_hours": 168504,
+     "dep_visits": 4.26,
      "share_visits_at_cap": 0.0
     }
    }
@@ -140,43 +356,115 @@
    "key": "none",
    "label": "Uncalibrated (rejected)",
    "description": "Original parameters: 3× too long restoration, unbounded cooling load, pessimistic transformer priors without the history-matching filter",
-   "run_id": "core-20261204T000945Z-58d495407a-calib_none",
-   "runs": 4000,
+   "run_id": "core-20261204T234111Z-087cbb3fe3-calib_none",
+   "runs": 2000,
    "scenarios": {
     "+0": {
-     "median": 0.84,
-     "p95": 2.65,
-     "mean": 1.13,
-     "worst5": 5.5,
-     "worst1": 13.7,
-     "worst01": 32.6,
-     "outage_share": 0.18,
-     "pop_hours": 64977,
-     "dep_visits": 2.55,
+     "median": 1.08,
+     "p95": 3.4,
+     "mean": 1.41,
+     "worst5": 5.9,
+     "worst1": 12.0,
+     "worst01": 24.3,
+     "p99": 6.6,
+     "p999": 17.0,
+     "ci": {
+      "worst5": [
+       5.0,
+       6.8
+      ],
+      "worst1": [
+       9.0,
+       15.2
+      ],
+      "worst01": [
+       14.9,
+       28.4
+      ],
+      "p99": [
+       5.5,
+       9.1
+      ],
+      "p999": [
+       11.3,
+       28.4
+      ]
+     },
+     "outage_share": 0.186,
+     "pop_hours": 47856,
+     "dep_visits": 1.94,
      "share_visits_at_cap": 0.0
     },
     "+2": {
-     "median": 1.58,
-     "p95": 9.46,
-     "mean": 2.9,
-     "worst5": 21.3,
-     "worst1": 43.9,
-     "worst01": 83.0,
-     "outage_share": 0.415,
-     "pop_hours": 559996,
-     "dep_visits": 21.46,
+     "median": 2.1,
+     "p95": 11.72,
+     "mean": 3.6,
+     "worst5": 23.7,
+     "worst1": 43.3,
+     "worst01": 72.2,
+     "p99": 31.2,
+     "p999": 55.1,
+     "ci": {
+      "worst5": [
+       20.2,
+       26.9
+      ],
+      "worst1": [
+       35.7,
+       50.3
+      ],
+      "worst01": [
+       47.3,
+       72.8
+      ],
+      "p99": [
+       26.5,
+       36.5
+      ],
+      "p999": [
+       43.7,
+       72.8
+      ]
+     },
+     "outage_share": 0.419,
+     "pop_hours": 501251,
+     "dep_visits": 19.32,
      "share_visits_at_cap": 0.01
     },
     "+4": {
-     "median": 2.94,
-     "p95": 36.13,
-     "mean": 7.89,
-     "worst5": 54.6,
-     "worst1": 82.3,
-     "worst01": 112.6,
-     "outage_share": 0.693,
-     "pop_hours": 3171301,
-     "dep_visits": 121.06,
+     "median": 4.01,
+     "p95": 45.24,
+     "mean": 9.91,
+     "worst5": 68.2,
+     "worst1": 97.1,
+     "worst01": 130.1,
+     "p99": 81.9,
+     "p999": 117.4,
+     "ci": {
+      "worst5": [
+       61.6,
+       73.6
+      ],
+      "worst1": [
+       87.0,
+       106.3
+      ],
+      "worst01": [
+       105.3,
+       139.5
+      ],
+      "p99": [
+       72.3,
+       86.5
+      ],
+      "p999": [
+       99.6,
+       139.5
+      ]
+     },
+     "outage_share": 0.683,
+     "pop_hours": 3081748,
+     "dep_visits": 117.3,
      "share_visits_at_cap": 0.03
     }
    }

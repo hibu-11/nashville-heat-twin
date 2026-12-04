@@ -319,9 +319,15 @@ def tiers_section(w, path):
             v = t["scenarios"][k]
             b = "**" if t["key"] == "main" else ""
             w(f"| {b}{t['label']}{b} | {v['median']:.2f} | {v['p95']:.1f} | {v['mean']:.2f} | {n(v['worst5'], 1)} | {b}{n(v['worst1'], 1)}{b} | "
-              f"{n(v.get('worst01'), 1)} | {v['outage_share']:.0%} | {n(v['pop_hours'])} | {n(v['dep_visits'], 1)} |")
+              f"{n(v.get('worst01'), 1)} {ci_(v, 'worst01')} | {v['outage_share']:.0%} | {n(v['pop_hours'])} | {n(v['dep_visits'], 1)} |")
         w("")
     w("Tier definitions: " + "; ".join(f"{t['label']}: {t['description']}" for t in x["tiers"]) + ".\n")
+
+
+def ci_(v, k):
+    """【中文】自助法 95% 区间 / bootstrap 95% interval"""
+    c = (v.get("ci") or {}).get(k)
+    return f"[{c[0]:.1f}–{c[1]:.1f}]" if c else ""
 
 
 def extreme_section(w, path):
@@ -331,6 +337,10 @@ def extreme_section(w, path):
         return
     w("### 11.0a Extreme scenarios: season, real heat waves and compound storm events\n")
     w(x["note"] + "\n")
+    de = x.get("derecho_evidence") or {}
+    if de:
+        w(f"Derecho stress test (EAGLE-I, 3 May 2020): {de['peak_customers']:,} customers out ({de['peak_share']:.1%}); half restored after "
+          f"{de['hours_to_half']} h, 10% still out after {de['hours_to_10pct']} h, 1% after {de['hours_to_1pct']} h.\n")
     ev = x.get("storm_evidence") or {}
     if ev:
         ps = ev.get("peak_share_hot_thunder", {})
@@ -350,7 +360,7 @@ def extreme_section(w, path):
             tot = sum((c.get(q) or 0) for q in ("heat", "device", "power", "water", "congestion")) or 1
             mix = " / ".join(f"{(c.get(q) or 0) / tot:.0%}" for q in ("heat", "device", "power")) if c else "—"
             w(f"| {r['label']} | {r['runs']:,} | {v['median']:.2f} | {v['p95']:.1f} | {n(v.get('p99'), 1)} | {n(v.get('p999'), 1)} | "
-              f"**{n(v.get('worst1'), 1)}** | {n(v.get('worst01'), 1)} | {n(v['dep_visits_mean'], 1)} | {n(v['hospital_power_hours_mean'], 2)} | {mix} |")
+              f"**{n(v.get('worst1'), 1)}** {ci_(v, 'worst1')} | {n(v.get('worst01'), 1)} {ci_(v, 'worst01')} | {n(v['dep_visits_mean'], 1)} | {n(v['hospital_power_hours_mean'], 2)} | {mix} |")
         w("")
 
 

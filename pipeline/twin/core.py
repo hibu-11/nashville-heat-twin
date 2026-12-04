@@ -53,6 +53,7 @@ KNOCKOUTS = {
     "R19": "indoor equilibrium is not driven by outdoor temperature (held at the AC set point)",
     "R21": "heat exposure does not raise heat-illness visits (k = 0)",
     "R24": "ventilator and other device users make no visits during outages",
+    "R22c": "extra ED load does not carry over to the next day (kappa = 0)",
 }
 # 【中文】只在 power="fragility" 时有意义的敲除 / knockout that only applies with power="fragility"
 FRAGILITY_KNOCKOUTS = {"R03": "heat stress sees each station's period-mean temperature instead of the hourly value"}
@@ -65,7 +66,7 @@ FRAGILITY_PARAMS = ["C-P11", "C-P11.sigma", "C-P11.tau", "C-P11.w"]
 SHORTFALL_PARAMS = ["C-P9.avail", "C-P9.imp"]
 CORE_PARAMS = LOAD_PARAMS + ["C-P6", "C-P6.sigma", "C-H1", "C-H18", "C-W2", "C-W3",
                              "C-T2", "C-T5", "C-T8", "C-T11", "C-T12", "C-B1", "C-B2", "C-B3", "C-B4", "C-B5", "C-H10",
-                             "C-H11", "C-H11.a", "C-H12", "C-H13", "C-H14", "C-H15", "C-H16"]
+                             "C-H11", "C-H11.a", "C-H12", "C-H13", "C-H14", "C-H15", "C-H16", "C-H19"]
 IEEE_PARAMS = LOAD_PARAMS + SHORTFALL_PARAMS          # 【中文】兼容旧名 / former name
 
 # 【中文】C-P11 的取值范围由下面的换算得到：把负荷与热点参数的三角分布换算成 T50、σ_T、w（2026-11-19 对比试验，
@@ -367,6 +368,16 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
 
     tot["indoor_pop_hours"] = tot["indoor_outage_pop_hours"] + tot["indoor_no_ac_pop_hours"]
     if lb:
+        # 【中文】多日累积（C-H19，2026-12-04）：当天新增急诊负荷的 κ 部分（滞留、住院候床、停留时间变长）延续到第二天，
+        # E_d = x_d + κ·E_(d−1)；热浪越长，拥挤越重。κ = 0 即原来的单日排队。日总量（dep_visits、heat_visits_excess）不变。
+        # multi-day carryover (C-H19, 2026-12-04): a share kappa of each day's extra ED load (boarding, longer stays) is
+        # still there the next day, E_d = x_d + kappa * E_(d-1); kappa = 0 is the former single-day queue. Totals unchanged.
+        kap = np.zeros((N, 1)) if "R22c" in off else col("C-H19") if "C-H19" in th else np.zeros((N, 1))
+        if (kap > 0).any():
+            for d_ in range(1, D_):
+                extra_day[:, d_] += kap[:, 0] * extra_day[:, d_ - 1]
+                heat_zd[:, d_] += (kap * heat_zd[:, d_ - 1]).astype(np.float32)
+                dep_zd[:, d_] += (kap * dep_zd[:, d_ - 1]).astype(np.float32)
         pk = extra_day.argmax(1)
         ar = np.arange(N)
         tot["peak_day_extra_visits"] = extra_day[ar, pk]

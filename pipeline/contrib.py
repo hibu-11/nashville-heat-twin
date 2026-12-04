@@ -49,7 +49,7 @@ EDGES = {
     "R13": [["zone", "signals"]], "R14": [["signals", "capacity"], ["capacity", "travel"], ["travel", "access"]],
     "R17": [["hospital", "access"]], "R18": [["zone", "indoor"]], "R19": [["bg", "indoor"], ["urban", "indoor"]],
     "R21": [["exposure", "illness"], ["illness", "demand"]], "R22": [["demand", "access"]],
-    "R24": [["zone", "demand"]], "R27": [["rut", "travel"]],
+    "R24": [["zone", "demand"]], "R27": [["rut", "travel"]], "R22c": [["demand", "access"]],
 }
 # 【中文】结构图模块 → 输入变量与参数（用于数据分级）/ map module → input variables and couplings
 NODE_INPUTS = {
@@ -60,7 +60,7 @@ NODE_INPUTS = {
     "shed": ["C-P9.avail", "C-P9.imp"], "river": ["C-P9", "C-P9.span", "C-P9.Qmin", "C-P9.flow"], "overload": ["C-P4"],
     "signals": ["TRN-06", "TRN-07"], "capacity": ["TRN-12", "TRN-15"], "travel": ["TRN-01", "TRN-10", "TRN-11", "TRN-13", "TRN-14"],
     "plant": ["WAT-01", "WAT-09"], "storage": ["WAT-04"], "wservice": ["C-W1"],
-    "hospital": ["HLT-01", "HLT-03", "HLT-09", "C-H18"], "access": ["TRN-21", "POP-01", "C-H14", "C-H15", "C-H16"],
+    "hospital": ["HLT-01", "HLT-03", "HLT-09", "C-H18"], "access": ["TRN-21", "POP-01", "C-H14", "C-H15", "C-H16", "C-H19"],
     "indoor": ["BLD-08", "BLD-09", "BLD-12", "HLT-24"], "pop": ["POP-01", "POP-02", "POP-03"],
     "exposure": ["HLT-23", "BLD-04"], "illness": ["HLT-12", "C-H11"], "demand": ["HLT-17", "C-H12", "C-H13"],
 }
@@ -189,6 +189,8 @@ VARIANTS = {
     "ED slack (rho0 0.70, D0 1875, Wb 25)": {"C-H14": 0.70, "C-H15": 1875, "C-H16": 25},
     "ED stretched (rho0 0.88, D0 1590, Wb 45)": {"C-H14": 0.88, "C-H15": 1590, "C-H16": 45},
     # 【中文】排队上限：利用率封顶值决定满负荷医院的等待（0.95 → W0 × 19，W0 由 Wb 反推）/ the utilisation cap sets the wait at full hospitals
+    "no carryover between days (kappa 0)": {"C-H19": 0.0},
+    "strong carryover (kappa 0.5)": {"C-H19": 0.5},
     "queue cap 0.90": {"_rho_max": 0.90},
     "queue cap 0.98": {"_rho_max": 0.98},
 }

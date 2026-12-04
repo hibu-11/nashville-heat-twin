@@ -143,7 +143,7 @@ links:
     name_zh: B 线：高温暴露 → 热病症 → 就医需求；分区停电 → 呼吸机等设备用户 → 就医需求；需求 → 急诊等待 → 就医时间
     methods: [M-47]
     relations: ["R-H5:3", "R-H6:1", "R-H8:0"]
-    couplings: [C-H11, C-H11.a, C-H12, C-H13, C-H14, C-H15, C-H16]
+    couplings: [C-H11, C-H11.a, C-H12, C-H13, C-H14, C-H15, C-H16, C-H19]
     citations: [tdh_hri_ed, gasparrini2015, lin2011, hhs_empower, sun2020]
     evidence_en: >-
       Heat-illness visits = a + k · indoor heat person-hours, with k calibrated on Davidson's annual heat-illness ED

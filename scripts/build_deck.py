@@ -446,31 +446,32 @@ def build(out_dir: Path):
         ("Tails, not averages.", f"p99 {t4['99']:.1f} min, p99.9 {t4['99.9']:.1f} min at +4 °C (+0 °C: {t0['99']:.1f}, {t0['99.9']:.1f})."),
         ("Water, congestion, rutting:", "about zero.")], size=15)
 
-    # 5b extreme scenarios
+    # 5b extreme scenarios: one row per heat wave, heat alone / + hot-day storm / + derecho stress test
     if XS:
-        rows4 = [r for r in XS["rows"] if "+4" in r["scenarios"]]
-        comp = [r for r in rows4 if r["kind"] == "compound"]
-        hw = [r for r in rows4 if r["kind"] == "heatwave"]
-        wc = max(comp, key=lambda r: r["scenarios"]["+4"].get("worst01") or 0) if comp else None
-        wh = max(hw, key=lambda r: r["scenarios"]["+4"].get("worst01") or 0) if hw else None
-        s = d.slide("Extremes: a storm on the hottest day sets the worst cases" if wc else "Extreme scenarios",
-                    (f"Worst 0.1% at +4 °C: {wh['scenarios']['+4']['worst01']:.0f} min for a heat wave alone, {wc['scenarios']['+4']['worst01']:.0f} min with a storm outage on its hottest afternoon."
-                     if wc and wh else "Tail statistics by scenario."), "Results")
-        rows = [["+4 °C, added min per ED visit", "Median", "p95", "p99", "p99.9", "Worst 1%", "Worst 0.1%", "Worst-1% causes: heat / devices / hosp. power"]]
-        for r in rows4:
-            v = r["scenarios"]["+4"]
-            c = v.get("worst1_causes") or {}
-            tot = sum((c.get(k) or 0) for k in ("heat", "device", "power", "water", "congestion")) or 1
-            lab = r["label"].replace("Heat wave ", "").replace(" + storm on the hottest day", " + storm").replace("Summer 2023, ", "Summer 2023 ")
-            rows.append([lab, f"{v['median']:.1f}", f"{v['p95']:.1f}", f"{v['p99']:.1f}", f"{v['p999']:.1f}", f"{v['worst1']:.1f}", f"{v['worst01']:.1f}",
-                         " / ".join(f"{(c.get(k) or 0) / tot:.0%}" for k in ("heat", "device", "power")) if c else "—"])
-        table(s, Inches(0.6), Inches(1.95), Inches(12.1), rows, col_w=[3.4, 0.9, 0.9, 0.9, 0.9, 1.1, 1.2, 2.8], size=11, row_h=0.36,
-              hl_rows=tuple(i + 1 for i, r in enumerate(rows4) if r["kind"] == "compound"))
+        R = {r["tag"]: r for r in XS["rows"]}
+        f4 = lambda tag, k: (R.get(tag) or {}).get("scenarios", {}).get("+4", {}).get(k)  # noqa: E731
+        fm = lambda v: "—" if v is None else f"{v:.1f}"  # noqa: E731
+        hw_tags = [r["tag"] for r in XS["rows"] if r["kind"] == "heatwave"]
+        wd = max(hw_tags, key=lambda t: f4(t + "_derecho", "median") or 0) if hw_tags else None
+        de = XS.get("derecho_evidence") or {}
+        s = d.slide(f"Extremes: a derecho on the hottest day takes a visit to {fm(f4(wd + '_derecho', 'median'))} min (median, +4 °C)" if wd and f4(wd + "_derecho", "median") else "Extreme scenarios",
+                    "Each heat wave alone, with a typical hot-day thunderstorm on its hottest afternoon, and with a derecho-scale outage (stress test).", "Results")
+        rows = [["+4 °C, added min per ED visit", "Heat alone: median", "worst 1%", "+ storm: worst 1%", "worst 0.1%", "+ derecho: median", "p95", "worst 1%"]]
+        for tag in hw_tags:
+            rows.append([R[tag]["label"].replace("Heat wave ", "").replace(" (reconstructed)", "*"), fm(f4(tag, "median")), fm(f4(tag, "worst1")),
+                         fm(f4(tag + "_storm", "worst1")), fm(f4(tag + "_storm", "worst01")), fm(f4(tag + "_derecho", "median")),
+                         fm(f4(tag + "_derecho", "p95")), fm(f4(tag + "_derecho", "worst1"))])
+        for tag, lab in (("main", "Whole summer 2023, main result"), ("calib_extreme", "Whole summer 2023, extreme tier")):
+            rows.append([lab, fm(f4(tag, "median")), fm(f4(tag, "worst1")), "", "", "", "", ""])
+        table(s, Inches(0.6), Inches(1.95), Inches(12.1), rows, col_w=[3.3, 1.2, 1.1, 1.3, 1.1, 1.4, 1.2, 1.5], size=12, row_h=0.42,
+              hl_rows=(hw_tags.index(wd) + 1,) if wd else ())
         ev = XS.get("storm_evidence") or {}
         ps = ev.get("peak_share_hot_thunder", {})
-        text(s, Inches(0.6), Inches(6.45), Inches(12.1), Inches(0.5),
-             f"Compound runs: a thunderstorm outage at 16:00 on the hottest day, its size drawn from Davidson storm outages on hot days (EAGLE-I; {ev.get('share_hot_days_with_thunder', 0):.0%} of hot days had thunder; "
-             f"peak share median {ps.get('p50', 0):.1%}, max {ps.get('max', 0):.0%}). Heat waves: hottest five days of each summer. Worst 0.1% of 2,000 runs = 2 runs.", size=11, color="muted")
+        text(s, Inches(0.6), Inches(5.55), Inches(12.1), Inches(1.2),
+             [f"Storm: thunderstorm outage at 16:00 on the hottest day, size drawn from Davidson hot-day storms (EAGLE-I; median {ps.get('p50', 0):.1%} of customers, max {ps.get('max', 0):.0%}).",
+              f"Derecho: size and restoration of the 3 May 2020 Nashville derecho ({de.get('peak_share', 0):.0%} of customers; half restored after {de.get('hours_to_half', '—')} h). A stress test, not a forecast.",
+              "* 2012 predates the 2.5 km temperature analysis; reconstructed from airport observations (≈1 °C error). 5,000 runs per heat-wave scenario; intervals on the results site."],
+             size=11, color="muted")
 
     # 6 drivers
     s = d.slide("What drives the added time", "Switch one link off at a time (left) or split each summer's minutes by cause (right).", "Results")

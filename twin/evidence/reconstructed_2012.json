@@ -1,0 +1,72 @@
+{
+ "method": "BNA ASOS hourly (Iowa Environmental Mesonet) plus each URMA cell's mean offset from BNA by local hour on days with BNA Tmax >= 95 F, URMA years 2017\u20132025 on grid 2345x1597_19228976_233723448",
+ "source": "https://mesonet.agron.iastate.edu/request/download.phtml (ASOS BNA)",
+ "year": 2012,
+ "hot_hours_used": 3060,
+ "hours_written": 3095,
+ "leave_one_year_out": [
+  {
+   "year": 2017,
+   "hours": 168,
+   "rmse_c": 0.879,
+   "county_mean_bias_c": 0.312
+  },
+  {
+   "year": 2018,
+   "hours": 239,
+   "rmse_c": 1.069,
+   "county_mean_bias_c": 0.391
+  },
+  {
+   "year": 2019,
+   "hours": 451,
+   "rmse_c": 1.152,
+   "county_mean_bias_c": 0.273
+  },
+  {
+   "year": 2020,
+   "hours": 168,
+   "rmse_c": 1.167,
+   "county_mean_bias_c": 0.058
+  },
+  {
+   "year": 2021,
+   "hours": 239,
+   "rmse_c": 1.004,
+   "county_mean_bias_c": 0.088
+  },
+  {
+   "year": 2022,
+   "hours": 476,
+   "rmse_c": 1.082,
+   "county_mean_bias_c": 0.129
+  },
+  {
+   "year": 2023,
+   "hours": 215,
+   "rmse_c": 1.061,
+   "county_mean_bias_c": -0.035
+  },
+  {
+   "year": 2024,
+   "hours": 672,
+   "rmse_c": 1.166,
+   "county_mean_bias_c": -0.389
+  },
+  {
+   "year": 2025,
+   "hours": 432,
+   "rmse_c": 1.082,
+   "county_mean_bias_c": -0.295
+  }
+ ],
+ "loyo_rmse_c_median": 1.082,
+ "grid_mean_daily_max_top5_c": {
+  "2012-06-29": 40.73,
+  "2012-06-30": 40.18,
+  "2012-07-06": 39.06,
+  "2012-07-01": 39.06,
+  "2012-06-28": 38.51
+ },
+ "limits": "No same-day spatial variation (wind, cloud, storms); the urban pattern is the 2014\u20132025 hot-day mean."
+}

@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-03T17:59+00:00",
- "run_id": "20261203T175906Z-1ae2364d",
+ "built_at": "2026-12-04T18:12+00:00",
+ "run_id": "20261204T181211Z-e7fd404e",
  "sources": [
   {
    "source_id": "s2_rgb",
@@ -503,9 +503,9 @@
    "target_tables": "couplings",
    "file": null,
    "n_files": 1,
-   "retrieved_date": "2026-12-03",
-   "status": "built",
-   "built_at": "2026-12-03T12:58:41",
+   "retrieved_date": "2026-12-04",
+   "status": "cached",
+   "built_at": "2026-12-04T13:08:52",
    "provider": "compiled for this project; see twin/references.yaml",
    "license": "CC BY 4.0",
    "version": null,

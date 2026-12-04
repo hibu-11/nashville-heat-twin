@@ -50,7 +50,7 @@ English: confidence is separate from availability. Status says whether data can 
 | Economy 经济 | · | · | · | 4 | · | · | 4 |
 | Model controls 模型控制 | · | · | · | · | · | 4 | 4 |
 | **变量合计 Variables** | **57** | **19** | **16** | **66** | **33** | **4** | **195** |
-| **参数 Couplings** | 0 | 33 | 27 | 9 | · | · | 69 |
+| **参数 Couplings** | 0 | 33 | 27 | 10 | · | · | 70 |
 
 ## 2. 骨架模型所需变量 Core skeleton variables
 

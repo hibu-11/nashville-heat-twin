@@ -13,6 +13,11 @@ import json
 from pathlib import Path
 
 import numpy as np
+import sys
+
+ROOT_ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_))
+from pipeline.tails import tail_stats  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "site/data/twin/core"
@@ -23,7 +28,7 @@ TIERS = [("main", "Main result", "", "Evidence-based parameters (2026-12-03): fi
 
 
 def main():
-    out = {"note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile.",
+    out = {"note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile; 95% intervals from resampling runs (pipeline/tails.py).",
            "tiers": []}
     for key, label, tag, desc in TIERS:
         s_p = CORE / tag / "summary.json"
@@ -35,16 +40,16 @@ def main():
         for sc, x in s["scenarios"].items():
             p = ROOT / "data/standard/results" / s["run_id"] / f"runs_{sc}.npz"
             t = np.load(p)["ed:time"] if p.exists() else None
+            ts = tail_stats(t, nd=1) if t is not None else {}
             row["scenarios"][sc] = {
                 "median": x["time_to_care_min"]["50"], "p95": x["time_to_care_min"]["95"], "mean": x["time_to_care_min"]["mean"],
-                "worst5": None if t is None else round(float(t[t >= np.percentile(t, 95)].mean()), 1),
-                "worst1": None if t is None else round(float(t[t >= np.percentile(t, 99)].mean()), 1),
-                "worst01": None if t is None else round(float(t[t >= np.percentile(t, 99.9)].mean()), 1),
+                **{k: ts.get(k) for k in ("worst5", "worst1", "worst01", "p99", "p999")},
+                "ci": {k: ts.get(k + "_ci") for k in ("worst5", "worst1", "worst01", "p99", "p999")},
                 "outage_share": x["share_runs_with_any_outage"], "pop_hours": round(x["pop_hours"]["mean"]),
                 "dep_visits": x["dep_visits"]["mean"], "share_visits_at_cap": x["share_visits_at_cap"]["mean"]}
         out["tiers"].append(row)
         f = row["scenarios"].get("+4", {})
-        print(f"[tiers] {label:26s} +4 °C median {f.get('median')} p95 {f.get('p95')} mean {f.get('mean')} worst1 {f.get('worst1')}")
+        print(f"[tiers] {label:26s} +4 °C median {f.get('median')} p95 {f.get('p95')} worst1 {f.get('worst1')} {f.get('ci', {}).get('worst1')} worst0.1 {f.get('worst01')} {f.get('ci', {}).get('worst01')}")
     (CORE / "tiers.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print("[tiers] wrote site/data/twin/core/tiers.json")
 

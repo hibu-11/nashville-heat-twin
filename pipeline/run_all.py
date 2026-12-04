@@ -1,13 +1,13 @@
 """
 【中文】一条命令跑完骨架模型的全部结果，按依赖顺序执行，失败即停，记录每步耗时，日志写到 data/logs/。
-    python -m pipeline.run_all                 # 全部（约 2–2.5 小时）
+    python -m pipeline.run_all                 # 全部（约 4–5 小时，--jobs 3）
     python -m pipeline.run_all --quick         # 每步少量运行，检查流程（约 15 分钟）
     python -m pipeline.run_all --from report   # 从某一步开始（前面的结果已在）
     python -m pipeline.run_all --only core extremes
 
-步骤：tests → core → extremes → (contrib、variants、heatwaves、tiers、validate 可两两并行) → report → registry → atlas。
+步骤：tests → core → extremes → (极端档、三组热浪、contrib、variants、其他两档、validate 并行，默认 3 个) → report → registry → atlas。
 validate 先跑下界（--lower），再跑主结果，使 data/standard/results/validation_runs.npz 是主结果的逐次运行。
-core 之后的三个模拟步骤互不依赖，--jobs 2（默认）时同时跑两个；内存 8 GB 时不建议超过 2。
+core 之后的模拟步骤互不依赖，--jobs 3（默认）时同时跑三个；只有极端档是 10,000 次，8 GB 内存可承受。
 
 Runs every stage of the core results in dependency order; stops on the first failure.
 """
@@ -27,29 +27,35 @@ from .build import ROOT
 HEATWAVES = {"hw2024aug": ("2024-08-25", "2024-08-31", "2024 Aug 26–30"),
              "hw2022jul": ("2022-07-19", "2022-07-25", "2022 Jul 20–24"),
              "hw2025aug": ("2025-08-14", "2025-08-20", "2025 Aug 15–19"),
-             "hw2023aug": ("2023-08-21", "2023-08-27", "2023 Aug 22–26")}
+             "hw2023aug": ("2023-08-21", "2023-08-27", "2023 Aug 22–26"),
+             # 【中文】压力测试（2026-12-04）：有记录以来最热的 2012 年热浪（BNA 109 °F），URMA 之前，网格气温为重建
+             # stress test: the record 2012 heat wave, before URMA; gridded temperature reconstructed (scripts/reconstruct_heatwave.py)
+             "hw2012jun": ("2012-06-27", "2012-07-08", "2012 Jun 28–Jul 7 (reconstructed)")}
+# 【中文】复合事件的风暴类型：hot = 高温雷暴日经验分布；derecho = 2020 年 5 月强风暴的规模与恢复曲线（压力测试）
+# compound storm kinds: hot-day thunderstorms (sampled) and the 2020 derecho (stress test)
+STORMS = {"storm": "hot", "derecho": "derecho2020"}
 
 
 def stages(quick: bool) -> dict:
     n = (lambda full, q: str(q if quick else full))  # noqa: E731
     py = [sys.executable, "-u", "-m"]
-    # 【中文】实际热浪：+0 / +2 / +4 °C；再加复合事件（最热那天下午雷暴停电）/ heat waves at +0/+2/+4 °C, plus compound storms
-    hw = [py + ["pipeline.core", "--runs", n(2000, 60), "--scenarios", "0,2,4", "--start", a, "--end", b, "--tag", tag]
-          for tag, (a, b, _) in HEATWAVES.items()]
-    hw += [py + ["pipeline.core", "--runs", n(2000, 60), "--scenarios", "0,2,4", "--start", a, "--end", b, "--tag", f"{tag}_storm",
-                 "--compound"] for tag, (a, b, _) in HEATWAVES.items()]
+    # 【中文】实际热浪与复合事件：+0 / +4 °C，每组 5,000 次（尾部需要更多运行，见 pipeline/tails.py）；三组分开并行
+    # heat waves and compound events at +0 / +4 °C, 5,000 runs each (tails need more runs); three stages that run in parallel
+    def hw(kind=None):
+        return [py + ["pipeline.core", "--runs", n(5000, 60), "--scenarios", "0,4", "--start", a, "--end", b,
+                      "--tag", tag + (f"_{kind}" if kind else "")] + (["--compound", "--storm", STORMS[kind]] if kind else [])
+                for tag, (a, b, _) in HEATWAVES.items()]
+    tier = lambda c, runs: [py + ["pipeline.core", "--runs", n(runs, 100), "--calibration", c, "--tag", f"calib_{c}"]]  # noqa: E731
     return {
         "tests": [py + ["pytest", "-q", "tests"]],
         "core": [py + ["pipeline.core", "--runs", n(10000, 100)]],
         "extremes": [py + ["pipeline.extremes", "--boot", n(500, 50)]],
         "contrib": [py + ["pipeline.contrib", "--runs", n(500, 40), "--scenarios", "2,4"]],
         "variants": [py + ["pipeline.contrib", "--variants", "--runs", n(300, 40), "--scenarios", "4"]],
-        "heatwaves": hw,
-        # 【中文】分档（2026-12-03）：风暴期恢复、极端档（悲观先验 + 历史匹配 + 风暴期恢复）、对照（未校准）。
-        # 下界（只加历史匹配）在证据先验下与主结果相同，不再单独运行。
-        # tiers: storm-stretched restoration, extreme (pessimistic priors + history matching + storm restoration), uncalibrated
-        "tiers": [py + ["pipeline.core", "--runs", n(4000, 100), "--calibration", c, "--tag", f"calib_{c}"]
-                  for c in ("upper", "extreme", "none")],
+        "heatwaves": hw(), "hw_storm": hw("storm"), "hw_derecho": hw("derecho"),
+        # 【中文】分档（2026-12-04）：极端档是报告的最坏情况，10,000 次；风暴期恢复与未校准对照只作参照，各 2,000 次
+        # tiers: the extreme tier is the reported worst case (10,000 runs); storm restoration and uncalibrated are references
+        "tier_extreme": tier("extreme", 10000), "tier_upper": tier("upper", 2000), "tier_none": tier("none", 2000),
         "validate": [py + ["pipeline.validate", "--extreme", "--runs", n(300, 30)], py + ["pipeline.validate", "--runs", n(300, 30)]],
         "report": [[sys.executable, str(ROOT / "scripts/calibration_tiers.py")],
                    [sys.executable, str(ROOT / "scripts/extreme_scenarios.py")], py + ["pipeline.report"],
@@ -60,7 +66,8 @@ def stages(quick: bool) -> dict:
     }
 
 
-ORDER = ["tests", "core", "extremes", ("contrib", "variants", "heatwaves", "tiers", "validate"), "report", "registry", "atlas"]
+ORDER = ["tests", "core", "extremes", ("tier_extreme", "hw_derecho", "heatwaves", "hw_storm", "contrib", "variants", "tier_upper",
+                                      "tier_none", "validate"), "report", "registry", "atlas"]
 
 
 def run_stage(name: str, cmds: list, log) -> float:
@@ -79,7 +86,7 @@ def main(argv=None):
     ap.add_argument("--quick", action="store_true", help="few runs per stage, to check the workflow")
     ap.add_argument("--from", dest="start", help="start at this stage")
     ap.add_argument("--only", nargs="+", help="run only these stages")
-    ap.add_argument("--jobs", type=int, default=2, help="parallel simulation stages after core (default 2)")
+    ap.add_argument("--jobs", type=int, default=3, help="parallel simulation stages after core (default 3)")
     args = ap.parse_args(argv)
     S = stages(args.quick)
     flat = [s for g in ORDER for s in (g if isinstance(g, tuple) else (g,))]

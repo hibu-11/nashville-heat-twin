@@ -4,6 +4,31 @@
 
 ## 0. 结构调整 Structure revisions
 
+### 0.000 2026-12-04：尾部区间、2012 年热浪、derecho 压力测试与多日急诊累积 Tail intervals, the 2012 heat wave, a derecho stress test and multi-day ED carryover
+
+【中文】在拿到更多数据之前，先把尾部结论做稳、把最坏情形补全：
+
+- **尾部区间**（`pipeline/tails.py`）：p95 / p99 / p99.9 和最坏 5% / 1% / 0.1%（条件尾部均值）都给自助法 95% 区间和尾部运行次数。主运行 10,000 次，最坏 0.1% = 10 次；热浪与复合事件加到 5,000 次，极端档 10,000 次，风暴档和无校准档各 2,000 次。
+- **多日急诊累积 C-H19 κ**：E_d = x_d + κ·E_(d−1)，κ 0 / 0.2 / 0.5（T4，参考 Wettstein 2024），挖除 R22c 即 κ = 0。连续高温时急诊拥挤逐日叠加，所以**中位数上升**（+4 °C 1.98 → 2.71 分钟）。敏感性：κ 0 → 0.5 中位数 2.1 → 4.8 分钟，与急诊基线（ρ0）同为最大的不确定来源。
+- **2012 年 6 月 28 日至 7 月 7 日热浪重建**（`scripts/reconstruct_heatwave.py`）：URMA 从 2014 年开始，用 BNA ASOS 逐时观测 + 每个格点高温日相对 BNA 的逐时平均差值重建网格气温；留一年检验 RMSE 中位数 1.08 °C、县均偏差 ±0.4 °C 以内；县均日最高 40.7 °C（6 月 29 日）。`pipeline.temperature` 在 URMA 缺年份时自动读取。
+- **derecho 压力测试**（`--storm derecho2020`，`scripts/derecho_outage.py`）：2020 年 5 月 3 日 Nashville derecho，EAGLE-I 峰值 124,019 户（34.5%），半数恢复 43 h、剩 10% 需 74 h、剩 1% 需 130 h。每个变电站以 34.5% 概率停电，时长按恢复曲线抽样，热浪最热日 16:00 开始。这是压力测试，不是发生概率。
+
+English: tail statistics now carry bootstrap 95% intervals and tail-run counts; heat-wave and compound runs rise to 5,000 and the extreme tier to 10,000. A first-order carryover of ED load between days (C-H19 κ, 0/0.2/0.5, T4) raises the median because crowding builds over a heat wave. The 2012 heat wave is reconstructed from BNA ASOS plus mean hot-day URMA offsets (LOYO RMSE 1.08 °C). A derecho-scale stress test uses the May 2020 EAGLE-I outage (34.5% of customers, half restored after 43 h).
+
+| +4 °C，每次急诊就诊增加分钟 added min per ED visit | 中位数 median | p95 | p99 | p99.9 | 最坏 1% worst 1% | 最坏 0.1% worst 0.1% [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| 整个夏季，主结果 summer, main (10,000) | 2.71 | 7.7 | 10.7 | 14.5 | 12.4 | 15.2 [14.6–15.7] |
+| 整个夏季，极端档 summer, extreme tier (10,000) | 2.82 | 8.5 | 12.6 | 20.5 | 16.0 | 29.2 [22.3–35.2] |
+| 近年热浪（四次范围）recent heat wave alone (range over four) | 2.3–2.7 | 6.5–7.7 | 9.8–11.1 | 12.8–14.4 | 11.3–12.5 | 13.7–15.1 |
+| 近年热浪 + 最热日雷暴 + storm (range over four) | 2.5–2.8 | 7.2–8.4 | 11.4–12.2 | 17.5–24.5 | 14.3–16.7 | 26–36 (2022 Jul: 21–54) |
+| 2012 年热浪（重建）2012 heat wave (reconstructed) | 4.38 | 11.3 | 14.7 | 18.1 | 16.6 | 21.6 [18.0–27.0] |
+| 2012 年热浪 + 雷暴 2012 + storm | 4.46 | 11.6 | 15.0 | 18.7 | 17.8 | 30.0 [18.5–49.0] |
+| 热浪 + derecho（五次范围）heat wave + derecho (range over five) | 20.1–23.2 | 48–54 | 66–81 | 90–108 | 79–93 | 107–119 |
+
+【中文】解读：(1) 整个夏季的最坏 0.1% 现在区间很窄（14.6–15.7），结论稳定；雷暴复合事件的最坏 0.1% 仍然很宽（只有 5 次运行落在尾部，且取决于是否抽到大停电），应读作"可达 20–50 分钟"。(2) 2012 年热浪在今天的城市里，+0 °C 下中位数 2.3 分钟、最坏 1% 11 分钟，是 2024 年 8 月（0.97、5.8）的两倍左右，+4 °C 最坏 1% 17 分钟。(3) derecho 级停电叠加热浪是模型里最坏的情形：+4 °C 中位数约 20–23 分钟，最坏 1% 79–93 分钟，其中约 70% 来自医院失电（备用电源失效），设备用户占 3–17%。单纯高温时最坏 1% 仍几乎全是中暑（+4 °C 99%）。
+
+English reading: the whole-summer worst 0.1% is now tight (14.6–15.7 min); the storm-compound worst 0.1% stays wide and should be read as "can reach 20–50 min". The 2012 heat wave replayed on today's city roughly doubles the 2024 figures. A derecho during a heat wave is the worst case modelled (median 20–23 min, worst 1% 79–93 min at +4 °C), about 70% of it from hospitals losing power; heat alone still puts 99% of the worst 1% on heat illness.
+
 ### 0.00 2026-12-03：证据参数、极端档与复合事件 Evidence parameters, extreme tier and compound events
 
 【中文】研究重点是极端高温的危害，所以结果按尾部报告（p99、p99.9、最坏 1% / 0.1%）。本次改动：

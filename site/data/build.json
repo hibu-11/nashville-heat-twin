@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-03T17:59:06+00:00",
- "code_version": "git:7903ea1-dirty",
+ "built_at": "2026-12-04T18:12:11+00:00",
+ "code_version": "git:8355755-dirty",
  "config_sha256": "7583c94952aed607",
  "python": "3.14.4",
  "packages": {
@@ -120,8 +120,8 @@
    "fingerprint": "b013cffe263c6356"
   },
   "twin_couplings": {
-   "status": "built",
-   "fingerprint": "c8ba71cb16480772"
+   "status": "cached",
+   "fingerprint": "f452532611b1d006"
   },
   "twin_dependencies": {
    "status": "cached",
@@ -131,7 +131,7 @@
  "tables": {
   "assets": 396728,
   "dependencies": 11619,
-  "couplings": 69,
+  "couplings": 70,
   "exposures": 2971780,
   "events": 96683,
   "drivers": 537337,
@@ -165,5 +165,5 @@
   ]
  },
  "chain_check": true,
- "run_id": "20261203T175906Z-1ae2364d"
+ "run_id": "20261204T181211Z-e7fd404e"
 }

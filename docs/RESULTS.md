@@ -245,57 +245,57 @@ By-year Spearman ρ: 2015 -0.04, 2016 0.00, 2017 0.14, 2019 -0.27, 2020 0.04, 20
 
 ## 11. Core skeleton model
 
-Run `core-20261203T192408Z-99d3393730`: 10,000 Monte Carlo runs per scenario, links K1, K2, K3, K5, K6, K7, K8, K9, K10, K11; deferred D1, D2, D3, D5, D6, D7, D8, D9, D10, D12, D13; power model `load` (K2–K3), supply dependency off (D13). Selection and equations: [CORE_MODEL.md](CORE_MODEL.md). Population in zones 702,461 (65+ 89,379, below poverty 98,031).
+Run `core-20261204T200433Z-403712e12b`: 10,000 Monte Carlo runs per scenario, links K1, K2, K3, K5, K6, K7, K8, K9, K10, K11; deferred D1, D2, D3, D5, D6, D7, D8, D9, D10, D12, D13; power model `load` (K2–K3), supply dependency off (D13). Selection and equations: [CORE_MODEL.md](CORE_MODEL.md). Population in zones 702,461 (65+ 89,379, below poverty 98,031).
 
 Values are means per run unless marked median (p95; mean). Time to care is computed per ED visit on each run's peak day (pipeline.care): travel to the nearest open hospital plus waiting at per-hospital queues.
 
 | Output | +0 °C | +2 °C | +4 °C |
 | --- | --- | --- | --- |
-| Runs with any outage | 0.6% | 1.5% | 2.9% |
+| Runs with any outage | 0.6% | 1.4% | 3.0% |
 | Thermal failures (core) | 0.01 | 0.04 | 0.14 |
 | Thermal failures + overload trips (full) | 22.00 | 154.41 | 772.63 |
-| Person-hours without power (core) | 140 | 531 | 1,624 |
+| Person-hours without power (core) | 147 | 451 | 1,691 |
 | Person-hours without power (full) | 776,836 | 6,016,354 | 29,991,519 |
-| Person-hours without AC due to outages | 131 | 499 | 1,527 |
-| Indoor heat person-hours from outages, all | 6 | 42 | 149 |
-| … aged 65+ | 1 | 5 | 19 |
-| … below poverty | 1 | 7 | 21 |
+| Person-hours without AC due to outages | 139 | 424 | 1,592 |
+| Indoor heat person-hours from outages, all | 14 | 35 | 174 |
+| … aged 65+ | 2 | 4 | 23 |
+| … below poverty | 2 | 6 | 23 |
 | Background indoor heat person-hours (homes without AC) | 26,553,511 | 52,858,226 | 76,111,106 |
-| Highest indoor temperature in an AC home during an outage (°C) | 28.8 | 32.2 | 34.7 |
+| Highest indoor temperature in an AC home during an outage (°C) | 33.2 | 35.0 | 36.9 |
 | Hospital hours closed (core): all | 0.00 | 0.00 | 0.00 |
 | … from power (backup failed) | 0.00 | 0.00 | 0.00 |
 | … from water (on-site supply exhausted) | 0.00 | 0.00 | 0.00 |
 | Water-out hours (system) | 0.00 | 0.00 | 0.00 |
 | Runs with a TVA shortfall (deferred D12; only with --shortfall) | — | — | — |
-| K8 runs with degraded segments or hospital closures | 0.6% | 1.5% | 3.0% |
+| K8 runs with degraded segments or hospital closures | 0.6% | 1.4% | 3.0% |
 | K8 hospital Δ population mean, min (p99) | 0.000 (0.00) | 0.000 (0.00) | 0.001 (0.01) |
 | K8 hospital largest cell increase p95, min | 0.0 | 0.0 | 0.0 |
 | K10 excess heat-illness ED visits (summer) | 88.8 | 241.8 | 495.3 |
 | K10 visits by ventilator and other device users (summer) | 0.0 | 0.0 | 0.1 |
-| K10 peak-day extra visits: heat illness / device users | 6.5 / 0.0 | 10.4 / 0.0 | 14.3 / 0.0 |
+| K10 peak-day extra visits: heat illness / device users | 8.4 / 0.0 | 13.6 / 0.0 | 18.7 / 0.0 |
 | Per ED visit: added travel (rerouting + congestion), min | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) |
 | Per ED visit: added congestion only, min | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) |
 | Per ED visit: added delay from rutting (K11), min | 0.0000 (0.0000; mean 0.0000) | 0.0000 (0.0000; mean 0.0000) | 0.0000 (0.0000; mean 0.0000) |
-| Per ED visit: added waiting, min | 0.8 (2.2; mean 0.9) | 1.4 (3.4; mean 1.6) | 2.0 (5.0; mean 2.3) |
-| **Time to care per ED visit (travel + waiting), min** | **0.8 (2.2; mean 0.9)** | **1.4 (3.4; mean 1.6)** | **2.0 (5.0; mean 2.3)** |
+| Per ED visit: added waiting, min | 1.0 (3.0; mean 1.2) | 1.8 (5.1; mean 2.2) | 2.7 (7.7; mean 3.3) |
+| **Time to care per ED visit (travel + waiting), min** | **1.0 (3.0; mean 1.2)** | **1.8 (5.1; mean 2.2)** | **2.7 (7.7; mean 3.3)** |
 | Share of visits at hospitals at the queue cap (ρ = 0.95) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) | 0.000 (0.000; mean 0.000) |
 
-Validation: ρ(model, EAGLE-I) all hours 0.01 [-0.04, 0.07] (n = 2,208 h, 92 days); non-storm 0.03 [-0.03, 0.09] (n = 1,994 h, 92 days).
+Validation: ρ(model, EAGLE-I) all hours 0.04 [-0.02, 0.10] (n = 2,208 h, 92 days); non-storm 0.05 [-0.01, 0.10] (n = 1,994 h, 92 days).
 
 | Parameter | Basis | ρ with person-hours without power | ρ with indoor heat person-hours from outages |
 | --- | --- | --- | --- |
-| `C-P1.Kd` K_design | literature | 0.107 | 0.023 |
-| `C-P3.sigma` sigma | literature | 0.093 | 0.018 |
-| `C-P3` theta_50 | literature | -0.078 | -0.015 |
-| `C-P2.dTOR` dTheta_TO_R | standard | 0.038 | 0.017 |
-| `C-P1.Td` T_design | standard | -0.024 | -0.002 |
-| `C-T12` c_speed | literature | -0.023 | 0.003 |
-| `C-P2.dHR` dTheta_H_R | standard | 0.021 | 0.013 |
-| `C-B1` tau_b | literature | -0.021 | -0.017 |
+| `C-P1.Kd` K_design | literature | 0.112 | 0.035 |
+| `C-P3.sigma` sigma | literature | 0.091 | 0.019 |
+| `C-P3` theta_50 | literature | -0.082 | -0.025 |
+| `C-P2.dHR` dTheta_H_R | standard | 0.042 | 0.017 |
+| `C-P2.dTOR` dTheta_TO_R | standard | 0.032 | 0.011 |
+| `C-B5` beta_b | literature | 0.023 | 0.01 |
+| `C-P1.Td` T_design | standard | -0.021 | -0.018 |
+| `C-H1` p_backup_fail | literature | 0.018 | -0.002 |
 
 ### 11.1 Knockout contributions
 
-`python -m pipeline.contrib` (500 runs, 2026-12-03): share of time to care (mean per ED visit) lost when only that relation is switched off (negative = buffer). Series links share values; figures do not add up. Method: CORE_MODEL §4.2.
+`python -m pipeline.contrib` (500 runs, 2026-12-04): share of time to care (mean per ED visit) lost when only that relation is switched off (negative = buffer). Series links share values; figures do not add up. Method: CORE_MODEL §4.2.
 
 | Relation | Switched off | time to care +2 °C | time to care +4 °C | travel part (last) | waiting part (last) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -305,7 +305,7 @@ Validation: ρ(model, EAGLE-I) all hours 0.01 [-0.04, 0.07] (n = 2,208 h, 92 day
 | R22 | extra care demand does not lengthen waiting | 100% | 100% | — | 100% |
 | R27 | rutting does not deepen with warming (no rutting delay) | 0% | 0% | — | 0% |
 | R02 | cooling load does not respond to temperature (load = base load) | 0% | 0% | — | 0% |
-| R03a | hot spot sees each station's period-mean ambient instead of the hourly value | -0% | 0% | — | -0% |
+| R03a | hot spot sees each station's period-mean ambient instead of the hourly value | 0% | 0% | — | 0% |
 | R03b | hot spot sees each run's period-mean cooling load instead of the hourly load | 0% | 0% | — | 0% |
 | R04 | no thermal failures (p = 0) | 0% | 0% | — | 0% |
 | R07 | a failed station returns after one hour | 0% | 0% | — | 0% |
@@ -317,7 +317,8 @@ Validation: ρ(model, EAGLE-I) all hours 0.01 [-0.04, 0.07] (n = 2,208 h, 92 day
 | R18 | homes with AC keep their set point during outages | 0% | 0% | — | 0% |
 | R19 | indoor equilibrium is not driven by outdoor temperature (held at the AC set point) | 100% | 100% | — | 100% |
 | R21 | heat exposure does not raise heat-illness visits (k = 0) | 100% | 100% | — | 100% |
-| R24 | ventilator and other device users make no visits during outages | -0% | 0% | — | 0% |
+| R24 | ventilator and other device users make no visits during outages | 0% | 0% | — | 0% |
+| R22c | extra ED load does not carry over to the next day (kappa = 0) | 26% | 28% | — | 28% |
 
 ### 11.2 Line B assumption variants
 
@@ -325,14 +326,16 @@ Validation: ρ(model, EAGLE-I) all hours 0.01 [-0.04, 0.07] (n = 2,208 h, 92 day
 
 | Variant (+4 °C) | Time to care median, min | p95 | mean | Runs over 30 min | Device-user visits |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| base | 2.07 | 4.4 | 2.35 | 0.0% | 0.0 |
-| q = 0 (no device-user visits) | 2.07 | 4.4 | 2.34 | 0.0% | 0.0 |
-| q = 0.01 | 2.07 | 4.4 | 2.34 | 0.0% | 0.0 |
-| q = 0.15 | 2.07 | 4.4 | 2.36 | 0.0% | 0.1 |
-| ED slack (rho0 0.70, D0 1875, Wb 25) | 0.84 | 1.6 | 0.9 | 0.0% | 0.0 |
-| ED stretched (rho0 0.88, D0 1590, Wb 45) | 5.82 | 8.2 | 5.48 | 0.0% | 0.0 |
-| queue cap 0.90 | 1.95 | 3.6 | 2.03 | 0.0% | 0.0 |
-| queue cap 0.98 | 2.07 | 4.4 | 2.36 | 0.0% | 0.0 |
+| base | 2.84 | 7.4 | 3.29 | 0.0% | 0.0 |
+| q = 0 (no device-user visits) | 2.84 | 7.4 | 3.29 | 0.0% | 0.0 |
+| q = 0.01 | 2.84 | 7.4 | 3.29 | 0.0% | 0.0 |
+| q = 0.15 | 2.84 | 7.4 | 3.29 | 0.0% | 0.1 |
+| ED slack (rho0 0.70, D0 1875, Wb 25) | 1.12 | 2.3 | 1.21 | 0.0% | 0.0 |
+| ED stretched (rho0 0.88, D0 1590, Wb 45) | 6.99 | 10.3 | 6.74 | 0.0% | 0.0 |
+| no carryover between days (kappa 0) | 2.07 | 4.4 | 2.34 | 0.0% | 0.0 |
+| strong carryover (kappa 0.5) | 4.79 | 11.2 | 5.52 | 0.0% | 0.0 |
+| queue cap 0.90 | 2.49 | 4.7 | 2.63 | 0.0% | 0.0 |
+| queue cap 0.98 | 2.84 | 7.5 | 3.43 | 0.0% | 0.0 |
 
 ### 11.3 Observed heat waves
 
@@ -340,30 +343,36 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 
 | Heat wave | Scenario | Runs with outage | Person-hours without power | Excess heat-illness visits | Device-user visits | Time to care median (p95), min |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 2022-07-19 – 2022-07-25 | +0 °C | 0.4% | 142 | 33.3 | 0.0 | 0.9 (2.3) |
-| 2022-07-19 – 2022-07-25 | +2 °C | 0.7% | 391 | 56.4 | 0.0 | 1.4 (3.5) |
-| 2022-07-19 – 2022-07-25 | +4 °C | 1.9% | 603 | 81.8 | 0.0 | 2.0 (5.0) |
-| 2022-07-19 – 2022-07-25 | +0 °C | 40.4% | 31,908 | 33.3 | 0.9 | 0.9 (2.6) |
-| 2022-07-19 – 2022-07-25 | +2 °C | 40.6% | 32,158 | 56.4 | 0.9 | 1.5 (3.8) |
-| 2022-07-19 – 2022-07-25 | +4 °C | 41.3% | 32,370 | 81.8 | 0.9 | 2.1 (5.4) |
-| 2023-08-21 – 2023-08-27 | +0 °C | 0.3% | 47 | 29.1 | 0.0 | 0.8 (2.1) |
-| 2023-08-21 – 2023-08-27 | +2 °C | 0.9% | 393 | 52.8 | 0.0 | 1.4 (3.3) |
-| 2023-08-21 – 2023-08-27 | +4 °C | 1.9% | 613 | 79.0 | 0.0 | 2.0 (4.8) |
-| 2023-08-21 – 2023-08-27 | +0 °C | 40.3% | 31,626 | 29.2 | 0.9 | 0.9 (2.7) |
-| 2023-08-21 – 2023-08-27 | +2 °C | 40.6% | 31,972 | 52.8 | 0.9 | 1.5 (3.9) |
-| 2023-08-21 – 2023-08-27 | +4 °C | 41.4% | 32,192 | 79.0 | 0.9 | 2.1 (5.5) |
-| 2024-08-25 – 2024-08-31 | +0 °C | 0.3% | 201 | 23.1 | 0.0 | 0.8 (2.0) |
-| 2024-08-25 – 2024-08-31 | +2 °C | 1.1% | 376 | 44.1 | 0.0 | 1.3 (3.2) |
-| 2024-08-25 – 2024-08-31 | +4 °C | 2.1% | 585 | 68.1 | 0.0 | 1.9 (4.7) |
-| 2024-08-25 – 2024-08-31 | +0 °C | 40.3% | 31,780 | 23.2 | 0.9 | 0.9 (2.6) |
-| 2024-08-25 – 2024-08-31 | +2 °C | 40.7% | 31,955 | 44.1 | 0.9 | 1.4 (3.7) |
-| 2024-08-25 – 2024-08-31 | +4 °C | 41.5% | 32,164 | 68.1 | 0.9 | 2.0 (5.2) |
-| 2025-08-14 – 2025-08-20 | +0 °C | 0.3% | 65 | 23.8 | 0.0 | 0.6 (1.7) |
-| 2025-08-14 – 2025-08-20 | +2 °C | 0.7% | 326 | 46.0 | 0.0 | 1.1 (2.7) |
-| 2025-08-14 – 2025-08-20 | +4 °C | 1.6% | 526 | 71.2 | 0.0 | 1.7 (4.1) |
-| 2025-08-14 – 2025-08-20 | +0 °C | 40.3% | 30,831 | 23.8 | 0.9 | 0.7 (2.1) |
-| 2025-08-14 – 2025-08-20 | +2 °C | 40.6% | 31,091 | 46.1 | 0.9 | 1.2 (3.3) |
-| 2025-08-14 – 2025-08-20 | +4 °C | 41.1% | 31,292 | 71.2 | 0.9 | 1.8 (4.7) |
+| 2012-06-27 – 2012-07-08 | +0 °C | 1.4% | 380 | 81.0 | 0.0 | 2.3 (6.4) |
+| 2012-06-27 – 2012-07-08 | +4 °C | 5.0% | 3,087 | 164.6 | 0.1 | 4.4 (11.3) |
+| 2012-06-27 – 2012-07-08 | +0 °C | 100.0% | 9,863,973 | 151.0 | 66.5 | 18.3 (46.5) |
+| 2012-06-27 – 2012-07-08 | +4 °C | 100.0% | 9,866,329 | 285.9 | 66.6 | 23.2 (54.0) |
+| 2012-06-27 – 2012-07-08 | +0 °C | 43.3% | 42,539 | 81.1 | 1.0 | 2.4 (6.6) |
+| 2012-06-27 – 2012-07-08 | +4 °C | 45.3% | 45,242 | 164.8 | 1.1 | 4.5 (11.6) |
+| 2022-07-19 – 2022-07-25 | +0 °C | 0.3% | 78 | 33.0 | 0.0 | 1.1 (3.0) |
+| 2022-07-19 – 2022-07-25 | +4 °C | 1.3% | 431 | 81.8 | 0.0 | 2.7 (7.7) |
+| 2022-07-19 – 2022-07-25 | +0 °C | 100.0% | 9,414,805 | 63.9 | 66.5 | 17.4 (44.2) |
+| 2022-07-19 – 2022-07-25 | +4 °C | 100.0% | 9,415,126 | 157.8 | 66.5 | 20.6 (49.1) |
+| 2022-07-19 – 2022-07-25 | +0 °C | 42.5% | 41,478 | 33.0 | 1.0 | 1.1 (3.6) |
+| 2022-07-19 – 2022-07-25 | +4 °C | 43.1% | 41,830 | 81.9 | 1.0 | 2.8 (8.3) |
+| 2023-08-21 – 2023-08-27 | +0 °C | 0.2% | 76 | 28.9 | 0.0 | 1.0 (3.0) |
+| 2023-08-21 – 2023-08-27 | +4 °C | 1.3% | 384 | 79.0 | 0.0 | 2.7 (7.6) |
+| 2023-08-21 – 2023-08-27 | +0 °C | 100.0% | 8,462,234 | 43.3 | 66.5 | 17.6 (43.6) |
+| 2023-08-21 – 2023-08-27 | +4 °C | 100.0% | 8,462,535 | 130.0 | 66.5 | 20.5 (48.2) |
+| 2023-08-21 – 2023-08-27 | +0 °C | 42.5% | 40,980 | 28.9 | 1.0 | 1.1 (3.6) |
+| 2023-08-21 – 2023-08-27 | +4 °C | 43.3% | 41,289 | 79.1 | 1.0 | 2.8 (8.4) |
+| 2024-08-25 – 2024-08-31 | +0 °C | 0.3% | 88 | 22.9 | 0.0 | 1.0 (2.8) |
+| 2024-08-25 – 2024-08-31 | +4 °C | 1.7% | 489 | 68.0 | 0.0 | 2.6 (7.4) |
+| 2024-08-25 – 2024-08-31 | +0 °C | 100.0% | 8,462,246 | 38.8 | 66.5 | 17.4 (43.4) |
+| 2024-08-25 – 2024-08-31 | +4 °C | 100.0% | 8,462,624 | 121.5 | 66.5 | 20.3 (48.2) |
+| 2024-08-25 – 2024-08-31 | +0 °C | 42.6% | 40,992 | 22.9 | 1.0 | 1.1 (3.4) |
+| 2024-08-25 – 2024-08-31 | +4 °C | 43.4% | 41,394 | 68.1 | 1.0 | 2.7 (8.1) |
+| 2025-08-14 – 2025-08-20 | +0 °C | 0.3% | 62 | 23.5 | 0.0 | 0.8 (2.4) |
+| 2025-08-14 – 2025-08-20 | +4 °C | 1.0% | 249 | 71.1 | 0.0 | 2.3 (6.5) |
+| 2025-08-14 – 2025-08-20 | +0 °C | 100.0% | 5,779,421 | 31.4 | 66.5 | 17.1 (42.9) |
+| 2025-08-14 – 2025-08-20 | +4 °C | 100.0% | 5,779,596 | 98.2 | 66.5 | 20.1 (47.7) |
+| 2025-08-14 – 2025-08-20 | +0 °C | 42.5% | 39,610 | 23.5 | 1.0 | 0.9 (2.9) |
+| 2025-08-14 – 2025-08-20 | +4 °C | 43.0% | 39,797 | 71.2 | 1.0 | 2.5 (7.2) |
 
 ### 11.4 What drives the extreme runs
 
@@ -373,12 +382,12 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 
 | Runs (by time to care) | Runs | Total | heat-illness visits | device-user visits | hospital closed (power) | hospital closed (water) | dark-signal congestion | rutting (K11) | Visits at capped hospitals |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| below p50 | 5000 | 0.9 | 0.90 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p50–75 | 2500 | 1.6 | 1.63 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p75–90 | 1500 | 2.3 | 2.30 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p90–95 | 500 | 3.1 | 3.07 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p95–99 | 400 | 4.0 | 4.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p99 and above | 100 | 6.1 | 5.93 | 0.15 | 0.00 | 0.00 | 0.00 | 0.00 | 2% |
+| below p50 | 5000 | 1.2 | 1.17 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p50–75 | 2500 | 2.2 | 2.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p75–90 | 1500 | 3.2 | 3.22 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p90–95 | 500 | 4.5 | 4.46 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p95–99 | 400 | 6.1 | 6.11 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 1% |
+| p99 and above | 100 | 9.2 | 9.10 | 0.10 | 0.00 | 0.00 | 0.00 | 0.00 | 4% |
 
 **+2 °C — upstream chain (medians)**
 
@@ -387,48 +396,48 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 | thermal failures | 0 | 0 | 0 |
 | person-hours without power | 0 | 0 | 0 |
 | hospital hours closed (summer) | 0 | 0 | 0 |
-| peak-day heat-illness visits | 9.782 | 19.49 | 22.53 |
+| peak-day heat-illness visits | 12.6 | 26.45 | 32.55 |
 | peak-day device-user visits | 0 | 0 | 0 |
 | peak-day open share of hospitals | 1 | 1 | 1 |
-| hospitals at the queue cap | 3 | 3 | 3 |
-| share of visits at hospitals at the cap | 0 | 0 | 0 |
-| K_design | 0.7486 | 0.754 | 0.7692 |
-| theta_50 (°C) | 162.4 | 163.3 | 162.6 |
-| sigma (K) | 11.78 | 11.79 | 11.9 |
-| repair (h) | 1.592 | 1.589 | 1.591 |
-| q (visit probability) | 0.0489 | 0.0497 | 0.0498 |
-| battery (h) | 3.127 | 3 | 3.129 |
-| rho0 | 0.7923 | 0.8342 | 0.8462 |
-| D0 | 1,731 | 1,723 | 1,710 |
-| Wb (min) | 36.3 | 38.21 | 37.94 |
+| hospitals at the queue cap | 3 | 3 | 4 |
+| share of visits at hospitals at the cap | 0 | 0 | 0.0732 |
+| K_design | 0.7479 | 0.755 | 0.7476 |
+| theta_50 (°C) | 162.3 | 163 | 162.5 |
+| sigma (K) | 11.76 | 11.7 | 11.89 |
+| repair (h) | 1.593 | 1.588 | 1.591 |
+| q (visit probability) | 0.0487 | 0.0494 | 0.0542 |
+| battery (h) | 3.15 | 3.017 | 3.043 |
+| rho0 | 0.7923 | 0.8318 | 0.8314 |
+| D0 | 1,731 | 1,723 | 1,714 |
+| Wb (min) | 36.33 | 38.09 | 38.47 |
 
-**+2 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.971; 10,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
+**+2 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.969; 10,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
 
 | Parameter | Total effect [95% CI] | Share of explained spread | Main route |
 | --- | ---: | ---: | --- |
-| k_heat | +0.41 [+0.39, +0.42] | 48% | k_heat → heat_peak → Y (+0.41) |
-| rho0 | +0.36 [+0.36, +0.37] | 39% | rho0 → Y (+0.36) |
-| Wb | +0.20 [+0.19, +0.20] | 12% | Wb → Y (+0.20) |
-| D0 | -0.07 [-0.07, -0.06] | 1% | D0 → Y (-0.07) |
-| K_design | +0.01 [+0.00, +0.01] | 0% | K_design → failures → outage → device_peak → Y (+0.01) |
-| theta50 | -0.00 [-0.01, -0.00] | 0% | — (+0.00) |
-| sigma | +0.00 [+0.00, +0.01] | 0% | — (+0.00) |
-| battery | -0.00 [-0.01, -0.00] | 0% | — (+0.00) |
-| q | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
+| k_heat | +0.39 [+0.37, +0.40] | 48% | k_heat → heat_peak → Y (+0.39) |
+| rho0 | +0.35 [+0.34, +0.36] | 40% | rho0 → Y (+0.35) |
+| Wb | +0.18 [+0.18, +0.19] | 11% | Wb → Y (+0.18) |
+| D0 | -0.06 [-0.07, -0.06] | 1% | D0 → Y (-0.06) |
+| K_design | +0.00 [-0.00, +0.01] | 0% | — (+0.00) |
+| battery | -0.00 [-0.00, -0.00] | 0% | — (+0.00) |
+| theta50 | -0.00 [-0.00, +0.00] | 0% | — (+0.00) |
+| sigma | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
+| q | +0.00 [+0.00, +0.00] | 0% | — (+0.00) |
 | cool_slope | -0.00 [-0.00, +0.00] | 0% | — (+0.00) |
-| repair | -0.00 [-0.00, +0.00] | 0% | — (+0.00) |
+| repair | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
 | hosp_backup | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
 
 **+4 °C — minutes per ED visit by cause**
 
 | Runs (by time to care) | Runs | Total | heat-illness visits | device-user visits | hospital closed (power) | hospital closed (water) | dark-signal congestion | rutting (K11) | Visits at capped hospitals |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| below p50 | 5000 | 1.4 | 1.34 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p50–75 | 2500 | 2.4 | 2.37 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p75–90 | 1500 | 3.3 | 3.33 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p90–95 | 500 | 4.5 | 4.47 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
-| p95–99 | 400 | 5.9 | 5.90 | 0.03 | 0.00 | 0.00 | 0.00 | 0.00 | 1% |
-| p99 and above | 100 | 8.5 | 8.35 | 0.12 | 0.00 | 0.00 | 0.00 | 0.00 | 3% |
+| below p50 | 5000 | 1.8 | 1.78 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p50–75 | 2500 | 3.3 | 3.29 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p75–90 | 1500 | 4.9 | 4.87 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0% |
+| p90–95 | 500 | 6.8 | 6.84 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1% |
+| p95–99 | 400 | 8.9 | 8.90 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 4% |
+| p99 and above | 100 | 12.4 | 12.24 | 0.15 | 0.00 | 0.00 | 0.00 | 0.00 | 6% |
 
 **+4 °C — upstream chain (medians)**
 
@@ -437,65 +446,67 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 | thermal failures | 0 | 0 | 0 |
 | person-hours without power | 0 | 0 | 0 |
 | hospital hours closed (summer) | 0 | 0 | 0 |
-| peak-day heat-illness visits | 13.51 | 25.15 | 28.87 |
+| peak-day heat-illness visits | 17.64 | 35.03 | 43.23 |
 | peak-day device-user visits | 0 | 0 | 0 |
 | peak-day open share of hospitals | 1 | 1 | 1 |
-| hospitals at the queue cap | 3 | 3 | 3 |
-| share of visits at hospitals at the cap | 0 | 0 | 0 |
-| K_design | 0.7483 | 0.753 | 0.7549 |
-| theta_50 (°C) | 162.4 | 163.3 | 161.9 |
-| sigma (K) | 11.78 | 11.79 | 11.63 |
-| repair (h) | 1.592 | 1.588 | 1.592 |
-| q (visit probability) | 0.0485 | 0.0499 | 0.0497 |
-| battery (h) | 3.126 | 2.977 | 3.022 |
-| rho0 | 0.7924 | 0.8368 | 0.8384 |
-| D0 | 1,731 | 1,722 | 1,706 |
-| Wb (min) | 36.35 | 37.99 | 38.57 |
+| hospitals at the queue cap | 3 | 4 | 4 |
+| share of visits at hospitals at the cap | 0 | 0.0738 | 0.0759 |
+| K_design | 0.7483 | 0.7516 | 0.7532 |
+| theta_50 (°C) | 162.4 | 163 | 163.6 |
+| sigma (K) | 11.76 | 11.64 | 11.8 |
+| repair (h) | 1.592 | 1.588 | 1.584 |
+| q (visit probability) | 0.0485 | 0.0488 | 0.053 |
+| battery (h) | 3.144 | 3.023 | 3.064 |
+| rho0 | 0.7924 | 0.8289 | 0.8131 |
+| D0 | 1,731 | 1,720 | 1,708 |
+| Wb (min) | 36.37 | 38.26 | 38.9 |
 
-**+4 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.973; 10,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
+**+4 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.968; 10,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
 
 | Parameter | Total effect [95% CI] | Share of explained spread | Main route |
 | --- | ---: | ---: | --- |
-| k_heat | +0.44 [+0.43, +0.45] | 48% | k_heat → heat_peak → Y (+0.44) |
-| rho0 | +0.40 [+0.39, +0.41] | 40% | rho0 → Y (+0.40) |
-| Wb | +0.21 [+0.20, +0.21] | 11% | Wb → Y (+0.21) |
+| k_heat | +0.42 [+0.40, +0.43] | 49% | k_heat → heat_peak → Y (+0.42) |
+| rho0 | +0.38 [+0.37, +0.38] | 40% | rho0 → Y (+0.38) |
+| Wb | +0.19 [+0.18, +0.20] | 10% | Wb → Y (+0.19) |
 | D0 | -0.07 [-0.07, -0.07] | 1% | D0 → Y (-0.07) |
-| K_design | +0.01 [+0.00, +0.01] | 0% | K_design → failures → outage → device_peak → Y (+0.01) |
-| sigma | +0.00 [+0.00, +0.01] | 0% | — (+0.00) |
-| theta50 | -0.00 [-0.01, -0.00] | 0% | — (+0.00) |
+| K_design | +0.00 [-0.00, +0.01] | 0% | — (+0.00) |
+| theta50 | -0.00 [-0.00, +0.00] | 0% | — (+0.00) |
+| sigma | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
 | battery | -0.00 [-0.00, -0.00] | 0% | — (+0.00) |
-| q | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
-| cool_slope | -0.00 [-0.00, +0.00] | 0% | — (+0.00) |
-| repair | -0.00 [-0.00, -0.00] | 0% | — (+0.00) |
+| q | +0.00 [+0.00, +0.00] | 0% | — (+0.00) |
+| cool_slope | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
+| repair | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
 | hosp_backup | +0.00 [-0.00, +0.00] | 0% | — (+0.00) |
 
 ### 11.0 Calibration tiers (main, storm-stretched restoration, extreme)
 
-The study is about the harm from extreme heat, so tails are reported first. The **main result** uses evidence-based parameters (restoration and load saturation fitted to local records, VALIDATION.md; transformer, water, indoor and ED parameters from data and literature). The **storm-stretched** tier draws restoration from storm-period outages, when crews are stretched. The **extreme** tier starts from pessimistic transformer settings, keeps only draws whose 2015–2025 hindcast agrees with recorded outages (history matching), and uses storm-period restoration: the worst case the records cannot rule out. The uncalibrated model is shown for reference only: validation rejected it. Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile.
+The study is about the harm from extreme heat, so tails are reported first. The **main result** uses evidence-based parameters (restoration and load saturation fitted to local records, VALIDATION.md; transformer, water, indoor and ED parameters from data and literature). The **storm-stretched** tier draws restoration from storm-period outages, when crews are stretched. The **extreme** tier starts from pessimistic transformer settings, keeps only draws whose 2015–2025 hindcast agrees with recorded outages (history matching), and uses storm-period restoration: the worst case the records cannot rule out. The uncalibrated model is shown for reference only: validation rejected it. Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile; 95% intervals from resampling runs (pipeline/tails.py).
 
 **+0 °C**
 
 | Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Worst 0.1% | Summers with an outage | Person-hours without power | Device-user visits |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Main result** | 0.80 | 2.2 | 0.94 | 2.8 | **3.8** | 5.1 | 1% | 140 | 0.0 |
-| Storm-stretched restoration | 0.79 | 2.1 | 0.93 | 2.8 | 4.0 | 7.0 | 1% | 548 | 0.0 |
-| Extreme (worst case consistent with observations) | 0.81 | 2.2 | 0.96 | 3.1 | 5.0 | 10.9 | 10% | 12,852 | 0.3 |
-| Uncalibrated (rejected) | 0.84 | 2.6 | 1.13 | 5.5 | 13.7 | 32.6 | 18% | 64,977 | 2.5 |
+| **Main result** | 1.03 | 3.0 | 1.25 | 4.1 | **5.8** | 8.1 [7.2–9.0] | 1% | 147 | 0.0 |
+| Storm-stretched restoration | 1.04 | 2.9 | 1.23 | 4.0 | 5.8 | 9.5 [6.1–10.6] | 1% | 119 | 0.0 |
+| Extreme (worst case consistent with observations) | 1.06 | 3.1 | 1.29 | 4.4 | 7.1 | 15.3 [10.7–21.2] | 10% | 12,268 | 0.3 |
+| Uncalibrated (rejected) | 1.08 | 3.4 | 1.41 | 5.9 | 12.0 | 24.3 [14.9–28.4] | 19% | 47,856 | 1.9 |
 
 **+4 °C**
 
 | Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Worst 0.1% | Summers with an outage | Person-hours without power | Device-user visits |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Main result** | 1.98 | 5.0 | 2.31 | 6.4 | **8.5** | 10.9 | 3% | 1,624 | 0.1 |
-| Storm-stretched restoration | 1.97 | 5.1 | 2.30 | 6.3 | 8.3 | 10.5 | 3% | 3,658 | 0.1 |
-| Extreme (worst case consistent with observations) | 2.09 | 5.8 | 2.56 | 8.6 | 14.1 | 25.8 | 31% | 176,494 | 4.6 |
-| Uncalibrated (rejected) | 2.94 | 36.1 | 7.89 | 54.6 | 82.3 | 112.6 | 69% | 3,171,301 | 121.1 |
+| **Main result** | 2.71 | 7.7 | 3.27 | 9.6 | **12.4** | 15.2 [14.6–15.7] | 3% | 1,691 | 0.1 |
+| Storm-stretched restoration | 2.68 | 7.3 | 3.19 | 9.3 | 12.3 | 14.9 [13.3–15.0] | 3% | 1,788 | 0.1 |
+| Extreme (worst case consistent with observations) | 2.82 | 8.5 | 3.52 | 11.2 | 16.0 | 29.2 [22.3–35.2] | 30% | 168,504 | 4.3 |
+| Uncalibrated (rejected) | 4.01 | 45.2 | 9.91 | 68.2 | 97.1 | 130.1 [105.3–139.5] | 68% | 3,081,748 | 117.3 |
 
 Tier definitions: Main result: Evidence-based parameters (2026-12-03): fitted restoration and load saturation; transformer, water, indoor and ED parameters from data and literature; Storm-stretched restoration: Main + restoration drawn from storm-period outages (crews stretched); Extreme (worst case consistent with observations): Pessimistic transformer priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K), filtered by history matching against 2015–2025 outages, with storm-period restoration; Uncalibrated (rejected): Original parameters: 3× too long restoration, unbounded cooling load, pessimistic transformer priors without the history-matching filter.
 
 ### 11.0a Extreme scenarios: season, real heat waves and compound storm events
 
-Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile. Compound runs place a thunderstorm outage at 16:00 on the hottest day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I.
+Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile. Compound runs place a thunderstorm outage at 16:00 on the hottest day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I. Derecho stress tests use the 3 May 2020 Nashville derecho instead (34.5% of customers, restoration curve from EAGLE-I). The 2012 heat wave predates the URMA analysis; its temperature field is reconstructed. 95% intervals from resampling runs.
+
+Derecho stress test (EAGLE-I, 3 May 2020): 124,019 customers out (34.5%); half restored after 43 h, 10% still out after 74 h, 1% after 130 h.
 
 Storm evidence (EAGLE-I Davidson, NOAA BNA): 379 hot days (≥ 91 °F), 121 with thunder (32%); peak share of customers out on those days median 0.40%, p90 2.7%, max 11.9%.
 
@@ -503,29 +514,43 @@ Storm evidence (EAGLE-I Davidson, NOAA BNA): 379 hot days (≥ 91 °F), 121 with
 
 | Scenario | Runs | Median | p95 | p99 | p99.9 | Worst 1% | Worst 0.1% | Device-user visits | Hospital hours without power | Worst-1% causes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Summer 2023, main result | 10,000 | 0.80 | 2.2 | 3.2 | 4.7 | **3.8** | 5.1 | 0.0 | 0.00 | 100% / 0% / 0% |
-| Summer 2023, extreme tier | 4,000 | 0.81 | 2.2 | 3.2 | 7.9 | **5.0** | 10.9 | 0.3 | 0.02 | 65% / 27% / 7% |
-| Heat wave 2024 Aug 26–30 | 2,000 | 0.78 | 2.0 | 3.1 | 4.8 | **3.8** | 5.5 | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2024 Aug 26–30 + storm on the hottest day | 2,000 | 0.86 | 2.6 | 4.8 | 15.2 | **8.7** | 17.2 | 0.9 | 0.06 | 21% / 48% / 28% |
-| Heat wave 2022 Jul 20–24 | 2,000 | 0.87 | 2.3 | 3.3 | 5.5 | **4.2** | 6.6 | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2022 Jul 20–24 + storm on the hottest day | 2,000 | 0.95 | 2.6 | 4.4 | 11.5 | **7.0** | 13.3 | 0.9 | 0.03 | 34% / 57% / 6% |
-| Heat wave 2025 Aug 15–19 | 2,000 | 0.60 | 1.7 | 2.6 | 3.7 | **3.1** | 4.4 | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2025 Aug 15–19 + storm on the hottest day | 2,000 | 0.68 | 2.1 | 4.2 | 14.4 | **8.9** | 20.2 | 0.9 | 0.02 | 14% / 47% / 36% |
-| Heat wave 2023 Aug 22–26 | 2,000 | 0.81 | 2.1 | 3.2 | 5.0 | **3.9** | 5.8 | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2023 Aug 22–26 + storm on the hottest day | 2,000 | 0.90 | 2.7 | 5.1 | 15.7 | **9.0** | 17.4 | 0.9 | 0.06 | 22% / 45% / 31% |
+| Summer 2023, main result | 10,000 | 1.03 | 3.0 | 4.7 | 6.9 | **5.8** [5.5–6.1] | 8.1 [7.2–9.0] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Summer 2023, extreme tier | 10,000 | 1.06 | 3.1 | 5.0 | 10.4 | **7.2** [6.4–8.1] | 15.2 [10.7–21.2] | 0.3 | 0.02 | 71% / 14% / 14% |
+| Heat wave 2024 Aug 26–30 | 5,000 | 0.97 | 2.8 | 4.6 | 7.6 | **5.8** [5.3–6.3] | 9.0 [7.1–10.1] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2024 Aug 26–30 + storm on the hottest day | 5,000 | 1.07 | 3.4 | 6.9 | 20.7 | **11.8** [9.7–13.9] | 27.5 [19.2–32.0] | 1.0 | 0.05 | 23% / 36% / 40% |
+| Heat wave 2024 Aug 26–30 + derecho-scale outage | 5,000 | 17.37 | 43.4 | 58.3 | 78.9 | **66.5** [63.5–69.4] | 85.1 [77.0–89.4] | 66.5 | 10.00 | 3% / 35% / 61% |
+| Heat wave 2022 Jul 20–24 | 5,000 | 1.06 | 3.0 | 4.9 | 8.2 | **6.2** [5.7–6.7] | 9.5 [7.6–10.4] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2022 Jul 20–24 + storm on the hottest day | 5,000 | 1.14 | 3.6 | 7.0 | 22.5 | **12.3** [9.7–15.6] | 33.6 [18.1–52.3] | 1.0 | 0.08 | 25% / 34% / 40% |
+| Heat wave 2022 Jul 20–24 + derecho-scale outage | 5,000 | 17.39 | 44.2 | 59.6 | 81.7 | **70.0** [65.7–74.9] | 97.0 [80.5–117.3] | 66.5 | 11.77 | 4% / 26% / 69% |
+| Heat wave 2025 Aug 15–19 | 5,000 | 0.76 | 2.4 | 3.8 | 6.4 | **4.8** [4.4–5.2] | 7.7 [6.0–8.2] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2025 Aug 15–19 + storm on the hottest day | 5,000 | 0.87 | 2.9 | 6.0 | 13.8 | **9.7** [8.0–11.5] | 22.7 [13.4–31.3] | 1.0 | 0.03 | 23% / 47% / 28% |
+| Heat wave 2025 Aug 15–19 + derecho-scale outage | 5,000 | 17.15 | 42.9 | 58.7 | 80.2 | **67.7** [64.0–71.2] | 85.5 [78.2–89.5] | 66.5 | 7.35 | 2% / 34% / 63% |
+| Heat wave 2023 Aug 22–26 | 5,000 | 1.02 | 3.0 | 4.8 | 8.0 | **6.1** [5.6–6.6] | 9.3 [7.5–10.2] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2023 Aug 22–26 + storm on the hottest day | 5,000 | 1.14 | 3.6 | 7.5 | 20.8 | **12.3** [10.2–14.5] | 27.0 [19.5–32.1] | 1.0 | 0.05 | 25% / 34% / 39% |
+| Heat wave 2023 Aug 22–26 + derecho-scale outage | 5,000 | 17.62 | 43.6 | 58.5 | 78.9 | **66.7** [63.7–69.7] | 85.3 [77.3–89.6] | 66.5 | 10.00 | 3% / 35% / 60% |
+| Heat wave 2012 Jun 28–Jul 7 (reconstructed) | 5,000 | 2.31 | 6.4 | 9.5 | 12.3 | **10.9** [10.4–11.4] | 13.5 [12.1–14.4] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + storm on the hottest day | 5,000 | 2.37 | 6.6 | 10.0 | 13.1 | **12.3** [10.9–14.5] | 23.3 [13.0–41.4] | 1.0 | 0.08 | 77% / 13% / 9% |
+| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + derecho-scale outage | 5,000 | 18.32 | 46.5 | 68.8 | 92.5 | **79.9** [75.6–83.3] | 101.3 [91.8–105.2] | 66.5 | 11.84 | 16% / 12% / 71% |
 
 **+4 °C** (added minutes per ED visit; worst-1% cause shares: heat illness / device users / hospital power)
 
 | Scenario | Runs | Median | p95 | p99 | p99.9 | Worst 1% | Worst 0.1% | Device-user visits | Hospital hours without power | Worst-1% causes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Summer 2023, main result | 10,000 | 1.98 | 5.0 | 7.4 | 9.7 | **8.5** | 10.9 | 0.1 | 0.00 | 99% / 1% / 0% |
-| Summer 2023, extreme tier | 4,000 | 2.09 | 5.8 | 9.8 | 21.0 | **14.1** | 25.8 | 4.6 | 0.24 | 29% / 44% / 27% |
-| Heat wave 2024 Aug 26–30 | 2,000 | 1.93 | 4.7 | 7.2 | 10.1 | **8.3** | 10.5 | 0.0 | 0.01 | 100% / 0% / 0% |
-| Heat wave 2024 Aug 26–30 + storm on the hottest day | 2,000 | 2.05 | 5.2 | 8.3 | 16.8 | **11.5** | 20.5 | 0.9 | 0.07 | 50% / 29% / 19% |
-| Heat wave 2022 Jul 20–24 | 2,000 | 2.05 | 5.0 | 7.6 | 10.6 | **9.2** | 14.5 | 0.0 | 0.01 | 92% / 0% / 7% |
-| Heat wave 2022 Jul 20–24 + storm on the hottest day | 2,000 | 2.15 | 5.4 | 8.5 | 13.1 | **10.6** | 17.8 | 0.9 | 0.04 | 60% / 32% / 7% |
-| Heat wave 2025 Aug 15–19 | 2,000 | 1.71 | 4.1 | 6.4 | 9.9 | **8.0** | 13.1 | 0.0 | 0.01 | 91% / 0% / 9% |
-| Heat wave 2025 Aug 15–19 + storm on the hottest day | 2,000 | 1.84 | 4.7 | 7.8 | 18.1 | **11.5** | 21.1 | 0.9 | 0.03 | 40% / 32% / 27% |
-| Heat wave 2023 Aug 22–26 | 2,000 | 1.97 | 4.8 | 7.5 | 10.2 | **8.9** | 14.0 | 0.0 | 0.01 | 92% / 0% / 8% |
-| Heat wave 2023 Aug 22–26 + storm on the hottest day | 2,000 | 2.10 | 5.5 | 8.7 | 16.9 | **12.1** | 20.6 | 0.9 | 0.07 | 49% / 25% / 24% |
+| Summer 2023, main result | 10,000 | 2.71 | 7.7 | 10.7 | 14.5 | **12.4** [11.9–12.8] | 15.2 [14.6–15.7] | 0.1 | 0.00 | 99% / 1% / 0% |
+| Summer 2023, extreme tier | 10,000 | 2.82 | 8.5 | 12.6 | 20.5 | **16.0** [14.8–17.3] | 29.2 [22.3–35.2] | 4.3 | 0.22 | 52% / 23% / 24% |
+| Heat wave 2024 Aug 26–30 | 5,000 | 2.59 | 7.4 | 10.7 | 13.9 | **12.1** [11.6–12.5] | 14.5 [13.5–15.0] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2024 Aug 26–30 + storm on the hottest day | 5,000 | 2.73 | 8.1 | 11.8 | 23.9 | **16.0** [14.2–18.0] | 30.2 [22.5–34.7] | 1.0 | 0.05 | 55% / 18% / 26% |
+| Heat wave 2024 Aug 26–30 + derecho-scale outage | 5,000 | 20.32 | 48.2 | 65.9 | 91.7 | **79.0** [74.1–83.2] | 106.5 [91.6–120.1] | 66.5 | 10.00 | 15% / 17% / 67% |
+| Heat wave 2022 Jul 20–24 | 5,000 | 2.70 | 7.7 | 11.1 | 14.4 | **12.5** [12.0–13.0] | 15.1 [14.0–15.6] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2022 Jul 20–24 + storm on the hottest day | 5,000 | 2.83 | 8.3 | 12.2 | 24.3 | **16.7** [14.4–19.8] | 36.1 [21.2–54.0] | 1.0 | 0.08 | 56% / 16% / 28% |
+| Heat wave 2022 Jul 20–24 + derecho-scale outage | 5,000 | 20.64 | 49.1 | 66.8 | 92.2 | **79.0** [73.7–84.1] | 114.0 [91.5–133.4] | 66.5 | 11.77 | 15% / 12% / 72% |
+| Heat wave 2025 Aug 15–19 | 5,000 | 2.30 | 6.5 | 9.8 | 12.8 | **11.3** [10.8–11.9] | 13.7 [12.8–14.5] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2025 Aug 15–19 + storm on the hottest day | 5,000 | 2.46 | 7.2 | 11.4 | 17.5 | **14.3** [12.9–15.8] | 26.0 [17.3–32.6] | 1.0 | 0.03 | 60% / 21% / 18% |
+| Heat wave 2025 Aug 15–19 + derecho-scale outage | 5,000 | 20.12 | 47.7 | 66.3 | 90.1 | **79.9** [74.2–85.3] | 108.7 [89.2–140.6] | 66.5 | 7.35 | 13% / 17% / 70% |
+| Heat wave 2023 Aug 22–26 | 5,000 | 2.66 | 7.6 | 10.8 | 14.2 | **12.3** [11.9–12.8] | 15.0 [13.8–15.5] | 0.0 | 0.00 | 100% / 0% / 0% |
+| Heat wave 2023 Aug 22–26 + storm on the hottest day | 5,000 | 2.84 | 8.4 | 12.2 | 24.5 | **16.7** [14.8–18.7] | 30.5 [22.9–35.1] | 1.0 | 0.05 | 53% / 17% / 29% |
+| Heat wave 2023 Aug 22–26 + derecho-scale outage | 5,000 | 20.52 | 48.2 | 66.1 | 92.8 | **79.2** [74.2–83.6] | 107.4 [92.3–120.2] | 66.5 | 10.00 | 15% / 17% / 67% |
+| Heat wave 2012 Jun 28–Jul 7 (reconstructed) | 5,000 | 4.38 | 11.3 | 14.7 | 18.1 | **16.6** [15.9–17.5] | 21.6 [18.0–27.0] | 0.1 | 0.00 | 96% / 3% / 2% |
+| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + storm on the hottest day | 5,000 | 4.46 | 11.6 | 15.0 | 18.7 | **17.8** [16.3–20.0] | 30.0 [18.5–49.0] | 1.1 | 0.08 | 83% / 8% / 9% |
+| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + derecho-scale outage | 5,000 | 23.16 | 54.0 | 80.8 | 107.9 | **93.2** [88.4–97.6] | 118.7 [106.4–127.2] | 66.6 | 11.84 | 25% / 3% / 71% |
 

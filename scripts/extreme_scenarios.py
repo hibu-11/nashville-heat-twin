@@ -23,12 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "site/data/twin/core"
 sys.path.insert(0, str(ROOT))
 from pipeline.run_all import HEATWAVES  # noqa: E402
+from pipeline.tails import tail_stats  # noqa: E402
 
 CAUSES = ("heat", "device", "power", "water", "congestion")
-
-
-def tail(t: np.ndarray, p: float):
-    return round(float(t[t >= np.percentile(t, p)].mean()), 2)
 
 
 def row(tag: str, label: str, kind: str) -> dict | None:
@@ -51,10 +48,13 @@ def row(tag: str, label: str, kind: str) -> dict | None:
              "dep_visits_mean": x["dep_visits"]["mean"], "max_air_temp_c": x.get("max_air_temp_c"),
              "worst1_causes": {k: x["decomposition"]["top1"].get(k) for k in CAUSES} if "decomposition" in x else None}
         if t is not None:
-            r |= {"worst5": tail(t, 95), "worst1": tail(t, 99), "worst01": tail(t, 99.9)}
+            ts = tail_stats(t)
+            r |= {k: ts[k] for k in ("worst5", "worst1", "worst01")} | {"p99": ts["p99"], "p999": ts["p999"]}
+            r["ci"] = {k: ts[k + "_ci"] for k in ("p99", "p999", "worst5", "worst1", "worst01")}
+            r["tail_runs"] = ts["tail_runs"]
         out["scenarios"][sc] = r
     f = out["scenarios"].get("+4", {})
-    print(f"[extreme] {label:45s} +4 °C median {f.get('median')} p95 {f.get('p95')} worst1 {f.get('worst1')} worst0.1 {f.get('worst01')}")
+    print(f"[extreme] {label:55s} +4 °C median {f.get('median')} p95 {f.get('p95')} worst1 {f.get('worst1')} worst0.1 {f.get('worst01')} {(f.get('ci') or {}).get('worst01')}")
     return out
 
 
@@ -63,12 +63,17 @@ def main():
     for tag, (_, _, label) in HEATWAVES.items():
         rows.append(row(tag, f"Heat wave {label}", "heatwave"))
         rows.append(row(f"{tag}_storm", f"Heat wave {label} + storm on the hottest day", "compound"))
+        rows.append(row(f"{tag}_derecho", f"Heat wave {label} + derecho-scale outage", "stress"))
     ev = json.loads((ROOT / "twin/evidence/hot_storm_outages.json").read_text(encoding="utf-8"))
+    de = json.loads((ROOT / "twin/evidence/derecho_2020.json").read_text(encoding="utf-8"))
     out = {"note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above "
                    "the 95th / 99th / 99.9th percentile. Compound runs place a thunderstorm outage at 16:00 on the hottest "
-                   "day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I.",
+                   "day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I. Derecho stress tests use "
+                   "the 3 May 2020 Nashville derecho instead (34.5% of customers, restoration curve from EAGLE-I). The 2012 heat wave "
+                   "predates the URMA analysis; its temperature field is reconstructed. 95% intervals from resampling runs.",
            "storm_evidence": {k: ev[k] for k in ("hot_days", "hot_days_with_thunder", "share_hot_days_with_thunder",
                                                   "peak_share_hot_thunder", "peak_customers_hot_thunder_top5")},
+           "derecho_evidence": {k: de[k] for k in ("peak_customers", "peak_share", "hours_to_half", "hours_to_10pct", "hours_to_1pct", "start_local")},
            "rows": [r for r in rows if r]}
     (CORE / "extreme_scenarios.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print("[extreme] wrote site/data/twin/core/extreme_scenarios.json")

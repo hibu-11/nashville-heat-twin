@@ -25,8 +25,9 @@ import pandas as pd
 
 from .build import ROOT
 
-DEFAULT = {"source": "urma", "dir": "raw/urma", "prefix": "urma_t2m",
+DEFAULT = {"source": "urma", "dir": "raw/urma", "prefix": "urma_t2m", "reconstructed_dir": "raw/urma_reconstructed",
            "title": "NOAA URMA 2.5 km hourly 2 m temperature analysis", "citation": "noaa_urma"}
+RECONSTRUCTED: set[int] = set()     # 【中文】本次运行用到的重建年份 / reconstructed years used in this process
 SAMPLE_M = 400.0
 METRIC_CRS = 32616
 
@@ -84,12 +85,20 @@ def series(hours: pd.DatetimeIndex, geoms: list, crs, cfg: dict | None = None) -
     hours = pd.DatetimeIndex(hours).tz_convert("UTC")
     parts, cache = [], {}
     for y in sorted(set(hours.year)):
-        d = _year(sp["dir"], sp["prefix"], int(y))
+        gdir = sp["dir"]
+        d = _year(gdir, sp["prefix"], int(y))
+        if d is None and sp.get("reconstructed_dir"):
+            # 【中文】URMA 之前的年份：读取重建的网格气温（scripts/reconstruct_heatwave.py）/ pre-URMA years: reconstructed field
+            gdir = sp["reconstructed_dir"]
+            d = _year(gdir, sp["prefix"], int(y))
+            if d is not None:
+                RECONSTRUCTED.add(int(y))
         if d is None:
-            raise FileNotFoundError(f"{sp['dir']}/{sp['prefix']}_{y}.npz missing: run scripts/fetch_urma.py --years {y}")
+            raise FileNotFoundError(f"{sp['dir']}/{sp['prefix']}_{y}.npz missing: run scripts/fetch_urma.py --years {y}"
+                                    f" (before 2014: scripts/reconstruct_heatwave.py --year {y})")
         t, v, key = d
         if key not in cache:
-            cache[key] = _weights(geoms, *_grid(sp["dir"], key), crs)
+            cache[key] = _weights(geoms, *_grid(gdir, key), crs)
         parts.append(pd.DataFrame(v @ cache[key].T, index=t))
     df = pd.concat(parts)
     df = df[~df.index.duplicated()].sort_index()
@@ -118,6 +127,11 @@ def temperature_inputs(cfg, assets, net, hours, tz):
             "source": sp["source"], "dir": sp["dir"],
             "station_minus_county_c": {"min": round(float((Ta_sub - Ta[:, None]).mean(0).min()), 2), "max": round(float((Ta_sub - Ta[:, None]).mean(0).max()), 2)},
             "zone_minus_county_c": {"min": round(float((Ta_zone - Ta[:, None]).mean(0).min()), 2), "max": round(float((Ta_zone - Ta[:, None]).mean(0).max()), 2)}}
+    yrs = sorted(set(pd.DatetimeIndex(hours).year) & RECONSTRUCTED)
+    if yrs:
+        info["reconstructed_years"] = yrs
+        info["method"] += (f"; {', '.join(map(str, yrs))} reconstructed before URMA (BNA ASOS + hot-day URMA offsets, "
+                           "scripts/reconstruct_heatwave.py)")
     return Ta, Ta_sub, Ta_zone, info
 
 
