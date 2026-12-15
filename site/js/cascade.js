@@ -214,7 +214,7 @@ function stop() {
 function buildPanel() {
   const seg = $("scenario");
   seg.innerHTML = Object.keys(S.summary.scenarios).map((k) =>
-    `<button role="radio" data-k="${k}" aria-checked="${k === S.scen}">${k === "+0" ? "2023 observed" : `${k} °C`}</button>`).join("");
+    `<button role="radio" data-k="${k}" aria-checked="${k === S.scen}">${k === "+0" ? "2023 observed" : scenLabel(k)}</button>`).join("");
   seg.querySelectorAll("button").forEach((b) => b.addEventListener("click", async () => {
     await loadScenario(b.dataset.k);
     seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
@@ -242,7 +242,7 @@ function updateNow() {
   const sum = (ids) => ids.reduce((s, id) => s + (p(id) ?? 0), 0);
   const ids = (t) => S.nodes.features.filter((f) => f.properties.asset_type === t).map((f) => f.properties.asset_id);
   const rows = [
-    ["Air temperature", `${fmt(S.ts.air_temp_c[h] + off)} °C`, S.ts.storm[h] ? "thunder within ±3 h" : ""],
+    ["Air temperature", `${fmt(toF(S.ts.air_temp_c[h] + off))} °F`, S.ts.storm[h] ? "thunder within ±3 h" : ""],
     ["Substations down (expected)", fmt(ser.subs[h], 2), `of ${S.summary.network.substations}`],
     ["Population without power (mean)", `${int(ser.mean[h])}`, `outage in ${pct(ser.share[h], 1)} of runs`],
     ["Hospitals without power", fmt(sum(ids("hospital")), 2), `of ${S.summary.network.hospitals}`],
@@ -338,8 +338,8 @@ function buildExtras() {
   if (S.river) {
     const tw = S.river.tw_c.filter((v) => v !== null);
     rows.push(`<tr><th colspan="2">River cooling (M-18): ${S.river.plants.length} once-through plants, ${int(S.river.plant_capacity_mw)} MW</th></tr>
-      <tr><td>Max modelled river temperature, 2014–2025</td><td>${fmt(Math.max(...tw), 1)} °C</td></tr>
-      <tr><td>Stream-temperature fit (RMSE, R²)</td><td>${fmt(S.river.stream_model.rmse_c, 1)} °C, ${fmt(S.river.stream_model.r2, 2)}</td></tr>`);
+      <tr><td>Max modelled river temperature, 2014–2025</td><td>${fmt(toF(Math.max(...tw)), 1)} °F</td></tr>
+      <tr><td>Stream-temperature fit (RMSE, R²)</td><td>${fmt(S.river.stream_model.rmse_c * 1.8, 1)} °F, ${fmt(S.river.stream_model.r2, 2)}</td></tr>`);
   }
   if (S.calib) {
     const r = S.calib.data_only.daily_tmax_vs_daily_max_outages_non_storm;
@@ -357,7 +357,7 @@ function buildValidation() {
   const ci = (r) => r.rho === null ? "—" : `${fmt(r.rho, 2)} [${fmt(r.lo, 2)}, ${fmt(r.hi, 2)}]`;
   const a = (r) => r.auc === null || r.auc === undefined ? "—" : fmt(r.auc, 2);
   const bins = v.observed_by_temperature_non_storm.map((b) =>
-    `<tr><td>${b.bin_c.replace("(", "").replace("]", "").replace(", ", "–")} °C</td><td>${b.hours}</td><td>${int(b.median)}</td><td>${int(b.p90)}</td></tr>`).join("");
+    `<tr><td>${b.bin_c.replace("(", "").replace("]", "").split(", ").map((c) => Math.round(toF(Number(c)))).join("–")} °F</td><td>${b.hours}</td><td>${int(b.median)}</td><td>${int(b.p90)}</td></tr>`).join("");
   $("validation").innerHTML = `
     <table class="vt"><tbody>
       <tr><th colspan="2">Power: model vs EAGLE-I (Spearman ρ, 95% day-block CI)</th></tr>
@@ -392,7 +392,7 @@ function buildChart() {
   const x = (i) => pad.l + (i / (n - 1)) * (W - pad.l - pad.r);
   const ta = S.ts.air_temp_c.map((t) => t + off);
   const tH = 34, tTop = pad.t;
-  const tMin = 15, tMax = 45;
+  const tMin = 59, tMax = 113;   // °F (15–45 °C)
   const yT = (t) => tTop + (1 - (t - tMin) / (tMax - tMin)) * tH;
   const pTop = tTop + tH + 10, pH = H - pTop - pad.b;
   const pMax = Math.max(1, ...ser.p95);
@@ -400,7 +400,7 @@ function buildChart() {
   const yP = (v) => pTop + (1 - v / pMax) * pH;
   const yO = (v) => pTop + (1 - v / oMax) * pH;
   const poly = (arr, y) => arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-  // 【中文】雷暴小时与 ≥ 35 °C 的日子做底色 / shade storm hours and days reaching 35 °C
+  // 【中文】雷暴小时与 ≥ 35 °C 的日子做底色 / shade storm hours and days reaching 35 °C (95 °F)
   const storm = S.ts.storm.map((s, i) => (s ? `<rect x="${x(i)}" y="${pTop}" width="${Math.max(1, x(1) - x(0))}" height="${pH}" class="c-storm"/>` : "")).join("");
   const hot = [];
   for (let d = 0; d < n; d += 24) {
@@ -417,9 +417,9 @@ function buildChart() {
   }
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" id="chartSvg" role="img" aria-label="Hourly air temperature, modelled population without power and observed outages">
     ${hot.join("")}${storm}${months.join("")}
-    <polyline points="${poly(ta, yT)}" class="c-ta"/>
-    <text x="${pad.l - 6}" y="${yT(40) + 3}" class="c-txt" text-anchor="end">40 °C</text>
-    <text x="${pad.l - 6}" y="${yT(20) + 3}" class="c-txt" text-anchor="end">20 °C</text>
+    <polyline points="${poly(ta.map(toF), yT)}" class="c-ta"/>
+    <text x="${pad.l - 6}" y="${yT(100) + 3}" class="c-txt" text-anchor="end">100 °F</text>
+    <text x="${pad.l - 6}" y="${yT(70) + 3}" class="c-txt" text-anchor="end">70 °F</text>
     <polygon points="${x(0)},${yP(0)} ${poly(ser.p95, yP)} ${x(n - 1)},${yP(0)}" class="c-band"/>
     <polyline points="${poly(ser.mean, yP)}" class="c-mod"/>
     <polyline points="${poly(S.ts.observed_customers_out, yO)}" class="c-obs"/>
@@ -429,10 +429,10 @@ function buildChart() {
     <rect x="${pad.l}" y="0" width="${W - pad.l - pad.r}" height="${H}" fill="transparent" id="hit"/>
   </svg>`;
   S.chartX = x; S.chartPad = pad; S.chartW = W;
-  $("dockLegend").innerHTML = `<span><i class="lg c-ta-i"></i>Air temperature${off ? ` (+${off} °C)` : ""}</span>
+  $("dockLegend").innerHTML = `<span><i class="lg c-ta-i"></i>Air temperature${off ? ` (${scenLabel(S.scen)})` : ""}</span>
     <span><i class="lg c-mod-i"></i>Modelled population without power (mean; band = p95, left axis)</span>
     <span><i class="lg c-obs-i"></i>Observed customers out, Davidson County (EAGLE-I, right axis)</span>
-    <span><i class="lg c-storm-i"></i>Thunder ±3 h</span><span><i class="lg c-hot-i"></i>Day ≥ 35 °C</span>`;
+    <span><i class="lg c-storm-i"></i>Thunder ±3 h</span><span><i class="lg c-hot-i"></i>Day ≥ 95 °F</span>`;
   const svg = $("chartSvg");
   const pick = (ev) => {
     const r = svg.getBoundingClientRect();
@@ -486,6 +486,9 @@ function openCard(props) {
 
 // ------------------------------------------------------------------ utils
 async function json(url) { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }
+// 【中文】显示单位：模型与数据为 °C，页面显示 °F / display units: model and data stay in °C, the page shows °F
+function toF(c) { return c * 9 / 5 + 32; }
+function scenLabel(k) { return { "+0": "+0 °F", "+2": "+3.6 °F", "+4": "+7.2 °F" }[k] ?? `+${+(Number(k) * 1.8).toFixed(1)} °F`; }
 function fmt(v, d = 1) { return v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toFixed(d); }
 function int(v) { return v === null || v === undefined ? "—" : Math.round(v).toLocaleString("en-US"); }
 function pct(v, d = 0) { return v === null || v === undefined ? "—" : `${(v * 100).toFixed(d)}%`; }

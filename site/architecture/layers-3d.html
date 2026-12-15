@@ -240,16 +240,16 @@ aside h3 { font: 600 11px/1 var(--font-body); letter-spacing: 0.1em; text-transf
     { id: "transport", name: "Transportation", sub: "signals and network" },
     { id: "health", name: "Health & Population", sub: "services and exposure" },
   ];
-  const SCEN = ["+0 °C", "+2 °C", "+4 °C"];
+  const SCEN = ["+0 °F", "+3.6 °F", "+7.2 °F"];   // +0 / +2 / +4 °C warming, shown in °F
 
   // x, z on a 64 × 30 plane; d = deferred
   const N = [
     { id: "bna", L: 0, x: -25, z: -5, name: "BNA air temperature", k: "Driver",
       desc: "Hourly ASOS observations at Nashville International Airport. Warming scenarios add a uniform offset to every hour.",
-      params: ["Scenarios +0 / +2 / +4 °C", "Period Jun 1 – Aug 31, 2023 (2,208 h)"], src: "Iowa Environmental Mesonet ASOS archive" },
+      params: ["Scenarios +0 / +3.6 / +7.2 °F", "Period Jun 1 – Aug 31, 2023 (2,208 h)"], src: "Iowa Environmental Mesonet ASOS archive" },
     { id: "field", L: 0, x: -12, z: 3, name: "Urban air field θA(x,t)", k: "K1", method: "M-6",
       desc: "Ridge regression on the 2022 heat traverse (impervious cover, forest, water, elevation) gives a local anomaly for every substation and zone, interpolated between morning, afternoon and evening.",
-      params: ["CV RMSE 0.44–0.66 °C", "Station offsets −3.0 to +0.9 °C", "Zone offsets −2.5 to +0.6 °C"], src: "Shandas et al. 2019; Ho et al. 2014" },
+      params: ["CV RMSE 0.8–1.2 °F", "Station offsets −5.4 to +1.6 °F", "Zone offsets −4.5 to +1.1 °F"], src: "Shandas et al. 2019; Ho et al. 2014" },
     { id: "lst", L: 0, x: 8, z: 10, d: "D3", name: "Land surface temperature", k: "D3",
       desc: "Hourly 10 m LST for July 2023. Used only by the deferred pavement module.",
       params: ["165 frames, 26 flagged suspect"], src: "Nashville LST hourly 2023" },
@@ -262,7 +262,7 @@ aside h3 { font: 600 11px/1 var(--font-body); letter-spacing: 0.1em; text-transf
       params: ["Δθ_TO,R 50 / 55 / 60 K", "Δθ_H,R 20 / 25 / 30 K", "R 3.0 / 4.5 / 6.0", "τ_TO 2 / 3 / 4 h"], src: "IEEE C57.91-2011" },
     { id: "failure", L: 1, x: 2, z: 5, name: "Substation thermal failure", k: "K3", method: "Eq. 7, 10",
       desc: "Probit fragility on hot-spot temperature. A failed station stays out for a fixed repair time.",
-      params: ["θ50 130 / 140 / 150 °C", "σ 5 / 8 / 12 K", "Repair 4 / 8 / 24 h"], src: "Shinozuka et al. 2000",
+      params: ["θ50 266 / 284 / 302 °F", "σ 9 / 14 / 22 °F", "Repair 4 / 8 / 24 h"], src: "Shinozuka et al. 2000",
       stats: [["Thermal failures per run", ["1.01", "9.65", "57.8"]]] },
     { id: "margin", L: 1, x: -7, z: -10, name: "TVA supply margin", k: "K4", method: "M-18, demand side",
       desc: "Hourly TVA load from EIA-930, scaled by the load slope under warming, against available capacity a · 38,472 MW plus imports.",
@@ -283,8 +283,8 @@ aside h3 { font: 600 11px/1 var(--font-body); letter-spacing: 0.1em; text-transf
       desc: "Motter–Lai redistribution among equal-voltage peers. Deferred: with an assumed tolerance α it produced about 91% of person-hours without power in the full model, and topological redistribution can misstate grid vulnerability. Returns as DC power flow once ratings are available.",
       params: ["α 0.15 / 0.35 / 1.45"], src: "Motter & Lai 2002; Hines et al. 2010; Dobson et al. 2007" },
     { id: "river", L: 1, x: -24, z: 10, d: "D2", name: "River-temperature derate", k: "D2",
-      desc: "Cumberland water temperature from a Mohseni model limits once-through cooled plants (Cumberland 2,470 MW, Gallatin 1,556 MW). Deferred: the modelled river never reached the threshold in 2014–2025 (max 27.3 °C).",
-      params: ["T_lim 29 / 31 / 33 °C", "Q_min 3,000 / 4,000 / 5,000 cfs"], src: "van Vliet et al. 2012; Mohseni et al. 1998" },
+      desc: "Cumberland water temperature from a Mohseni model limits once-through cooled plants (Cumberland 2,470 MW, Gallatin 1,556 MW). Deferred: the modelled river never reached the threshold in 2014–2025 (max 81.1 °F).",
+      params: ["T_lim 84 / 88 / 91 °F", "Q_min 3,000 / 4,000 / 5,000 cfs"], src: "van Vliet et al. 2012; Mohseni et al. 1998" },
 
     { id: "plant", L: 2, x: 10, z: -9, name: "Water treatment plants", k: "K6", method: "Eq. 13",
       desc: "Each plant is powered by its zone; standby generation can fail on demand.",
@@ -313,7 +313,7 @@ aside h3 { font: 600 11px/1 var(--font-body); letter-spacing: 0.1em; text-transf
       stats: [["Largest cell increase to a hospital, p95", ["0.4 min", "1.2 min", "2.0 min"]]] },
     { id: "pavement", L: 3, x: -8, z: 8, d: "D3", name: "Pavement heat distress", k: "D3",
       desc: "7-day maximum LST against the PG binder grade. Deferred: a long-run maintenance pathway, and the LST score did not beat segment length as a predictor of 311 requests.",
-      params: ["x50 60 / 64 / 70 °C"], src: "Underwood et al. 2017; Chinowsky et al. 2013" },
+      params: ["x50 140 / 147 / 158 °F"], src: "Underwood et al. 2017; Chinowsky et al. 2013" },
 
     { id: "pop", L: 4, x: -6, z: -10, name: "Population in zones", k: "Input",
       desc: "ACS counts by ZCTA allocated to service zones by area.",
@@ -332,11 +332,11 @@ aside h3 { font: 600 11px/1 var(--font-body); letter-spacing: 0.1em; text-transf
       stats: [["Hospital Δ mean (p99)", ["0.003 (0.06) min", "0.013 (0.15) min", "0.046 (0.28) min"]], ["Dialysis Δ mean (p99)", ["0.03 (1.6) min", "0.15 (1.8) min", "0.46 (5.3) min"]], ["EMS Δ mean (p99)", ["0.002 (0.04) min", "0.007 (0.06) min", "0.023 (0.10) min"]]] },
     { id: "indoor", L: 4, x: 4, z: -2, name: "Indoor temperature", k: "K9", method: "M-32",
       desc: "First-order RC model. A powered home with AC holds its set point; after power loss it relaxes toward outdoor air plus gains. Homes without AC always free-run.",
-      params: ["τ_b 5 / 15 / 40 h", "ΔT_gain 1 / 3 / 6 K (day), 1 K night", "T_set 23 / 24 / 25 °C", "AC share 0.85 / 0.92 / 0.97"], src: "Stone et al. 2023; Sun et al. 2020",
-      stats: [["Highest indoor °C, AC home in outage", ["32.5", "36.3", "40.7"]], ["Person-hours without AC from outages", ["31k", "292k", "1.59M"]]] },
+      params: ["τ_b 5 / 15 / 40 h", "ΔT_gain 1.8 / 5.4 / 10.8 °F (day), 1.8 °F night", "T_set 73 / 75 / 77 °F", "AC share 0.85 / 0.92 / 0.97"], src: "Stone et al. 2023; Sun et al. 2020",
+      stats: [["Highest indoor °F, AC home in outage", ["90.5", "97.3", "105.3"]], ["Person-hours without AC from outages", ["31k", "292k", "1.59M"]]] },
     { id: "exposure", L: 4, x: 12, z: -10, name: "Indoor heat exposure", k: "K9", method: "M-33",
       desc: "Person-hours with indoor temperature at or above the threshold, caused by outages; the no-AC background is reported alongside as a yardstick.",
-      params: ["T_thr 26 / 28 / 32 °C"], src: "Stone et al. 2023",
+      params: ["T_thr 79 / 82 / 90 °F"], src: "Stone et al. 2023",
       stats: [["From outages, everyone", ["4.0k", "67k", "567k"]], ["Aged 65+", ["374", "6.3k", "53k"]], ["Below poverty", ["727", "12k", "102k"]], ["Background, homes without AC", ["6.7M", "13.0M", "18.3M"]]] },
     { id: "deaths", L: 4, x: 24, z: -10, d: "D6", name: "Deaths & ED visits", k: "D6",
       desc: "Exposure–response with an outage modifier. Deferred until a Nashville temperature–mortality curve and baseline deaths are available; indoor exposure is its input.",

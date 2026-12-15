@@ -22,6 +22,13 @@ const ONLINE_BASEMAP = {
 };
 
 const FIELD_LABELS = { asset_id: "Asset ID" };
+// 【中文】显示单位：数据与 layers.json 保持 °C，页面显示 °F；差值类图层（振幅、相对机场距平、标准差）只乘 1.8
+// Display units: data and layers.json stay in °C; the page shows °F. Difference layers (amplitude,
+// anomaly vs a reference, standard deviation) are scaled by 1.8 without the +32 offset.
+const isC = (u) => u === "°C" || u === "℃" || u === "degC";
+const isDelta = (s) => /(_amp_|amplitude|anomal|\bvs\b|offset|\bstd\b|_std\b)/i.test(s);
+const dispUnits = (u) => (isC(u) ? "°F" : u);
+const dispVal = (v, u, delta = false) => (v === null || v === undefined || !isC(u) ? v : delta ? v * 1.8 : v * 9 / 5 + 32);
 const VALUE_KINDS = new Set(["raster", "raster_series"]); // 【中文】一次只显示一个 / one at a time
 
 const state = {
@@ -485,10 +492,11 @@ function layerRow(l) {
 
 function layerSub(l) {
   const m = state.meta[l.id];
-  if (l.kind === "raster" && m) return `${fmt(m.vmin)}–${fmt(m.vmax)} ${m.units}`;
+  const dl = isDelta(`${l.id} ${l.title}`);
+  if (l.kind === "raster" && m) return `${fmt(dispVal(m.vmin, m.units, dl))}–${fmt(dispVal(m.vmax, m.units, dl))} ${dispUnits(m.units)}`;
   if (l.kind === "raster_series" && m) {
     const days = new Set(m.frames.map((f) => localDate(f.t))).size;
-    return `${m.frames.length} hours over ${days} days · ${fmt(m.range[0], 0)}–${fmt(m.range[1], 0)} ${m.units}`;
+    return `${m.frames.length} hours over ${days} days · ${fmt(dispVal(m.range[0], m.units, dl), 0)}–${fmt(dispVal(m.range[1], m.units, dl), 0)} ${dispUnits(m.units)}`;
   }
   if (l.kind === "vector") {
     const extra = l.hourly ? " · hourly colour" : l.aggregated ? " · aggregated" : "";
@@ -545,8 +553,9 @@ function updateLegends() {
   if (s) {
     $("readoutLayer").textContent = s.l.title;
     $("ramp").style.background = `linear-gradient(90deg, ${s.stops.join(",")})`;
-    $("rampMin").textContent = `${fmt(s.vmin)} ${s.units}`;
-    $("rampMax").textContent = `${fmt(s.vmax)} ${s.units}`;
+    const dl = isDelta(`${s.l.id} ${s.l.title}`);
+    $("rampMin").textContent = `${fmt(dispVal(s.vmin, s.units, dl))} ${dispUnits(s.units)}`;
+    $("rampMax").textContent = `${fmt(dispVal(s.vmax, s.units, dl))} ${dispUnits(s.units)}`;
     $("rampWrap").hidden = false;
   } else {
     $("readoutLayer").textContent = "No temperature layer selected";
@@ -565,7 +574,7 @@ function updateLegends() {
     } else if (v.color) {
       d.innerHTML = `${v.title}${v.color.label ? ` · ${v.color.label}` : ""}
         <div class="ramp" style="background:linear-gradient(90deg, ${v.color.stops.join(",")})"></div>
-        <div class="ramp-labels"><span>${fmt(v.color.vmin)} ${v.color.units}</span><span>${fmt(v.color.vmax)} ${v.color.units}</span></div>`;
+        <div class="ramp-labels"><span>${fmt(dispVal(v.color.vmin, v.color.units, isDelta(v.color.field ?? "")))} ${dispUnits(v.color.units)}</span><span>${fmt(dispVal(v.color.vmax, v.color.units, isDelta(v.color.field ?? "")))} ${dispUnits(v.color.units)}</span></div>`;
     } else continue;
     if (v.aggregated) d.insertAdjacentHTML("beforeend", `<div class="vnote">Aggregated counts only; individual requests are not published.</div>`);
     vl.appendChild(d);
@@ -619,9 +628,9 @@ async function updateValue({ lng, lat }) {
       $("readoutUnit").textContent = "";
       $("marker").hidden = true;
     } else {
-      $("readoutNum").textContent = fmt(v, 1);
+      $("readoutNum").textContent = fmt(dispVal(v, s.units, isDelta(`${s.l.id} ${s.l.title}`)), 1);
       $("readoutNum").classList.remove("idle");
-      $("readoutUnit").textContent = s.units;
+      $("readoutUnit").textContent = dispUnits(s.units);
       const t = Math.min(1, Math.max(0, (v - s.vmin) / (s.vmax - s.vmin)));
       $("marker").style.left = `${t * 100}%`;
       $("marker").hidden = false;
@@ -644,7 +653,12 @@ function renderFeature(f) {
   const fields = [...(layer.popup_fields ?? []), ...(layer.aggregated ? [] : ["asset_id"])];
   const rows = fields
     .filter((k) => f.properties[k] !== undefined && f.properties[k] !== null && f.properties[k] !== "")
-    .map((k) => `<dt>${labels[k] ?? k}</dt><dd>${fmtProp(f.properties[k])}</dd>`).join("");
+    .map((k) => {
+      const lab = String(labels[k] ?? k), c = /\((°C|℃)\)/.test(lab), v = f.properties[k];
+      // 【中文】属性标签带 (°C) 的字段按 °F 显示 / fields labelled (°C) are shown in °F
+      return c ? `<dt>${lab.replace(/\((°C|℃)\)/, "(°F)")}</dt><dd>${fmtProp(typeof v === "number" ? dispVal(v, "°C", isDelta(`${k} ${lab}`)) : v)}</dd>`
+        : `<dt>${lab}</dt><dd>${fmtProp(v)}</dd>`;
+    }).join("");
   const series = state.series?.assets[layer.id];
   const r = series?.row.get(f.properties.asset_id);
   let chart = "";
@@ -659,7 +673,7 @@ function renderFeature(f) {
 
 function exposureChart(a, r) {
   const S = state.series, frames = S.meta.frames;
-  const vals = frames.map((_, i) => { const v = a.values[r * a.n + i]; return v === a.nodata ? null : v / a.scale; });
+  const vals = frames.map((_, i) => { const v = a.values[r * a.n + i]; return v === a.nodata ? null : dispVal(v / a.scale, S.meta.units); });
   const ok = vals.filter((v) => v !== null);
   if (!ok.length) return `<p class="chart-empty">No hourly LST for this asset.</p>`;
   const W = 264, H = 92, pad = { l: 26, r: 4, t: 6, b: 14 };
@@ -678,8 +692,8 @@ function exposureChart(a, r) {
   const mean = (w) => { const v = vals.filter((v, i) => v !== null && inWindow(frames[i].date, w)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
   const mh = mean(heat), mb = mean(base);
   const summary = mh !== null && mb !== null
-    ? `<p class="chart-sum">Heat window mean <b>${fmt(mh)} °C</b> · baseline ${fmt(mb)} °C (${mh - mb >= 0 ? "+" : ""}${fmt(mh - mb)})</p>` : "";
-  return `<div class="chart"><div class="chart-title">Hourly LST at this asset, ${S.meta.units}</div>
+    ? `<p class="chart-sum">Heat window mean <b>${fmt(mh)} ${dispUnits(S.meta.units)}</b> · baseline ${fmt(mb)} ${dispUnits(S.meta.units)} (${mh - mb >= 0 ? "+" : ""}${fmt(mh - mb)})</p>` : "";
+  return `<div class="chart"><div class="chart-title">Hourly LST at this asset, ${dispUnits(S.meta.units)}</div>
     <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Hourly land surface temperature for this asset">
       ${band}
       <line class="c-axis" x1="${pad.l}" x2="${W - pad.r}" y1="${H - pad.b}" y2="${H - pad.b}"/>
@@ -772,15 +786,15 @@ async function openChain() {
     body.innerHTML = `<p class="status">${c?.reason ?? "No chain check yet."}</p>`;
   } else {
     const rows = c.bins.map((b) => `<tr><td>${b.bin}</td><td>${b.assets.toLocaleString()}</td><td>${fmt(b.km)}</td>
-      <td>${fmt(b.lst_heat_min)}–${fmt(b.lst_heat_max)}</td><td>${fmt(b.lst_base_mean)}</td><td>${fmt(b.lst_heat_mean)}</td>
+      <td>${fmt(dispVal(b.lst_heat_min, "°C"))}–${fmt(dispVal(b.lst_heat_max, "°C"))}</td><td>${fmt(dispVal(b.lst_base_mean, "°C"))}</td><td>${fmt(dispVal(b.lst_heat_mean, "°C"))}</td>
       <td>${b.events_baseline}</td><td>${b.events_heatwave}</td>
       <td>${fmt(b.per_100km_day_baseline, 2)}</td><td>${fmt(b.per_100km_day_heatwave, 2)}</td></tr>`).join("");
     body.innerHTML = `<p class="lead">Road segments grouped by their mean hourly LST during the heat window
       (${shortDate(c.heatwave.start)}–${shortDate(c.heatwave.end)}), with 311 road requests matched to the same segments.
       Baseline: ${shortDate(c.baseline.start)}–${shortDate(c.baseline.end)}.</p>
       <table><thead>
-        <tr><th rowspan="2">LST quintile</th><th rowspan="2">Segments</th><th rowspan="2">km</th><th rowspan="2">Heat-window LST range (°C)</th>
-          <th colspan="2">Mean LST (°C)</th><th colspan="2">Requests</th><th colspan="2">Per 100 km per day</th></tr>
+        <tr><th rowspan="2">LST quintile</th><th rowspan="2">Segments</th><th rowspan="2">km</th><th rowspan="2">Heat-window LST range (°F)</th>
+          <th colspan="2">Mean LST (°F)</th><th colspan="2">Requests</th><th colspan="2">Per 100 km per day</th></tr>
         <tr><th>Baseline</th><th>Heat</th><th>Baseline</th><th>Heat</th><th>Baseline</th><th>Heat</th></tr>
       </thead><tbody>${rows}</tbody></table>
       <p class="note">${c.note} ${c.assets_with_exposure.toLocaleString()} of ${c.assets_total.toLocaleString()} segments have hourly

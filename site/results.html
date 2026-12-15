@@ -91,7 +91,7 @@ button.ghost:hover { border-color: var(--muted); }
 .key .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
 .key .dia { width: 8px; height: 8px; border: 1.6px solid var(--muted); transform: rotate(45deg); }
 .stats { display: grid; gap: 0; border-left: 1px solid var(--rule); padding-left: 24px; align-content: center; }
-.stat { display: grid; grid-template-columns: 54px 1fr; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.stat { display: grid; grid-template-columns: 68px 1fr; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .stat:last-child { border-bottom: 0; }
 .stat .sc { font: 600 14px var(--font-mono); color: var(--sc); }
 .stat .big { font: 700 34px/1 var(--font-display); color: var(--ink); }
@@ -193,7 +193,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
   <section>
     <div class="shead"><h2>Results by category</h2><p>Open a row for the figures, charts and caveats behind it.</p>
       <div class="tools"><button type="button" class="ghost" id="open-all">Expand all</button><button type="button" class="ghost" id="close-all">Collapse all</button></div></div>
-    <div class="colhead" aria-hidden="true"><span style="text-align:left">Category</span><span class="c0">+0 °C</span><span class="c2">+2 °C</span><span class="c4">+4 °C</span><span></span></div>
+    <div class="colhead" aria-hidden="true"><span style="text-align:left">Category</span><span class="c0">+0 °F</span><span class="c2">+3.6 °F</span><span class="c4">+7.2 °F</span><span></span></div>
     <div class="cats" id="cats"></div>
   </section>
 
@@ -225,12 +225,20 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
   const trio = (k, q = "mean", f = fmt) => SC.map(s => f(st(k, s, q)));
   const ratio = (a, b) => b ? a / b : null;
   const ttc = s => S(s).time_to_care_min;
+  // ---- display units: the model and its outputs work in °C; the page shows °F (display only)
+  const toF = c => c * 9 / 5 + 32, SCF = { "+0": "+0 °F", "+2": "+3.6 °F", "+4": "+7.2 °F" }, scF = k => SCF[k] || k;
+  const fF = (c, d = 0) => c == null ? "—" : toF(c).toFixed(d) + " °F", dF = (c, d = 1) => (c * 1.8).toFixed(d);
+  // °C text that comes with the data (labels, descriptions): "+4 °C" and "σ 5–12 K" are differences, others absolute
+  const txtF = s => String(s).replace(/([+]?)(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? ?°C/g, (m, plus, a, b) => {
+      const d = (a.split(".")[1] || "").length, cv = v => plus ? (v * 1.8).toFixed(v * 1.8 % 1 ? 1 : 0) : toF(+v).toFixed(d);
+      return plus + cv(+a) + (b ? "–" + cv(+b) : "") + " °F"; })
+    .replace(/(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?) K\b/g, (m, a, b) => Math.round(a * 1.8) + "–" + Math.round(b * 1.8) + " °F");
 
   // ---- header facts
   const N = D.network;
   document.getElementById("facts").innerHTML = [
     ["Period", `${D.period[0]} to ${D.period[1]}, hourly`],
-    ["Scenarios", "+0 °C is summer 2023 as observed; +2 and +4 °C add uniform warming"],
+    ["Scenarios", "+0 °F is summer 2023 as observed; +3.6 and +7.2 °F add uniform warming"],
     ["Runs", `${D.runs.toLocaleString("en-US")} Monte Carlo summers per scenario`],
     ["Area", `${fmt(D.population)} people · ${N.substations} substations · ${N.zones} service zones · ${N.hospitals} hospitals`],
     ["Model run", `${D.run_id.slice(0, 20)}… · ${D.created}`],
@@ -239,11 +247,11 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
 
   // ---- headline ladder (log scale, drawn to scale)
   (function ladder() {
-    const W = 640, H = 196, L = 54, R = 18, T = 14, rowH = 46;
+    const W = 640, H = 196, L = 70, R = 18, T = 14, rowH = 46;
     const top999 = Math.max(...SC.map(k => ttc(k)["99.9"] || ttc(k)["95"])), hiV = [20, 30, 60, 180, 600].find(v => v >= top999 * 1.6) || 600;
     const lo = Math.log10(0.3), hi = Math.log10(hiV);
     const x = v => L + (Math.log10(Math.max(0.3, v)) - lo) / (hi - lo) * (W - L - R);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Added time to care per emergency visit at +0, +2 and +4 °C: dot = median, band = 5th–95th percentile, ticks = 99th and 99.9th percentiles.">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Added time to care per emergency visit at +0, +3.6 and +7.2 °F: dot = median, band = 5th–95th percentile, ticks = 99th and 99.9th percentiles.">`;
     [0.5, 1, 2, 5, 10, 20, 30, 60, 180, 600].filter(v => v <= hiV).forEach(v => {
       s += `<line class="grid" x1="${x(v).toFixed(1)}" y1="${T}" x2="${x(v).toFixed(1)}" y2="${T + rowH * 3}"/>` +
         `<text x="${x(v).toFixed(1)}" y="${T + rowH * 3 + 16}" text-anchor="middle">${v}</text>`;
@@ -251,7 +259,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
     s += `<text x="${W - R}" y="${H - 2}" text-anchor="end">minutes per visit</text>`;
     SC.forEach((sc, i) => {
       const t = ttc(sc), y = T + rowH * i + rowH / 2, col = `var(--s${sc.slice(1)})`;
-      s += `<text class="lbl" x="${L - 12}" y="${y + 4}" text-anchor="end" style="fill:${col}">${sc} °C</text>`;
+      s += `<text class="lbl" x="${L - 12}" y="${y + 4}" text-anchor="end" style="fill:${col}">${scF(sc)}</text>`;
       s += `<line x1="${x(t["5"]).toFixed(1)}" y1="${y}" x2="${x(t["95"]).toFixed(1)}" y2="${y}" style="stroke:${col}" stroke-width="8" stroke-linecap="round" opacity="0.32"/>`;
       s += `<circle cx="${x(t["50"]).toFixed(1)}" cy="${y}" r="6" style="fill:${col}"/>`;
       s += `<rect x="${(x(t.mean) - 4.5).toFixed(1)}" y="${y - 4.5}" width="9" height="9" transform="rotate(45 ${x(t.mean).toFixed(1)} ${y})" style="fill:var(--sheet);stroke:${col}" stroke-width="1.8"/>`;
@@ -266,7 +274,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
     document.getElementById("ladder").innerHTML = s + "</svg>";
     document.getElementById("stats").innerHTML = SC.map(sc => {
       const t = ttc(sc);
-      return `<div class="stat" style="--sc:var(--s${sc.slice(1)})"><span class="sc">${sc} °C</span><span class="big">+${mn(t["50"])}<small>min median</small></span>` +
+      return `<div class="stat" style="--sc:var(--s${sc.slice(1)})"><span class="sc">${scF(sc)}</span><span class="big">+${mn(t["50"])}<small>min median</small></span>` +
         `<span class="rest">p95 +${mn(t["95"])} · p99 +${mn(t["99"])} · p99.9 +${mn(t["99.9"])} min</span></div>`;
     }).join("");
   })();
@@ -285,23 +293,23 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
   const cmix = c => { const w = c && c.worst1_causes; if (!w) return null; const tot = ["heat", "device", "power", "water", "congestion"].reduce((a, k) => a + (w[k] || 0), 0) || 1; return k => (w[k] || 0) / tot; };
   const m4 = TR ? TR.main : null, d01 = S("+4").decomposition;
   const F = [
-    [ttc("+4")["50"] < 3 ? "A typical visit adds a minute or two." : "A typical visit adds a few minutes.", `The median added time to care rises from ${mn(ttc("+0")["50"])} to ${mn(ttc("+4")["50"])} min between +0 and +4 °C, almost all of it extra waiting as heat illness fills emergency departments.`],
-    ["The tail grows faster than the middle.", `At +4 °C the 95th, 99th and 99.9th percentiles are ${mn(ttc("+4")["95"])}, ${mn(ttc("+4")["99"])} and ${mn(ttc("+4")["99.9"])} min (at +0 °C ${mn(ttc("+0")["95"])}, ${mn(ttc("+0")["99"])} and ${mn(ttc("+0")["99.9"])}).` + (m4 && m4.worst1 != null ? ` The worst 1% of summers average ${mn(m4.worst1)} min and the worst 0.1% ${mn(m4.worst01)} min.` : "")],
-    ...(top ? [[top.heat / top.total > 0.5 ? "Heat illness sets the extremes of a hot summer." : "Outages set the extremes of a hot summer.", `In the worst 1% of +4 °C summers ${pc(top.heat / top.total)} of the added time comes from heat-illness visits crowding emergency departments, ${pc(top.device / top.total)} from home medical device users and ${pc(top.power / top.total)} from hospital power loss.`]] : []),
-    ...(xc && xh ? [["A storm on the hottest day makes the worst cases worse.", `With a thunderstorm outage on the hottest afternoon of a heat wave (sized from Davidson storm outages on hot days), the worst 0.1% of +4 °C runs reach ${mn(xs4(xc).worst01)} min (${xc.label.replace(" + storm on the hottest day", "").replace("Heat wave ", "")}; 95% interval ${xs4(xc).ci && xs4(xc).ci.worst01 ? mn(xs4(xc).ci.worst01[0]) + "–" + mn(xs4(xc).ci.worst01[1]) : "n/a"}), against ${mn(xs4(xh).worst01)} min for the same heat wave alone; ${cmix(xs4(xc)) ? pc(cmix(xs4(xc))("device") + cmix(xs4(xc))("power")) : "much"} of the compound worst 1% comes from device users and hospital power loss.`]] : []),
-    ...(x12 && x24 && x12.scenarios["+0"] && x24.scenarios["+0"] ? [["The record 2012 heat wave would be worse than any since.", `Replayed on today's city, the late-June 2012 heat wave (reconstructed temperature field) gives a median of ${mn(x12.scenarios["+0"].median)} min and a worst 1% of ${mn(x12.scenarios["+0"].worst1)} min at observed temperatures, against ${mn(x24.scenarios["+0"].median)} and ${mn(x24.scenarios["+0"].worst1)} min for August 2024; at +4 °C its worst 1% is ${mn(xs4(x12).worst1)} min.`]] : []),
-    ...(xd ? [["A derecho during a heat wave is the worst case modelled.", `If a storm the size of the May 2020 derecho (${pc((D.extreme_scen.derecho_evidence || {}).peak_share)} of customers out, half still out after ${(D.extreme_scen.derecho_evidence || {}).hours_to_half} h) struck on the hottest afternoon, the median visit would take ${mn(xs4(xdLo).median)}–${mn(xs4(xd).median)} min longer at +4 °C across the five heat waves, and the worst 1% ${mn(xs4(xd).worst1)} min (${xd.label.replace(" + derecho-scale outage", "").replace("Heat wave ", "").replace(" (reconstructed)", "")}). ${cmix(xs4(xd)) ? pc(cmix(xs4(xd))("power")) + " of that worst 1% is hospitals losing power and " + pc(cmix(xs4(xd))("device")) + " home-device users" : "Most of it is hospitals losing power"}; this is a stress test, not a likelihood.`]] : []),
-    ...(TR ? [["The worst case the records allow is larger still.", `With pessimistic transformer settings kept only where they agree with 2015–2025 outage records, and storm-period restoration, the worst 1% of +4 °C summers reach ${mn(TR.extreme.worst1)} min (main result ${mn(TR.main.worst1)} min); the median moves from ${mn(TR.main.median)} to ${mn(TR.extreme.median)} min.`]] : []),
-    ["Heat alone rarely takes out the grid.", `Summers with at least one heat outage: ${trio("share_runs_with_any_outage", "mean", pc).join(", ")} at +0, +2 and +4 °C.` + (D.checks && D.checks.after && D.checks.after.V1_power_outages.extreme_minus_cool ? ` This agrees with 2015–2025 records, where outages on the ${D.checks.after.V1_power_outages.classes.extreme.days} hottest non-storm days are not significantly higher than on cool days (${pc(D.checks.after.V1_power_outages.extreme_minus_cool.share_runs_within_observed_ci)} of runs consistent).` : "")],
-    ["Water, congestion and rutting hardly move the result.", `No run loses water service. Dark-signal congestion adds ${mn(st("ed_congestion_min", "+4"))} min per visit at +4 °C and pavement rutting ${S("+4").decomposition.rutting.toFixed(3)} min.`],
-    ["The ED assumptions move the result most.", V && V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? `A stretched ED baseline raises the +4 °C p95 to ${mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95)} min and a slack one lowers it to ${mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95)} min${V["no carryover between days (kappa 0)"] && V["strong carryover (kappa 0.5)"] ? `; carryover between days (κ 0 to 0.5) moves the median from ${mn(V["no carryover between days (kappa 0)"].time_to_care_median)} to ${mn(V["strong carryover (kappa 0.5)"].time_to_care_median)} min` : ""}; daily ED records for Davidson hospitals would settle both.` : "Tail results depend on ED capacity and device-user assumptions."],
+    [ttc("+4")["50"] < 3 ? "A typical visit adds a minute or two." : "A typical visit adds a few minutes.", `The median added time to care rises from ${mn(ttc("+0")["50"])} to ${mn(ttc("+4")["50"])} min between +0 and +7.2 °F, almost all of it extra waiting as heat illness fills emergency departments.`],
+    ["The tail grows faster than the middle.", `At +7.2 °F the 95th, 99th and 99.9th percentiles are ${mn(ttc("+4")["95"])}, ${mn(ttc("+4")["99"])} and ${mn(ttc("+4")["99.9"])} min (at +0 °F ${mn(ttc("+0")["95"])}, ${mn(ttc("+0")["99"])} and ${mn(ttc("+0")["99.9"])}).` + (m4 && m4.worst1 != null ? ` The worst 1% of summers average ${mn(m4.worst1)} min and the worst 0.1% ${mn(m4.worst01)} min.` : "")],
+    ...(top ? [[top.heat / top.total > 0.5 ? "Heat illness sets the extremes of a hot summer." : "Outages set the extremes of a hot summer.", `In the worst 1% of +7.2 °F summers ${pc(top.heat / top.total)} of the added time comes from heat-illness visits crowding emergency departments, ${pc(top.device / top.total)} from home medical device users and ${pc(top.power / top.total)} from hospital power loss.`]] : []),
+    ...(xc && xh ? [["A storm on the hottest day makes the worst cases worse.", `With a thunderstorm outage on the hottest afternoon of a heat wave (sized from Davidson storm outages on hot days), the worst 0.1% of +7.2 °F runs reach ${mn(xs4(xc).worst01)} min (${xc.label.replace(" + storm on the hottest day", "").replace("Heat wave ", "")}; 95% interval ${xs4(xc).ci && xs4(xc).ci.worst01 ? mn(xs4(xc).ci.worst01[0]) + "–" + mn(xs4(xc).ci.worst01[1]) : "n/a"}), against ${mn(xs4(xh).worst01)} min for the same heat wave alone; ${cmix(xs4(xc)) ? pc(cmix(xs4(xc))("device") + cmix(xs4(xc))("power")) : "much"} of the compound worst 1% comes from device users and hospital power loss.`]] : []),
+    ...(x12 && x24 && x12.scenarios["+0"] && x24.scenarios["+0"] ? [["The record 2012 heat wave would be worse than any since.", `Replayed on today's city, the late-June 2012 heat wave (reconstructed temperature field) gives a median of ${mn(x12.scenarios["+0"].median)} min and a worst 1% of ${mn(x12.scenarios["+0"].worst1)} min at observed temperatures, against ${mn(x24.scenarios["+0"].median)} and ${mn(x24.scenarios["+0"].worst1)} min for August 2024; at +7.2 °F its worst 1% is ${mn(xs4(x12).worst1)} min.`]] : []),
+    ...(xd ? [["A derecho during a heat wave is the worst case modelled.", `If a storm the size of the May 2020 derecho (${pc((D.extreme_scen.derecho_evidence || {}).peak_share)} of customers out, half still out after ${(D.extreme_scen.derecho_evidence || {}).hours_to_half} h) struck on the hottest afternoon, the median visit would take ${mn(xs4(xdLo).median)}–${mn(xs4(xd).median)} min longer at +7.2 °F across the five heat waves, and the worst 1% ${mn(xs4(xd).worst1)} min (${xd.label.replace(" + derecho-scale outage", "").replace("Heat wave ", "").replace(" (reconstructed)", "")}). ${cmix(xs4(xd)) ? pc(cmix(xs4(xd))("power")) + " of that worst 1% is hospitals losing power and " + pc(cmix(xs4(xd))("device")) + " home-device users" : "Most of it is hospitals losing power"}; this is a stress test, not a likelihood.`]] : []),
+    ...(TR ? [["The worst case the records allow is larger still.", `With pessimistic transformer settings kept only where they agree with 2015–2025 outage records, and storm-period restoration, the worst 1% of +7.2 °F summers reach ${mn(TR.extreme.worst1)} min (main result ${mn(TR.main.worst1)} min); the median moves from ${mn(TR.main.median)} to ${mn(TR.extreme.median)} min.`]] : []),
+    ["Heat alone rarely takes out the grid.", `Summers with at least one heat outage: ${trio("share_runs_with_any_outage", "mean", pc).join(", ")} at +0, +3.6 and +7.2 °F.` + (D.checks && D.checks.after && D.checks.after.V1_power_outages.extreme_minus_cool ? ` This agrees with 2015–2025 records, where outages on the ${D.checks.after.V1_power_outages.classes.extreme.days} hottest non-storm days are not significantly higher than on cool days (${pc(D.checks.after.V1_power_outages.extreme_minus_cool.share_runs_within_observed_ci)} of runs consistent).` : "")],
+    ["Water, congestion and rutting hardly move the result.", `No run loses water service. Dark-signal congestion adds ${mn(st("ed_congestion_min", "+4"))} min per visit at +7.2 °F and pavement rutting ${S("+4").decomposition.rutting.toFixed(3)} min.`],
+    ["The ED assumptions move the result most.", V && V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? `A stretched ED baseline raises the +7.2 °F p95 to ${mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95)} min and a slack one lowers it to ${mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95)} min${V["no carryover between days (kappa 0)"] && V["strong carryover (kappa 0.5)"] ? `; carryover between days (κ 0 to 0.5) moves the median from ${mn(V["no carryover between days (kappa 0)"].time_to_care_median)} to ${mn(V["strong carryover (kappa 0.5)"].time_to_care_median)} min` : ""}; daily ED records for Davidson hospitals would settle both.` : "Tail results depend on ED capacity and device-user assumptions."],
   ];
   document.getElementById("findings").innerHTML = F.map(([b, t]) => `<li><b>${esc(b)}</b>${esc(t)}</li>`).join("");
 
   // ---- small builders
   const table = (head, rows, cls = []) => `<div class="tbl"><table><thead><tr>${head.map((h, i) => `<th class="${cls[i] || ""}">${h}</th>`).join("")}</tr></thead><tbody>` +
     rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ""}>${(r.cells || r).map(c => `<td>${c}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
-  const scenHead = first => [first, "+0 °C", "+2 °C", "+4 °C"], scenCls = ["", "c0", "c2", "c4"];
+  const scenHead = first => [first, "+0 °F", "+3.6 °F", "+7.2 °F"], scenCls = ["", "c0", "c2", "c4"];
   const row = (label, k, q = "mean", f = fmt) => [label, ...trio(k, q, f)];
   const notes = items => `<ul class="notes">${items.map(t => `<li>${t}</li>`).join("")}</ul>`;
   const panel = (title, inner, cap = "", full = false) => `<div class="panel${full ? " full" : ""}"><h4>${title}</h4>${inner}${cap ? `<p class="cap">${cap}</p>` : ""}</div>`;
@@ -355,8 +363,8 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
         row("95th percentile", "time_to_care_min", "95", mn), row("Mean", "time_to_care_min", "mean", mn), row("of which waiting (mean)", "wait_increase_min", "mean", mn),
         row("of which travel and congestion (mean)", "ed_travel_increase_min", "mean", v => mn(v)), row("Visits at hospitals at the queue cap", "share_visits_at_cap", "mean", v => pc(v, 1))], scenCls)) +
       panel("Reading the numbers", notes([
-        `<b>Waiting dominates.</b> At +4 °C waiting is ${st("wait_increase_min", "+4") / st("time_to_care_min", "+4") >= 0.995 ? "more than 99%" : pc(st("wait_increase_min", "+4") / st("time_to_care_min", "+4"))} of the mean; trips get longer only when a hospital closes or signals go dark.`,
-        `<b>Median versus mean.</b> The mean (${mn(st("time_to_care_min", "+4"))} min at +4 °C) is pulled up by the hottest summers, so the median is the better summary of a typical visit.`,
+        `<b>Waiting dominates.</b> At +7.2 °F waiting is ${st("wait_increase_min", "+4") / st("time_to_care_min", "+4") >= 0.995 ? "more than 99%" : pc(st("wait_increase_min", "+4") / st("time_to_care_min", "+4"))} of the mean; trips get longer only when a hospital closes or signals go dark.`,
+        `<b>Median versus mean.</b> The mean (${mn(st("time_to_care_min", "+4"))} min at +7.2 °F) is pulled up by the hottest summers, so the median is the better summary of a typical visit.`,
         "<b>Per visit, per peak day.</b> Each visit on the busiest day of the summer is compared with the same visit on a normal day, at the same hospital queues. Extra load carries over between days (a share κ stays the next day), so crowding builds over a multi-day heat wave.",
         "Waiting uses a queue approximation calibrated to each hospital's 2024 ED volume and treatment rooms and to the national mean wait (ρ0, D0, Wb); the queue shape itself is not yet tested against Nashville daily data."])) });
   // 1a extreme scenarios: season, real heat waves, compound storm events
@@ -369,13 +377,13 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
     const de = ES.derecho_evidence || {};
     const ev = ES.storm_evidence || {}, ps = ev.peak_share_hot_thunder || {};
     CATS.push({ id: "scen", name: "Extreme scenarios", cc: "--s4", take: "The tail of each scenario: the whole summer, the hottest weeks since 2012, the same weeks with a storm outage on the hottest day, and a derecho-scale stress test.",
-      chip: xc ? `worst 0.1% at +4 °C: up to ${mn(xs4(xc).worst01)} min per visit` : "",
-      body: () => panel("Added minutes per ED visit, +4 °C", table(head, xrow("+4")), ES.note, true) +
-        panel("Added minutes per ED visit, observed temperatures (+0 °C)", table(head, xrow("+0")), "", true) +
-        panel("Where the worst 1% comes from, +4 °C", stacked(XS.filter(r => xs4(r).worst1_causes).map(r => ({ ...xs4(r).worst1_causes, total: xs4(r).worst1, label: r.label.replace("Heat wave ", "").replace(" + storm on the hottest day", " + storm").replace(" + derecho-scale outage", " + derecho").replace(" (reconstructed)", "").replace("Summer 2023, ", "") })), "Cause mix of the worst 1% of runs in each scenario"),
+      chip: xc ? `worst 0.1% at +7.2 °F: up to ${mn(xs4(xc).worst01)} min per visit` : "",
+      body: () => panel("Added minutes per ED visit, +7.2 °F", table(head, xrow("+4")), ES.note, true) +
+        panel("Added minutes per ED visit, observed temperatures (+0 °F)", table(head, xrow("+0")), "", true) +
+        panel("Where the worst 1% comes from, +7.2 °F", stacked(XS.filter(r => xs4(r).worst1_causes).map(r => ({ ...xs4(r).worst1_causes, total: xs4(r).worst1, label: r.label.replace("Heat wave ", "").replace(" + storm on the hottest day", " + storm").replace(" + derecho-scale outage", " + derecho").replace(" (reconstructed)", "").replace("Summer 2023, ", "") })), "Cause mix of the worst 1% of runs in each scenario"),
           "Mean over the worst 1% of runs, split by cause (Shapley decomposition). Totals at right are the worst-1% means. Small grey numbers in the tables are 95% intervals from resampling runs.", true) +
         panel("Reading the scenarios", notes([
-          "<b>Heat waves.</b> The hottest five days of each summer 2022–2025 (with one day either side), at observed temperatures and with +4 °C added. The record 2012 heat wave (28 June–7 July, BNA 109 °F) predates the 2.5 km temperature analysis; its field is reconstructed from airport observations and the hot-day urban pattern of 2017–2025 (leave-one-year-out error about 1 °C per cell-hour).",
+          "<b>Heat waves.</b> The hottest five days of each summer 2022–2025 (with one day either side), at observed temperatures and with +7.2 °F added. The record 2012 heat wave (28 June–7 July, BNA 109 °F) predates the 2.5 km temperature analysis; its field is reconstructed from airport observations and the hot-day urban pattern of 2017–2025 (leave-one-year-out error about 2 °F per cell-hour).",
           `<b>Compound events.</b> At 16:00 on the hottest day a thunderstorm takes out a share of customers drawn from Davidson County storm outages on hot days (EAGLE-I, ${ev.hot_days || "—"} days ≥ 91 °F, ${pc(ev.share_hot_days_with_thunder)} with thunder; peak share median ${pc(ps.p50, 2)}, p90 ${pc(ps.p90, 1)}, largest ${pc(ps.max, 1)}). Each serving substation goes out with that probability, for a restoration time drawn from the fitted outage durations.`,
           `<b>Derecho stress test.</b> The same 16:00 start, but with the size and restoration of the 3 May 2020 Nashville derecho (EAGLE-I: ${fmt(de.peak_customers)} customers, ${pc(de.peak_share)}; half restored after ${de.hours_to_half} h, 10% still out after ${de.hours_to_10pct} h). Each serving substation goes out with that probability and its outage duration is drawn from the recorded restoration curve. A stress test, not a forecast: no derecho has struck Nashville during a heat wave on record.`,
           "<b>Why the tail differs.</b> Heat alone fills emergency departments with heat illness; a storm outage adds home medical device users whose batteries run down and hospitals that lose power when backup fails.",
@@ -389,12 +397,12 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
                cls: t.key === "main" ? "base" : (t.key === "none" ? "faint" : "") }; });
     const head = ["Tier", "Median", "p95", "Mean", "Worst 5%", "Worst 1%", "Worst 0.1%", "Summers with an outage", "Person-hours without power", "Device-user visits"];
     CATS.push({ id: "tiers", name: "Calibration tiers", cc: "--s4", take: "The main result, a storm-stretched restoration tier and an extreme tier: the worst case still consistent with the outage records.",
-      chip: `worst 1% at +4 °C: ${mn(TR.main.worst1)} min main, ${mn(TR.extreme.worst1)} min extreme tier`,
-      body: () => panel("Added minutes per ED visit, +4 °C", table(head, tierRows("+4")), D.tiers.note, true) +
-        panel("Added minutes per ED visit, +0 °C (summer 2023)", table(head, tierRows("+0")), "", true) +
-        panel("What each tier assumes", notes(D.tiers.tiers.map(t => `<b>${esc(t.label)}.</b> ${esc(t.description)}.`))) +
+      chip: `worst 1% at +7.2 °F: ${mn(TR.main.worst1)} min main, ${mn(TR.extreme.worst1)} min extreme tier`,
+      body: () => panel("Added minutes per ED visit, +7.2 °F", table(head, tierRows("+4")), D.tiers.note, true) +
+        panel("Added minutes per ED visit, +0 °F (summer 2023)", table(head, tierRows("+0")), "", true) +
+        panel("What each tier assumes", notes(D.tiers.tiers.map(t => `<b>${esc(t.label)}.</b> ${esc(txtF(t.description))}.`))) +
         panel("Reading the tiers", notes([
-          `<b>The median is robust.</b> At +4 °C it stays between ${mn(Math.min(...["main", "upper", "extreme"].filter(k => TR[k]).map(k => TR[k].median)))} and ${mn(Math.max(...["main", "upper", "extreme"].filter(k => TR[k]).map(k => TR[k].median)))} min in every calibrated tier.`,
+          `<b>The median is robust.</b> At +7.2 °F it stays between ${mn(Math.min(...["main", "upper", "extreme"].filter(k => TR[k]).map(k => TR[k].median)))} and ${mn(Math.max(...["main", "upper", "extreme"].filter(k => TR[k]).map(k => TR[k].median)))} min in every calibrated tier.`,
           `<b>The extreme tier is the worst case the records allow.</b> It starts from pessimistic transformer settings and keeps only draws whose 2015–2025 hindcast agrees with recorded outages; its worst 1% is ${mn(TR.extreme.worst1)} min, against ${mn(TR.main.worst1)} min in the main result.`,
           "<b>Why keep it.</b> The records contain only a few extreme days, so the observed interval is wide and cannot rule out these settings; the study is about extremes, so the worst case consistent with the records is reported alongside the main result.",
           TR0.none ? `<b>The uncalibrated model is not a bound.</b> Its worst 1% (${mn(TR0.none.worst1)} min) comes from parameters the validation rejected: restoration about three times too long and cooling load that never saturates.` : ""].filter(Boolean))) });
@@ -403,7 +411,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
   if (D.checks && D.checks.after) {
     const A = D.checks.after, B = D.checks.before || {}, HM = D.checks.history, CB = D.checks.calib || {};
     const P = A.V1_power_outages, PB = B.V1_power_outages || {}, X = P.extreme_minus_cool || {}, XB = PB.extreme_minus_cool || {};
-    const cls = ["cool", "warm", "hot", "extreme"], clsName = { cool: "Cool (< 32 °C)", warm: "Warm (32–35 °C)", hot: `Hot (35–${P.extreme_threshold_c} °C)`, extreme: `Extreme (≥ ${P.extreme_threshold_c} °C)` };
+    const cls = ["cool", "warm", "hot", "extreme"], clsName = { cool: "Cool (< 90 °F)", warm: "Warm (90–95 °F)", hot: `Hot (95–${fF(P.extreme_threshold_c, 1)})`, extreme: `Extreme (≥ ${fF(P.extreme_threshold_c, 1)})` };
     const R = A.V2_restoration || {}, RB = B.V2_restoration || {}, Lo = A.V3_cooling_load || {}, LoB = B.V3_cooling_load || {}, HI = A.V4_heat_illness || {}, TV = A.V5_traffic_volume || {}, AF = A.V6_air_field || {};
     const gHot = R.groups ? R.groups["Tmax ≥ 35 °C"] : null;
     const bin = (L, f) => (L.bins || []).find(b => b.temp_f === f);
@@ -448,28 +456,28 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
     const verdict = (ok, txt) => `<b style="color:var(--${ok ? "t1" : "t3"})">${esc(txt)}</b>`;
     const ext = P.classes.extreme, extB = (PB.classes || {}).extreme;
     CATS.push({ id: "validation", name: "Validation against observations", cc: "--t2",
-      take: `Each module checked against independent records, 2015–2025. Extreme heat (top 2% of summer days, ${ext.days} days ≥ ${P.extreme_threshold_c} °C) is shown first.`,
+      take: `Each module checked against independent records, 2015–2025. Extreme heat (top 2% of summer days, ${ext.days} days ≥ ${fF(P.extreme_threshold_c, 1)}) is shown first.`,
       chip: X.share_runs_within_observed_ci != null ? `extreme-day outages: ${pc(X.share_runs_within_observed_ci)} of runs consistent${XB.share_runs_within_observed_ci != null ? ` (was ${pc(XB.share_runs_within_observed_ci)})` : ""}` : "",
       body: () => panel("How the validation works", notes([
           `<b>Hindcast.</b> The model is run for every summer (June–August) ${P.years[0]}–${P.years[P.years.length - 1]}${(P.excluded_years || []).length ? ` except ${P.excluded_years.join(", ")} (outage records incomplete)` : ""}, with ${P.runs.toLocaleString("en-US")} parameter draws, the same draws each year, driven by that summer's hourly air temperature.`,
           `<b>Outage observations.</b> EAGLE-I county customers out for Davidson County (15-minute). Each day's maximum minus that summer's background (the median on cool non-storm days) gives the extra customers out; the model's daily maximum share of people without power is scaled to the ${fmt(P.customers_total)} customers. Storm days (thunder within ±3 h) are left out because recorded outages are storm-driven.`,
-          `<b>Heat classes.</b> Non-storm days are grouped by daily maximum air temperature: cool below 32 °C, warm 32–35 °C, hot 35 °C to ${P.extreme_threshold_c} °C, and <b>extreme</b> at or above ${P.extreme_threshold_c} °C, the hottest 2% (${ext.days} days).`,
+          `<b>Heat classes.</b> Non-storm days are grouped by daily maximum air temperature: cool below 90 °F, warm 90–95 °F, hot 95 °F to ${fF(P.extreme_threshold_c, 1)}, and <b>extreme</b> at or above ${fF(P.extreme_threshold_c, 1)}, the hottest 2% (${ext.days} days).`,
           "<b>Main test.</b> Extreme-day minus cool-day extra customers out, observed with a 95% bootstrap interval, against the same contrast in each model run; a run is consistent when it falls inside the observed interval.",
-          "<b>Other modules.</b> Restoration time against EAGLE-I non-storm outage durations; cooling load against TVA hourly demand (EIA-930) on summer weekday afternoons; heat illness by leave-one-year-out prediction of Tennessee annual heat-illness ED visits; traffic demand against FHWA TMAS counts on days ≥ 35 °C.",
+          "<b>Other modules.</b> Restoration time against EAGLE-I non-storm outage durations; cooling load against TVA hourly demand (EIA-930) on summer weekday afternoons; heat illness by leave-one-year-out prediction of Tennessee annual heat-illness ED visits; traffic demand against FHWA TMAS counts on days ≥ 95 °F.",
           "<b>Calibration.</b> Restoration time and load saturation were fitted to these records (the transformer-fragility filter gives the lower bound only), so the after-columns are in-sample fit. An independent test needs records not used here (NES zone or feeder outages, or later summers)."]), "", true) +
         panel("Extreme heat at a glance", table(["Module", "Test on extreme heat", "Observed", "Model before", "Model after", "Reading"], [
           ["Power outages", `Mean extra customers out per extreme day (${ext.days} days)`, `${fmt(ext.obs_mean_excess)} [${fmt(ext.obs_mean_excess_ci95[0])}, ${fmt(ext.obs_mean_excess_ci95[1])}]`, extB ? fmt(extB.model_mean) : "—", `${fmt(ext.model_mean)} [${fmt(ext.model_5_95[0])}, ${fmt(ext.model_5_95[1])}]`,
             ext.obs_mean_excess <= ext.model_5_95[1] ? verdict(true, "within model range") : verdict(true, `level not comparable: cool days also average ${fmt(P.classes.cool.obs_mean_excess)} (non-heat outages)`)],
           ["Power outages", "Extreme minus cool days", `${fmt(X.observed)} [${fmt(X.observed_ci95[0])}, ${fmt(X.observed_ci95[1])}]`, XB.share_runs_within_observed_ci != null ? `${pc(XB.share_runs_within_observed_ci)} of runs inside` : "—", `${pc(X.share_runs_within_observed_ci)} of runs inside`,
             verdict(X.share_runs_within_observed_ci >= 0.9, X.share_runs_within_observed_ci >= 0.9 ? "consistent" : "too many heat outages")],
-          ["Restoration time", `Median outage on days ≥ 35 °C (${gHot ? gHot.events : "—"} events)`, gHot ? `${gHot.duration_h[1]} h` : "—", RB.model_R_h ? `${RB.model_R_h[1]} h` : "—", R.model_R_h ? `${R.model_R_h[1]} h` : "—",
+          ["Restoration time", `Median outage on days ≥ 95 °F (${gHot ? gHot.events : "—"} events)`, gHot ? `${gHot.duration_h[1]} h` : "—", RB.model_R_h ? `${RB.model_R_h[1]} h` : "—", R.model_R_h ? `${R.model_R_h[1]} h` : "—",
             verdict(R.model_R_h && gHot && R.model_R_h[1] <= gHot.duration_h[3], "fitted to EAGLE-I")],
           ["Cooling load", "Rise in load from 90–95 °F to 98–105 °F", rise(Lo, b => b.observed_load_ratio), rise(LoB, b => b.model_low_mid_high[1]), rise(Lo, b => b.model_low_mid_high[1]),
             verdict(true, "flattens above 95 °F")],
           ["Heat illness", `Leave-one-year-out error, hottest years (${(HI.extreme_years || {}).years ? HI.extreme_years.years.join(", ") : ""})`, "annual ED visits", "—", HI.extreme_years ? `${HI.extreme_years.mean_signed_pct_error > 0 ? "+" : ""}${HI.extreme_years.mean_signed_pct_error}%` : "—", verdict(true, "no bias in hot years")],
-          ["Traffic demand", "Weekday volume on days ≥ 35 °C", TV.hot_day_ratio_mean != null ? `×${TV.hot_day_ratio_mean.toFixed(3)} [${TV.hot_day_ratio_ci95.join(", ")}]` : "—", "unchanged", "unchanged", verdict(true, "consistent")],
+          ["Traffic demand", "Weekday volume on days ≥ 95 °F", TV.hot_day_ratio_mean != null ? `×${TV.hot_day_ratio_mean.toFixed(3)} [${TV.hot_day_ratio_ci95.join(", ")}]` : "—", "unchanged", "unchanged", verdict(true, "consistent")],
           ...(AF.stations ? ["JWN", "MQY"].filter(k => AF.stations[k]).map(k => { const a = AF.stations[k];
-            return ["Air temperature field", `URMA vs ${k} station, hours ≥ 35 °C (${a.hot_hours})`, "station reading", "—", `bias ${a.hot_bias_c > 0 ? "+" : ""}${a.hot_bias_c.toFixed(2)} °C, RMSE ${a.hot_rmse_c.toFixed(2)} °C`,
+            return ["Air temperature field", `URMA vs ${k} station, hours ≥ 95 °F (${a.hot_hours})`, "station reading", "—", `bias ${a.hot_bias_c > 0 ? "+" : ""}${dF(a.hot_bias_c, 2)} °F, RMSE ${dF(a.hot_rmse_c, 2)} °F`,
               verdict(Math.abs(a.hot_bias_c) < 1, Math.abs(a.hot_bias_c) < 1 ? "consistent (station assimilated)" : "biased at hot hours")]; }) : []),
         ]), "Observed: EAGLE-I county customers out, TVA demand (EIA-930), Tennessee heat-illness ED visits, FHWA TMAS counts. Brackets: 95% interval of the observations, or 5th–95th percentile of model runs. Before = first validation; after = recalibrated model.", true) +
         panel("Extra customers out by daily maximum temperature", intervals(cls.filter(c => P.classes[c]).map(c => {
@@ -482,12 +490,12 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
           `Non-storm summer days 2015–2025 (${(P.excluded_years || []).length ? P.excluded_years.join(", ") + " excluded for missing data" : "all years"}). Extra = customers out above each summer's cool-day background. Observed: mean with 95% bootstrap interval; model: mean with 5th–95th percentile of runs. ${X.observed_ci95[0] > 0 ? "Observed outages rise with heat." : (X.observed > 0 ? "Observed outages rise slightly on extreme days, but the rise is not significant." : "The observed series shows no rise with heat.")} Most observed outages come from storms, which are excluded here.`, true) +
         panel("Cooling load at the hottest hours", loadCurve(), `TVA hourly demand on summer weekday afternoons, relative to 75–80 °F, by county-mean temperature (NOAA URMA 2.5 km). Load flattens above about ${CB.load ? Math.round(CB.load.Ts_f) : 95} °F; the model now does the same. Transformer loading is normalised at the design temperature (about 95 °F), so the rise above 90–95 °F is what matters; the model's level below it is set by the steeper monthly-sales slope. Shaded: ≥ 95 °F.`) +
         panel("Restoration time per outage", table(["Hours", "25%", "Median", "75%", "90%"], [
-          ...(R.groups ? Object.entries(R.groups).filter(([, g]) => g.duration_h).map(([k, g]) => [`Observed, ${k} (${g.events})`, ...g.duration_h.map(v => v.toFixed(2))]) : []),
+          ...(R.groups ? Object.entries(R.groups).filter(([, g]) => g.duration_h).map(([k, g]) => [`Observed, ${esc(txtF(k))} (${g.events})`, ...g.duration_h.map(v => v.toFixed(2))]) : []),
           ...(RB.model_R_h ? [{ cells: ["Model before (one R per run)", ...RB.model_R_h.map(v => v.toFixed(2))] }] : []),
           ...(R.model_R_h ? [{ cells: ["Model after (one R per failure)", ...R.model_R_h.map(v => v.toFixed(2))], cls: "base" }] : [])]),
           `EAGLE-I non-storm summer events with more than 500 extra customers. The recalibrated model draws each failure's restoration from a lognormal fitted to large events (median ${CB.restoration ? CB.restoration.median_h.toFixed(2) : "1.6"} h), rounded to whole model hours with a 1-hour minimum.`) +
         panel("The hottest observed days", table(["Date", "Tmax", "Observed", "Model", "P(outage)"],
-          (P.hottest_days || []).slice(0, 10).map(d => [`<span style="white-space:nowrap">${d.date}</span>`, d.tmax_c.toFixed(1) + " °C", fmt(d.obs_excess), fmt(d.model_mean), pc(d.model_p_any_outage, 1)])),
+          (P.hottest_days || []).slice(0, 10).map(d => [`<span style="white-space:nowrap">${d.date}</span>`, fF(d.tmax_c, 1), fmt(d.obs_excess), fmt(d.model_mean), pc(d.model_p_any_outage, 1)])),
           "Extra customers out on non-storm days: observed, and the model mean over runs; P(outage) is the share of runs with a heat outage that day. Observed values below zero mean fewer customers out than that summer's background.") +
         panel("Heat illness in the hottest years", table(["Year", "Observed visits", "Predicted (left out)", "Error"],
           (HI.table || []).map(r => ({ cells: [r.year + (r.extreme_year ? " (hot)" : ""), fmt(r.observed), fmt(r.loyo_predicted), (r.error_pct > 0 ? "+" : "") + r.error_pct.toFixed(1) + "%"], cls: r.extreme_year ? "base" : "" }))),
@@ -495,7 +503,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
         panel("What the recalibration changed", notes([
           `<b>Restoration time.</b> One draw per failure from EAGLE-I large non-storm events (median ${CB.restoration ? CB.restoration.median_h.toFixed(2) : "—"} h, log-sd ${CB.restoration ? CB.restoration.sigma_log.toFixed(2) : "—"}), replacing one fixed value per run with a 5 h median.`,
           CB.load && CB.load.g < 0.05 ? `<b>Cooling load saturates.</b> Above about ${Math.round(CB.load.Ts_f)} °F cooling load stops rising, as TVA demand does (fitted slope ratio ${CB.load.g.toFixed(2)}, kept between 0 and 0.3).` : `<b>Cooling load saturates.</b> Above ${CB.load ? CB.load.Ts_f : "—"} °F the cooling-load slope drops to ${CB.load ? CB.load.g : "—"} of its value below, as TVA demand does.`,
-          HM ? `<b>Transformer fragility from evidence.</b> Transformer settings now come from IEEE loading limits and failure studies; ${pc(HM.share_rejected)} of runs predict more extreme-day outages than observed, so the history-matching filter (equivalent air temperature below ${HM.cut_c ? HM.cut_c.toFixed(1) : "—"} °C) does not bind. It is kept for the extreme tier, which starts from pessimistic settings.` : "",
+          HM ? `<b>Transformer fragility from evidence.</b> Transformer settings now come from IEEE loading limits and failure studies; ${pc(HM.share_rejected)} of runs predict more extreme-day outages than observed, so the history-matching filter (equivalent air temperature below ${HM.cut_c ? fF(HM.cut_c, 1) : "—"}) does not bind. It is kept for the extreme tier, which starts from pessimistic settings.` : "",
           "<b>In-sample.</b> The after-columns use the same records the calibration was fitted to, so they show fit, not independent skill."].filter(Boolean))) +
         panel("Not yet testable", notes([
           "<b>Outages by zone.</b> EAGLE-I reports county totals only; zone or feeder records from NES are needed to check where outages happen.",
@@ -528,7 +536,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
       panel("Why water never fails here", notes([
         "<b>Plants have standby power.</b> Both Metro treatment plants run four standby generators, so a zone outage rarely stops treatment.",
         "<b>Storage buys time.</b> In-service storage of 51.7 million gallons covers about 9–11 hours of demand, and service is lost only if every plant stops and storage is exhausted.",
-        `<b>Hospital closures are rare.</b> About ${fmt(st("hospital_power_hours", "+4"))} hospital-hours per summer at +4 °C, against ${N.hospitals} hospitals × 2,208 hours. Their main effect is extra load on the hospitals that stay open.`,
+        `<b>Hospital closures are rare.</b> About ${fmt(st("hospital_power_hours", "+4"))} hospital-hours per summer at +7.2 °F, against ${N.hospitals} hospitals × 2,208 hours. Their main effect is extra load on the hospitals that stay open.`,
         "On-site hospital water supply (2–48 h) is transferred from CDC/AWWA and ASPR TRACIE guidance (T3); no local data."])) });
   // 4 transportation
   CATS.push({ id: "road", name: "Transportation", cc: "--cong", take: "Dark signals and deeper ruts slow the trip to hospital; both effects are small.",
@@ -539,16 +547,16 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
       panel("Notes", notes([
         `<b>Signals.</b> ${N.signals.toLocaleString("en-US")} signals; nearly all lack battery backup, so a zone outage turns its intersections into all-way stops with about half the capacity.`,
         "<b>Lower bound.</b> Link delay uses the BPR function; delay inside dark intersections is not included.",
-        "<b>Rutting.</b> Ruts deepen about 1.8% per °C of summer road-surface temperature (HPMS 2024); rougher roads slow traffic by about 0.0056 mph per in/mi of IRI. Rut depth is measured on 6% of road length.",
+        "<b>Rutting.</b> Ruts deepen about 1.0% per °F of summer road-surface temperature (HPMS 2024); rougher roads slow traffic by about 0.0056 mph per in/mi of IRI. Rut depth is measured on 6% of road length.",
         `<b>Twelve hospitals</b> keep rerouting short: when one closes the next is close by.`])) });
   // 5 heat exposure and illness
   CATS.push({ id: "health", name: "Heat exposure and illness", cc: "--heat", take: "Hot homes and lost cooling raise heat illness; outages also send home-device users to the ED.",
     vals: trio("heat_visits_excess", "mean"), unit: "excess heat-illness ED visits per summer (mean)",
     body: () => panel("People and visits per summer", table(scenHead("Measure"), [row("Indoor heat person-hours, homes without AC", "indoor_no_ac_pop_hours"),
         row("Indoor heat person-hours caused by outages", "indoor_outage_pop_hours"), row("… of which aged 65+", "indoor_outage_elderly_hours"), row("… of which below poverty", "indoor_outage_poverty_hours"),
-        row("Hottest AC home during an outage (°C)", "indoor_ac_max_c", "mean", v => v.toFixed(1)), row("Hottest outdoor hour (°C)", "max_air_temp_c", "mean", v => v.toFixed(1)),
+        row("Hottest AC home during an outage (°F)", "indoor_ac_max_c", "mean", v => toF(v).toFixed(1)), row("Hottest outdoor hour (°F)", "max_air_temp_c", "mean", v => toF(v).toFixed(1)),
         { cells: row("Excess heat-illness ED visits (mean)", "heat_visits_excess"), cls: "base" }, row("Home-device user ED visits (mean)", "dep_visits"), row("Home-device user ED visits (p95)", "dep_visits", "95"),
-        row("Extra ED visits on the peak day (mean)", "peak_day_extra_visits")], scenCls), "Indoor heat counts hours at or above 28 °C (range 26–32 °C).") +
+        row("Extra ED visits on the peak day (mean)", "peak_day_extra_visits")], scenCls), "Indoor heat counts hours at or above 82 °F (range 79–90 °F).") +
       panel("Notes", notes([
         "<b>Most exposure needs no outage.</b> The 6% of homes without air conditioning account for almost all indoor heat person-hours; outages add a smaller, sharper share.",
         "<b>Calibrated on Tennessee data.</b> Excess heat-illness visits are fitted to Davidson County's annual heat-illness ED visits 2014–2023 on person-degree-hours above the indoor threshold (R² 0.67, Spearman ρ 0.73).",
@@ -561,56 +569,56 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
     const zero = rel.filter(r => !big.includes(r)).map(r => REL[r.k]);
     const r24 = D.contrib.relations.R24, r21 = D.contrib.relations.R21, r01 = D.contrib.relations.R01;
     CATS.push({ id: "drivers", name: "What drives the result", cc: "--device", take: "Switch one link off at a time, or split each summer's added time by cause.",
-      chip: `+4 °C: device users ${pc(r24["+4"])}, heat illness ${pc(r21["+4"])} of the mean`,
+      chip: `+7.2 °F: device users ${pc(r24["+4"])}, heat illness ${pc(r21["+4"])} of the mean`,
       body: () => panel("Share of mean time to care removed when one link is switched off", bars(big.map(r => ({ label: REL[r.k], v: r.v4, v2: r.v2, color: r.v4 < 0 ? "var(--buffer)" : "var(--device)" })),
-          -0.5, 1, v => (v < 0 ? "−" : "") + Math.round(Math.abs(v) * 100) + "%", "Knockout contributions to mean time to care at +4 °C", { W: 1060, left: 250, ticks: [-0.5, 0, 0.5, 1], tick: t => Math.round(t * 100) + "%" }),
-          `Bar: +4 °C. Black tick: +2 °C. Same random numbers, ${D.contrib.runs} runs. Links in a chain share one effect, so shares do not add up. Teal = the link buffers. About 0: ${zero.join(", ")}.`, true) +
-        (bins ? panel("Where the added minutes come from, +4 °C", stacked(bins.map(b => ({ ...b, label: `${b.bin} (${b.runs})` })), "Shapley decomposition of added time to care by run band"),
+          -0.5, 1, v => (v < 0 ? "−" : "") + Math.round(Math.abs(v) * 100) + "%", "Knockout contributions to mean time to care at +7.2 °F", { W: 1060, left: 250, ticks: [-0.5, 0, 0.5, 1], tick: t => Math.round(t * 100) + "%" }),
+          `Bar: +7.2 °F. Black tick: +3.6 °F. Same random numbers, ${D.contrib.runs} runs. Links in a chain share one effect, so shares do not add up. Teal = the link buffers. About 0: ${zero.join(", ")}.`, true) +
+        (bins ? panel("Where the added minutes come from, +7.2 °F", stacked(bins.map(b => ({ ...b, label: `${b.bin} (${b.runs})` })), "Shapley decomposition of added time to care by run band"),
           "Summers grouped by their time to care. Each bar splits a band's added minutes per visit by cause (Shapley decomposition); minutes at right. Water and rutting are about zero.") : "") +
         (D.extremes ? panel("Which uncertain parameters matter", bars(D.extremes.path.effects.filter(e => e.share != null).slice(0, 7).map(e => ({ label: { K_design: "Design loading K_design", rho0: "Baseline ED utilisation ρ0", theta50: "Fragility median θ50", sigma: "Fragility spread σ", battery: "Device battery time", q: "Device-user visit probability q", cool_slope: "Cooling-load slope β", Wb: "Baseline ED wait Wb", D0: "Baseline ED volume D0", repair: "Restoration time", k_heat: "Heat-illness rate k", hosp_backup: "Hospital backup failure" }[e.variable] || e.variable, v: e.share, color: e.total < 0 ? "var(--buffer)" : "var(--device)" })),
           0, 0.5, v => Math.round(v * 100) + "%", "Share of explained spread in time to care by parameter", { ticks: [0, 0.25, 0.5], tick: t => Math.round(t * 100) + "%" }),
           `Path analysis along the model's causal order (R² ${D.extremes.path.r2.toFixed(2)}): share of the explained spread in log time to care. Teal = higher value lowers time to care.`) : "") +
         panel("Notes", notes([
-          `<b>Heat illness carries most of the mean.</b> Switching off heat exposure → heat illness removes ${pc(r21["+4"])} of the +4 °C mean; it needs no outage at all.`,
-          `<b>Heat outages carry ${Math.max(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])) < 0.05 ? "little" : "the rest"}.</b> Cooling load → transformer heat → failure → outage → device users: switching off any link in this chain removes ${pc(Math.min(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])))}–${pc(Math.max(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])))} of the +4 °C mean. Storm outages on hot days are treated as compound events (see Extreme scenarios).`,
-          `<b>Spatial temperature.</b> Using the county-mean temperature everywhere instead of the 2.5 km field changes the +4 °C mean by ${pc(-r01["+4"])}.`])) });
+          `<b>Heat illness carries most of the mean.</b> Switching off heat exposure → heat illness removes ${pc(r21["+4"])} of the +7.2 °F mean; it needs no outage at all.`,
+          `<b>Heat outages carry ${Math.max(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])) < 0.05 ? "little" : "the rest"}.</b> Cooling load → transformer heat → failure → outage → device users: switching off any link in this chain removes ${pc(Math.min(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])))}–${pc(Math.max(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])))} of the +7.2 °F mean. Storm outages on hot days are treated as compound events (see Extreme scenarios).`,
+          `<b>Spatial temperature.</b> Using the county-mean temperature everywhere instead of the 2.5 km field changes the +7.2 °F mean by ${pc(-r01["+4"])}.`])) });
   }
   // 7 extreme summers
   if (D.extremes && top) {
     const ch = D.extremes.chain, keep = ["thermal failures", "person-hours without power", "hospital hours closed (summer)", "peak-day device-user visits", "peak-day heat-illness visits", "hospitals at the queue cap", "share of visits at hospitals at the cap", "K_design", "theta_50 (°C)", "q (visit probability)", "battery (h)"];
-    const lab = { "theta_50 (°C)": "Fragility median θ50 (°C)", "q (visit probability)": "Device-user visit probability q", "battery (h)": "Device battery (h)", K_design: "Design loading K_design" };
+    const lab = { "theta_50 (°C)": "Fragility median θ50 (°F)", "q (visit probability)": "Device-user visit probability q", "battery (h)": "Device battery (h)", K_design: "Design loading K_design" };
     CATS.push({ id: "extreme", name: "Extreme summers", cc: "--s4", take: top.heat / top.total > 0.5 ? "The worst summers are the ones whose peak day sends the most heat-illness patients to already busy emergency departments." : "The worst summers share one mechanism: outages long enough to drain home medical device batteries send their users to the ED on the peak day.",
-      chip: `worst 1% at +4 °C: +${mn(top.total)} min per visit`,
-      body: () => panel("Middle of the runs against the worst, +4 °C", table(["Median value", "Middle 50%", "Worst 5%", "Worst 1%"],
-          ch.filter(r => keep.includes(r.variable)).map(r => { const f = r.variable.startsWith("share") ? (v => pc(v)) : (r.variable === "K_design" || r.variable.startsWith("q") ? (v => v.toFixed(2)) : fmt);
+      chip: `worst 1% at +7.2 °F: +${mn(top.total)} min per visit`,
+      body: () => panel("Middle of the runs against the worst, +7.2 °F", table(["Median value", "Middle 50%", "Worst 5%", "Worst 1%"],
+          ch.filter(r => keep.includes(r.variable)).map(r => { const f = r.variable.startsWith("share") ? (v => pc(v)) : (r.variable === "K_design" || r.variable.startsWith("q") ? (v => v.toFixed(2)) : (r.variable === "theta_50 (°C)" ? (v => fmt(toF(v))) : fmt));
             return [esc(lab[r.variable] || r.variable[0].toUpperCase() + r.variable.slice(1)), f(r["middle 50%"]), f(r["worst 5%"]), f(r["worst 1%"])]; }), ["", "", "", "c4"])) +
         panel("Mechanism", notes([
           (() => { const g = k => ch.find(r => r.variable === k) || {}; return g("thermal failures")["worst 1%"] < 1 ? `<b>No outage needed.</b> The worst 1% average ${fmt(g("thermal failures")["worst 1%"])} thermal failures and ${fmt(g("person-hours without power")["worst 1%"])} person-hours without power; their peak day is simply hotter and fills emergency departments. Outage-driven extremes appear in the extreme tier and the compound storm scenarios.` : `<b>Same chain, larger scale.</b> The worst 1% average ${fmt(g("thermal failures")["worst 1%"])} thermal failures and ${fmt(g("person-hours without power")["worst 1%"])} person-hours without power; the middle half has none.`; })(),
           (() => { const g = k => ch.find(r => r.variable === k) || {}; return top.heat / top.total > 0.5 ? `<b>Heat illness dominates the worst runs.</b> About ${fmt(g("peak-day heat-illness visits")["worst 1%"])} extra heat-illness visits reach the ED on the peak day in the worst 1%, against ${fmt(g("peak-day device-user visits")["worst 1%"])} home-device users; ${pc(top.heat / top.total)} of their added minutes come from heat illness.` : `<b>Device users dominate the worst runs.</b> About ${fmt(g("peak-day device-user visits")["worst 1%"])} home-device users reach the ED on the peak day in the worst 1%, against ${fmt(g("peak-day heat-illness visits")["worst 1%"])} extra heat-illness visits; ${pc(top.device / top.total)} of their added minutes come from device users.`; })(),
-          `<b>Queues do not saturate.</b> ${top.share_visits_at_cap > 0.05 ? pc(top.share_visits_at_cap) + " of visits in the worst 1% land at hospitals at the queue cap." : "Hardly any visit reaches a hospital at the 0.95 utilisation cap"}${V && V["queue cap 0.90"] ? `; a 0.90 cap gives a +4 °C p95 of ${mn(V["queue cap 0.90"].time_to_care_p95)} min and 0.98 gives ${mn(V["queue cap 0.98"].time_to_care_p95)} min.` : "."}`,
+          `<b>Queues do not saturate.</b> ${top.share_visits_at_cap > 0.05 ? pc(top.share_visits_at_cap) + " of visits in the worst 1% land at hospitals at the queue cap." : "Hardly any visit reaches a hospital at the 0.95 utilisation cap"}${V && V["queue cap 0.90"] ? `; a 0.90 cap gives a +7.2 °F p95 of ${mn(V["queue cap 0.90"].time_to_care_p95)} min and 0.98 gives ${mn(V["queue cap 0.98"].time_to_care_p95)} min.` : "."}`,
           "<b>Not travel, not water.</b> In these summers almost none of the added time comes from rerouting, congestion, rutting or water."])) });
   }
   // 8 heat waves
   if (D.heatwaves.length) {
     const hw = D.heatwaves, w24 = hw.find(h => h.label.startsWith("2024"));
-    CATS.push({ id: "heatwaves", name: "Observed heat waves", cc: "--s2", take: "The hottest week of four recent summers and the record 2012 heat wave, at observed temperatures and with +4 °C.",
-      chip: w24 && w24.scenarios["+4"] ? `Aug 2024 week at +4 °C: p99 ${mn(w24.scenarios["+4"].ttc["99"])} min per visit` : "",
-      body: () => panel("One heat wave each, observed and +4 °C", table(["Heat wave", "Scenario", "Runs with an outage", "Person-hours without power", "Time to care median", "p95", "p99", "mean"],
-          hw.flatMap(h => Object.entries(h.scenarios).map(([s, v]) => [esc(h.label), s + " °C", pc(v.outage), fmt(v.pop_hours), mn(v.ttc["50"]), mn(v.ttc["95"]), mn(v.ttc["99"]), mn(v.ttc.mean)]))), "", true) +
+    CATS.push({ id: "heatwaves", name: "Observed heat waves", cc: "--s2", take: "The hottest week of four recent summers and the record 2012 heat wave, at observed temperatures and with +7.2 °F.",
+      chip: w24 && w24.scenarios["+4"] ? `Aug 2024 week at +7.2 °F: p99 ${mn(w24.scenarios["+4"].ttc["99"])} min per visit` : "",
+      body: () => panel("One heat wave each, observed and +7.2 °F", table(["Heat wave", "Scenario", "Runs with an outage", "Person-hours without power", "Time to care median", "p95", "p99", "mean"],
+          hw.flatMap(h => Object.entries(h.scenarios).map(([s, v]) => [esc(h.label), scF(s), pc(v.outage), fmt(v.pop_hours), mn(v.ttc["50"]), mn(v.ttc["95"]), mn(v.ttc["99"]), mn(v.ttc.mean)]))), "", true) +
         panel("Notes", notes([
-          w24 && w24.scenarios["+4"] ? `<b>One hot week carries the summer's tail.</b> The late-August 2024 week at +4 °C gives a p99 of ${mn(w24.scenarios["+4"].ttc["99"])} min per visit, against ${mn(ttc("+4")["99"])} min for the whole 2023 summer at +4 °C: the peak day falls inside the hottest week.` : "",
+          w24 && w24.scenarios["+4"] ? `<b>One hot week carries the summer's tail.</b> The late-August 2024 week at +7.2 °F gives a p99 of ${mn(w24.scenarios["+4"].ttc["99"])} min per visit, against ${mn(ttc("+4")["99"])} min for the whole 2023 summer at +7.2 °F: the peak day falls inside the hottest week.` : "",
           "<b>Selection.</b> Each period is the hottest five consecutive days of its summer by county-mean daily maximum (NOAA URMA 2.5 km), with one day either side.",
           "<b>Too short to validate.</b> 168 hours per week are too few to compare with recorded outages.", "<b>Compound events.</b> The same weeks with a storm outage on the hottest day are under Extreme scenarios."].filter(Boolean)), "", true) });
   }
   // 9 assumption variants
   if (V) {
     CATS.push({ id: "variants", name: "Assumption variants", cc: "--muted", take: "The same summers rerun with the least certain line-B parameters fixed at their low and high values.",
-      chip: V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? `+4 °C p95: ${mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95)} to ${mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95)} min across the ED baseline` : "",
-      body: () => panel(`Time to care at +4 °C, ${D.variants.runs} runs each`, table(["Variant", "Median", "p95", "Mean", "Summers over 30 min", "Device-user visits"],
+      chip: V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? `+7.2 °F p95: ${mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95)} to ${mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95)} min across the ED baseline` : "",
+      body: () => panel(`Time to care at +7.2 °F, ${D.variants.runs} runs each`, table(["Variant", "Median", "p95", "Mean", "Summers over 30 min", "Device-user visits"],
           Object.entries(V).map(([k, v]) => ({ cells: [esc(k === "base" ? "Base case" : k.replace(/rho0/g, "ρ0")), mn(v.time_to_care_median), mn(v.time_to_care_p95), mn(v.time_to_care_mean), pc(v.share_runs_over_30min), fmt(v.device_visits)], cls: k === "base" ? "base" : "" }))), "", true) +
         panel("What is robust", notes([
-          "<b>Robust:</b> a minute or two more for a typical visit at +4 °C, mostly from heat illness. The median stays within a minute under every variant except the ED baseline.",
-          `<b>Most uncertain: the ED baseline.</b> A stretched baseline (ρ0 0.88, D0 1,590, Wb 45 min) raises the +4 °C p95 to ${V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95) : "—"} min; a slack one lowers it to ${V["ED slack (rho0 0.70, D0 1875, Wb 25)"] ? mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95) : "—"} min. ${vq0 && vq15 ? (Math.abs(vq15.time_to_care_p95 - vq0.time_to_care_p95) < 0.2 ? " The device-user visit probability q hardly moves the summer p95, because heat alone rarely causes outages; it matters in the compound storm scenarios." : ` The device-user visit probability q moves the p95 from ${mn(vq0.time_to_care_p95)} (q = 0) to ${mn(vq15.time_to_care_p95)} min (q = 0.15).`) : ""}`,
+          "<b>Robust:</b> a minute or two more for a typical visit at +7.2 °F, mostly from heat illness. The median stays within a minute under every variant except the ED baseline.",
+          `<b>Most uncertain: the ED baseline.</b> A stretched baseline (ρ0 0.88, D0 1,590, Wb 45 min) raises the +7.2 °F p95 to ${V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95) : "—"} min; a slack one lowers it to ${V["ED slack (rho0 0.70, D0 1875, Wb 25)"] ? mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95) : "—"} min. ${vq0 && vq15 ? (Math.abs(vq15.time_to_care_p95 - vq0.time_to_care_p95) < 0.2 ? " The device-user visit probability q hardly moves the summer p95, because heat alone rarely causes outages; it matters in the compound storm scenarios." : ` The device-user visit probability q moves the p95 from ${mn(vq0.time_to_care_p95)} (q = 0) to ${mn(vq15.time_to_care_p95)} min (q = 0.15).`) : ""}`,
           "<b>Data that would settle it:</b> daily ED volumes, heat-illness visits and ambulance offload times at Davidson hospitals for ρ0 and the queue shape; device-dependence ED visits during outages for q (requested from TDH and Nashville Fire Department EMS)."]), "", true) });
   }
   // 10 data confidence
@@ -626,9 +634,9 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
         "<b>Temperature driver.</b> Hourly NOAA URMA 2.5 km analysis for June–August 2023 plus uniform warming; a professional atmospheric model will replace it."])) +
       panel("Checks so far", notes([
         `Hourly model outages vs EAGLE-I: ρ ${D.validation.power_all_hours.rho.toFixed(2)}; non-storm ${D.validation.power_non_storm_hours.rho.toFixed(2)} (non-storm hourly agreement is weak; see Validation yet).`,
-        "Annual heat-illness ED visits vs days at or above 35 °C: ρ 0.73 (2012–2023).",
+        "Annual heat-illness ED visits vs days at or above 95 °F: ρ 0.73 (2012–2023).",
         "Heat-illness calibration on person-degree-hours above the indoor threshold: R² 0.67, Spearman ρ 0.73 (Tennessee annual ED visits).",
-        "Neighbourhood air temperature field: cross-validated RMSE 0.44–0.63 °C."])) });
+        "Neighbourhood air temperature field: cross-validated RMSE 0.8–1.1 °F."])) });
   // 11 model in brief
   CATS.push({ id: "model", name: "How the model works", cc: "--ink", take: "Two lines of cause and effect, both ending in time to care.",
     chip: `${fmt(D.population)} people · ${N.substations} substations · ${N.hospitals} hospitals`,

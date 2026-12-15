@@ -64,13 +64,13 @@ def note(c: dict, s: dict) -> str:
     t4 = s["scenarios"]["+4"]["time_to_care_min"]
     return (f"Contribution = share of time to care lost when that one relation is switched off, same random numbers ({c['runs']} runs). "
             f"Time to care = added travel (rerouting and congestion) plus added waiting per ED visit on each run's peak day, "
-            f"with per-hospital queues. At +4 °C the median is +{t4['50']:.1f} min and the p95 +{t4['95']:.0f} min; the mean "
+            f"with per-hospital queues. At +7.2 °F the median is +{t4['50']:.1f} min and the p95 +{t4['95']:.0f} min; the mean "
             f"(+{b4.get('time_to_care_min', float('nan')):.1f} min in the knockout runs) is driven by emergency departments near capacity "
             f"and rests on T4 assumptions, so contributions describe the expected value. Positive = adds to time to care; negative "
             f"(teal) = buffers. Series links share the downstream effect; figures do not add up. Module badges: weakest data tier "
             f"of the module's own inputs; ↑ = weakest including upstream."
             f"<span class=\"zh\">贡献度 = 只关掉这一条关系、其他不变（相同随机数，{c['runs']} 次运行）时就医时间下降的比例。就医时间 = 每次急诊就诊在高峰日"
-            f"增加的路程（改道与拥堵）加上增加的等待，按医院分别排队。+4 °C 时中位数 +{t4['50']:.1f} 分钟，p95 +{t4['95']:.0f} 分钟；"
+            f"增加的路程（改道与拥堵）加上增加的等待，按医院分别排队。+7.2 °F 时中位数 +{t4['50']:.1f} 分钟，p95 +{t4['95']:.0f} 分钟；"
             f"均值由接近满负荷的急诊决定，依赖 T4 假设，所以贡献度描述的是期望值。正值表示放大，负值（青色）表示缓冲。"
             f"串联的关系共享下游效果，数字不能相加。模块标签：本模块输入中最弱的数据档；↑ 表示连同上游的最弱档。</span>")
 
