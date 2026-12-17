@@ -79,7 +79,7 @@ def english(page: str) -> str:
     swaps = [('  const LANG = "both";', '  const LANG = "en";'),
              ("&family=Noto+Sans+SC:wght@400;500;700", ""),
              ('<a class="langlink" href="relation-atlas-en.html">English-only page</a>',
-              '<a class="langlink" href="relation-atlas.html">Bilingual page (English and Chinese)</a>')]
+              '')]   # English page has no link to the bilingual page
     for old, new in swaps:
         assert page.count(old) == 1, f"English build: {old!r} not found once"
         page = page.replace(old, new)
