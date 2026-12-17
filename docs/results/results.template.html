@@ -410,7 +410,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
     const R = A.V2_restoration || {}, RB = B.V2_restoration || {}, Lo = A.V3_cooling_load || {}, LoB = B.V3_cooling_load || {}, HI = A.V4_heat_illness || {}, TV = A.V5_traffic_volume || {}, AF = A.V6_air_field || {};
     const gHot = R.groups ? R.groups["Tmax ≥ 35 °C"] : null;
     const bin = (L, f) => (L.bins || []).find(b => b.temp_f === f);
-    // 【中文】变压器负荷在设计温度处归一，比较 90–95 °F 以上的增幅 / rise above the design band
+    // rise above the design band
     const rise = (L, g) => bin(L, "98–105") && bin(L, "90–95") ? "×" + (g(bin(L, "98–105")) / g(bin(L, "90–95"))).toFixed(3) : "—";
     // dot-and-interval chart: rows [{label, items: [{mid, lo, hi, color, name}]}]
     function intervals(rows, lo, hi, aria, ticks, f) {
@@ -657,7 +657,7 @@ footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rul
       ${c.vals ? c.vals.map((v, i) => `<span class="val" style="color:var(--s${SC[i].slice(1)})">${esc(v)}</span>`).join("") : `<span class="chip">${esc(c.chip || "")}</span>`}
       <span class="chev" aria-hidden="true"></span>${c.vals ? `<span class="unit">${esc(c.unit)}</span>` : ""}</summary>
       <div class="body${c.one ? " one" : ""}" data-body></div></details>`).join("");
-  // 【中文】展开时才生成内容 / build a panel's content the first time it opens
+  // build a panel's content the first time it opens
   box.querySelectorAll("details.cat").forEach((el, i) => {
     const fill = () => { const b = el.querySelector("[data-body]"); if (!b.dataset.done) { b.innerHTML = CATS[i].body(); b.dataset.done = "1"; } };
     el.addEventListener("toggle", () => { if (el.open) fill(); });

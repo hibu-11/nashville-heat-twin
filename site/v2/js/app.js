@@ -1,18 +1,18 @@
 // =====================================================================
-// 【中文】数字孪生前端：图层完全由 data/layers.json 驱动（由 pipeline 生成），
-// 新增数据集不需要改这里的代码。逐小时序列（raster_series）带时间回放。
+// Digital-twin front end: layers are driven entirely by data/layers.json (written by the pipeline),
+// so new datasets need no code change here. Hourly series (raster_series) get time playback.
 // Front end: layers are driven entirely by data/layers.json (written by the
 // pipeline), so adding a dataset needs no code change here. Hourly series
 // (raster_series) get a time playback bar.
 // =====================================================================
 const DATA = "../data/";
 const DEFAULT_AOI = [-86.837, 36.118, -86.727, 36.208];
-const R = 6378137; // 【中文】Web Mercator 地球半径 / sphere radius
+const R = 6378137; // sphere radius
 const PLAY_MS = 650;
 const FRAME_CACHE = 36;
 
-// 【中文】可选在线底图（OpenStreetMap，无需 key，需署名）；失效时自托管图层照常显示。
-// CARTO 的免费底图现在会给无 key 请求加水印，所以改用 OSM。
+// Optional online basemap (OpenStreetMap, no key, attribution required); self-hosted layers still show if it fails.
+// CARTO's free basemap now watermarks keyless requests, so OSM is used instead.
 // Optional online basemap (OpenStreetMap: no key, attribution required); the
 // self-hosted layers still work if it fails. CARTO now watermarks keyless requests.
 const ONLINE_BASEMAP = {
@@ -22,14 +22,14 @@ const ONLINE_BASEMAP = {
 };
 
 const FIELD_LABELS = { asset_id: "Asset ID" };
-// 【中文】显示单位：数据与 layers.json 保持 °C，页面显示 °F；差值类图层（振幅、相对机场距平、标准差）只乘 1.8
+// Display units: data and layers.json stay in °C, the page shows °F; difference layers (amplitude, anomalies, standard deviation) are only multiplied by 1.8
 // Display units: data and layers.json stay in °C; the page shows °F. Difference layers (amplitude,
 // anomaly vs a reference, standard deviation) are scaled by 1.8 without the +32 offset.
 const isC = (u) => u === "°C" || u === "℃" || u === "degC";
 const isDelta = (s) => /(_amp_|amplitude|anomal|\bvs\b|offset|\bstd\b|_std\b)/i.test(s);
 const dispUnits = (u) => (isC(u) ? "°F" : u);
 const dispVal = (v, u, delta = false) => (v === null || v === undefined || !isC(u) ? v : delta ? v * 1.8 : v * 9 / 5 + 32);
-const VALUE_KINDS = new Set(["raster", "raster_series"]); // 【中文】一次只显示一个 / one at a time
+const VALUE_KINDS = new Set(["raster", "raster_series"]); // one at a time
 
 const state = {
   map: null, manifest: null, layers: [], meta: {}, grids: {}, active: null,
@@ -60,7 +60,7 @@ async function init() {
   state.map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "top-right");
 
   state.map.on("load", async () => {
-    // 【中文】一次只显示一个温度图层，优先逐小时序列 / one value layer at a time, hourly first
+    // one value layer at a time, hourly first
     const values = state.layers.filter((l) => VALUE_KINDS.has(l.kind));
     const firstOn = values.find((l) => l.visible && l.kind === "raster_series") ?? values.find((l) => l.visible);
     values.forEach((l) => (l.visible = l === firstOn));
@@ -86,7 +86,7 @@ async function init() {
     $("panelToggle").setAttribute("aria-expanded", String(!c));
     $("panelToggle").textContent = c ? "Layers" : "Hide";
   };
-  // 【中文】手机上默认收起图层面板 / panel starts collapsed on phones
+  // panel starts collapsed on phones
   setCollapsed(window.matchMedia("(max-width: 640px)").matches);
   $("panelToggle").addEventListener("click", () => setCollapsed(!$("panel").classList.contains("collapsed")));
 }
@@ -99,7 +99,7 @@ function baseStyle() {
     },
     layers: [
       { id: "background", type: "background", paint: { "background-color": "#dde2de" } },
-      // 【中文】降低饱和度，让温度色带更突出 / desaturated so the heat ramp stands out
+      // desaturated so the heat ramp stands out
       { id: ONLINE_BASEMAP.id, type: "raster", source: ONLINE_BASEMAP.id,
         paint: { "raster-opacity": 0.85, "raster-saturation": -0.85, "raster-contrast": -0.1 } },
     ],
@@ -122,7 +122,7 @@ async function addLayer(l) {
       id: l.id, type: "raster", source: l.id, layout: { visibility: vis },
       paint: {
         "raster-opacity": l.opacity, "raster-fade-duration": 0,
-        // 【中文】数值栅格用最近邻，保留 10 m 像元 / nearest keeps 10 m pixels honest
+        // nearest keeps 10 m pixels honest
         "raster-resampling": l.kind === "raster" ? "nearest" : "linear",
       },
     });
@@ -130,11 +130,11 @@ async function addLayer(l) {
   }
 
   if (l.kind === "vector") {
-    // 【中文】promoteId 让逐小时着色可以用 feature-state / lets hourly colouring use feature-state
+    // lets hourly colouring use feature-state
     map.addSource(l.id, { type: "geojson", data: DATA + l.data, promoteId: "asset_id" });
     const color = staticColor(l);
     if (l.geometry === "line") {
-      // 【中文】深色衬线，让道路在温度栅格上可辨 / dark casing so roads read on top of the LST raster
+      // dark casing so roads read on top of the LST raster
       map.addLayer({
         id: `${l.id}__outline`, type: "line", source: l.id, layout: { visibility: vis, "line-cap": "round", "line-join": "round" },
         paint: { "line-color": "#1e2b31", "line-opacity": 0.85, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 14, 4.5, 17, 9] },
@@ -177,8 +177,8 @@ function setVisible(l, on) {
 }
 
 // ------------------------------------------------------------------ hourly series
-// 【中文】每帧是 8 位灰度 + alpha PNG：灰度 g（1–255）→ 数值 lo + (g-1)/254·(hi-lo)。
-// 浏览器解码一次，同时用于着色（查色表）和点击读数。
+// Each frame is an 8-bit grey + alpha PNG: grey g (1–255) → value lo + (g-1)/254·(hi-lo).
+// The browser decodes it once; it is used both for colouring (lookup table) and for click read-outs.
 // Each frame is an 8-bit grey+alpha PNG: grey g (1–255) → lo + (g-1)/254·(hi-lo).
 // Decoded once, used for both colouring (LUT) and click read-outs.
 async function addSeries(l, vis) {
@@ -227,7 +227,7 @@ function frameData(i) {
   const S = state.series;
   if (S.cache.has(i)) {
     const p = S.cache.get(i);
-    S.cache.delete(i); S.cache.set(i, p);   // 【中文】LRU
+    S.cache.delete(i); S.cache.set(i, p);   // LRU
     return p;
   }
   const p = (async () => {
@@ -265,7 +265,7 @@ async function showFrame(i) {
     out[j] = lut[o]; out[j + 1] = lut[o + 1]; out[j + 2] = lut[o + 2]; out[j + 3] = lut[o + 3];
   }
   S.ctx.putImageData(S.image, 0, 0);
-  // 【中文】canvas 源在 play 期间才上传纹理，渲染一次后暂停 / upload the canvas once, then pause
+  // upload the canvas once, then pause
   const src = state.map.getSource(S.layer.id);
   src.play();
   state.map.once("render", () => src.pause());
@@ -277,7 +277,7 @@ async function showFrame(i) {
   for (let k = 1; k <= 3; k++) if (i + k < S.meta.frames.length) frameData(i + k);
 }
 
-// 【中文】道路等资产按当前小时着色 / colour assets by the current hour
+// colour assets by the current hour
 function wireHourlyPaint() {
   const S = state.series;
   if (!S) return;
@@ -341,7 +341,7 @@ async function buildTimeline() {
     else S.days.push({ date: d, start: i, count: 1 });
   });
 
-  // 【中文】每日事件数（聚合）/ daily event counts (aggregated)
+  // daily event counts (aggregated)
   const evLayer = state.layers.find((l) => l.daily);
   const daily = evLayer ? await fetchJSON(DATA + evLayer.daily).catch(() => null) : null;
   const perDay = new Map();
@@ -366,7 +366,7 @@ async function buildTimeline() {
     cell.innerHTML = (n !== undefined ? `<span class="tl-bar" style="height:max(2px, calc((100% - 15px) * ${(n / maxEv).toFixed(3)}))"></span>` : "")
       + `<span class="tl-dnum">${Number(day.date.slice(8))}</span>`;
     cell.addEventListener("click", () => {
-      // 【中文】跳到当天同一小时 / jump to the same hour on that day
+      // jump to the same hour on that day
       const hour = fmtHour().format(new Date(frames[S.idx].t)).slice(0, 2);
       let j = day.start;
       for (let k = day.start; k < day.start + day.count; k++) if (fmtHour().format(new Date(frames[k].t)).startsWith(hour)) j = k;
@@ -424,7 +424,7 @@ function updateTimeLabel(i) {
   const date = f.date ?? localDate(f.t);
   $("tlTag").textContent = inWindow(date, heat) ? "Heat window" : inWindow(date, base) ? "Baseline" : "";
   $("tlTag").className = "tl-tag" + (inWindow(date, heat) ? " heat" : "");
-  // 【中文】与其他帧像元完全相同的帧（上游数据问题）/ frames identical to another frame (upstream issue)
+  // frames identical to another frame (upstream issue)
   const warn = $("tlWarn");
   warn.hidden = !f.same_as;
   if (f.same_as) {
@@ -643,7 +643,7 @@ async function updateValue({ lng, lat }) {
     ? `${where} · ${fmtHour().format(new Date(state.series.meta.frames[state.series.idx].t))}` : where;
 }
 
-// 【中文】资产详情卡：属性 + 逐小时热暴露曲线 / asset card: attributes + hourly exposure curve
+// asset card: attributes + hourly exposure curve
 function renderFeature(f) {
   const el = $("feature");
   state.card = null;
@@ -655,7 +655,7 @@ function renderFeature(f) {
     .filter((k) => f.properties[k] !== undefined && f.properties[k] !== null && f.properties[k] !== "")
     .map((k) => {
       const lab = String(labels[k] ?? k), c = /\((°C|℃)\)/.test(lab), v = f.properties[k];
-      // 【中文】属性标签带 (°C) 的字段按 °F 显示 / fields labelled (°C) are shown in °F
+      // fields labelled (°C) are shown in °F
       return c ? `<dt>${lab.replace(/\((°C|℃)\)/, "(°F)")}</dt><dd>${fmtProp(typeof v === "number" ? dispVal(v, "°C", isDelta(`${k} ${lab}`)) : v)}</dd>`
         : `<dt>${lab}</dt><dd>${fmtProp(v)}</dd>`;
     }).join("");
@@ -683,7 +683,7 @@ function exposureChart(a, r) {
   const heat = state.manifest?.heatwave, base = state.manifest?.baseline;
   const hf = frames.map((f, i) => (inWindow(f.date, heat) ? i : -1)).filter((i) => i >= 0);
   const band = hf.length ? `<rect class="c-heat" x="${x(hf[0])}" y="${pad.t}" width="${x(hf[hf.length - 1]) - x(hf[0])}" height="${H - pad.t - pad.b}"/>` : "";
-  // 【中文】每天一条折线，夜间不连线 / one polyline per day, no lines across nights
+  // one polyline per day, no lines across nights
   const paths = S.days.map((d) => {
     const pts = [];
     for (let i = d.start; i < d.start + d.count; i++) if (vals[i] !== null) pts.push(`${x(i).toFixed(1)},${y(vals[i]).toFixed(1)}`);
@@ -706,7 +706,7 @@ function exposureChart(a, r) {
     </svg>${summary}</div>`;
 }
 
-// 【中文】与 exposureChart 的 x() 用同一套坐标 / same x mapping as exposureChart
+// same x mapping as exposureChart
 function updateCardMarker() {
   const el = document.getElementById("chartNow");
   if (!el || !state.series) return;

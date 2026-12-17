@@ -1,7 +1,7 @@
 // =====================================================================
-// 【中文】级联模型可视化（简易版）：读取 pipeline 生成的 data/twin/ 文件——
-//   graph_nodes / graph_edges（依赖图）、logic.json（规则统计）、results/（模拟结果）。
-// 地图按所选情景和小时给分区、变电站、医疗设施着色；底部时间轴可点击或播放。
+// Cascade-model viewer (simple version): reads the data/twin/ files written by the pipeline:
+//   graph_nodes / graph_edges (dependency graph), logic.json (rule counts), results/ (simulation results).
+// The map colours zones, substations and health facilities for the chosen scenario and hour; the timeline can be clicked or played.
 // Cascade-model viewer: reads data/twin/ written by the pipeline.
 // =====================================================================
 const DATA = "data/";
@@ -19,7 +19,7 @@ const TYPE_LABEL = {
   nursing_home: "Nursing home", water_works: "Water works", water_tower: "Water tower", reservoir_covered: "Covered reservoir",
   wastewater_plant: "Wastewater plant", traffic_signal: "Traffic signal",
 };
-// 【中文】依赖边按类型分图层，占位边画虚线 / one layer per edge class; placeholders dashed
+// one layer per edge class; placeholders dashed
 const EDGE_CLASSES = [
   { key: "power", label: "Power supply (station → station)", color: "#1f5a70", on: true },
   { key: "power_peer", label: "Load-transfer peers", color: "#6aa7bd", on: true },
@@ -49,7 +49,7 @@ async function init() {
       : p.dep_type === "water_storage" ? "water" : p.dep_type;
     p.ph = p.placeholder === "yes";
   });
-  // 【中文】可选结果：路网可达性、多年校准、河水冷却（文件不存在时跳过）/ optional results
+  // optional results
   const opt = (u) => json(u).catch(() => null);
   [S.access, S.accessGrid, S.calib, S.river] = await Promise.all([
     opt(RES + "access.json"), opt(RES + "access_grid.geojson"), opt(RES + "calibration.json"), opt(TWIN + "river.json")]);
@@ -114,7 +114,7 @@ async function addLayers() {
   const map = S.map;
   const zones = { type: "FeatureCollection", features: S.nodes.features.filter((f) => f.properties.asset_type === "service_zone") };
   const pts = { type: "FeatureCollection", features: S.nodes.features.filter((f) => f.properties.asset_type !== "service_zone") };
-  // 【中文】OSM 电压如 "69000;23900"，取最高值（kV）/ highest voltage in kV
+  // highest voltage in kV
   pts.features.forEach((f) => { f.properties.kvmax = Math.max(0, ...String(f.properties.kv ?? "").split(";").map(Number).filter(Number.isFinite)) / 1000; });
   const roads = await json(DATA + "vector/roads_lst.geojson");
   map.addSource("zones", { type: "geojson", data: zones, promoteId: "asset_id" });
@@ -136,7 +136,7 @@ async function addLayers() {
   map.addLayer({ id: "zones-line", type: "line", source: "zones",
     paint: { "line-color": "#1e2b31", "line-width": 0.8, "line-opacity": 0.5, "line-dasharray": [3, 2] } });
 
-  // 【中文】路面热损伤：P(7 天平均最高 LST > PG 高温等级)（Eq. 15）/ pavement exceedance probability
+  // pavement exceedance probability
   const maxDays = 1;
   map.addLayer({ id: "roads-pav", type: "line", source: "roads", layout: { visibility: "none", "line-cap": "round" },
     paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 11, 1, 15, 3.5],
@@ -266,7 +266,7 @@ function updateSeason() {
   $("season").innerHTML = rows.map(([k, v, s]) => `<div class="kpi"><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join("");
 }
 
-// 【中文】逻辑图：系统级节点 + 规则 / 耦合编号与边数 / system-level logic diagram
+// system-level logic diagram
 function buildLogic() {
   const n = (pred) => S.logic.links.filter(pred).reduce((s, l) => s + l.n, 0);
   const byC = (c) => n((l) => l.coupling_id === c);
@@ -400,7 +400,7 @@ function buildChart() {
   const yP = (v) => pTop + (1 - v / pMax) * pH;
   const yO = (v) => pTop + (1 - v / oMax) * pH;
   const poly = (arr, y) => arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-  // 【中文】雷暴小时与 ≥ 35 °C 的日子做底色 / shade storm hours and days reaching 35 °C (95 °F)
+  // shade storm hours and days reaching 35 °C (95 °F)
   const storm = S.ts.storm.map((s, i) => (s ? `<rect x="${x(i)}" y="${pTop}" width="${Math.max(1, x(1) - x(0))}" height="${pH}" class="c-storm"/>` : "")).join("");
   const hot = [];
   for (let d = 0; d < n; d += 24) {
@@ -486,7 +486,7 @@ function openCard(props) {
 
 // ------------------------------------------------------------------ utils
 async function json(url) { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); }
-// 【中文】显示单位：模型与数据为 °C，页面显示 °F / display units: model and data stay in °C, the page shows °F
+// display units: model and data stay in °C, the page shows °F
 function toF(c) { return c * 9 / 5 + 32; }
 function scenLabel(k) { return { "+0": "+0 °F", "+2": "+3.6 °F", "+4": "+7.2 °F" }[k] ?? `+${+(Number(k) * 1.8).toFixed(1)} °F`; }
 function fmt(v, d = 1) { return v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toFixed(d); }

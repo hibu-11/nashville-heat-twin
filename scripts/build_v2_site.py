@@ -21,8 +21,6 @@ def main():
     idx = (SITE / "index.html").read_text(encoding="utf-8")
     for a, b in [('href="vendor/', 'href="../vendor/'), ('src="vendor/', 'src="../vendor/'), ('href="css/', 'href="../css/'),
                  ('<a class="link-btn" href="cascade.html">Cascade model</a>', '<a class="link-btn" href="explorer.html">Hourly explorer</a>'),
-                 ('<a class="link-btn" href="architecture/relation-atlas.html">Architecture</a>',
-                  '<a class="link-btn" href="architecture/relation-atlas-en.html">Architecture</a>'),
                  ("time to care · historical prototype", "time to care · v2 core · historical prototype")]:
         assert a in idx, a
         idx = idx.replace(a, b)

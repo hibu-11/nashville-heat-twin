@@ -1,5 +1,4 @@
-/* 【中文】级联模型页：沿用主站配色变量；只考虑桌面布局
-   Cascade page: reuses the main palette; desktop layout only. */
+/* Cascade page: reuses the main palette; desktop layout only. */
 body.cascade { overflow: hidden; }
 
 .cpanel {
