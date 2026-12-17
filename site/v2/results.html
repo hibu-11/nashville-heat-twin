@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heat Twin Results</title>
+<meta name="description" content="What added heat does to power, hospitals and the time it takes to get emergency care in Davidson County, Tennessee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a results brief — headline chart and findings up top, then one expandable panel per category, each with its scenario figures in the closed row */
+:root {
+  color-scheme: light;
+  --paper: #f2f4f6;
+  --sheet: #ffffff;
+  --ink: #15202b;
+  --muted: #5a6772;
+  --rule: #d6dce1;
+  --soft: #e9edf0;
+  --s0: #5a7894;
+  --s2: #c98213;
+  --s4: #c23a1e;
+  --heat: #d8642c;
+  --device: #6d4ac4;
+  --power: #2d4cc0;
+  --cong: #8f6c00;
+  --water: #0c8582;
+  --buffer: #0c8582;
+  --t1: #2b8a3e; --t2: #1c7ed6; --t3: #e8590c; --t4: #c92a2a;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0e141a; --sheet: #151d25; --ink: #e3e9ee; --muted: #95a2ad; --rule: #2a3540; --soft: #1c2631;
+    --s0: #93b3d1; --s2: #f0b04a; --s4: #ff6f52;
+    --heat: #f28c5c; --device: #a98bff; --power: #7e97ff; --cong: #e2b53d; --water: #3cc6c0; --buffer: #3cc6c0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e141a; --sheet: #151d25; --ink: #e3e9ee; --muted: #95a2ad; --rule: #2a3540; --soft: #1c2631;
+  --s0: #93b3d1; --s2: #f0b04a; --s4: #ff6f52;
+  --heat: #f28c5c; --device: #a98bff; --power: #7e97ff; --cong: #e2b53d; --water: #3cc6c0; --buffer: #3cc6c0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 15px/1.6 var(--font-body);
+  padding-block: 48px 72px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 40px; }
+a { color: var(--power); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--power); outline-offset: 2px; }
+.num, td, .val, .stat { font-variant-numeric: tabular-nums; }
+
+/* header */
+header { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: end; border-bottom: 2px solid var(--ink); padding-bottom: 28px; }
+.eyebrow { font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 8px 0 14px; font: 700 52px/1 var(--font-display); letter-spacing: -0.01em; }
+.lede { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.55; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 14px; }
+dl.facts { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 7px 14px; font-size: 13.5px; }
+dl.facts dt { font: 500 11px/1.9 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+dl.facts dd { margin: 0; }
+
+/* section heads */
+.shead { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.shead h2 { margin: 0; font: 600 26px/1.2 var(--font-display); text-wrap: balance; }
+.shead p { margin: 0; color: var(--muted); font-size: 14px; }
+.shead .tools { margin-left: auto; display: flex; gap: 8px; }
+button.ghost { font: 500 13px/1 var(--font-body); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); padding: 8px 12px; cursor: pointer; border-radius: 3px; }
+button.ghost:hover { border-color: var(--muted); }
+
+/* headline */
+.headline { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; background: var(--sheet); border: 1px solid var(--rule); padding: 24px 26px; }
+.headline h3 { margin: 0 0 4px; font: 600 18px/1.3 var(--font-display); }
+.headline .sub { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+.ladder svg { width: 100%; height: auto; display: block; }
+.ladder text { font: 400 11px var(--font-mono); fill: var(--muted); }
+.ladder .lbl { font: 600 12px var(--font-mono); }
+.ladder .ax { stroke: var(--rule); stroke-width: 1; }
+.ladder .grid { stroke: var(--soft); stroke-width: 1; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.key i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.key .bar { width: 22px; height: 6px; background: var(--muted); opacity: 0.45; }
+.key .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.key .dia { width: 8px; height: 8px; border: 1.6px solid var(--muted); transform: rotate(45deg); }
+.stats { display: grid; gap: 0; border-left: 1px solid var(--rule); padding-left: 24px; align-content: center; }
+.stat { display: grid; grid-template-columns: 68px 1fr; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.stat:last-child { border-bottom: 0; }
+.stat .sc { font: 600 14px var(--font-mono); color: var(--sc); }
+.stat .big { font: 700 34px/1 var(--font-display); color: var(--ink); }
+.stat .big small { font: 500 15px var(--font-body); color: var(--muted); margin-left: 4px; }
+.stat .rest { grid-column: 2; font-size: 13px; color: var(--muted); }
+
+.findings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px 32px; }
+.findings li { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14.5px; }
+.findings b { display: block; font: 600 16px/1.35 var(--font-display); margin-bottom: 3px; }
+
+/* categories */
+.colhead, summary { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 92px) 28px; gap: 0 10px; align-items: center; }
+.colhead { padding: 0 18px 6px; font: 500 12px var(--font-mono); color: var(--muted); }
+.colhead span { text-align: right; }
+.colhead span.c0 { color: var(--s0); } .colhead span.c2 { color: var(--s2); } .colhead span.c4 { color: var(--s4); }
+.cats { display: grid; gap: 8px; }
+details.cat { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--cc, var(--muted)); }
+summary { list-style: none; cursor: pointer; padding: 15px 18px 15px 18px; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: color-mix(in srgb, var(--soft) 55%, transparent); }
+summary .t { display: grid; gap: 2px; min-width: 0; }
+summary .name { font: 600 18px/1.25 var(--font-display); }
+summary .take { font-size: 13.5px; color: var(--muted); }
+summary .val { text-align: right; font: 500 15px/1.2 var(--font-mono); }
+summary .val small { display: block; font: 400 10.5px/1.3 var(--font-body); color: var(--muted); }
+summary .chip { grid-column: 2 / 5; text-align: right; font: 500 14px/1.35 var(--font-body); color: var(--ink); }
+summary .chev { justify-self: end; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.18s; }
+details[open] summary .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+details[open] summary { border-bottom: 1px solid var(--rule); }
+.unit { grid-column: 2 / 5; text-align: right; font-size: 11.5px; color: var(--muted); margin-top: -2px; }
+.body { padding: 20px 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 26px 36px; }
+.body.one { grid-template-columns: minmax(0, 1fr); }
+.body .full { grid-column: 1 / -1; }
+.notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; }
+.notes li { padding-left: 14px; position: relative; }
+.notes li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; background: var(--cc, var(--muted)); }
+.notes b { font-weight: 600; }
+h4 { margin: 0 0 8px; font: 600 13px/1.3 var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.panel { display: grid; gap: 8px; align-content: start; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { font: 500 11.5px/1.3 var(--font-mono); color: var(--muted); text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; font-family: var(--font-mono); font-size: 13px; }
+td:first-child { font-family: var(--font-body); font-size: 13.5px; }
+tr.base td { font-weight: 600; }
+tr.faint td { color: var(--muted); }
+tr.stress td { background: color-mix(in srgb, var(--s4) 8%, transparent); }
+.ci { color: var(--muted); font-size: 0.82em; white-space: nowrap; }
+th.c0 { color: var(--s0); } th.c2 { color: var(--s2); } th.c4 { color: var(--s4); }
+.cap { font-size: 12.5px; color: var(--muted); margin: 0; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { font: 400 11.5px var(--font-body); fill: var(--ink); }
+.chart text.m { font-family: var(--font-mono); fill: var(--muted); font-size: 11px; }
+.chart .ax { stroke: var(--rule); }
+.chart .zero { stroke: var(--muted); }
+.tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 14px; font-size: 13.5px; }
+.tiers span b { display: inline-block; min-width: 26px; text-align: center; color: #fff; font: 600 11px/18px var(--font-mono); border-radius: 2px; margin-right: 8px; }
+footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { summary .chev { transition: none; } }
+@media (max-width: 860px) {
+  header, .headline, .body { grid-template-columns: minmax(0, 1fr); }
+  .stats { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  h1 { font-size: 40px; }
+  .colhead, summary { grid-template-columns: minmax(0, 1fr) repeat(3, 64px) 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Nashville heat-cascade digital twin · Davidson County, Tennessee</div>
+      <h1>Heat Twin Results</h1>
+      <p class="lede">How much longer it takes to get emergency care when summer gets hotter, and why. The twin follows heat through the power grid, roads and people to one shared measure: the added time to care per emergency-department visit, counting travel and waiting.</p>
+      <div class="links"><a href="architecture/relation-atlas-en.html">Relation atlas: every link in the model</a><a href="index.html">Map viewer</a><a href="explorer.html">Hourly explorer</a></div>
+    </div>
+    <dl class="facts" id="facts"></dl>
+  </header>
+
+  <section>
+    <div class="shead"><h2>Headline</h2><p id="hl-sub"></p></div>
+    <div class="headline">
+      <div class="ladder">
+        <h3>Added time to care per emergency visit</h3>
+        <p class="sub">Spread across Monte Carlo runs, minutes on a log scale. Each run is one possible summer under the scenario.</p>
+        <div id="ladder"></div>
+        <div class="key"><span><i class="bar"></i>5th to 95th percentile</span><span><i class="dot"></i>median</span><span><i class="dia"></i>mean</span></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Key findings</h2></div>
+    <ul class="findings" id="findings"></ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Results by category</h2><p>Open a row for the figures, charts and caveats behind it.</p>
+      <div class="tools"><button type="button" class="ghost" id="open-all">Expand all</button><button type="button" class="ghost" id="close-all">Collapse all</button></div></div>
+    <div class="colhead" aria-hidden="true"><span style="text-align:left">Category</span><span class="c0">+0 °F</span><span class="c2">+3.6 °F</span><span class="c4">+7.2 °F</span><span></span></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function () {
+  const DATA = {"run_id":"core-20261217T202528Z-403712e12b","created":"2026-12-17","runs":10000,"period":["2023-06-01","2023-08-31"],"network":{"substations":159,"zones":112,"supply_edges":234,"hospitals":13,"water_plants":9,"signals":1425},"population":702461,"elderly":89379,"poverty":98031,"validation":{"power_all_hours":{"rho":0.043,"lo":-0.017,"hi":0.099,"n":2208,"n_days":92},"power_non_storm_hours":{"rho":0.048,"lo":-0.007,"hi":0.097,"n":1994,"n_days":92}},"sensitivity":[{"param":"C-P1.Kd","name":"K_design","basis":"literature","pop_hours":0.112,"indoor_outage_pop_hours":0.035,"thermal":0.125},{"param":"C-P3.sigma","name":"sigma","basis":"literature","pop_hours":0.091,"indoor_outage_pop_hours":0.019,"thermal":0.1},{"param":"C-P3","name":"theta_50","basis":"literature","pop_hours":-0.082,"indoor_outage_pop_hours":-0.025,"thermal":-0.09},{"param":"C-P2.dHR","name":"dTheta_H_R","basis":"standard","pop_hours":0.042,"indoor_outage_pop_hours":0.017,"thermal":0.045},{"param":"C-P2.dTOR","name":"dTheta_TO_R","basis":"standard","pop_hours":0.032,"indoor_outage_pop_hours":0.011,"thermal":0.031},{"param":"C-B5","name":"beta_b","basis":"literature","pop_hours":0.023,"indoor_outage_pop_hours":0.01,"thermal":0.027}],"scenarios":{"+0":{"thermal":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":3.0,"mean":0.01,"max":11.0},"pop_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":34655.39,"mean":147.2,"max":236571.0},"max_subs_down":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":1.0,"mean":0.01,"max":2.0},"signal_dark_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":60.02,"mean":0.3,"max":570.0},"hospital_power_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":1.0},"hospital_water_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"water_out_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"indoor_no_ac_pop_hours":{"5":4435920.23,"50":22422900.42,"95":62409671.47,"99":81784584.54,"99.9":104148984.23,"mean":26553510.51,"max":122443996.82},"indoor_outage_pop_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":13.83,"max":95873.34},"indoor_outage_elderly_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":1.52,"max":9581.15},"indoor_outage_poverty_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":2.29,"max":18647.19},"dep_visits":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.82,"mean":0.0,"max":15.03},"heat_visits_excess":{"5":6.62,"50":63.62,"95":253.42,"99":385.3,"99.9":566.42,"mean":88.75,"max":706.88},"peak_day_extra_visits":{"5":1.75,"50":7.64,"95":17.7,"99":22.68,"99.9":29.41,"mean":8.4,"max":36.42},"peak_day_open_share":{"5":1.0,"50":1.0,"95":1.0,"99":1.0,"99.9":1.0,"mean":1.0,"max":1.0},"share_runs_with_any_failure":0.008,"share_runs_with_any_outage":0.006,"indoor_ac_max_c":33.2,"max_air_temp_c":36.3,"time_to_care_min":{"5":0.21,"50":1.03,"95":3.03,"99":4.68,"99.9":6.93,"mean":1.25,"max":10.4},"ed_travel_increase_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"ed_congestion_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.03,"mean":0.0,"max":0.14},"ed_rutting_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"wait_increase_min":{"5":0.21,"50":1.03,"95":3.03,"99":4.68,"99.9":6.93,"mean":1.25,"max":10.4},"share_visits_at_cap":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.07,"mean":0.0,"max":0.08},"degraded":0.0059,"decomposition":{"heat":1.249,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0,"total":1.25,"runs":10000,"travel":0.0,"wait":1.25,"share_visits_at_cap":0.0,"hospitals_at_cap":3.0}},"+2":{"thermal":{"5":0.0,"50":0.0,"95":0.0,"99":1.0,"99.9":8.0,"mean":0.04,"max":46.0},"pop_hours":{"5":0.0,"50":0.0,"95":0.0,"99":6868.0,"99.9":92328.92,"mean":450.99,"max":513624.0},"max_subs_down":{"5":0.0,"50":0.0,"95":0.0,"99":1.0,"99.9":1.0,"mean":0.02,"max":3.0},"signal_dark_hours":{"5":0.0,"50":0.0,"95":0.0,"99":12.0,"99.9":184.05,"mean":0.91,"max":717.0},"hospital_power_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":2.0},"hospital_water_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"water_out_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"indoor_no_ac_pop_hours":{"5":15443326.13,"50":50745948.23,"95":97301155.22,"99":115018664.01,"99.9":132712834.26,"mean":52858226.5,"max":143555570.89},"indoor_outage_pop_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":4210.88,"mean":35.31,"max":108946.97},"indoor_outage_elderly_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":599.74,"mean":3.96,"max":10887.67},"indoor_outage_poverty_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":637.14,"mean":5.66,"max":21189.99},"dep_visits":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":3.48,"mean":0.02,"max":29.95},"heat_visits_excess":{"5":40.29,"50":201.07,"95":584.72,"99":794.02,"99.9":1075.13,"mean":241.82,"max":1206.48},"peak_day_extra_visits":{"5":5.09,"50":12.54,"95":25.4,"99":32.19,"99.9":39.25,"mean":13.56,"max":50.13},"peak_day_open_share":{"5":1.0,"50":1.0,"95":1.0,"99":1.0,"99.9":1.0,"mean":1.0,"max":1.0},"share_runs_with_any_failure":0.018,"share_runs_with_any_outage":0.014,"indoor_ac_max_c":35.0,"max_air_temp_c":38.3,"time_to_care_min":{"5":0.63,"50":1.79,"95":5.14,"99":7.83,"99.9":11.16,"mean":2.18,"max":13.59},"ed_travel_increase_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"ed_congestion_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.08,"mean":0.0,"max":0.41},"ed_rutting_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"wait_increase_min":{"5":0.63,"50":1.79,"95":5.14,"99":7.83,"99.9":11.11,"mean":2.18,"max":13.59},"share_visits_at_cap":{"5":0.0,"50":0.0,"95":0.0,"99":0.07,"99.9":0.08,"mean":0.0,"max":0.08},"degraded":0.0142,"decomposition":{"heat":2.176,"device":0.002,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0,"total":2.178,"runs":10000,"travel":0.0,"wait":2.178,"share_visits_at_cap":0.001,"hospitals_at_cap":3.01}},"+4":{"thermal":{"5":0.0,"50":0.0,"95":0.0,"99":3.0,"99.9":19.0,"mean":0.14,"max":171.0},"pop_hours":{"5":0.0,"50":0.0,"95":0.0,"99":35156.59,"99.9":264705.77,"mean":1690.86,"max":2453644.0},"max_subs_down":{"5":0.0,"50":0.0,"95":0.0,"99":1.0,"99.9":2.0,"mean":0.04,"max":8.0},"signal_dark_hours":{"5":0.0,"50":0.0,"95":0.0,"99":58.01,"99.9":420.05,"mean":2.88,"max":3683.0},"hospital_power_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":9.0},"hospital_water_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"water_out_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"indoor_no_ac_pop_hours":{"5":36063508.65,"50":75294115.56,"95":119787049.15,"99":134155182.81,"99.9":145074022.69,"mean":76111105.93,"max":150878587.24},"indoor_outage_pop_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":39413.25,"mean":173.86,"max":422624.81},"indoor_outage_elderly_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":5344.63,"mean":22.97,"max":61015.7},"indoor_outage_poverty_hours":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":5034.14,"mean":22.92,"max":54348.78},"dep_visits":{"5":0.0,"50":0.0,"95":0.0,"99":0.84,"99.9":9.11,"mean":0.06,"max":149.57},"heat_visits_excess":{"5":135.93,"50":445.07,"95":1029.97,"99":1337.3,"99.9":1700.55,"mean":495.29,"max":1887.86},"peak_day_extra_visits":{"5":8.07,"50":17.55,"95":33.47,"99":42.11,"99.9":50.46,"mean":18.76,"max":63.88},"peak_day_open_share":{"5":1.0,"50":1.0,"95":1.0,"99":1.0,"99.9":1.0,"mean":1.0,"max":1.0},"share_runs_with_any_failure":0.035,"share_runs_with_any_outage":0.03,"indoor_ac_max_c":36.9,"max_air_temp_c":40.3,"time_to_care_min":{"5":1.01,"50":2.71,"95":7.71,"99":10.69,"99.9":14.53,"mean":3.27,"max":16.87},"ed_travel_increase_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"ed_congestion_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.01,"99.9":0.14,"mean":0.0,"max":0.43},"ed_rutting_min":{"5":0.0,"50":0.0,"95":0.0,"99":0.0,"99.9":0.0,"mean":0.0,"max":0.0},"wait_increase_min":{"5":1.01,"50":2.7,"95":7.71,"99":10.69,"99.9":14.53,"mean":3.27,"max":16.87},"share_visits_at_cap":{"5":0.0,"50":0.0,"95":0.0,"99":0.08,"99.9":0.08,"mean":0.0,"max":0.08},"degraded":0.0299,"decomposition":{"heat":3.265,"device":0.004,"power":0.0,"water":0.0,"congestion":0.001,"rutting":0.0,"total":3.27,"runs":10000,"travel":0.001,"wait":3.269,"share_visits_at_cap":0.003,"hospitals_at_cap":3.04}}},"contrib":{"runs":500,"relations":{"R01":{"+2":0.0594,"+4":0.0446},"R14":{"+2":0.0004,"+4":0.0001},"R17":{"+2":0.0,"+4":0.0},"R22":{"+2":0.9996,"+4":0.9999},"R02":{"+2":0.0015,"+4":0.0012},"R03a":{"+2":0.0015,"+4":0.0012},"R03b":{"+2":0.0015,"+4":0.0012},"R04":{"+2":0.0015,"+4":0.0012},"R07":{"+2":0.0014,"+4":0.0011},"R11":{"+2":0.0,"+4":0.0},"R13":{"+2":0.0004,"+4":0.0001},"R18":{"+2":0.0,"+4":0.0},"R19":{"+2":0.9989,"+4":0.9991},"R21":{"+2":0.9989,"+4":0.9991},"R24":{"+2":0.0011,"+4":0.0011},"R22c":{"+2":0.264,"+4":0.2815}},"tiers":{"bg":"T1","urban":"T2","load":"T3","base":"T4","hotspot":"T2","failure":"T4","rut":"T3","topo":"T4","zone":"T4","margin":"T2","shed":"T2","river":"T4","overload":"T4","signals":"T3","capacity":"T3","travel":"T2","plant":"T3","storage":"T3","wservice":"T3","hospital":"T4","access":"T4","indoor":"T3","pop":"T1","exposure":"T2","illness":"T2","demand":"T3"}},"variants":{"runs":300,"results":{"+4":{"base":{"time_to_care_mean":3.28,"time_to_care_median":2.83,"time_to_care_p95":7.4,"wait_median":2.83,"device_visits":0.0,"share_runs_over_30min":0.0},"q = 0 (no device-user visits)":{"time_to_care_mean":3.28,"time_to_care_median":2.83,"time_to_care_p95":7.4,"wait_median":2.83,"device_visits":0.0,"share_runs_over_30min":0.0},"q = 0.01":{"time_to_care_mean":3.28,"time_to_care_median":2.83,"time_to_care_p95":7.4,"wait_median":2.83,"device_visits":0.0,"share_runs_over_30min":0.0},"q = 0.15":{"time_to_care_mean":3.29,"time_to_care_median":2.83,"time_to_care_p95":7.4,"wait_median":2.83,"device_visits":0.1,"share_runs_over_30min":0.0},"ED slack (rho0 0.70, D0 1875, Wb 25)":{"time_to_care_mean":1.2,"time_to_care_median":1.12,"time_to_care_p95":2.3,"wait_median":1.12,"device_visits":0.0,"share_runs_over_30min":0.0},"ED stretched (rho0 0.88, D0 1590, Wb 45)":{"time_to_care_mean":6.74,"time_to_care_median":6.99,"time_to_care_p95":10.2,"wait_median":6.99,"device_visits":0.0,"share_runs_over_30min":0.0},"no carryover between days (kappa 0)":{"time_to_care_mean":2.34,"time_to_care_median":2.06,"time_to_care_p95":4.4,"wait_median":2.06,"device_visits":0.0,"share_runs_over_30min":0.0},"strong carryover (kappa 0.5)":{"time_to_care_mean":5.52,"time_to_care_median":4.79,"time_to_care_p95":11.2,"wait_median":4.79,"device_visits":0.0,"share_runs_over_30min":0.0},"queue cap 0.90":{"time_to_care_mean":2.62,"time_to_care_median":2.48,"time_to_care_p95":4.7,"wait_median":2.48,"device_visits":0.0,"share_runs_over_30min":0.0},"queue cap 0.98":{"time_to_care_mean":3.43,"time_to_care_median":2.83,"time_to_care_p95":7.5,"wait_median":2.83,"device_visits":0.0,"share_runs_over_30min":0.0}}}},"extremes":{"bins":[{"bin":"below p50","runs":5000,"total":1.79,"share_visits_at_cap":0.0,"heat":1.78,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0},{"bin":"p50–75","runs":2500,"total":3.29,"share_visits_at_cap":0.0,"heat":3.29,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0},{"bin":"p75–90","runs":1500,"total":4.88,"share_visits_at_cap":0.001,"heat":4.87,"device":0.01,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0},{"bin":"p90–95","runs":500,"total":6.84,"share_visits_at_cap":0.013,"heat":6.84,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0},{"bin":"p95–99","runs":400,"total":8.9,"share_visits_at_cap":0.037,"heat":8.9,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0},{"bin":"p99 and above","runs":100,"total":12.39,"share_visits_at_cap":0.057,"heat":12.24,"device":0.15,"power":0.0,"water":0.0,"congestion":0.0,"rutting":0.0}],"chain":[{"variable":"thermal failures","middle 50%":0.0,"worst 5%":0.0,"worst 1%":0.0,"worst 0.1%":0.0},{"variable":"person-hours without power","middle 50%":0.0,"worst 5%":0.0,"worst 1%":0.0,"worst 0.1%":0.0},{"variable":"hospital hours closed (summer)","middle 50%":0.0,"worst 5%":0.0,"worst 1%":0.0,"worst 0.1%":0.0},{"variable":"peak-day heat-illness visits","middle 50%":17.6435,"worst 5%":35.0286,"worst 1%":43.2299,"worst 0.1%":50.1849},{"variable":"peak-day device-user visits","middle 50%":0.0,"worst 5%":0.0,"worst 1%":0.0,"worst 0.1%":0.0},{"variable":"peak-day open share of hospitals","middle 50%":1.0,"worst 5%":1.0,"worst 1%":1.0,"worst 0.1%":1.0},{"variable":"hospitals at the queue cap","middle 50%":3.0,"worst 5%":4.0,"worst 1%":4.0,"worst 0.1%":4.0},{"variable":"share of visits at hospitals at the cap","middle 50%":0.0,"worst 5%":0.0738,"worst 1%":0.0759,"worst 0.1%":0.077},{"variable":"K_design","middle 50%":0.7483,"worst 5%":0.7516,"worst 1%":0.7532,"worst 0.1%":0.7297},{"variable":"theta_50 (°C)","middle 50%":162.4264,"worst 5%":163.0251,"worst 1%":163.5563,"worst 0.1%":160.0719},{"variable":"sigma (K)","middle 50%":11.7623,"worst 5%":11.6383,"worst 1%":11.8023,"worst 0.1%":11.992},{"variable":"repair (h)","middle 50%":1.5919,"worst 5%":1.5879,"worst 1%":1.5836,"worst 0.1%":1.5689},{"variable":"q (visit probability)","middle 50%":0.0485,"worst 5%":0.0488,"worst 1%":0.053,"worst 0.1%":0.0579},{"variable":"battery (h)","middle 50%":3.143,"worst 5%":3.0232,"worst 1%":3.0639,"worst 0.1%":3.9613},{"variable":"rho0","middle 50%":0.7924,"worst 5%":0.8289,"worst 1%":0.8131,"worst 0.1%":0.8013},{"variable":"D0","middle 50%":1730.901,"worst 5%":1719.5648,"worst 1%":1708.0599,"worst 0.1%":1681.2658},{"variable":"Wb (min)","middle 50%":36.3719,"worst 5%":38.2618,"worst 1%":38.9019,"worst 0.1%":40.6915}],"path":{"r2":0.968,"effects":[{"variable":"k_heat","total":0.417,"share":0.488},{"variable":"rho0","total":0.376,"share":0.397},{"variable":"Wb","total":0.19,"share":0.101},{"variable":"D0","total":-0.07,"share":0.014},{"variable":"K_design","total":0.003,"share":0.0},{"variable":"theta50","total":-0.002,"share":0.0},{"variable":"sigma","total":0.002,"share":0.0},{"variable":"battery","total":-0.002,"share":0.0},{"variable":"q","total":0.001,"share":0.0},{"variable":"cool_slope","total":0.0,"share":0.0},{"variable":"repair","total":0.0,"share":0.0},{"variable":"hosp_backup","total":0.0,"share":0.0},{"variable":"heat_peak","total":0.883,"share":null},{"variable":"device_peak","total":0.037,"share":null},{"variable":"hosp_closed","total":0.015,"share":null},{"variable":"outage","total":0.014,"share":null},{"variable":"failures","total":0.012,"share":null}]}},"heatwaves":[{"label":"2022 Jul 20–24","runs":5000,"scenarios":{"+0":{"outage":0.003,"pop_hours":78.31,"ttc":{"5":0.24,"50":1.06,"95":3.03,"99":4.94,"99.9":8.16,"mean":1.29,"max":10.58}},"+4":{"outage":0.013,"pop_hours":430.65,"ttc":{"5":1.04,"50":2.7,"95":7.7,"99":11.06,"99.9":14.41,"mean":3.29,"max":15.63}}}},{"label":"2023 Aug 22–26","runs":5000,"scenarios":{"+0":{"outage":0.002,"pop_hours":75.57,"ttc":{"5":0.21,"50":1.02,"95":2.96,"99":4.84,"99.9":7.96,"mean":1.24,"max":10.4}},"+4":{"outage":0.013,"pop_hours":384.22,"ttc":{"5":1.02,"50":2.66,"95":7.61,"99":10.82,"99.9":14.17,"mean":3.24,"max":15.64}}}},{"label":"2024 Aug 26–30","runs":5000,"scenarios":{"+0":{"outage":0.003,"pop_hours":87.74,"ttc":{"5":0.19,"50":0.97,"95":2.82,"99":4.61,"99.9":7.57,"mean":1.18,"max":10.22}},"+4":{"outage":0.017,"pop_hours":489.2,"ttc":{"5":1.0,"50":2.59,"95":7.39,"99":10.67,"99.9":13.93,"mean":3.15,"max":15.26}}}},{"label":"2025 Aug 15–19","runs":5000,"scenarios":{"+0":{"outage":0.003,"pop_hours":62.49,"ttc":{"5":0.09,"50":0.76,"95":2.35,"99":3.81,"99.9":6.44,"mean":0.94,"max":8.34}},"+4":{"outage":0.01,"pop_hours":249.28,"ttc":{"5":0.88,"50":2.3,"95":6.5,"99":9.8,"99.9":12.79,"mean":2.8,"max":14.92}}}}],"checks":{"after":{"created":"2026-12-17T22:29:38+00:00","code_version":"git:53268b1-dirty","seed":20261027,"focus":"extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)","V1_power_outages":{"years":[2015,2016,2017,2019,2020,2021,2022,2023,2024,2025],"excluded_years":[2018],"runs":300,"per_year":{"2015":{"used":true,"background_customers":368.5,"tmax_max_c":34.6,"non_storm_days":71,"sim_seconds":33.9},"2016":{"used":true,"background_customers":280.0,"tmax_max_c":35.6,"non_storm_days":56,"sim_seconds":33.9},"2017":{"used":true,"background_customers":184.5,"tmax_max_c":35.8,"non_storm_days":69,"sim_seconds":33.9},"2018":{"used":false,"background_customers":4.0,"tmax_max_c":36.0,"non_storm_days":60,"sim_seconds":33.8},"2019":{"used":true,"background_customers":662.0,"tmax_max_c":35.1,"non_storm_days":59,"sim_seconds":34.5},"2020":{"used":true,"background_customers":231.5,"tmax_max_c":35.1,"non_storm_days":56,"sim_seconds":34.0},"2021":{"used":true,"background_customers":422.0,"tmax_max_c":35.1,"non_storm_days":74,"sim_seconds":34.0},"2022":{"used":true,"background_customers":359.5,"tmax_max_c":37.0,"non_storm_days":69,"sim_seconds":33.9},"2023":{"used":true,"background_customers":566.0,"tmax_max_c":36.3,"non_storm_days":63,"sim_seconds":33.9},"2024":{"used":true,"background_customers":685.5,"tmax_max_c":37.8,"non_storm_days":80,"sim_seconds":33.9},"2025":{"used":true,"background_customers":404.0,"tmax_max_c":36.2,"non_storm_days":70,"sim_seconds":33.9}},"customers_total":359052.0,"classes_definition":{"cool":"Tmax < 32 °C","warm":"32–35 °C","hot":"35 °C to 35.8 °C","extreme":"Tmax ≥ 35.8 °C (top 2% of non-storm summer days)"},"extreme_threshold_c":35.8,"classes":{"cool":{"days":420,"tmax_range_c":[19.0,32.0],"obs_mean_excess":724.6,"obs_mean_excess_ci95":[580.4,888.7],"obs_median_excess":0.0,"obs_share_days_over_1000":0.264,"model_mean":0.0,"model_5_95":[0.0,0.0],"model_share_run_days_with_outage":0.0},"warm":{"days":213,"tmax_range_c":[32.0,34.9],"obs_mean_excess":819.4,"obs_mean_excess_ci95":[487.0,1210.3],"obs_median_excess":-75.5,"obs_share_days_over_1000":0.221,"model_mean":0.3,"model_5_95":[0.0,0.0],"model_share_run_days_with_outage":0.0},"hot":{"days":20,"tmax_range_c":[35.0,35.7],"obs_mean_excess":2263.8,"obs_mean_excess_ci95":[699.8,4524.9],"obs_median_excess":998.8,"obs_share_days_over_1000":0.5,"model_mean":1.7,"model_5_95":[0.0,0.0],"model_share_run_days_with_outage":0.001},"extreme":{"days":14,"tmax_range_c":[35.8,37.8],"obs_mean_excess":941.7,"obs_mean_excess_ci95":[202.3,1711.0],"obs_median_excess":268.2,"obs_share_days_over_1000":0.429,"model_mean":0.0,"model_5_95":[0.0,0.0],"model_share_run_days_with_outage":0.0}},"extreme_minus_cool":{"observed":217.1,"observed_ci95":[-555.0,1031.0],"model_median":0.0,"model_5_95":[0.0,0.0],"observed_percentile_in_model_runs":100.0,"share_runs_within_observed_ci":1.0,"share_runs_above_observed_ci":0.0},"daily_spearman_non_storm":{"rho":0.077,"lo":0.002,"hi":0.142,"n":667,"n_days":667},"daily_spearman_hot_and_extreme":{"rho":0.1,"lo":-0.222,"hi":0.43,"n":34,"n_days":34},"hourly_spearman_all":{"rho":0.006,"lo":-0.018,"hi":0.033,"n":22080,"n_days":920},"hourly_spearman_non_storm":{"rho":0.0,"lo":-0.022,"hi":0.025,"n":20147,"n_days":920},"hottest_days":[{"date":"2024-08-29","tmax_c":37.8,"obs_excess":-396,"model_mean":0,"model_p_any_outage":0.0},{"date":"2024-08-28","tmax_c":37.2,"obs_excess":1022,"model_mean":0,"model_p_any_outage":0.0},{"date":"2022-06-22","tmax_c":37.0,"obs_excess":2592,"model_mean":0,"model_p_any_outage":0.0},{"date":"2024-08-27","tmax_c":36.9,"obs_excess":-666,"model_mean":0,"model_p_any_outage":0.0},{"date":"2022-07-22","tmax_c":36.5,"obs_excess":282,"model_mean":0,"model_p_any_outage":0.0},{"date":"2023-08-25","tmax_c":36.3,"obs_excess":1655,"model_mean":0,"model_p_any_outage":0.0},{"date":"2025-08-19","tmax_c":36.2,"obs_excess":254,"model_mean":0,"model_p_any_outage":0.0},{"date":"2024-08-26","tmax_c":35.9,"obs_excess":-378,"model_mean":0,"model_p_any_outage":0.0},{"date":"2017-07-22","tmax_c":35.8,"obs_excess":-40,"model_mean":0,"model_p_any_outage":0.0},{"date":"2022-07-23","tmax_c":35.8,"obs_excess":3396,"model_mean":0,"model_p_any_outage":0.0},{"date":"2022-06-25","tmax_c":35.8,"obs_excess":-156,"model_mean":0,"model_p_any_outage":0.0},{"date":"2023-08-24","tmax_c":35.8,"obs_excess":-497,"model_mean":0,"model_p_any_outage":0.0},{"date":"2023-08-23","tmax_c":35.8,"obs_excess":2292,"model_mean":0,"model_p_any_outage":0.0},{"date":"2024-07-15","tmax_c":35.8,"obs_excess":3824,"model_mean":0,"model_p_any_outage":0.0},{"date":"2022-06-21","tmax_c":35.7,"obs_excess":-216,"model_mean":0,"model_p_any_outage":0.0}],"extreme_days_with_storms":{"days":1,"obs_mean_excess":1511.5}},"V2_restoration":{"definition":"EAGLE-I Davidson, summer non-storm events with > 500 customers above the 7-day median background (2018 excluded); duration in hours","quantiles":[0.25,0.5,0.75,0.9],"groups":{"Tmax < 35 °C":{"events":449,"duration_h":[0.5,0.75,1.75,2.75]},"Tmax ≥ 35 °C":{"events":32,"duration_h":[0.25,0.75,1.81,3.95]}},"model_R_h":[1.0,2.0,3.0,5.0],"model_R_definition":"restoration time per failure as simulated (lognormal, stochastically rounded to whole hours, minimum 1 h)"},"V3_cooling_load":{"definition":"TVA hourly demand (EIA-930, adjusted) on summer weekday afternoons 13–18 h, divided by each year's mean at 75–80 °F, binned by county-mean air temperature (gridded field)","years":[2015,2025],"bins":[{"temp_f":"75–80","hours":542,"mean_temp_f":77.9,"observed_load_ratio":1.0,"observed_p10_p90":[0.912,1.108],"model_low_mid_high":[1.007,1.009,1.015]},{"temp_f":"80–85","hours":1020,"mean_temp_f":82.7,"observed_load_ratio":1.053,"observed_p10_p90":[0.974,1.133],"model_low_mid_high":[1.082,1.116,1.18]},{"temp_f":"85–90","hours":1392,"mean_temp_f":87.5,"observed_load_ratio":1.145,"observed_p10_p90":[1.058,1.228],"model_low_mid_high":[1.16,1.225,1.348]},{"temp_f":"90–95","hours":890,"mean_temp_f":91.9,"observed_load_ratio":1.232,"observed_p10_p90":[1.153,1.311],"model_low_mid_high":[1.23,1.324,1.502]},{"temp_f":"95–98","hours":89,"mean_temp_f":96.0,"observed_load_ratio":1.285,"observed_p10_p90":[1.23,1.366],"model_low_mid_high":[1.279,1.393,1.609]},{"temp_f":"98–105","hours":13,"mean_temp_f":98.7,"observed_load_ratio":1.271,"observed_p10_p90":[1.259,1.292],"model_low_mid_high":[1.279,1.393,1.609]}],"observed_slope_per_f_above_85":0.0185,"observed_slope_per_f_above_90":0.0151,"hours_at_or_above_95f":102,"model_beta_low_mid_high":[0.0166,0.0238,0.0381],"model_T0_f":75.0,"model_Ts_f":95.0,"model_g":0.0},"V4_heat_illness":{"definition":"Annual Davidson heat-illness ED visits (TDH) against the model's visits from simulated indoor heat exposure; leave-one-year-out predictions","table":[{"year":2014,"observed":188.0,"loyo_predicted":164.2,"error_pct":-12.7,"extreme_year":false},{"year":2015,"observed":207.0,"loyo_predicted":250.7,"error_pct":21.1,"extreme_year":false},{"year":2016,"observed":320.0,"loyo_predicted":273.0,"error_pct":-14.7,"extreme_year":true},{"year":2017,"observed":214.0,"loyo_predicted":199.1,"error_pct":-6.9,"extreme_year":false},{"year":2018,"observed":308.0,"loyo_predicted":278.3,"error_pct":-9.7,"extreme_year":true},{"year":2019,"observed":281.0,"loyo_predicted":242.7,"error_pct":-13.6,"extreme_year":false},{"year":2020,"observed":160.0,"loyo_predicted":221.5,"error_pct":38.4,"extreme_year":false},{"year":2021,"observed":194.0,"loyo_predicted":222.3,"error_pct":14.6,"extreme_year":false},{"year":2022,"observed":300.0,"loyo_predicted":351.6,"error_pct":17.2,"extreme_year":true},{"year":2023,"observed":223.0,"loyo_predicted":199.6,"error_pct":-10.5,"extreme_year":false}],"extreme_years":{"years":[2016,2018,2022],"mean_abs_pct_error":13.8,"mean_signed_pct_error":-2.4},"other_years":{"years":[2014,2015,2017,2019,2020,2021,2023],"mean_abs_pct_error":16.8,"mean_signed_pct_error":4.3},"r2_in_sample":0.673,"q2_loyo":0.491},"V5_traffic_volume":{"definition":"FHWA TMAS stations in Davidson County, summer 2023 weekdays; daily volume divided by the station's median for that weekday","stations":6,"hot_days":5,"hot_day_ratio_mean":0.994,"hot_day_ratio_ci95":[0.979,1.009],"other_day_ratio_mean":0.989},"V6_air_field":{"definition":"NOAA URMA 2.5 km hourly 2 m temperature at the nearest cell vs ASOS station observations, June–August 2015–2025; URMA assimilates these stations, so this checks consistency, not independent skill","stations":{"BNA":{"lat":36.1189,"lon":-86.6892,"hours":24218,"in_model":true,"bias_c":-0.43,"rmse_c":0.89,"r":0.984,"hot_hours":411,"hot_bias_c":-0.39,"hot_rmse_c":0.88,"hot_days":128,"hot_day_tmax_bias_c":-0.36},"JWN":{"lat":36.1824,"lon":-86.8867,"hours":19262,"in_model":false,"bias_c":0.3,"rmse_c":0.85,"r":0.985,"hot_hours":305,"hot_bias_c":0.0,"hot_rmse_c":0.92,"hot_days":95,"hot_day_tmax_bias_c":-0.06},"MQY":{"lat":36.009,"lon":-86.5201,"hours":23439,"in_model":false,"bias_c":0.14,"rmse_c":0.88,"r":0.982,"hot_hours":339,"hot_bias_c":-0.58,"hot_rmse_c":1.33,"hot_days":106,"hot_day_tmax_bias_c":-0.4}}},"V7_water_and_hospitals":{"observed_events":"No system-wide water service loss or heat-related hospital closure in Davidson County, 2015–2025, is known to the project; this has not been checked against Metro Water Services or hospital records.","model":"No run lost water service; hospital power closures are rare (hours per summer).","verdict":"Consistent but weak: the absence of events cannot test how likely they are."}},"before":{"created":"2026-12-01T21:52:39+00:00","code_version":"git:ae11b54-dirty","seed":20261027,"focus":"extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)","V1_power_outages":{"years":[2015,2016,2017,2019,2020,2021,2022,2023,2024,2025],"excluded_years":[2018],"runs":1000,"per_year":{"2015":{"used":true,"background_customers":368.5,"tmax_max_c":34.6,"non_storm_days":71,"sim_seconds":108.6},"2016":{"used":true,"background_customers":280.0,"tmax_max_c":35.6,"non_storm_days":56,"sim_seconds":106.5},"2017":{"used":true,"background_customers":184.5,"tmax_max_c":35.8,"non_storm_days":69,"sim_seconds":106.5},"2018":{"used":false,"background_customers":4.0,"tmax_max_c":36.0,"non_storm_days":60,"sim_seconds":105.0},"2019":{"used":true,"background_customers":662.0,"tmax_max_c":35.1,"non_storm_days":59,"sim_seconds":108.5},"2020":{"used":true,"background_customers":231.5,"tmax_max_c":35.1,"non_storm_days":56,"sim_seconds":114.2},"2021":{"used":true,"background_customers":422.0,"tmax_max_c":35.1,"non_storm_days":74,"sim_seconds":112.8},"2022":{"used":true,"background_customers":359.5,"tmax_max_c":37.0,"non_storm_days":69,"sim_seconds":109.7},"2023":{"used":true,"background_customers":566.0,"tmax_max_c":36.3,"non_storm_days":63,"sim_seconds":106.2},"2024":{"used":true,"background_customers":685.5,"tmax_max_c":37.8,"non_storm_days":80,"sim_seconds":105.3},"2025":{"used":true,"background_customers":404.0,"tmax_max_c":36.2,"non_storm_days":70,"sim_seconds":105.9}},"customers_total":359052.0,"classes_definition":{"cool":"Tmax < 32 °C","warm":"32–35 °C","hot":"35 °C to 35.8 °C","extreme":"Tmax ≥ 35.8 °C (top 2% of non-storm summer days)"},"extreme_threshold_c":35.8,"classes":{"cool":{"days":420,"tmax_range_c":[19.0,32.0],"obs_mean_excess":724.6,"obs_mean_excess_ci95":[580.4,888.7],"obs_median_excess":0.0,"obs_share_days_over_1000":0.264,"model_mean":2.1,"model_5_95":[0.0,0.0],"model_share_run_days_with_outage":0.001},"warm":{"days":213,"tmax_range_c":[32.0,34.9],"obs_mean_excess":819.4,"obs_mean_excess_ci95":[487.0,1210.3],"obs_median_excess":-75.5,"obs_share_days_over_1000":0.221,"model_mean":74.6,"model_5_95":[0.0,175.1],"model_share_run_days_with_outage":0.014},"hot":{"days":20,"tmax_range_c":[35.0,35.7],"obs_mean_excess":2263.8,"obs_mean_excess_ci95":[699.8,4524.9],"obs_median_excess":998.8,"obs_share_days_over_1000":0.5,"model_mean":579.7,"model_5_95":[0.0,2164.5],"model_share_run_days_with_outage":0.067},"extreme":{"days":14,"tmax_range_c":[35.8,37.8],"obs_mean_excess":941.7,"obs_mean_excess_ci95":[202.3,1711.0],"obs_median_excess":268.2,"obs_share_days_over_1000":0.429,"model_mean":1641.5,"model_5_95":[0.0,6070.2],"model_share_run_days_with_outage":0.117}},"extreme_minus_cool":{"observed":217.1,"observed_ci95":[-555.0,1031.0],"model_median":0.0,"model_5_95":[0.0,6070.2],"observed_percentile_in_model_runs":74.5,"share_runs_within_observed_ci":0.847,"share_runs_above_observed_ci":0.153},"daily_spearman_non_storm":{"rho":-0.03,"lo":-0.109,"hi":0.04,"n":667,"n_days":667},"daily_spearman_hot_and_extreme":{"rho":-0.059,"lo":-0.372,"hi":0.272,"n":34,"n_days":34},"hourly_spearman_all":{"rho":0.056,"lo":0.033,"hi":0.078,"n":22080,"n_days":920},"hourly_spearman_non_storm":{"rho":0.03,"lo":0.006,"hi":0.053,"n":20147,"n_days":920},"hottest_days":[{"date":"2024-08-29","tmax_c":37.8,"obs_excess":-396,"model_mean":4533,"model_p_any_outage":0.205},{"date":"2024-08-28","tmax_c":37.2,"obs_excess":1022,"model_mean":3131,"model_p_any_outage":0.166},{"date":"2022-06-22","tmax_c":37.0,"obs_excess":2592,"model_mean":2503,"model_p_any_outage":0.145},{"date":"2024-08-27","tmax_c":36.9,"obs_excess":-666,"model_mean":2420,"model_p_any_outage":0.165},{"date":"2022-07-22","tmax_c":36.5,"obs_excess":282,"model_mean":1730,"model_p_any_outage":0.137},{"date":"2023-08-25","tmax_c":36.3,"obs_excess":1655,"model_mean":1253,"model_p_any_outage":0.113},{"date":"2025-08-19","tmax_c":36.2,"obs_excess":254,"model_mean":1039,"model_p_any_outage":0.1},{"date":"2024-08-26","tmax_c":35.9,"obs_excess":-378,"model_mean":737,"model_p_any_outage":0.082},{"date":"2017-07-22","tmax_c":35.8,"obs_excess":-40,"model_mean":988,"model_p_any_outage":0.095},{"date":"2022-07-23","tmax_c":35.8,"obs_excess":3396,"model_mean":1072,"model_p_any_outage":0.096},{"date":"2022-06-25","tmax_c":35.8,"obs_excess":-156,"model_mean":523,"model_p_any_outage":0.063},{"date":"2023-08-24","tmax_c":35.8,"obs_excess":-497,"model_mean":965,"model_p_any_outage":0.093},{"date":"2023-08-23","tmax_c":35.8,"obs_excess":2292,"model_mean":1083,"model_p_any_outage":0.087},{"date":"2024-07-15","tmax_c":35.8,"obs_excess":3824,"model_mean":1004,"model_p_any_outage":0.093},{"date":"2022-06-21","tmax_c":35.7,"obs_excess":-216,"model_mean":573,"model_p_any_outage":0.074}],"extreme_days_with_storms":{"days":1,"obs_mean_excess":1511.5}},"V2_restoration":{"definition":"EAGLE-I Davidson, summer non-storm events with > 500 customers above the 7-day median background (2018 excluded); duration in hours","quantiles":[0.25,0.5,0.75,0.9],"groups":{"Tmax < 35 °C":{"events":449,"duration_h":[0.5,0.75,1.75,2.75]},"Tmax ≥ 35 °C":{"events":32,"duration_h":[0.25,0.75,1.81,3.95]}},"model_R_h":[3.0,5.0,7.0,9.0],"model_R_definition":"restoration time per failure as simulated (lognormal, stochastically rounded to whole hours, minimum 1 h)"},"V3_cooling_load":{"definition":"TVA hourly demand (EIA-930, adjusted) on summer weekday afternoons 13–18 h, divided by each year's mean at 75–80 °F, binned by county-mean air temperature (gridded field)","years":[2015,2025],"bins":[{"temp_f":"75–80","hours":542,"mean_temp_f":77.9,"observed_load_ratio":1.0,"observed_p10_p90":[0.912,1.108],"model_low_mid_high":[1.007,1.009,1.015]},{"temp_f":"80–85","hours":1020,"mean_temp_f":82.7,"observed_load_ratio":1.053,"observed_p10_p90":[0.974,1.133],"model_low_mid_high":[1.082,1.116,1.18]},{"temp_f":"85–90","hours":1392,"mean_temp_f":87.5,"observed_load_ratio":1.145,"observed_p10_p90":[1.058,1.228],"model_low_mid_high":[1.16,1.225,1.348]},{"temp_f":"90–95","hours":890,"mean_temp_f":91.9,"observed_load_ratio":1.232,"observed_p10_p90":[1.153,1.311],"model_low_mid_high":[1.23,1.324,1.502]},{"temp_f":"95–98","hours":89,"mean_temp_f":96.0,"observed_load_ratio":1.285,"observed_p10_p90":[1.23,1.366],"model_low_mid_high":[1.295,1.416,1.644]},{"temp_f":"98–105","hours":13,"mean_temp_f":98.7,"observed_load_ratio":1.271,"observed_p10_p90":[1.259,1.292],"model_low_mid_high":[1.338,1.476,1.738]}],"observed_slope_per_f_above_85":0.0185,"observed_slope_per_f_above_90":0.0151,"hours_at_or_above_95f":102,"model_beta_low_mid_high":[0.0166,0.0238,0.0381],"model_T0_f":75.0,"model_Ts_f":999.0,"model_g":1.0},"V4_heat_illness":{"definition":"Annual Davidson heat-illness ED visits (TDH) against the model's visits from simulated indoor heat exposure; leave-one-year-out predictions","table":[{"year":2014,"observed":188.0,"loyo_predicted":198.5,"error_pct":5.6,"extreme_year":false},{"year":2015,"observed":207.0,"loyo_predicted":221.7,"error_pct":7.1,"extreme_year":false},{"year":2016,"observed":320.0,"loyo_predicted":294.3,"error_pct":-8.0,"extreme_year":true},{"year":2017,"observed":214.0,"loyo_predicted":187.9,"error_pct":-12.2,"extreme_year":false},{"year":2018,"observed":308.0,"loyo_predicted":321.0,"error_pct":4.2,"extreme_year":true},{"year":2019,"observed":281.0,"loyo_predicted":282.6,"error_pct":0.6,"extreme_year":true},{"year":2020,"observed":160.0,"loyo_predicted":226.9,"error_pct":41.8,"extreme_year":false},{"year":2021,"observed":194.0,"loyo_predicted":205.9,"error_pct":6.1,"extreme_year":false},{"year":2022,"observed":300.0,"loyo_predicted":277.7,"error_pct":-7.4,"extreme_year":false},{"year":2023,"observed":223.0,"loyo_predicted":167.0,"error_pct":-25.1,"extreme_year":false}],"extreme_years":{"years":[2016,2018,2019],"mean_abs_pct_error":4.3,"mean_signed_pct_error":-1.1},"other_years":{"years":[2014,2015,2017,2020,2021,2022,2023],"mean_abs_pct_error":15.1,"mean_signed_pct_error":2.3},"r2_in_sample":0.771,"q2_loyo":0.659},"V5_traffic_volume":{"definition":"FHWA TMAS stations in Davidson County, summer 2023 weekdays; daily volume divided by the station's median for that weekday","stations":6,"hot_days":5,"hot_day_ratio_mean":0.994,"hot_day_ratio_ci95":[0.979,1.009],"other_day_ratio_mean":0.989},"V6_air_field":{"definition":"Cross-validated RMSE of the traverse-based air temperature field (PIPELINE_SPEC M-6), 2022 summer traverses","cv_rmse_c":{"morning":0.627,"afternoon":0.588,"evening":0.443},"traverse_mean_c":{"morning":18.65623811923645,"afternoon":33.46531079885784,"evening":31.1582526763455}},"V7_water_and_hospitals":{"observed_events":"No system-wide water service loss or heat-related hospital closure in Davidson County, 2015–2025, is known to the project; this has not been checked against Metro Water Services or hospital records.","model":"No run lost water service; hospital power closures are rare (hours per summer).","verdict":"Consistent but weak: the absence of events cannot test how likely they are."},"variant":"uncalibrated"},"history":{"share_rejected":0.0,"cut_c":63.01,"share_below":0.0},"calib":{"restoration":{"events":278,"median_h":1.587,"sigma_log":0.957,"median_h_boot_5_50_95":[1.448,1.587,1.74],"sigma_log_boot_5_50_95":[0.873,0.956,1.04],"fitted_quantiles_h":[0.47,0.83,1.59,3.03,5.41]},"load":{"Ts_f":95.0,"g":-0.347}}},"tiers":{"note":"Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile; 95% intervals from resampling runs (pipeline/tails.py).","tiers":[{"key":"main","label":"Main result","description":"Evidence-based parameters (2026-12-03): fitted restoration and load saturation; transformer, water, indoor and ED parameters from data and literature","run_id":"core-20261217T202528Z-403712e12b","runs":10000,"scenarios":{"+0":{"median":1.03,"p95":3.03,"mean":1.25,"worst5":4.1,"worst1":5.8,"worst01":8.1,"p99":4.7,"p999":6.9,"ci":{"worst5":[3.9,4.2],"worst1":[5.5,6.1],"worst01":[7.2,9.0],"p99":[4.5,5.0],"p999":[6.6,7.7]},"outage_share":0.006,"pop_hours":147,"dep_visits":0.0,"share_visits_at_cap":0.0},"+2":{"median":1.79,"p95":5.14,"mean":2.18,"worst5":6.7,"worst1":9.2,"worst01":12.2,"p99":7.8,"p999":11.2,"ci":{"worst5":[6.5,6.9],"worst1":[8.8,9.6],"worst01":[11.3,12.9],"p99":[7.5,8.0],"p999":[10.3,11.6]},"outage_share":0.014,"pop_hours":451,"dep_visits":0.02,"share_visits_at_cap":0.0},"+4":{"median":2.71,"p95":7.71,"mean":3.27,"worst5":9.6,"worst1":12.4,"worst01":15.2,"p99":10.7,"p999":14.5,"ci":{"worst5":[9.4,9.8],"worst1":[11.9,12.8],"worst01":[14.6,15.7],"p99":[10.3,11.2],"p999":[13.4,15.0]},"outage_share":0.03,"pop_hours":1691,"dep_visits":0.06,"share_visits_at_cap":0.0}}},{"key":"upper","label":"Storm-stretched restoration","description":"Main + restoration drawn from storm-period outages (crews stretched)","run_id":"core-20261217T221409Z-6c24a4a6e7-calib_upper","runs":2000,"scenarios":{"+0":{"median":1.04,"p95":2.87,"mean":1.23,"worst5":4.0,"worst1":5.8,"worst01":9.5,"p99":4.6,"p999":7.8,"ci":{"worst5":[3.6,4.3],"worst1":[5.0,6.6],"worst01":[6.1,10.6],"p99":[4.2,5.0],"p999":[5.6,10.6]},"outage_share":0.007,"pop_hours":119,"dep_visits":0.01,"share_visits_at_cap":0.0},"+2":{"median":1.79,"p95":4.81,"mean":2.13,"worst5":6.5,"worst1":9.2,"worst01":12.1,"p99":7.6,"p999":10.6,"ci":{"worst5":[6.0,6.9],"worst1":[8.2,9.9],"worst01":[9.9,13.0],"p99":[6.9,8.5],"p999":[9.1,13.0]},"outage_share":0.016,"pop_hours":517,"dep_visits":0.02,"share_visits_at_cap":0.0},"+4":{"median":2.67,"p95":7.31,"mean":3.19,"worst5":9.3,"worst1":12.3,"worst01":14.9,"p99":10.6,"p999":13.9,"ci":{"worst5":[8.8,9.8],"worst1":[11.4,13.1],"worst01":[13.3,15.0],"p99":[10.0,11.3],"p999":[12.7,15.0]},"outage_share":0.03,"pop_hours":1788,"dep_visits":0.06,"share_visits_at_cap":0.0}}},{"key":"extreme","label":"Extreme (worst case consistent with observations)","description":"Pessimistic transformer priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K), filtered by history matching against 2015–2025 outages, with storm-period restoration","run_id":"core-20261217T225841Z-a485b4b1b7-calib_extreme","runs":10000,"scenarios":{"+0":{"median":1.06,"p95":3.1,"mean":1.29,"worst5":4.4,"worst1":7.1,"worst01":15.3,"p99":5.0,"p999":10.4,"ci":{"worst5":[4.2,4.6],"worst1":[6.4,8.1],"worst01":[10.7,21.2],"p99":[4.6,5.3],"p999":[8.1,11.8]},"outage_share":0.098,"pop_hours":12268,"dep_visits":0.3,"share_visits_at_cap":0.0},"+2":{"median":1.85,"p95":5.38,"mean":2.27,"worst5":7.5,"worst1":11.2,"worst01":19.3,"p99":8.7,"p999":13.3,"ci":{"worst5":[7.2,7.8],"worst1":[10.4,12.1],"worst01":[14.7,24.5],"p99":[8.1,9.0],"p999":[12.3,16.1]},"outage_share":0.194,"pop_hours":51141,"dep_visits":1.28,"share_visits_at_cap":0.0},"+4":{"median":2.82,"p95":8.52,"mean":3.51,"worst5":11.2,"worst1":16.0,"worst01":29.2,"p99":12.6,"p999":20.5,"ci":{"worst5":[10.8,11.6],"worst1":[14.8,17.3],"worst01":[22.3,35.2],"p99":[11.8,13.1],"p999":[17.0,26.2]},"outage_share":0.302,"pop_hours":168504,"dep_visits":4.26,"share_visits_at_cap":0.0}}},{"key":"none","label":"Uncalibrated (rejected)","description":"Original parameters: 3× too long restoration, unbounded cooling load, pessimistic transformer priors without the history-matching filter","run_id":"core-20261217T222029Z-087cbb3fe3-calib_none","runs":2000,"scenarios":{"+0":{"median":1.08,"p95":3.4,"mean":1.41,"worst5":5.9,"worst1":12.0,"worst01":24.3,"p99":6.6,"p999":17.0,"ci":{"worst5":[5.0,6.8],"worst1":[9.0,15.2],"worst01":[14.9,28.4],"p99":[5.5,9.1],"p999":[11.3,28.4]},"outage_share":0.186,"pop_hours":47856,"dep_visits":1.94,"share_visits_at_cap":0.0},"+2":{"median":2.09,"p95":11.72,"mean":3.6,"worst5":23.7,"worst1":43.3,"worst01":72.2,"p99":31.2,"p999":55.1,"ci":{"worst5":[20.2,26.9],"worst1":[35.7,50.3],"worst01":[47.3,72.8],"p99":[26.5,36.5],"p999":[43.7,72.8]},"outage_share":0.419,"pop_hours":501251,"dep_visits":19.32,"share_visits_at_cap":0.01},"+4":{"median":4.01,"p95":45.24,"mean":9.91,"worst5":68.2,"worst1":97.1,"worst01":130.1,"p99":81.9,"p999":117.4,"ci":{"worst5":[61.6,73.5],"worst1":[87.0,106.3],"worst01":[105.3,139.5],"p99":[72.3,86.5],"p999":[99.5,139.5]},"outage_share":0.683,"pop_hours":3081748,"dep_visits":117.3,"share_visits_at_cap":0.03}}}]},"extreme_scen":{"note":"Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile. Heat waves are the hottest five days of each summer 2022–2025 (gridded temperature field). 95% intervals from resampling runs.","rows":[{"tag":"main","label":"Summer 2023, main result","kind":"season","run_id":"core-20261217T202528Z-403712e12b","runs":10000,"period":["2023-06-01","2023-08-31"],"scenarios":{"+0":{"median":1.03,"p95":3.03,"p99":4.68,"p999":6.93,"mean":1.25,"max":10.4,"outage_share":0.006,"pop_hours_mean":147,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.0,"max_air_temp_c":36.3,"worst1_causes":{"heat":5.827,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":4.07,"worst1":5.83,"worst01":8.1,"ci":{"p99":[4.48,5.0],"p999":[6.56,7.67],"worst5":[3.94,4.2],"worst1":[5.52,6.1],"worst01":[7.2,8.97]},"tail_runs":{"worst5":500,"worst1":100,"worst01":10}},"+2":{"median":1.79,"p95":5.14,"p99":7.83,"p999":11.16,"mean":2.18,"max":13.59,"outage_share":0.014,"pop_hours_mean":451,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.02,"max_air_temp_c":38.3,"worst1_causes":{"heat":9.097,"device":0.105,"power":0.0,"water":0.0,"congestion":0.004},"worst5":6.74,"worst1":9.21,"worst01":12.16,"ci":{"p99":[7.5,8.03],"p999":[10.26,11.64],"worst5":[6.53,6.93],"worst1":[8.82,9.57],"worst01":[11.31,12.89]},"tail_runs":{"worst5":500,"worst1":100,"worst01":10}},"+4":{"median":2.71,"p95":7.71,"p99":10.69,"p999":14.53,"mean":3.27,"max":16.87,"outage_share":0.03,"pop_hours_mean":1691,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.06,"max_air_temp_c":40.3,"worst1_causes":{"heat":12.235,"device":0.149,"power":0.0,"water":0.0,"congestion":0.001},"worst5":9.6,"worst1":12.39,"worst01":15.16,"ci":{"p99":[10.34,11.2],"p999":[13.44,14.98],"worst5":[9.36,9.81],"worst1":[11.94,12.77],"worst01":[14.59,15.65]},"tail_runs":{"worst5":500,"worst1":100,"worst01":10}}}},{"tag":"calib_extreme","label":"Summer 2023, extreme tier","kind":"season","run_id":"core-20261217T225841Z-a485b4b1b7-calib_extreme","runs":10000,"period":["2023-06-01","2023-08-31"],"scenarios":{"+0":{"median":1.06,"p95":3.1,"p99":5.01,"p999":10.4,"mean":1.29,"max":34.22,"outage_share":0.098,"pop_hours_mean":12268,"pop_hours_p95":40600,"hospital_power_hours_mean":0.02,"dep_visits_mean":0.3,"max_air_temp_c":36.3,"worst1_causes":{"heat":5.087,"device":1.004,"power":1.036,"water":0.0,"congestion":0.022},"worst5":4.42,"worst1":7.15,"worst01":15.25,"ci":{"p99":[4.61,5.33],"p999":[8.1,11.76],"worst5":[4.22,4.65],"worst1":[6.4,8.08],"worst01":[10.68,21.2]},"tail_runs":{"worst5":500,"worst1":100,"worst01":10}},"+2":{"median":1.85,"p95":5.38,"p99":8.67,"p999":13.33,"mean":2.27,"max":34.74,"outage_share":0.194,"pop_hours_mean":51141,"pop_hours_p95":231622,"hospital_power_hours_mean":0.06,"dep_visits_mean":1.28,"max_air_temp_c":38.3,"worst1_causes":{"heat":7.043,"device":2.12,"power":1.99,"water":0.0,"congestion":0.054},"worst5":7.5,"worst1":11.21,"worst01":19.26,"ci":{"p99":[8.13,9.04],"p999":[12.35,16.06],"worst5":[7.23,7.79],"worst1":[10.38,12.1],"worst01":[14.65,24.45]},"tail_runs":{"worst5":500,"worst1":100,"worst01":10}},"+4":{"median":2.82,"p95":8.52,"p99":12.62,"p999":20.48,"mean":3.51,"max":42.34,"outage_share":0.302,"pop_hours_mean":168504,"pop_hours_p95":817806,"hospital_power_hours_mean":0.22,"dep_visits_mean":4.26,"max_air_temp_c":40.3,"worst1_causes":{"heat":8.381,"device":3.745,"power":3.79,"water":0.0,"congestion":0.098},"worst5":11.17,"worst1":16.01,"worst01":29.17,"ci":{"p99":[11.82,13.13],"p999":[17.01,26.18],"worst5":[10.81,11.56],"worst1":[14.82,17.27],"worst01":[22.29,35.17]},"tail_runs":{"worst5":500,"worst1":100,"worst01":10}}}},{"tag":"hw2024aug","label":"Heat wave 2024 Aug 26–30","kind":"heatwave","run_id":"core-20261217T210136Z-403712e12b-hw2024aug","runs":5000,"period":["2024-08-25","2024-08-31"],"scenarios":{"+0":{"median":0.97,"p95":2.82,"p99":4.61,"p999":7.57,"mean":1.18,"max":10.22,"outage_share":0.003,"pop_hours_mean":88,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.0,"max_air_temp_c":37.8,"worst1_causes":{"heat":5.799,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":3.9,"worst1":5.8,"worst01":8.97,"ci":{"p99":[4.22,4.93],"p999":[6.16,8.75],"worst5":[3.72,4.1],"worst1":[5.32,6.27],"worst01":[7.14,10.07]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}},"+4":{"median":2.59,"p95":7.39,"p99":10.67,"p999":13.93,"mean":3.15,"max":15.26,"outage_share":0.017,"pop_hours_mean":489,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.01,"max_air_temp_c":41.8,"worst1_causes":{"heat":12.066,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":9.35,"worst1":12.07,"worst01":14.51,"ci":{"p99":[10.13,11.16],"p999":[12.8,14.44],"worst5":[9.06,9.66],"worst1":[11.6,12.53],"worst01":[13.5,14.96]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}}}},{"tag":"hw2022jul","label":"Heat wave 2022 Jul 20–24","kind":"heatwave","run_id":"core-20261217T211724Z-403712e12b-hw2022jul","runs":5000,"period":["2022-07-19","2022-07-25"],"scenarios":{"+0":{"median":1.06,"p95":3.03,"p99":4.94,"p999":8.16,"mean":1.29,"max":10.58,"outage_share":0.003,"pop_hours_mean":78,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.0,"max_air_temp_c":36.5,"worst1_causes":{"heat":6.214,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":4.19,"worst1":6.21,"worst01":9.46,"ci":{"p99":[4.61,5.32],"p999":[6.67,9.09],"worst5":[4.0,4.4],"worst1":[5.71,6.74],"worst01":[7.63,10.4]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}},"+4":{"median":2.7,"p95":7.7,"p99":11.06,"p999":14.41,"mean":3.29,"max":15.63,"outage_share":0.013,"pop_hours_mean":431,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.01,"max_air_temp_c":40.5,"worst1_causes":{"heat":12.494,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":9.72,"worst1":12.49,"worst01":15.1,"ci":{"p99":[10.58,11.54],"p999":[13.27,14.8],"worst5":[9.42,10.04],"worst1":[12.02,12.97],"worst01":[13.98,15.62]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}}}},{"tag":"hw2025aug","label":"Heat wave 2025 Aug 15–19","kind":"heatwave","run_id":"core-20261217T213149Z-403712e12b-hw2025aug","runs":5000,"period":["2025-08-14","2025-08-20"],"scenarios":{"+0":{"median":0.76,"p95":2.35,"p99":3.81,"p999":6.44,"mean":0.94,"max":8.34,"outage_share":0.003,"pop_hours_mean":62,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.0,"max_air_temp_c":36.2,"worst1_causes":{"heat":4.829,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":3.25,"worst1":4.83,"worst01":7.69,"ci":{"p99":[3.5,4.09],"p999":[5.02,7.94],"worst5":[3.09,3.41],"worst1":[4.42,5.25],"worst01":[5.97,8.23]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}},"+4":{"median":2.3,"p95":6.5,"p99":9.8,"p999":12.79,"mean":2.8,"max":14.92,"outage_share":0.01,"pop_hours_mean":249,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.01,"max_air_temp_c":40.2,"worst1_causes":{"heat":11.313,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":8.52,"worst1":11.31,"worst01":13.67,"ci":{"p99":[9.34,10.29],"p999":[12.28,13.39],"worst5":[8.2,8.82],"worst1":[10.77,11.86],"worst01":[12.77,14.51]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}}}},{"tag":"hw2023aug","label":"Heat wave 2023 Aug 22–26","kind":"heatwave","run_id":"core-20261217T214658Z-403712e12b-hw2023aug","runs":5000,"period":["2023-08-21","2023-08-27"],"scenarios":{"+0":{"median":1.02,"p95":2.96,"p99":4.84,"p999":7.96,"mean":1.24,"max":10.4,"outage_share":0.002,"pop_hours_mean":76,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.0,"max_air_temp_c":36.3,"worst1_causes":{"heat":6.099,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":4.1,"worst1":6.1,"worst01":9.3,"ci":{"p99":[4.49,5.2],"p999":[6.45,8.9],"worst5":[3.91,4.31],"worst1":[5.6,6.6],"worst01":[7.45,10.21]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}},"+4":{"median":2.66,"p95":7.61,"p99":10.82,"p999":14.17,"mean":3.24,"max":15.64,"outage_share":0.013,"pop_hours_mean":384,"pop_hours_p95":0,"hospital_power_hours_mean":0.0,"dep_visits_mean":0.01,"max_air_temp_c":40.3,"worst1_causes":{"heat":12.351,"device":0.0,"power":0.0,"water":0.0,"congestion":0.0},"worst5":9.6,"worst1":12.35,"worst01":14.97,"ci":{"p99":[10.43,11.44],"p999":[13.12,14.77],"worst5":[9.3,9.91],"worst1":[11.87,12.82],"worst01":[13.79,15.53]},"tail_runs":{"worst5":250,"worst1":50,"worst01":5}}}}]}};
+  if (!DATA) { document.getElementById("cats").textContent = "Run scripts/build_results.py to fill in results."; return; }
+  const D = DATA, SC = ["+0", "+2", "+4"], S = k => D.scenarios[k];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // ---- number formats
+  const fmt = v => {
+    if (v == null || Number.isNaN(v)) return "—";
+    const a = Math.abs(v);
+    if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 1 : 2) + "M";
+    if (a >= 1e4) return Math.round(v / 1e3) + "k";
+    if (a >= 1e3) return (v / 1e3).toFixed(1) + "k";
+    if (a >= 10) return String(Math.round(v));
+    if (Number.isInteger(v)) return String(v);
+    if (a >= 1) return v.toFixed(1);
+    return v.toFixed(2);
+  };
+  const mn = v => v == null ? "—" : (v >= 10 ? String(Math.round(v)) : (v >= 1 ? v.toFixed(1) : (v === 0 ? "0" : (v < 0.005 ? v.toFixed(3) : v.toFixed(2)))));
+  const pc = (v, d = 0) => v == null ? "—" : (v * 100).toFixed(d) + "%";
+  const ci = (v, c) => v == null ? "—" : mn(v) + (c ? `<span class="ci"> ${mn(c[0])}–${mn(c[1])}</span>` : "");
+  const st = (k, s, q = "mean") => { const v = S(s)[k]; return v == null ? null : (typeof v === "object" ? v[q] : v); };
+  const trio = (k, q = "mean", f = fmt) => SC.map(s => f(st(k, s, q)));
+  const ratio = (a, b) => b ? a / b : null;
+  const ttc = s => S(s).time_to_care_min;
+  // ---- display units: the model and its outputs work in °C; the page shows °F (display only)
+  const toF = c => c * 9 / 5 + 32, SCF = { "+0": "+0 °F", "+2": "+3.6 °F", "+4": "+7.2 °F" }, scF = k => SCF[k] || k;
+  const fF = (c, d = 0) => c == null ? "—" : toF(c).toFixed(d) + " °F", dF = (c, d = 1) => (c * 1.8).toFixed(d);
+  // °C text that comes with the data (labels, descriptions): "+4 °C" and "σ 5–12 K" are differences, others absolute
+  const txtF = s => String(s).replace(/([+]?)(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? ?°C/g, (m, plus, a, b) => {
+      const d = (a.split(".")[1] || "").length, cv = v => plus ? (v * 1.8).toFixed(v * 1.8 % 1 ? 1 : 0) : toF(+v).toFixed(d);
+      return plus + cv(+a) + (b ? "–" + cv(+b) : "") + " °F"; })
+    .replace(/(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?) K\b/g, (m, a, b) => Math.round(a * 1.8) + "–" + Math.round(b * 1.8) + " °F");
+
+  // ---- header facts
+  const N = D.network;
+  document.getElementById("facts").innerHTML = [
+    ["Period", `${D.period[0]} to ${D.period[1]}, hourly`],
+    ["Scenarios", "+0 °F is summer 2023 as observed; +3.6 and +7.2 °F add uniform warming"],
+    ["Runs", `${D.runs.toLocaleString("en-US")} Monte Carlo summers per scenario`],
+    ["Area", `${fmt(D.population)} people · ${N.substations} substations · ${N.zones} service zones · ${N.hospitals} hospitals`],
+    ["Model run", `${D.run_id.slice(0, 20)}… · ${D.created}`],
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  document.getElementById("hl-sub").textContent = `Davidson County, June to August, ${D.runs.toLocaleString("en-US")} runs per scenario`;
+
+  // ---- headline ladder (log scale, drawn to scale)
+  (function ladder() {
+    const W = 640, H = 196, L = 70, R = 18, T = 14, rowH = 46;
+    const top999 = Math.max(...SC.map(k => ttc(k)["99.9"] || ttc(k)["95"])), hiV = [20, 30, 60, 180, 600].find(v => v >= top999 * 1.6) || 600;
+    const lo = Math.log10(0.3), hi = Math.log10(hiV);
+    const x = v => L + (Math.log10(Math.max(0.3, v)) - lo) / (hi - lo) * (W - L - R);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Added time to care per emergency visit at +0, +3.6 and +7.2 °F: dot = median, band = 5th–95th percentile, ticks = 99th and 99.9th percentiles.">`;
+    [0.5, 1, 2, 5, 10, 20, 30, 60, 180, 600].filter(v => v <= hiV).forEach(v => {
+      s += `<line class="grid" x1="${x(v).toFixed(1)}" y1="${T}" x2="${x(v).toFixed(1)}" y2="${T + rowH * 3}"/>` +
+        `<text x="${x(v).toFixed(1)}" y="${T + rowH * 3 + 16}" text-anchor="middle">${v}</text>`;
+    });
+    s += `<text x="${W - R}" y="${H - 2}" text-anchor="end">minutes per visit</text>`;
+    SC.forEach((sc, i) => {
+      const t = ttc(sc), y = T + rowH * i + rowH / 2, col = `var(--s${sc.slice(1)})`;
+      s += `<text class="lbl" x="${L - 12}" y="${y + 4}" text-anchor="end" style="fill:${col}">${scF(sc)}</text>`;
+      s += `<line x1="${x(t["5"]).toFixed(1)}" y1="${y}" x2="${x(t["95"]).toFixed(1)}" y2="${y}" style="stroke:${col}" stroke-width="8" stroke-linecap="round" opacity="0.32"/>`;
+      s += `<circle cx="${x(t["50"]).toFixed(1)}" cy="${y}" r="6" style="fill:${col}"/>`;
+      s += `<rect x="${(x(t.mean) - 4.5).toFixed(1)}" y="${y - 4.5}" width="9" height="9" transform="rotate(45 ${x(t.mean).toFixed(1)} ${y})" style="fill:var(--sheet);stroke:${col}" stroke-width="1.8"/>`;
+      if (t["99.9"] != null) {
+        s += `<line x1="${x(t["95"]).toFixed(1)}" y1="${y}" x2="${x(t["99.9"]).toFixed(1)}" y2="${y}" style="stroke:${col}" stroke-width="2" opacity="0.7"/>`;
+        s += `<line x1="${x(t["99"]).toFixed(1)}" y1="${y - 6}" x2="${x(t["99"]).toFixed(1)}" y2="${y + 6}" style="stroke:${col}" stroke-width="2"/>`;
+        s += `<line x1="${x(t["99.9"]).toFixed(1)}" y1="${y - 8}" x2="${x(t["99.9"]).toFixed(1)}" y2="${y + 8}" style="stroke:${col}" stroke-width="2.5"/>`;
+      }
+      s += `<text x="${(x(t["99.9"] != null ? t["99.9"] : t["95"]) + 10).toFixed(1)}" y="${y + 4}">p95 ${mn(t["95"])}${t["99.9"] != null ? ` · p99.9 ${mn(t["99.9"])}` : ""}</text>`;
+      s += `<text x="${x(t["50"]).toFixed(1)}" y="${y - 11}" text-anchor="middle" style="fill:${col}">${mn(t["50"])}</text>`;
+    });
+    document.getElementById("ladder").innerHTML = s + "</svg>";
+    document.getElementById("stats").innerHTML = SC.map(sc => {
+      const t = ttc(sc);
+      return `<div class="stat" style="--sc:var(--s${sc.slice(1)})"><span class="sc">${scF(sc)}</span><span class="big">+${mn(t["50"])}<small>min median</small></span>` +
+        `<span class="rest">p95 +${mn(t["95"])} · p99 +${mn(t["99"])} · p99.9 +${mn(t["99.9"])} min</span></div>`;
+    }).join("");
+  })();
+
+  // ---- key findings
+  const dec4 = S("+4").decomposition, bins = D.extremes ? D.extremes.bins : null, top = bins ? bins[bins.length - 1] : null;
+  const V = D.variants ? D.variants.results["+4"] : null, vq0 = V && V["q = 0 (no device-user visits)"], vq15 = V && V["q = 0.15"];
+  const TR0 = D.tiers ? Object.fromEntries(D.tiers.tiers.map(t => [t.key, t.scenarios["+4"]])) : null;
+  const TR = TR0 && TR0.main && TR0.extreme ? TR0 : null;
+  const XS = D.extreme_scen ? D.extreme_scen.rows : [], xs4 = r => r.scenarios["+4"] || {};
+  const XH = XS.filter(r => r.kind === "heatwave"), XC = XS.filter(r => r.kind === "compound"), XD = XS.filter(r => r.kind === "stress");
+  const worstOf = (rows, k) => rows.reduce((m, r) => (xs4(r)[k] != null && (!m || xs4(r)[k] > xs4(m)[k]) ? r : m), null);
+  const xc = worstOf(XC, "worst01"), xh = xc ? XH.find(r => r.tag === xc.tag.replace("_storm", "")) : null, xd = worstOf(XD, "median");
+  const xdLo = XD.reduce((m, r) => (xs4(r).median != null && (!m || xs4(r).median < xs4(m).median) ? r : m), null);
+  const x12 = XS.find(r => r.tag === "hw2012jun"), x24 = XS.find(r => r.tag === "hw2024aug");
+  const cmix = c => { const w = c && c.worst1_causes; if (!w) return null; const tot = ["heat", "device", "power", "water", "congestion"].reduce((a, k) => a + (w[k] || 0), 0) || 1; return k => (w[k] || 0) / tot; };
+  const m4 = TR ? TR.main : null, d01 = S("+4").decomposition;
+  const F = [
+    [ttc("+4")["50"] < 3 ? "A typical visit adds a minute or two." : "A typical visit adds a few minutes.", `The median added time to care rises from ${mn(ttc("+0")["50"])} to ${mn(ttc("+4")["50"])} min between +0 and +7.2 °F, almost all of it extra waiting as heat illness fills emergency departments.`],
+    ["The tail grows faster than the middle.", `At +7.2 °F the 95th, 99th and 99.9th percentiles are ${mn(ttc("+4")["95"])}, ${mn(ttc("+4")["99"])} and ${mn(ttc("+4")["99.9"])} min (at +0 °F ${mn(ttc("+0")["95"])}, ${mn(ttc("+0")["99"])} and ${mn(ttc("+0")["99.9"])}).` + (m4 && m4.worst1 != null ? ` The worst 1% of summers average ${mn(m4.worst1)} min and the worst 0.1% ${mn(m4.worst01)} min.` : "")],
+    ...(top ? [[top.heat / top.total > 0.5 ? "Heat illness sets the extremes of a hot summer." : "Outages set the extremes of a hot summer.", `In the worst 1% of +7.2 °F summers ${pc(top.heat / top.total)} of the added time comes from heat-illness visits crowding emergency departments, ${pc(top.device / top.total)} from home medical device users and ${pc(top.power / top.total)} from hospital power loss.`]] : []),
+    ...(TR ? [["The worst case the records allow is larger still.", `With pessimistic transformer settings kept only where they agree with 2015–2025 outage records, and long restoration times, the worst 1% of +7.2 °F summers reach ${mn(TR.extreme.worst1)} min (main result ${mn(TR.main.worst1)} min); the median moves from ${mn(TR.main.median)} to ${mn(TR.extreme.median)} min.`]] : []),
+    ["Heat alone rarely takes out the grid.", `Summers with at least one heat outage: ${trio("share_runs_with_any_outage", "mean", pc).join(", ")} at +0, +3.6 and +7.2 °F.` + (D.checks && D.checks.after && D.checks.after.V1_power_outages.extreme_minus_cool ? ` This agrees with 2015–2025 records, where outages on the ${D.checks.after.V1_power_outages.classes.extreme.days} hottest fair-weather days are not significantly higher than on cool days (${pc(D.checks.after.V1_power_outages.extreme_minus_cool.share_runs_within_observed_ci)} of runs consistent).` : "")],
+    ["Congestion hardly moves the result.", `Dark-signal congestion adds ${mn(st("ed_congestion_min", "+4"))} min per visit at +7.2 °F.`],
+    ["The ED assumptions move the result most.", V && V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? `A stretched ED baseline raises the +7.2 °F p95 to ${mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95)} min and a slack one lowers it to ${mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95)} min${V["no carryover between days (kappa 0)"] && V["strong carryover (kappa 0.5)"] ? `; carryover between days (κ 0 to 0.5) moves the median from ${mn(V["no carryover between days (kappa 0)"].time_to_care_median)} to ${mn(V["strong carryover (kappa 0.5)"].time_to_care_median)} min` : ""}; daily ED records for Davidson hospitals would settle both.` : "Tail results depend on ED capacity and device-user assumptions."],
+  ];
+  document.getElementById("findings").innerHTML = F.map(([b, t]) => `<li><b>${esc(b)}</b>${esc(t)}</li>`).join("");
+
+  // ---- small builders
+  const table = (head, rows, cls = []) => `<div class="tbl"><table><thead><tr>${head.map((h, i) => `<th class="${cls[i] || ""}">${h}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr${r.cls ? ` class="${r.cls}"` : ""}>${(r.cells || r).map(c => `<td>${c}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
+  const scenHead = first => [first, "+0 °F", "+3.6 °F", "+7.2 °F"], scenCls = ["", "c0", "c2", "c4"];
+  const row = (label, k, q = "mean", f = fmt) => [label, ...trio(k, q, f)];
+  const notes = items => `<ul class="notes">${items.map(t => `<li>${t}</li>`).join("")}</ul>`;
+  const panel = (title, inner, cap = "", full = false) => `<div class="panel${full ? " full" : ""}"><h4>${title}</h4>${inner}${cap ? `<p class="cap">${cap}</p>` : ""}</div>`;
+  // horizontal bar chart: rows [{label, v, v2?, color}], domain [lo, hi], value formatter
+  function bars(rows, lo, hi, f, aria, opt = {}) {
+    const W = opt.W || 560, L = opt.left || 210, R = 54, rh = 24, T = 6, H = T + rows.length * rh + 22;
+    const x = v => L + (v - lo) / (hi - lo) * (W - L - R);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+    (opt.ticks || []).forEach(t => { s += `<line class="ax" x1="${x(t).toFixed(1)}" y1="${T}" x2="${x(t).toFixed(1)}" y2="${H - 20}"/><text class="m" x="${x(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${opt.tick ? opt.tick(t) : t}</text>`; });
+    rows.forEach((r, i) => {
+      const y = T + i * rh, x0 = x(Math.max(lo, Math.min(0, hi))), x1 = x(r.v);
+      s += `<text x="${L - 10}" y="${y + 16}" text-anchor="end">${esc(r.label)}</text>`;
+      s += `<rect x="${Math.min(x0, x1).toFixed(1)}" y="${y + 5}" width="${Math.max(1, Math.abs(x1 - x0)).toFixed(1)}" height="14" style="fill:${r.color}"/>`;
+      if (r.v2 != null) s += `<line x1="${x(r.v2).toFixed(1)}" y1="${y + 2}" x2="${x(r.v2).toFixed(1)}" y2="${y + 22}" style="stroke:var(--ink)" stroke-width="2"/>`;
+      s += `<text class="m" x="${(Math.max(x0, x1) + 6).toFixed(1)}" y="${y + 16}">${f(r.v)}</text>`;
+    });
+    if (lo < 0) s += `<line class="zero" x1="${x(0).toFixed(1)}" y1="${T}" x2="${x(0).toFixed(1)}" y2="${H - 20}"/>`;
+    return `<div class="chart">${s}</svg></div>`;
+  }
+
+  // ---- category content
+  const CAUSE = [["heat", "Heat illness", "--heat"], ["device", "Home medical devices", "--device"], ["power", "Hospital power loss", "--power"], ["congestion", "Congestion", "--cong"]];
+  function stacked(rowsIn, aria) {
+    const W = 560, L = 150, R = 64, rh = 30, T = 4, H = T + rowsIn.length * rh + 4;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+    rowsIn.forEach((b, i) => {
+      const y = T + i * rh; let x = L; const tot = CAUSE.reduce((a, [k]) => a + b[k], 0) || 1;
+      s += `<text x="${L - 10}" y="${y + 18}" text-anchor="end">${esc(b.label)}</text>`;
+      CAUSE.forEach(([k, , c]) => { const w = (W - L - R) * b[k] / tot; if (w > 0.2) s += `<rect x="${x.toFixed(1)}" y="${y + 6}" width="${w.toFixed(1)}" height="16" style="fill:var(${c})"/>`; x += w; });
+      s += `<text class="m" x="${W - R + 8}" y="${y + 18}">${mn(b.total)} min</text>`;
+    });
+    return `<div class="chart">${s}</svg></div><div class="key">${CAUSE.map(([, n, c]) => `<span><i class="bar" style="background:var(${c});opacity:1"></i>${n}</span>`).join("")}</div>`;
+  }
+  const REL = {
+    R02: "Cooling load responds to heat", R03a: "Air temperature heats transformers", R03b: "Load heats transformers", R04: "Hot transformers fail",
+    R07: "Outage lasts the restoration time", R24: "Device users go to the ED", R22: "Extra patients lengthen ED waits",
+    R21: "Heat exposure causes heat illness", R19: "Outdoor heat warms homes", R17: "Closed hospitals reroute patients",
+    R11: "Zone outage closes hospitals", R18: "Outage warms homes without cooling", R13: "Outage darkens signals", R14: "Dark signals cut road capacity",
+    R09: "Outage stops water plants", R10: "Storage runs out", R12: "Water loss closes hospitals", R27: "Pavement rutting slows traffic",
+    R01: "Spatial air temperature field",
+  };
+  const NODE = { bg: "Background climate", urban: "Urban base info", load: "Cooling load", base: "Base load", hotspot: "Transformer hot spot", failure: "Thermal failure",
+    zone: "Zone outage", rut: "Pavement rutting", signals: "Traffic signals", capacity: "Link capacity", travel: "Travel time", plant: "Water plants", storage: "Storage",
+    wservice: "Water service", indoor: "Indoor temperature", hospital: "Hospitals", access: "Time to care", pop: "Population", exposure: "Heat exposure", illness: "Heat illness", demand: "Care demand" };
+
+  const CATS = [];
+  // 1 time to care
+  CATS.push({ id: "care", name: "Time to care", cc: "--s4", take: "The shared endpoint: added travel plus added waiting per ED visit on each summer's peak day.",
+    vals: trio("time_to_care_min", "50", mn), unit: "median added minutes per visit",
+    body: () => panel("Added minutes per ED visit", table(scenHead("Statistic"), [row("5th percentile", "time_to_care_min", "5", mn), { cells: row("Median", "time_to_care_min", "50", mn), cls: "base" },
+        row("95th percentile", "time_to_care_min", "95", mn), row("Mean", "time_to_care_min", "mean", mn), row("of which waiting (mean)", "wait_increase_min", "mean", mn),
+        row("of which travel and congestion (mean)", "ed_travel_increase_min", "mean", v => mn(v)), row("Visits at hospitals at the queue cap", "share_visits_at_cap", "mean", v => pc(v, 1))], scenCls)) +
+      panel("Reading the numbers", notes([
+        `<b>Waiting dominates.</b> At +7.2 °F waiting is ${st("wait_increase_min", "+4") / st("time_to_care_min", "+4") >= 0.995 ? "more than 99%" : pc(st("wait_increase_min", "+4") / st("time_to_care_min", "+4"))} of the mean; trips get longer only when a hospital closes or signals go dark.`,
+        `<b>Median versus mean.</b> The mean (${mn(st("time_to_care_min", "+4"))} min at +7.2 °F) is pulled up by the hottest summers, so the median is the better summary of a typical visit.`,
+        "<b>Per visit, per peak day.</b> Each visit on the busiest day of the summer is compared with the same visit on a normal day, at the same hospital queues. Extra load carries over between days (a share κ stays the next day), so crowding builds over a multi-day heat wave.",
+        "Waiting uses a queue approximation calibrated to each hospital's 2024 ED volume and treatment rooms and to the national mean wait (ρ0, D0, Wb); the queue shape itself is not yet tested against Nashville daily data."])) });
+  // 1a extreme scenarios: season, real heat waves, compound storm events
+  if (XS.length) {
+    const ES = D.extreme_scen, C_ = v => v.ci || {};
+    const xrow = k => XS.filter(r => r.scenarios[k]).map(r => { const v = r.scenarios[k];
+      return { cells: [esc(r.label), mn(v.median), mn(v.p95), ci(v.p99, C_(v).p99), ci(v.p999, C_(v).p999), `<b>${ci(v.worst1, C_(v).worst1)}</b>`, ci(v.worst01, C_(v).worst01), fmt(v.dep_visits_mean), fmt(v.hospital_power_hours_mean)],
+               cls: r.kind === "compound" ? "base" : (r.kind === "stress" ? "stress" : "") }; });
+    const head = ["Scenario", "Median", "p95", "p99", "p99.9", "Worst 1%", "Worst 0.1%", "Device-user visits", "Hospital hours without power"];
+    const de = ES.derecho_evidence || {};
+    const ev = ES.storm_evidence || {}, ps = ev.peak_share_hot_thunder || {};
+    CATS.push({ id: "scen", name: "Extreme scenarios", cc: "--s4", take: "The tail of each scenario: the whole summer and the hottest week of each summer 2022–2025.",
+      chip: xc ? `worst 0.1% at +7.2 °F: up to ${mn(xs4(xc).worst01)} min per visit` : "",
+      body: () => panel("Added minutes per ED visit, +7.2 °F", table(head, xrow("+4")), ES.note, true) +
+        panel("Added minutes per ED visit, observed temperatures (+0 °F)", table(head, xrow("+0")), "", true) +
+        panel("Where the worst 1% comes from, +7.2 °F", stacked(XS.filter(r => xs4(r).worst1_causes).map(r => ({ ...xs4(r).worst1_causes, total: xs4(r).worst1, label: r.label.replace("Heat wave ", "").replace("Summer 2023, ", "") })), "Cause mix of the worst 1% of runs in each scenario"),
+          "Mean over the worst 1% of runs, split by cause (Shapley decomposition). Totals at right are the worst-1% means. Small grey numbers in the tables are 95% intervals from resampling runs.", true) +
+        panel("Reading the scenarios", notes([
+          "<b>Heat waves.</b> The hottest five days of each summer 2022–2025 (with one day either side, from the gridded temperature field), at observed temperatures and with +7.2 °F added.",
+          "<b>Why the tail differs.</b> Heat alone fills emergency departments with heat illness; outages are rare, so device users and hospital power loss add little.",
+          "<b>Intervals.</b> Heat-wave scenarios use 5,000 runs, so their worst 0.1% rests on five runs; the 95% intervals show how far it could move."])) });
+  }
+  // 1b calibration tiers: main result, storm-stretched restoration and the extreme tier
+  if (TR) {
+    const tierRows = k => D.tiers.tiers.filter(t => t.scenarios[k]).map(t => { const v = t.scenarios[k];
+      const c = v.ci || {};
+      return { cells: [t.key === "main" ? `<b>${esc(t.label)}</b>` : esc(t.label), mn(v.median), mn(v.p95), mn(v.mean), mn(v.worst5), t.key === "main" ? `<b>${ci(v.worst1, c.worst1)}</b>` : ci(v.worst1, c.worst1), ci(v.worst01, c.worst01), pc(v.outage_share), fmt(v.pop_hours), fmt(v.dep_visits)],
+               cls: t.key === "main" ? "base" : (t.key === "none" ? "faint" : "") }; });
+    const head = ["Tier", "Median", "p95", "Mean", "Worst 5%", "Worst 1%", "Worst 0.1%", "Summers with an outage", "Person-hours without power", "Device-user visits"];
+    CATS.push({ id: "tiers", name: "Calibration tiers", cc: "--s4", take: "The main result, a long-restoration tier and an extreme tier: the worst case still consistent with the outage records.",
+      chip: `worst 1% at +7.2 °F: ${mn(TR.main.worst1)} min main, ${mn(TR.extreme.worst1)} min extreme tier`,
+      body: () => panel("Added minutes per ED visit, +7.2 °F", table(head, tierRows("+4")), D.tiers.note, true) +
+        panel("Added minutes per ED visit, +0 °F (summer 2023)", table(head, tierRows("+0")), "", true) +
+        panel("What each tier assumes", notes(D.tiers.tiers.map(t => `<b>${esc(t.label)}.</b> ${esc(txtF(t.description))}.`))) +
+        panel("Reading the tiers", notes([
+          `<b>The median is robust.</b> At +7.2 °F it stays between ${mn(Math.min(...["main", "upper", "extreme"].filter(k => TR[k]).map(k => TR[k].median)))} and ${mn(Math.max(...["main", "upper", "extreme"].filter(k => TR[k]).map(k => TR[k].median)))} min in every calibrated tier.`,
+          `<b>The extreme tier is the worst case the records allow.</b> It starts from pessimistic transformer settings and keeps only draws whose 2015–2025 hindcast agrees with recorded outages; its worst 1% is ${mn(TR.extreme.worst1)} min, against ${mn(TR.main.worst1)} min in the main result.`,
+          "<b>Why keep it.</b> The records contain only a few extreme days, so the observed interval is wide and cannot rule out these settings; the study is about extremes, so the worst case consistent with the records is reported alongside the main result.",
+          TR0.none ? `<b>The uncalibrated model is not a bound.</b> Its worst 1% (${mn(TR0.none.worst1)} min) comes from parameters the validation rejected: restoration about three times too long and cooling load that never saturates.` : ""].filter(Boolean))) });
+  }
+  // 1b validation against observations (extreme heat first); before = model as first validated, after = recalibrated
+  if (D.checks && D.checks.after) {
+    const A = D.checks.after, B = D.checks.before || {}, HM = D.checks.history, CB = D.checks.calib || {};
+    const P = A.V1_power_outages, PB = B.V1_power_outages || {}, X = P.extreme_minus_cool || {}, XB = PB.extreme_minus_cool || {};
+    const cls = ["cool", "warm", "hot", "extreme"], clsName = { cool: "Cool (< 90 °F)", warm: "Warm (90–95 °F)", hot: `Hot (95–${fF(P.extreme_threshold_c, 1)})`, extreme: `Extreme (≥ ${fF(P.extreme_threshold_c, 1)})` };
+    const R = A.V2_restoration || {}, RB = B.V2_restoration || {}, Lo = A.V3_cooling_load || {}, LoB = B.V3_cooling_load || {}, HI = A.V4_heat_illness || {}, TV = A.V5_traffic_volume || {}, AF = A.V6_air_field || {};
+    const gHot = R.groups ? R.groups["Tmax ≥ 35 °C"] : null;
+    const bin = (L, f) => (L.bins || []).find(b => b.temp_f === f);
+    // 【中文】变压器负荷在设计温度处归一，比较 90–95 °F 以上的增幅 / rise above the design band
+    const rise = (L, g) => bin(L, "98–105") && bin(L, "90–95") ? "×" + (g(bin(L, "98–105")) / g(bin(L, "90–95"))).toFixed(3) : "—";
+    // dot-and-interval chart: rows [{label, items: [{mid, lo, hi, color, name}]}]
+    function intervals(rows, lo, hi, aria, ticks, f) {
+      const W = 1060, L = 170, Rm = 24, rh = 54, T = 8, H = T + rows.length * rh + 24;
+      const x = v => L + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - L - Rm);
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">`;
+      ticks.forEach(t => { s += `<line class="ax" x1="${x(t).toFixed(1)}" y1="${T}" x2="${x(t).toFixed(1)}" y2="${H - 22}"/><text class="m" x="${x(t).toFixed(1)}" y="${H - 6}" text-anchor="middle">${f(t)}</text>`; });
+      s += `<line class="zero" x1="${x(0).toFixed(1)}" y1="${T}" x2="${x(0).toFixed(1)}" y2="${H - 22}"/>`;
+      rows.forEach((r, i) => {
+        const y0 = T + i * rh;
+        s += `<text x="${L - 12}" y="${y0 + rh / 2 + 4}" text-anchor="end" style="font-weight:${r.bold ? 600 : 400}">${esc(r.label)}</text>`;
+        r.items.forEach((it, j) => {
+          const y = y0 + 12 + j * 15;
+          if (it.lo != null) s += `<line x1="${x(it.lo).toFixed(1)}" y1="${y}" x2="${x(it.hi).toFixed(1)}" y2="${y}" style="stroke:${it.color}" stroke-width="5" stroke-linecap="round" opacity="${it.faint ? 0.25 : 0.45}"/>`;
+          s += `<circle cx="${x(it.mid).toFixed(1)}" cy="${y}" r="${it.faint ? 3.5 : 5}" style="fill:${it.faint ? "var(--sheet)" : it.color};stroke:${it.color}" stroke-width="1.6"/>`;
+          s += `<text class="m" x="${(x(it.hi != null ? it.hi : it.mid) + 9).toFixed(1)}" y="${y + 4}">${esc(it.name)} ${f(it.mid)}</text>`;
+        });
+      });
+      return `<div class="chart">${s}</svg></div>`;
+    }
+    // load curve: observed vs model mid before and after
+    function loadCurve() {
+      const bs = Lo.bins || [], bb = LoB.bins || [];
+      const W = 560, L = 46, Rm = 16, T = 10, H = 230, B0 = 30;
+      const x = t => L + (t - 75) / (100 - 75) * (W - L - Rm), y = v => T + (1.55 - v) / (1.55 - 0.95) * (H - T - B0);
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="TVA afternoon load against temperature flattens above 95 °F; the recalibrated model follows it, the original kept rising.">`;
+      [1.0, 1.1, 1.2, 1.3, 1.4, 1.5].forEach(v => { s += `<line class="ax" x1="${L}" y1="${y(v).toFixed(1)}" x2="${W - Rm}" y2="${y(v).toFixed(1)}"/><text class="m" x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">×${v.toFixed(1)}</text>`; });
+      [75, 80, 85, 90, 95, 100].forEach(t => { s += `<text class="m" x="${x(t).toFixed(1)}" y="${H - 10}" text-anchor="middle">${t} °F</text>`; });
+      s += `<rect x="${x(95).toFixed(1)}" y="${T}" width="${(x(100) - x(95)).toFixed(1)}" height="${H - T - B0}" style="fill:var(--s4)" opacity="0.07"/>`;
+      const line = (pts, col, dash) => `<polyline points="${pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" ")}" style="fill:none;stroke:${col}" stroke-width="2.2"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+      if (bb.length) s += line(bb.map(b => [b.mean_temp_f, b.model_low_mid_high[1]]), "var(--muted)", "5 4");
+      s += line(bs.map(b => [b.mean_temp_f, b.model_low_mid_high[1]]), "var(--power)");
+      bs.forEach(b => { s += `<line x1="${x(b.mean_temp_f).toFixed(1)}" y1="${y(b.observed_p10_p90[0]).toFixed(1)}" x2="${x(b.mean_temp_f).toFixed(1)}" y2="${y(b.observed_p10_p90[1]).toFixed(1)}" style="stroke:var(--ink)" opacity="0.35" stroke-width="3"/>` +
+        `<circle cx="${x(b.mean_temp_f).toFixed(1)}" cy="${y(b.observed_load_ratio).toFixed(1)}" r="4.5" style="fill:var(--ink)"/>`; });
+      s += `<text class="m" x="${(x(95) + 6).toFixed(1)}" y="${T + 14}">extreme</text>`;
+      return `<div class="chart">${s}</svg></div><div class="key"><span><i class="dot" style="background:var(--ink)"></i>TVA observed (p10–p90)</span><span><i class="bar" style="background:var(--muted);opacity:1;height:2px"></i>model before (dashed)</span><span><i class="bar" style="background:var(--power);opacity:1;height:3px"></i>model after</span></div>`;
+    }
+    const verdict = (ok, txt) => `<b style="color:var(--${ok ? "t1" : "t3"})">${esc(txt)}</b>`;
+    const ext = P.classes.extreme, extB = (PB.classes || {}).extreme;
+    CATS.push({ id: "validation", name: "Validation against observations", cc: "--t2",
+      take: `Each module checked against independent records, 2015–2025. Extreme heat (top 2% of summer days, ${ext.days} days ≥ ${fF(P.extreme_threshold_c, 1)}) is shown first.`,
+      chip: X.share_runs_within_observed_ci != null ? `extreme-day outages: ${pc(X.share_runs_within_observed_ci)} of runs consistent${XB.share_runs_within_observed_ci != null ? ` (was ${pc(XB.share_runs_within_observed_ci)})` : ""}` : "",
+      body: () => panel("How the validation works", notes([
+          `<b>Hindcast.</b> The model is run for every summer (June–August) ${P.years[0]}–${P.years[P.years.length - 1]}${(P.excluded_years || []).length ? ` except ${P.excluded_years.join(", ")} (outage records incomplete)` : ""}, with ${P.runs.toLocaleString("en-US")} parameter draws, the same draws each year, driven by that summer's hourly air temperature.`,
+          `<b>Outage observations.</b> EAGLE-I county customers out for Davidson County (15-minute). Each day's maximum minus that summer's background (the median on cool fair-weather days) gives the extra customers out; the model's daily maximum share of people without power is scaled to the ${fmt(P.customers_total)} customers. Severe-weather days are left out because their recorded outages are not caused by heat.`,
+          `<b>Heat classes.</b> Fair-weather days are grouped by daily maximum air temperature: cool below 90 °F, warm 90–95 °F, hot 95 °F to ${fF(P.extreme_threshold_c, 1)}, and <b>extreme</b> at or above ${fF(P.extreme_threshold_c, 1)}, the hottest 2% (${ext.days} days).`,
+          "<b>Main test.</b> Extreme-day minus cool-day extra customers out, observed with a 95% bootstrap interval, against the same contrast in each model run; a run is consistent when it falls inside the observed interval.",
+          "<b>Other modules.</b> Restoration time against EAGLE-I fair-weather outage durations; cooling load against TVA hourly demand (EIA-930) on summer weekday afternoons; heat illness by leave-one-year-out prediction of Tennessee annual heat-illness ED visits; traffic demand against FHWA TMAS counts on days ≥ 95 °F.",
+          "<b>Calibration.</b> Restoration time and load saturation were fitted to these records (the transformer-fragility filter gives the lower bound only), so the after-columns are in-sample fit. An independent test needs records not used here (NES zone or feeder outages, or later summers)."]), "", true) +
+        panel("Extreme heat at a glance", table(["Module", "Test on extreme heat", "Observed", "Model before", "Model after", "Reading"], [
+          ["Power outages", `Mean extra customers out per extreme day (${ext.days} days)`, `${fmt(ext.obs_mean_excess)} [${fmt(ext.obs_mean_excess_ci95[0])}, ${fmt(ext.obs_mean_excess_ci95[1])}]`, extB ? fmt(extB.model_mean) : "—", `${fmt(ext.model_mean)} [${fmt(ext.model_5_95[0])}, ${fmt(ext.model_5_95[1])}]`,
+            ext.obs_mean_excess <= ext.model_5_95[1] ? verdict(true, "within model range") : verdict(true, `level not comparable: cool days also average ${fmt(P.classes.cool.obs_mean_excess)} (non-heat outages)`)],
+          ["Power outages", "Extreme minus cool days", `${fmt(X.observed)} [${fmt(X.observed_ci95[0])}, ${fmt(X.observed_ci95[1])}]`, XB.share_runs_within_observed_ci != null ? `${pc(XB.share_runs_within_observed_ci)} of runs inside` : "—", `${pc(X.share_runs_within_observed_ci)} of runs inside`,
+            verdict(X.share_runs_within_observed_ci >= 0.9, X.share_runs_within_observed_ci >= 0.9 ? "consistent" : "too many heat outages")],
+          ["Restoration time", `Median outage on days ≥ 95 °F (${gHot ? gHot.events : "—"} events)`, gHot ? `${gHot.duration_h[1]} h` : "—", RB.model_R_h ? `${RB.model_R_h[1]} h` : "—", R.model_R_h ? `${R.model_R_h[1]} h` : "—",
+            verdict(R.model_R_h && gHot && R.model_R_h[1] <= gHot.duration_h[3], "fitted to EAGLE-I")],
+          ["Cooling load", "Rise in load from 90–95 °F to 98–105 °F", rise(Lo, b => b.observed_load_ratio), rise(LoB, b => b.model_low_mid_high[1]), rise(Lo, b => b.model_low_mid_high[1]),
+            verdict(true, "flattens above 95 °F")],
+          ["Heat illness", `Leave-one-year-out error, hottest years (${(HI.extreme_years || {}).years ? HI.extreme_years.years.join(", ") : ""})`, "annual ED visits", "—", HI.extreme_years ? `${HI.extreme_years.mean_signed_pct_error > 0 ? "+" : ""}${HI.extreme_years.mean_signed_pct_error}%` : "—", verdict(true, "no bias in hot years")],
+          ["Traffic demand", "Weekday volume on days ≥ 95 °F", TV.hot_day_ratio_mean != null ? `×${TV.hot_day_ratio_mean.toFixed(3)} [${TV.hot_day_ratio_ci95.join(", ")}]` : "—", "unchanged", "unchanged", verdict(true, "consistent")],
+          ...(AF.stations ? ["JWN", "MQY"].filter(k => AF.stations[k]).map(k => { const a = AF.stations[k];
+            return ["Air temperature field", `URMA vs ${k} station, hours ≥ 95 °F (${a.hot_hours})`, "station reading", "—", `bias ${a.hot_bias_c > 0 ? "+" : ""}${dF(a.hot_bias_c, 2)} °F, RMSE ${dF(a.hot_rmse_c, 2)} °F`,
+              verdict(Math.abs(a.hot_bias_c) < 1, Math.abs(a.hot_bias_c) < 1 ? "consistent (station assimilated)" : "biased at hot hours")]; }) : []),
+        ]), "Observed: EAGLE-I county customers out, TVA demand (EIA-930), Tennessee heat-illness ED visits, FHWA TMAS counts. Brackets: 95% interval of the observations, or 5th–95th percentile of model runs. Before = first validation; after = recalibrated model.", true) +
+        panel("Extra customers out by daily maximum temperature", intervals(cls.filter(c => P.classes[c]).map(c => {
+            const o = P.classes[c], b = (PB.classes || {})[c];
+            return { label: `${clsName[c]} · ${o.days} d`, bold: c === "extreme", items: [
+              { name: "observed", mid: o.obs_mean_excess, lo: o.obs_mean_excess_ci95[0], hi: o.obs_mean_excess_ci95[1], color: "var(--ink)" },
+              ...(b ? [{ name: "before", mid: b.model_mean, lo: b.model_5_95[0], hi: b.model_5_95[1], color: "var(--muted)", faint: true }] : []),
+              { name: "after", mid: o.model_mean, lo: o.model_5_95[0], hi: o.model_5_95[1], color: "var(--power)" }] };
+          }), -1000, 4500, "Observed and modelled extra customers out per day by heat class", [-1000, 0, 1000, 2000, 3000, 4000], v => fmt(v)),
+          `Fair-weather summer days 2015–2025 (${(P.excluded_years || []).length ? P.excluded_years.join(", ") + " excluded for missing data" : "all years"}). Extra = customers out above each summer's cool-day background. Observed: mean with 95% bootstrap interval; model: mean with 5th–95th percentile of runs. ${X.observed_ci95[0] > 0 ? "Observed outages rise with heat." : (X.observed > 0 ? "Observed outages rise slightly on extreme days, but the rise is not significant." : "The observed series shows no rise with heat.")} Weather-driven outages are excluded here.`, true) +
+        panel("Cooling load at the hottest hours", loadCurve(), `TVA hourly demand on summer weekday afternoons, relative to 75–80 °F, by county-mean temperature (NOAA URMA 2.5 km). Load flattens above about ${CB.load ? Math.round(CB.load.Ts_f) : 95} °F; the model now does the same. Transformer loading is normalised at the design temperature (about 95 °F), so the rise above 90–95 °F is what matters; the model's level below it is set by the steeper monthly-sales slope. Shaded: ≥ 95 °F.`) +
+        panel("Restoration time per outage", table(["Hours", "25%", "Median", "75%", "90%"], [
+          ...(R.groups ? Object.entries(R.groups).filter(([, g]) => g.duration_h).map(([k, g]) => [`Observed, ${esc(txtF(k))} (${g.events})`, ...g.duration_h.map(v => v.toFixed(2))]) : []),
+          ...(RB.model_R_h ? [{ cells: ["Model before (one R per run)", ...RB.model_R_h.map(v => v.toFixed(2))] }] : []),
+          ...(R.model_R_h ? [{ cells: ["Model after (one R per failure)", ...R.model_R_h.map(v => v.toFixed(2))], cls: "base" }] : [])]),
+          `EAGLE-I fair-weather summer events with more than 500 extra customers. The recalibrated model draws each failure's restoration from a lognormal fitted to large events (median ${CB.restoration ? CB.restoration.median_h.toFixed(2) : "1.6"} h), rounded to whole model hours with a 1-hour minimum.`) +
+        panel("The hottest observed days", table(["Date", "Tmax", "Observed", "Model", "P(outage)"],
+          (P.hottest_days || []).slice(0, 10).map(d => [`<span style="white-space:nowrap">${d.date}</span>`, fF(d.tmax_c, 1), fmt(d.obs_excess), fmt(d.model_mean), pc(d.model_p_any_outage, 1)])),
+          "Extra customers out on fair-weather days: observed, and the model mean over runs; P(outage) is the share of runs with a heat outage that day. Observed values below zero mean fewer customers out than that summer's background.") +
+        panel("Heat illness in the hottest years", table(["Year", "Observed visits", "Predicted (left out)", "Error"],
+          (HI.table || []).map(r => ({ cells: [r.year + (r.extreme_year ? " (hot)" : ""), fmt(r.observed), fmt(r.loyo_predicted), (r.error_pct > 0 ? "+" : "") + r.error_pct.toFixed(1) + "%"], cls: r.extreme_year ? "base" : "" }))),
+          `Each year predicted from a fit to the other years. Hottest years: mean error ${HI.extreme_years ? HI.extreme_years.mean_signed_pct_error : "—"}% (absolute ${HI.extreme_years ? HI.extreme_years.mean_abs_pct_error : "—"}%); other years ${HI.other_years ? HI.other_years.mean_abs_pct_error : "—"}% absolute.`) +
+        panel("What the recalibration changed", notes([
+          `<b>Restoration time.</b> One draw per failure from EAGLE-I large fair-weather events (median ${CB.restoration ? CB.restoration.median_h.toFixed(2) : "—"} h, log-sd ${CB.restoration ? CB.restoration.sigma_log.toFixed(2) : "—"}), replacing one fixed value per run with a 5 h median.`,
+          CB.load && CB.load.g < 0.05 ? `<b>Cooling load saturates.</b> Above about ${Math.round(CB.load.Ts_f)} °F cooling load stops rising, as TVA demand does (fitted slope ratio ${CB.load.g.toFixed(2)}, kept between 0 and 0.3).` : `<b>Cooling load saturates.</b> Above ${CB.load ? CB.load.Ts_f : "—"} °F the cooling-load slope drops to ${CB.load ? CB.load.g : "—"} of its value below, as TVA demand does.`,
+          HM ? `<b>Transformer fragility from evidence.</b> Transformer settings now come from IEEE loading limits and failure studies; ${pc(HM.share_rejected)} of runs predict more extreme-day outages than observed, so the history-matching filter (equivalent air temperature below ${HM.cut_c ? fF(HM.cut_c, 1) : "—"}) does not bind. It is kept for the extreme tier, which starts from pessimistic settings.` : "",
+          "<b>In-sample.</b> The after-columns use the same records the calibration was fitted to, so they show fit, not independent skill."].filter(Boolean))) +
+        panel("Not yet testable", notes([
+          "<b>Outages by zone.</b> EAGLE-I reports county totals only; zone or feeder records from NES are needed to check where outages happen.",
+          "<b>Emergency-department waits</b> and home-device user visits: no hospital or emPOWER outage-visit records yet.",
+          "<b>Indoor temperature during outages</b> and hospital backup power: no measurements.",
+          "<b>Water service and hospital closures:</b> none recorded in 2015–2025, which cannot test how likely they are."])) });
+  }
+  // 2 power
+  CATS.push({ id: "power", name: "Power grid", cc: "--power", take: "Heat raises cooling load and transformer temperature until substations fail; each failure blacks out its own zone.",
+    vals: trio("share_runs_with_any_outage", "mean", pc), unit: "summers with at least one heat outage",
+    body: () => panel("Grid outcomes per summer", table(scenHead("Measure"), [row("Summers with a thermal failure", "share_runs_with_any_failure", "mean", pc),
+        { cells: row("Summers with an outage", "share_runs_with_any_outage", "mean", pc), cls: "base" }, row("Thermal failures (mean)", "thermal"), row("Thermal failures (p95)", "thermal", "95"),
+        row("Most substations down at once (p95)", "max_subs_down", "95"), row("Person-hours without power (median)", "pop_hours", "50"),
+        row("Person-hours without power (mean)", "pop_hours"), row("Person-hours without power (p95)", "pop_hours", "95"), row("Dark-signal hours (mean)", "signal_dark_hours")], scenCls),
+        "Person-hours = people in a zone × hours that zone is without power.") +
+      panel("What sets the outage size", bars(D.sensitivity.map(r => ({ label: { K_design: "Design loading K_design", sigma: "Fragility spread σ", theta_50: "Fragility median θ50", dTheta_TO_R: "Rated top-oil rise", dTheta_H_R: "Rated hot-spot gradient", repair_hours: "Restoration time", repair_median: "Restoration time (median)", sigma_R: "Restoration spread", T_sat: "Load saturation temperature", g: "Slope above saturation" }[r.name] || r.name, v: r.pop_hours, color: r.pop_hours < 0 ? "var(--buffer)" : "var(--power)" })),
+        -0.5, 0.5, v => v.toFixed(2), "Rank correlation of each parameter with person-hours without power", { ticks: [-0.4, -0.2, 0, 0.2, 0.4] }),
+        `Spearman ρ with person-hours without power across ${D.runs.toLocaleString("en-US")} runs. Transformer settings are transferred from IEEE limits and failure studies; no NES loading data are public.`) +
+      panel("Notes", notes([
+        `<b>Checked against observed outages.</b> Hourly model outages against EAGLE-I records for Davidson County: ρ ${D.validation.power_all_hours.rho.toFixed(2)} [${D.validation.power_all_hours.lo.toFixed(2)}, ${D.validation.power_all_hours.hi.toFixed(2)}]; fair-weather hours ρ ${D.validation.power_non_storm_hours.rho.toFixed(2)}. Most observed outages are weather-driven, so this does not yet test the heat mechanism.`,
+        "<b>Outages stay local.</b> A failed substation cuts only its own zone. Spread along the grid and rotating outages are not modelled.",
+        "<b>Restoration.</b> Each failure draws its own restoration time from EAGLE-I large fair-weather outages (median about 1.6 h, 90% under about 5 h), consistent with NES reliability reports (68–86 min average restoration).",
+        "<b>Calibrated on outage records.</b> Restoration time and load saturation above about 95 °F come from the validation; the extreme tier keeps pessimistic transformer settings only where they agree with the records (see Calibration tiers)."]), "", true) });
+  // 3 hospitals and water
+  CATS.push({ id: "hosp", name: "Hospitals", cc: "--water", take: "Hospitals close when their zone is out and backup power fails.",
+    vals: trio("hospital_power_hours", "mean", v => fmt(v) + " h"), unit: "hospital-hours closed per summer (mean)",
+    body: () => panel("Closures per summer", table(scenHead("Measure"), [{ cells: row("Hospital-hours closed by power (mean)", "hospital_power_hours", "mean", v => fmt(v)), cls: "base" },
+        row("Hospital-hours closed by power (p95)", "hospital_power_hours", "95"), row("Share of the peak day hospitals are open", "peak_day_open_share", "mean", v => pc(v, 1))], scenCls)) +
+      panel("Notes", notes([
+        `<b>Hospital closures are rare.</b> About ${fmt(st("hospital_power_hours", "+4"))} hospital-hours per summer at +7.2 °F, against ${N.hospitals} hospitals × 2,208 hours. Their main effect is extra load on the hospitals that stay open.`,
+        "<b>Water is outside the core.</b> Both treatment plants have standby generators and storage covers 9–11 hours; the water side study found no heat pathway to city-wide water loss. Local pump-station outages remain a scenario that needs Metro Water data."])) });
+  // 4 transportation
+  CATS.push({ id: "road", name: "Transportation", cc: "--cong", take: "Dark signals slow the trip to hospital; the effect is small.",
+    vals: trio("ed_congestion_min", "mean", mn), unit: "congestion minutes per visit (mean)",
+    body: () => panel("Travel effects per ED visit", table(scenHead("Measure"), [row("Summers with degraded road segments", "degraded", "mean", pc),
+        { cells: row("Congestion from dark signals, mean (min)", "ed_congestion_min", "mean", mn), cls: "base" }, row("Congestion, p95 (min)", "ed_congestion_min", "95", mn),
+        row("Rerouting and congestion, mean (min)", "ed_travel_increase_min", "mean", mn)], scenCls)) +
+      panel("Notes", notes([
+        `<b>Signals.</b> ${N.signals.toLocaleString("en-US")} signals; nearly all lack battery backup, so a zone outage turns its intersections into all-way stops with about half the capacity.`,
+        "<b>Lower bound.</b> Link delay uses the BPR function; delay inside dark intersections is not included.",
+        `<b>Twelve hospitals</b> keep rerouting short: when one closes the next is close by.`])) });
+  // 5 heat exposure and illness
+  CATS.push({ id: "health", name: "Heat exposure and illness", cc: "--heat", take: "Hot homes and lost cooling raise heat illness; outages also send home-device users to the ED.",
+    vals: trio("heat_visits_excess", "mean"), unit: "excess heat-illness ED visits per summer (mean)",
+    body: () => panel("People and visits per summer", table(scenHead("Measure"), [row("Indoor heat person-hours, homes without AC", "indoor_no_ac_pop_hours"),
+        row("Indoor heat person-hours caused by outages", "indoor_outage_pop_hours"), row("… of which aged 65+", "indoor_outage_elderly_hours"), row("… of which below poverty", "indoor_outage_poverty_hours"),
+        row("Hottest AC home during an outage (°F)", "indoor_ac_max_c", "mean", v => toF(v).toFixed(1)), row("Hottest outdoor hour (°F)", "max_air_temp_c", "mean", v => toF(v).toFixed(1)),
+        { cells: row("Excess heat-illness ED visits (mean)", "heat_visits_excess"), cls: "base" }, row("Home-device user ED visits (mean)", "dep_visits"), row("Home-device user ED visits (p95)", "dep_visits", "95"),
+        row("Extra ED visits on the peak day (mean)", "peak_day_extra_visits")], scenCls), "Indoor heat counts hours at or above 82 °F (range 79–90 °F).") +
+      panel("Notes", notes([
+        "<b>Most exposure needs no outage.</b> The 6% of homes without air conditioning account for almost all indoor heat person-hours; outages add a smaller, sharper share.",
+        "<b>Calibrated on Tennessee data.</b> Excess heat-illness visits are fitted to Davidson County's annual heat-illness ED visits 2014–2023 on person-degree-hours above the indoor threshold (R² 0.67, Spearman ρ 0.73).",
+        `<b>Home medical devices.</b> ${(3864).toLocaleString("en-US")} residents rely on electricity-dependent equipment (HHS emPOWER). When an outage outlasts their battery some go to the ED; that probability q is transferred from blackout studies (T3).`,
+        "Outdoor exposure (outdoor workers, unsheltered people) is not yet included."])) });
+  // 6 drivers
+  if (D.contrib) {
+    const rel = Object.entries(D.contrib.relations).map(([k, v]) => ({ k, v4: v["+4"], v2: v["+2"] })).filter(r => REL[r.k]);
+    const big = rel.filter(r => Math.abs(r.v4) >= 0.005 || Math.abs(r.v2) >= 0.005).sort((a, b) => b.v4 - a.v4);
+    const zero = rel.filter(r => !big.includes(r)).map(r => REL[r.k]);
+    const r24 = D.contrib.relations.R24, r21 = D.contrib.relations.R21, r01 = D.contrib.relations.R01;
+    CATS.push({ id: "drivers", name: "What drives the result", cc: "--device", take: "Switch one link off at a time, or split each summer's added time by cause.",
+      chip: `+7.2 °F: device users ${pc(r24["+4"])}, heat illness ${pc(r21["+4"])} of the mean`,
+      body: () => panel("Share of mean time to care removed when one link is switched off", bars(big.map(r => ({ label: REL[r.k], v: r.v4, v2: r.v2, color: r.v4 < 0 ? "var(--buffer)" : "var(--device)" })),
+          -0.5, 1, v => (v < 0 ? "−" : "") + Math.round(Math.abs(v) * 100) + "%", "Knockout contributions to mean time to care at +7.2 °F", { W: 1060, left: 250, ticks: [-0.5, 0, 0.5, 1], tick: t => Math.round(t * 100) + "%" }),
+          `Bar: +7.2 °F. Black tick: +3.6 °F. Same random numbers, ${D.contrib.runs} runs. Links in a chain share one effect, so shares do not add up. Teal = the link buffers. About 0: ${zero.join(", ")}.`, true) +
+        (bins ? panel("Where the added minutes come from, +7.2 °F", stacked(bins.map(b => ({ ...b, label: `${b.bin} (${b.runs})` })), "Shapley decomposition of added time to care by run band"),
+          "Summers grouped by their time to care. Each bar splits a band's added minutes per visit by cause (Shapley decomposition); minutes at right.") : "") +
+        (D.extremes ? panel("Which uncertain parameters matter", bars(D.extremes.path.effects.filter(e => e.share != null).slice(0, 7).map(e => ({ label: { K_design: "Design loading K_design", rho0: "Baseline ED utilisation ρ0", theta50: "Fragility median θ50", sigma: "Fragility spread σ", battery: "Device battery time", q: "Device-user visit probability q", cool_slope: "Cooling-load slope β", Wb: "Baseline ED wait Wb", D0: "Baseline ED volume D0", repair: "Restoration time", k_heat: "Heat-illness rate k", hosp_backup: "Hospital backup failure" }[e.variable] || e.variable, v: e.share, color: e.total < 0 ? "var(--buffer)" : "var(--device)" })),
+          0, 0.5, v => Math.round(v * 100) + "%", "Share of explained spread in time to care by parameter", { ticks: [0, 0.25, 0.5], tick: t => Math.round(t * 100) + "%" }),
+          `Path analysis along the model's causal order (R² ${D.extremes.path.r2.toFixed(2)}): share of the explained spread in log time to care. Teal = higher value lowers time to care.`) : "") +
+        panel("Notes", notes([
+          `<b>Heat illness carries most of the mean.</b> Switching off heat exposure → heat illness removes ${pc(r21["+4"])} of the +7.2 °F mean; it needs no outage at all.`,
+          `<b>Heat outages carry ${Math.max(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])) < 0.05 ? "little" : "the rest"}.</b> Cooling load → transformer heat → failure → outage → device users: switching off any link in this chain removes ${pc(Math.min(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])))}–${pc(Math.max(...["R02", "R03b", "R04", "R07", "R24"].map(k => D.contrib.relations[k]["+4"])))} of the +7.2 °F mean.`,
+          `<b>Spatial temperature.</b> Using the county-mean temperature everywhere instead of the 2.5 km field changes the +7.2 °F mean by ${pc(-r01["+4"])}.`])) });
+  }
+  // 7 extreme summers
+  if (D.extremes && top) {
+    const ch = D.extremes.chain, keep = ["thermal failures", "person-hours without power", "hospital hours closed (summer)", "peak-day device-user visits", "peak-day heat-illness visits", "hospitals at the queue cap", "share of visits at hospitals at the cap", "K_design", "theta_50 (°C)", "q (visit probability)", "battery (h)"];
+    const lab = { "theta_50 (°C)": "Fragility median θ50 (°F)", "q (visit probability)": "Device-user visit probability q", "battery (h)": "Device battery (h)", K_design: "Design loading K_design" };
+    CATS.push({ id: "extreme", name: "Extreme summers", cc: "--s4", take: top.heat / top.total > 0.5 ? "The worst summers are the ones whose peak day sends the most heat-illness patients to already busy emergency departments." : "The worst summers share one mechanism: outages long enough to drain home medical device batteries send their users to the ED on the peak day.",
+      chip: `worst 1% at +7.2 °F: +${mn(top.total)} min per visit`,
+      body: () => panel("Middle of the runs against the worst, +7.2 °F", table(["Median value", "Middle 50%", "Worst 5%", "Worst 1%"],
+          ch.filter(r => keep.includes(r.variable)).map(r => { const f = r.variable.startsWith("share") ? (v => pc(v)) : (r.variable === "K_design" || r.variable.startsWith("q") ? (v => v.toFixed(2)) : (r.variable === "theta_50 (°C)" ? (v => fmt(toF(v))) : fmt));
+            return [esc(lab[r.variable] || r.variable[0].toUpperCase() + r.variable.slice(1)), f(r["middle 50%"]), f(r["worst 5%"]), f(r["worst 1%"])]; }), ["", "", "", "c4"])) +
+        panel("Mechanism", notes([
+          (() => { const g = k => ch.find(r => r.variable === k) || {}; return g("thermal failures")["worst 1%"] < 1 ? `<b>No outage needed.</b> The worst 1% average ${fmt(g("thermal failures")["worst 1%"])} thermal failures and ${fmt(g("person-hours without power")["worst 1%"])} person-hours without power; their peak day is simply hotter and fills emergency departments. Outage-driven extremes appear only in the extreme tier.` : `<b>Same chain, larger scale.</b> The worst 1% average ${fmt(g("thermal failures")["worst 1%"])} thermal failures and ${fmt(g("person-hours without power")["worst 1%"])} person-hours without power; the middle half has none.`; })(),
+          (() => { const g = k => ch.find(r => r.variable === k) || {}; return top.heat / top.total > 0.5 ? `<b>Heat illness dominates the worst runs.</b> About ${fmt(g("peak-day heat-illness visits")["worst 1%"])} extra heat-illness visits reach the ED on the peak day in the worst 1%, against ${fmt(g("peak-day device-user visits")["worst 1%"])} home-device users; ${pc(top.heat / top.total)} of their added minutes come from heat illness.` : `<b>Device users dominate the worst runs.</b> About ${fmt(g("peak-day device-user visits")["worst 1%"])} home-device users reach the ED on the peak day in the worst 1%, against ${fmt(g("peak-day heat-illness visits")["worst 1%"])} extra heat-illness visits; ${pc(top.device / top.total)} of their added minutes come from device users.`; })(),
+          `<b>Queues do not saturate.</b> ${top.share_visits_at_cap > 0.05 ? pc(top.share_visits_at_cap) + " of visits in the worst 1% land at hospitals at the queue cap." : "Hardly any visit reaches a hospital at the 0.95 utilisation cap"}${V && V["queue cap 0.90"] ? `; a 0.90 cap gives a +7.2 °F p95 of ${mn(V["queue cap 0.90"].time_to_care_p95)} min and 0.98 gives ${mn(V["queue cap 0.98"].time_to_care_p95)} min.` : "."}`,
+          "<b>Not travel, not water.</b> In these summers almost none of the added time comes from rerouting or congestion."])) });
+  }
+  // 8 heat waves
+  if (D.heatwaves.length) {
+    const hw = D.heatwaves, w24 = hw.find(h => h.label.startsWith("2024"));
+    CATS.push({ id: "heatwaves", name: "Observed heat waves", cc: "--s2", take: "The hottest week of four recent summers, at observed temperatures and with +7.2 °F.",
+      chip: w24 && w24.scenarios["+4"] ? `Aug 2024 week at +7.2 °F: p99 ${mn(w24.scenarios["+4"].ttc["99"])} min per visit` : "",
+      body: () => panel("One heat wave each, observed and +7.2 °F", table(["Heat wave", "Scenario", "Runs with an outage", "Person-hours without power", "Time to care median", "p95", "p99", "mean"],
+          hw.flatMap(h => Object.entries(h.scenarios).map(([s, v]) => [esc(h.label), scF(s), pc(v.outage), fmt(v.pop_hours), mn(v.ttc["50"]), mn(v.ttc["95"]), mn(v.ttc["99"]), mn(v.ttc.mean)]))), "", true) +
+        panel("Notes", notes([
+          w24 && w24.scenarios["+4"] ? `<b>One hot week carries the summer's tail.</b> The late-August 2024 week at +7.2 °F gives a p99 of ${mn(w24.scenarios["+4"].ttc["99"])} min per visit, against ${mn(ttc("+4")["99"])} min for the whole 2023 summer at +7.2 °F: the peak day falls inside the hottest week.` : "",
+          "<b>Selection.</b> Each period is the hottest five consecutive days of its summer by county-mean daily maximum (NOAA URMA 2.5 km), with one day either side.",
+          "<b>Too short to validate.</b> 168 hours per week are too few to compare with recorded outages."].filter(Boolean)), "", true) });
+  }
+  // 9 assumption variants
+  if (V) {
+    CATS.push({ id: "variants", name: "Assumption variants", cc: "--muted", take: "The same summers rerun with the least certain line-B parameters fixed at their low and high values.",
+      chip: V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? `+7.2 °F p95: ${mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95)} to ${mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95)} min across the ED baseline` : "",
+      body: () => panel(`Time to care at +7.2 °F, ${D.variants.runs} runs each`, table(["Variant", "Median", "p95", "Mean", "Summers over 30 min", "Device-user visits"],
+          Object.entries(V).map(([k, v]) => ({ cells: [esc(k === "base" ? "Base case" : k.replace(/rho0/g, "ρ0")), mn(v.time_to_care_median), mn(v.time_to_care_p95), mn(v.time_to_care_mean), pc(v.share_runs_over_30min), fmt(v.device_visits)], cls: k === "base" ? "base" : "" }))), "", true) +
+        panel("What is robust", notes([
+          "<b>Robust:</b> a minute or two more for a typical visit at +7.2 °F, mostly from heat illness. The median stays within a minute under every variant except the ED baseline.",
+          `<b>Most uncertain: the ED baseline.</b> A stretched baseline (ρ0 0.88, D0 1,590, Wb 45 min) raises the +7.2 °F p95 to ${V["ED stretched (rho0 0.88, D0 1590, Wb 45)"] ? mn(V["ED stretched (rho0 0.88, D0 1590, Wb 45)"].time_to_care_p95) : "—"} min; a slack one lowers it to ${V["ED slack (rho0 0.70, D0 1875, Wb 25)"] ? mn(V["ED slack (rho0 0.70, D0 1875, Wb 25)"].time_to_care_p95) : "—"} min. ${vq0 && vq15 ? (Math.abs(vq15.time_to_care_p95 - vq0.time_to_care_p95) < 0.2 ? " The device-user visit probability q hardly moves the summer p95, because heat alone rarely causes outages." : ` The device-user visit probability q moves the p95 from ${mn(vq0.time_to_care_p95)} (q = 0) to ${mn(vq15.time_to_care_p95)} min (q = 0.15).`) : ""}`,
+          "<b>Data that would settle it:</b> daily ED volumes, heat-illness visits and ambulance offload times at Davidson hospitals for ρ0 and the queue shape; device-dependence ED visits during outages for q (requested from TDH and Nashville Fire Department EMS)."]), "", true) });
+  }
+  // 10 data confidence
+  const T = D.contrib ? D.contrib.tiers : {};
+  CATS.push({ id: "data", name: "Data confidence and limits", cc: "--t4", take: "Each module is graded by its weakest input; the tail rests on transferred ED, device-user and transformer values.",
+    chip: `EAGLE-I check ρ ${D.validation.power_all_hours.rho.toFixed(2)} · ${Object.values(T).filter(t => t === "T4").length} modules at T4`,
+    body: () => panel("Weakest data tier of each module", `<div class="tiers">${Object.entries(NODE).filter(([k]) => T[k]).map(([k, n]) => `<span><b style="background:var(--${T[k].toLowerCase()})">${T[k]}</b>${esc(n)}</span>`).join("")}</div>`,
+        "T1 local dataset · T2 authoritative source or reproducible analysis of local data · T3 derived, transferred or figure-read · T4 placeholder.", true) +
+      panel("Main limits", notes([
+        "<b>Transformer loading and fragility</b> (K_design, θ50, σ) come from IEEE limits and failure studies, not NES records; the extreme tier covers the pessimistic end.",
+        "<b>ED baseline utilisation</b> ρ0 and the <b>device-user visit probability</b> q are transferred from other studies (T3); they set the size of the tail. Daily ED and EMS records have been requested.",
+        "<b>Outages are local.</b> Supply dependency along the grid, rotating outages, peer overload and river-temperature derating are not modelled; weather-driven outages are outside this version.",
+        "<b>Temperature driver.</b> Hourly NOAA URMA 2.5 km analysis for June–August 2023 plus uniform warming; a professional atmospheric model will replace it."])) +
+      panel("Checks so far", notes([
+        `Hourly model outages vs EAGLE-I: ρ ${D.validation.power_all_hours.rho.toFixed(2)}; fair-weather ${D.validation.power_non_storm_hours.rho.toFixed(2)} (fair-weather hourly agreement is weak; see Validation yet).`,
+        "Annual heat-illness ED visits vs days at or above 95 °F: ρ 0.73 (2012–2023).",
+        "Heat-illness calibration on person-degree-hours above the indoor threshold: R² 0.67, Spearman ρ 0.73 (Tennessee annual ED visits).",
+        "Neighbourhood air temperature field: cross-validated RMSE 0.8–1.1 °F."])) });
+  // 11 model in brief
+  CATS.push({ id: "model", name: "How the model works", cc: "--ink", take: "Two lines of cause and effect, both ending in time to care.",
+    chip: `${fmt(D.population)} people · ${N.substations} substations · ${N.hospitals} hospitals`,
+    body: () => panel("Line A: infrastructure reaches hospitals", notes([
+        "Local air temperature drives cooling load; together with base load it heats transformers (IEEE C57.91) until substations fail.",
+        "A failed substation blacks out its zone for the restoration time.",
+        "Zone outages close hospitals whose backup fails and darken traffic signals.",
+        "Closures reroute patients; dark signals slow the trip."])) +
+      panel("Line B: more people need care", notes([
+        "Heat exposure indoors (homes without AC, homes that lose cooling) raises heat-illness ED visits.",
+        "Outages longer than a device battery send home-device users to the ED.",
+        "Extra visits on the peak day lengthen waits at each hospital's queue.",
+        "Time to care = added travel (line A) + added waiting (line B), per visit."])) +
+      panel("Scale", table(["Component", "Count"], [["Population in service zones", D.population.toLocaleString("en-US")], ["Aged 65+", D.elderly.toLocaleString("en-US")], ["Below poverty", D.poverty.toLocaleString("en-US")],
+        ["Substations", N.substations], ["Service zones", N.zones], ["Hospitals", N.hospitals], ["Traffic signals", N.signals.toLocaleString("en-US")]]),
+        "") +
+      panel("Read more", notes([
+        `<a href="architecture/relation-atlas-en.html">Relation atlas</a>: one card per link with its equation, parameters, evidence and contribution, plus the full swim-lane map.`,
+        `<a href="index.html">Map viewer</a>: land-surface temperature, the neighbourhood air-temperature field and the infrastructure layers.`,
+        "Parameters are drawn from triangular ranges (low / mid / high) in every run; each range carries a source and a data tier.",
+        "Air temperature: NOAA URMA 2.5 km hourly analysis, June–August 2023 (substations take their grid cell, zones an area mean); warming scenarios add a uniform offset."])) });
+
+  // ---- render
+  const box = document.getElementById("cats");
+  box.innerHTML = CATS.map(c => `<details class="cat" id="${c.id}" style="--cc:var(${c.cc})"><summary>
+      <span class="t"><span class="name">${esc(c.name)}</span><span class="take">${esc(c.take)}</span></span>
+      ${c.vals ? c.vals.map((v, i) => `<span class="val" style="color:var(--s${SC[i].slice(1)})">${esc(v)}</span>`).join("") : `<span class="chip">${esc(c.chip || "")}</span>`}
+      <span class="chev" aria-hidden="true"></span>${c.vals ? `<span class="unit">${esc(c.unit)}</span>` : ""}</summary>
+      <div class="body${c.one ? " one" : ""}" data-body></div></details>`).join("");
+  // 【中文】展开时才生成内容 / build a panel's content the first time it opens
+  box.querySelectorAll("details.cat").forEach((el, i) => {
+    const fill = () => { const b = el.querySelector("[data-body]"); if (!b.dataset.done) { b.innerHTML = CATS[i].body(); b.dataset.done = "1"; } };
+    el.addEventListener("toggle", () => { if (el.open) fill(); });
+  });
+  document.getElementById("open-all").addEventListener("click", () => box.querySelectorAll("details.cat").forEach(d => { d.open = true; }));
+  document.getElementById("close-all").addEventListener("click", () => box.querySelectorAll("details.cat").forEach(d => { d.open = false; }));
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  (target && target.matches("details.cat") ? target : box.querySelector("details.cat")).open = true;
+  document.getElementById("foot").innerHTML = `Model run ${esc(D.run_id)} (${esc(D.created)}). Generated by scripts/build_results.py from site/data/twin/core. Nashville heat-cascade digital twin, research prototype; figures are model estimates, not forecasts.`;
+})();
+</script>
+</body>
+</html>

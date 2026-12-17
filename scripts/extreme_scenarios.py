@@ -62,18 +62,8 @@ def main():
     rows = [row("", "Summer 2023, main result", "season"), row("calib_extreme", "Summer 2023, extreme tier", "season")]
     for tag, (_, _, label) in HEATWAVES.items():
         rows.append(row(tag, f"Heat wave {label}", "heatwave"))
-        rows.append(row(f"{tag}_storm", f"Heat wave {label} + storm on the hottest day", "compound"))
-        rows.append(row(f"{tag}_derecho", f"Heat wave {label} + derecho-scale outage", "stress"))
-    ev = json.loads((ROOT / "twin/evidence/hot_storm_outages.json").read_text(encoding="utf-8"))
-    de = json.loads((ROOT / "twin/evidence/derecho_2020.json").read_text(encoding="utf-8"))
     out = {"note": "Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above "
-                   "the 95th / 99th / 99.9th percentile. Compound runs place a thunderstorm outage at 16:00 on the hottest "
-                   "day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I. Derecho stress tests use "
-                   "the 3 May 2020 Nashville derecho instead (34.5% of customers, restoration curve from EAGLE-I). The 2012 heat wave "
-                   "predates the URMA analysis; its temperature field is reconstructed. 95% intervals from resampling runs.",
-           "storm_evidence": {k: ev[k] for k in ("hot_days", "hot_days_with_thunder", "share_hot_days_with_thunder",
-                                                  "peak_share_hot_thunder", "peak_customers_hot_thunder_top5")},
-           "derecho_evidence": {k: de[k] for k in ("peak_customers", "peak_share", "hours_to_half", "hours_to_10pct", "hours_to_1pct", "start_local")},
+                   "the 95th / 99th / 99.9th percentile. Heat waves are the hottest five days of each summer 2022–2025 (gridded temperature field). 95% intervals from resampling runs.",
            "rows": [r for r in rows if r]}
     (CORE / "extreme_scenarios.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print("[extreme] wrote site/data/twin/core/extreme_scenarios.json")

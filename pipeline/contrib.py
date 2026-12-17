@@ -38,18 +38,16 @@ OUTER = {
     "R14": "dark signals keep full capacity (R14–R16 are in series, so one knockout covers all three)",
     "R17": "closed hospitals keep their patients and capacity (no rerouting, no capacity loss)",
     "R22": "extra care demand does not lengthen waiting",
-    "R27": "rutting does not deepen with warming (no rutting delay)",
 }
 # 【中文】关系 → 结构图上的边 / relation → map edges
 EDGES = {
     "R01": [], "R02": [["bg", "load"], ["urban", "load"]], "R03a": [["bg", "hotspot"], ["urban", "hotspot"]],
     "R03b": [["load", "hotspot"]], "R04": [["hotspot", "failure"]],
-    "R07": [["failure", "zone"]], "R09": [["zone", "plant"]],
-    "R10": [["plant", "storage"], ["storage", "wservice"]], "R11": [["zone", "hospital"]], "R12": [["wservice", "hospital"]],
+    "R07": [["failure", "zone"]], "R11": [["zone", "hospital"]],
     "R13": [["zone", "signals"]], "R14": [["signals", "capacity"], ["capacity", "travel"], ["travel", "access"]],
     "R17": [["hospital", "access"]], "R18": [["zone", "indoor"]], "R19": [["bg", "indoor"], ["urban", "indoor"]],
     "R21": [["exposure", "illness"], ["illness", "demand"]], "R22": [["demand", "access"]],
-    "R24": [["zone", "demand"]], "R27": [["rut", "travel"]], "R22c": [["demand", "access"]],
+    "R24": [["zone", "demand"]], "R22c": [["demand", "access"]],
 }
 # 【中文】结构图模块 → 输入变量与参数（用于数据分级）/ map module → input variables and couplings
 NODE_INPUTS = {
@@ -66,7 +64,7 @@ NODE_INPUTS = {
 }
 # 【中文】数据分级沿主线的边向下游继承；暂缓的边（D1、D2、D12、D13）不参与 / tiers are inherited along core edges only
 MAP_EDGES = [e for v in EDGES.values() for e in v] + [["indoor", "exposure"], ["pop", "exposure"], ["urban", "exposure"],
-                                                      ["bg", "exposure"], ["base", "hotspot"], ["bg", "rut"], ["urban", "rut"]]
+                                                      ["bg", "exposure"], ["base", "hotspot"]]
 TIERS = ["T1", "T2", "T3", "T4"]
 
 

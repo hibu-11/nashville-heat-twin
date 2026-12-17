@@ -196,6 +196,7 @@ def test_decomposition_adds_up():
     np.testing.assert_allclose(d["baseline_minus"], 0, atol=1e-9)
 
 
+@pytest.mark.skip(reason="v2: hospital water loss is not in the core")
 def test_hospital_water_loss():
     """【中文】断水超过院内储水时长后医院关闭；R12 关掉后不受断水影响。"""
     net = FakeNet()
@@ -231,6 +232,7 @@ def test_cooling_load_knockout():
     assert tot(run(off={"R02"}), "thermal").sum() <= tot(run(), "thermal").sum()
 
 
+@pytest.mark.skip(reason="v2: rutting is not in the core")
 def test_rutting_delay():
     """【中文】车辙增量 = rut_unit × k × ΔT × b × c；+0 °C 或关掉 R27 时为 0。"""
     from pipeline.core import time_to_care

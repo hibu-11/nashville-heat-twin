@@ -5,7 +5,7 @@
    "key": "main",
    "label": "Main result",
    "description": "Evidence-based parameters (2026-12-03): fitted restoration and load saturation; transformer, water, indoor and ED parameters from data and literature",
-   "run_id": "core-20261204T200433Z-403712e12b",
+   "run_id": "core-20261217T202528Z-403712e12b",
    "runs": 10000,
    "scenarios": {
     "+0": {
@@ -122,7 +122,7 @@
    "key": "upper",
    "label": "Storm-stretched restoration",
    "description": "Main + restoration drawn from storm-period outages (crews stretched)",
-   "run_id": "core-20261204T233538Z-6c24a4a6e7-calib_upper",
+   "run_id": "core-20261217T221409Z-6c24a4a6e7-calib_upper",
    "runs": 2000,
    "scenarios": {
     "+0": {
@@ -198,7 +198,7 @@
      "share_visits_at_cap": 0.0
     },
     "+4": {
-     "median": 2.68,
+     "median": 2.67,
      "p95": 7.31,
      "mean": 3.19,
      "worst5": 9.3,
@@ -239,7 +239,7 @@
    "key": "extreme",
    "label": "Extreme (worst case consistent with observations)",
    "description": "Pessimistic transformer priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K), filtered by history matching against 2015–2025 outages, with storm-period restoration",
-   "run_id": "core-20261204T225037Z-a485b4b1b7-calib_extreme",
+   "run_id": "core-20261217T225841Z-a485b4b1b7-calib_extreme",
    "runs": 10000,
    "scenarios": {
     "+0": {
@@ -317,7 +317,7 @@
     "+4": {
      "median": 2.82,
      "p95": 8.52,
-     "mean": 3.52,
+     "mean": 3.51,
      "worst5": 11.2,
      "worst1": 16.0,
      "worst01": 29.2,
@@ -356,7 +356,7 @@
    "key": "none",
    "label": "Uncalibrated (rejected)",
    "description": "Original parameters: 3× too long restoration, unbounded cooling load, pessimistic transformer priors without the history-matching filter",
-   "run_id": "core-20261204T234111Z-087cbb3fe3-calib_none",
+   "run_id": "core-20261217T222029Z-087cbb3fe3-calib_none",
    "runs": 2000,
    "scenarios": {
     "+0": {
@@ -396,7 +396,7 @@
      "share_visits_at_cap": 0.0
     },
     "+2": {
-     "median": 2.1,
+     "median": 2.09,
      "p95": 11.72,
      "mean": 3.6,
      "worst5": 23.7,
@@ -443,7 +443,7 @@
      "ci": {
       "worst5": [
        61.6,
-       73.6
+       73.5
       ],
       "worst1": [
        87.0,
@@ -458,7 +458,7 @@
        86.5
       ],
       "p999": [
-       99.6,
+       99.5,
        139.5
       ]
      },

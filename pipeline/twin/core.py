@@ -55,6 +55,12 @@ KNOCKOUTS = {
     "R24": "ventilator and other device users make no visits during outages",
     "R22c": "extra ED load does not carry over to the next day (kappa = 0)",
 }
+# 【中文】v2（2026-12-17，组会 PPT 的结构）：全系统断水和医院断水不在核心模型里（水专题研究），车辙见 pipeline.core
+# v2 (2026-12-17, group-meeting structure): system water loss and hospital water dependence leave the core (water side
+# study); rutting is removed in pipeline.core. The relations stay in the code and are switched off here.
+V2_OFF = frozenset({"R09", "R10", "R12"})
+for _k in V2_OFF:
+    KNOCKOUTS.pop(_k, None)
 # 【中文】只在 power="fragility" 时有意义的敲除 / knockout that only applies with power="fragility"
 FRAGILITY_KNOCKOUTS = {"R03": "heat stress sees each station's period-mean temperature instead of the hourly value"}
 
@@ -150,6 +156,7 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
     peak-day extra visits per zone (heat illness and device users separately) and hospital hours closed that day
     (power and water separately), used by pipeline.care."""
     N, S, H, Z = len(th["C-P6"]), len(net.sid), len(Ta_c), len(net.zone_id)
+    off = frozenset(off) | V2_OFF
     power = "load" if power == "ieee" else power
     col = lambda k: th[k][:, None]  # noqa: E731
     Ta_sub = np.repeat(np.asarray(Ta_c, float)[:, None], S, axis=1) if Ta_sub is None else np.asarray(Ta_sub, float)
@@ -391,4 +398,4 @@ def simulate_core(net: Network, Ta_c: np.ndarray, th: dict, rng: np.random.Gener
         tot["mean_day_extra_visits"] = extra_day.mean(1)
     return {"hourly": out, "pop_out": pop_out, "totals": tot,
             "worst": {"hour": worst_h, "roads": snap_deg, "hosp": snap_h},
-            "care": care if lb else None}
+            "care": care if lb else None, "extra_day": extra_day if lb else None}

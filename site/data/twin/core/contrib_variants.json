@@ -1,5 +1,5 @@
 {
- "created": "2026-12-04T23:03:51+00:00",
+ "created": "2026-12-17T21:53:10+00:00",
  "runs": 300,
  "variants": {
   "base": {},
@@ -38,24 +38,24 @@
  "results": {
   "+4": {
    "base": {
-    "time_to_care_mean": 3.29,
-    "time_to_care_median": 2.84,
+    "time_to_care_mean": 3.28,
+    "time_to_care_median": 2.83,
     "time_to_care_p95": 7.4,
     "wait_median": 2.83,
     "device_visits": 0.0,
     "share_runs_over_30min": 0.0
    },
    "q = 0 (no device-user visits)": {
-    "time_to_care_mean": 3.29,
-    "time_to_care_median": 2.84,
+    "time_to_care_mean": 3.28,
+    "time_to_care_median": 2.83,
     "time_to_care_p95": 7.4,
     "wait_median": 2.83,
     "device_visits": 0.0,
     "share_runs_over_30min": 0.0
    },
    "q = 0.01": {
-    "time_to_care_mean": 3.29,
-    "time_to_care_median": 2.84,
+    "time_to_care_mean": 3.28,
+    "time_to_care_median": 2.83,
     "time_to_care_p95": 7.4,
     "wait_median": 2.83,
     "device_visits": 0.0,
@@ -63,14 +63,14 @@
    },
    "q = 0.15": {
     "time_to_care_mean": 3.29,
-    "time_to_care_median": 2.84,
+    "time_to_care_median": 2.83,
     "time_to_care_p95": 7.4,
     "wait_median": 2.83,
     "device_visits": 0.1,
     "share_runs_over_30min": 0.0
    },
    "ED slack (rho0 0.70, D0 1875, Wb 25)": {
-    "time_to_care_mean": 1.21,
+    "time_to_care_mean": 1.2,
     "time_to_care_median": 1.12,
     "time_to_care_p95": 2.3,
     "wait_median": 1.12,
@@ -80,14 +80,14 @@
    "ED stretched (rho0 0.88, D0 1590, Wb 45)": {
     "time_to_care_mean": 6.74,
     "time_to_care_median": 6.99,
-    "time_to_care_p95": 10.3,
+    "time_to_care_p95": 10.2,
     "wait_median": 6.99,
     "device_visits": 0.0,
     "share_runs_over_30min": 0.0
    },
    "no carryover between days (kappa 0)": {
     "time_to_care_mean": 2.34,
-    "time_to_care_median": 2.07,
+    "time_to_care_median": 2.06,
     "time_to_care_p95": 4.4,
     "wait_median": 2.06,
     "device_visits": 0.0,
@@ -102,8 +102,8 @@
     "share_runs_over_30min": 0.0
    },
    "queue cap 0.90": {
-    "time_to_care_mean": 2.63,
-    "time_to_care_median": 2.49,
+    "time_to_care_mean": 2.62,
+    "time_to_care_median": 2.48,
     "time_to_care_p95": 4.7,
     "wait_median": 2.48,
     "device_visits": 0.0,
@@ -111,7 +111,7 @@
    },
    "queue cap 0.98": {
     "time_to_care_mean": 3.43,
-    "time_to_care_median": 2.84,
+    "time_to_care_median": 2.83,
     "time_to_care_p95": 7.5,
     "wait_median": 2.83,
     "device_visits": 0.0,

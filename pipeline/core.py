@@ -187,6 +187,7 @@ def time_to_care(cp, sim, th, acc, off=frozenset(), decompose=False, dT=0.0):
     K11 车辙（M-49）：情景升温 dT 使车辙加深 → 路面变粗糙 → 车速下降，增量可加，与拥堵一样单独列出（敲除 R27）。
     Time to care per ED visit (travel + waiting), optionally with its Shapley decomposition; see pipeline.care.
     K11 rutting (M-49) adds a separate, additive delay from scenario warming (knockout R27)."""
+    off = frozenset(off) | {"R27"}        # v2: rutting (K11) is not in the core
     cong = None if (off & {"R14", "R15", "R16"}) else acc.pop("_congestion_hospital")
     acc.pop("_congestion_hospital", None)
     acc.pop("_care_runs", None)
@@ -376,7 +377,10 @@ def main(argv=None):
         "air_temp_c": np.round(Ta, 2).tolist(), "observed_customers_out": obs.astype(int).tolist(),
         "scenarios": {f"{dT:+.0f}": {"pop_out_mean": np.round(r["pop_out"].mean(0), 1).tolist(),
                                     "indoor_outage_pop_mean": np.round(r["hourly"]["indoor_out_pop"][:, 0], 1).tolist(),
-                                    "subs_down_mean": np.round(r["hourly"]["n_down"][:, 0], 3).tolist()}
+                                    "subs_down_mean": np.round(r["hourly"]["n_down"][:, 0], 3).tolist(),
+                                    # v2: extra ED visits per day (heat illness + device users, with carryover), mean and p95 over runs
+                                    "extra_ed_day_mean": np.round(r["extra_day"].mean(0), 2).tolist() if r.get("extra_day") is not None else None,
+                                    "extra_ed_day_p95": np.round(np.percentile(r["extra_day"], 95, axis=0), 2).tolist() if r.get("extra_day") is not None else None}
                       for dT, r in sims.items()}})
     stress = {"run_id": run_id, "roads": net.roads, "hospitals": net.hosp, "scenarios": {}}
     for dT, r in sims.items():

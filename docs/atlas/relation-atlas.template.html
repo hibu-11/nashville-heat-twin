@@ -266,15 +266,15 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     <div class="eyebrow">Nashville heat-cascade digital twin · core skeleton · Davidson County</div>
     <h1>Heat Twin Relation Atlas<span class="zh">热浪孪生关系图解</span></h1>
     <div class="intro">
-      <p>Every arrow in the twin, one card at a time, organised around two lines that both end in time to care. Line A: power, water and transport failures disrupt hospitals and the trip to them. Line B: heat illness and device users who lose power raise the number of people who need care. Each card says why the line matters, what it does, the equation, its parameters, the evidence and the 2,000-run result.</p>
-      <p class="zh">孪生模型中的每一条关系线，逐条说明，并围绕两条最终都落到"就医时间"的主线组织。A 线：电、水、交通的失效影响医院和去医院的路程。B 线：热病症和停电后的设备用户使需要就医的人数增加。每张卡片说明为什么重要、它做什么、公式、参数、依据和 2,000 次运行的结果。</p>
+      <p>Every arrow in the twin, one card at a time, organised around two lines that both end in time to care. Line A: power and transport failures disrupt hospitals and the trip to them. Line B: heat illness and device users who lose power raise the number of people who need care. Each card says why the line matters, what it does, the equation, its parameters, the evidence and the 2,000-run result.</p>
+      <p class="zh">孪生模型中的每一条关系线，逐条说明，并围绕两条最终都落到"就医时间"的主线组织。A 线：电和交通的失效影响医院和去医院的路程。B 线：热病症和停电后的设备用户使需要就医的人数增加。每张卡片说明为什么重要、它做什么、公式、参数、依据和 2,000 次运行的结果。</p>
     </div>
     <div class="howto">
-      <div><b>R02–R27</b>Relation line, numbered along the causal chain. The two climate nodes are inputs only.<span class="zh">关系线编号，按因果顺序排列。两个气候节点只作输入。</span></div>
-      <div><b>K2–K11</b>Lines A and B and the grid, running in the model (K10: waiting rests on T4 assumptions).<span class="zh">A、B 两条主线与电网，已在模型中运行（K10 的等待依赖 T4 假设）。</span></div>
-      <div><b>D1, D2</b>Deferred detail, dashed. Code is kept. Use "Hide deferred items" to remove them from the page.<span class="zh">暂缓的细节（虚线），代码保留。勾选"隐藏暂缓项"可从整页隐藏。</span></div>
-      <div><b>↻ F1–F3</b>Feedback loops that act back on temperature. Marked, not simulated.<span class="zh">会反过来影响温度的循环。只标注，未模拟。</span></div>
-      <div><label class="hidedef" for="hide-def"><input type="checkbox" id="hide-def"> Hide deferred items <span class="zh">隐藏暂缓项</span></label></div>
+      <div><b>R02–R24</b>Relation line, numbered along the causal chain. The two climate nodes are inputs only.<span class="zh">关系线编号，按因果顺序排列。两个气候节点只作输入。</span></div>
+      <div><b>K2–K10</b>Lines A and B and the grid, running in the model (K10: waiting rests on T4 assumptions).<span class="zh">A、B 两条主线与电网，已在模型中运行（K10 的等待依赖 T4 假设）。</span></div>
+      <div><b>v2</b>Core after the side studies: pavement rutting, water → hospitals, peer overload and river derating are out of the core (code kept).<span class="zh">专题研究之后的核心：车辙、水 → 医院、过载转移、河温降额已移出核心（代码保留）。</span></div>
+      <div><b>↻ F1, F2</b>Feedback loops that act back on temperature. Marked, not simulated.<span class="zh">会反过来影响温度的循环。只标注，未模拟。</span></div>
+      <div hidden><label class="hidedef" for="hide-def"><input type="checkbox" id="hide-def"> Hide deferred items <span class="zh">隐藏暂缓项</span></label></div>
       <div><a class="langlink" href="relation-atlas-en.html">English-only page</a><span class="zh"> · 纯英文版</span></div>
     </div>
   </header>
@@ -287,7 +287,7 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     <div class="ghead">
       <span class="gk" style="color:var(--ink)">Map</span>
       <h2>Complete relation map and chain layers<span class="zh">完整关系图与关系链图层</span></h2>
-      <p>The swim lanes hold every relation (climate, power, transportation, water, health outcomes). On top sit the two lines as layers: line A and its power, water and transport branches, and line B with its outdoor and outage-driven branches. Turn layers on to light their paths and watch the flow. Select a number on the map to open its card.<span class="zh">泳道中是全部关系（气候、电力、交通、供水、健康结局）。上面叠加两条主线的图层：A 线及其电、水、交通分支，B 线及其室外高温与停电两条分支。打开图层即点亮路径并显示流向。点击图上编号可跳到对应卡片。</span></p>
+      <p>The swim lanes hold every relation (climate, power, transportation, health outcomes). On top sit the two lines as layers: line A and its power and transport branches, and line B with its outdoor and outage-driven branches. Turn layers on to light their paths and watch the flow. Select a number on the map to open its card.<span class="zh">泳道中是全部关系（气候、电力、交通、健康结局）。上面叠加两条主线的图层：A 线及其电、交通分支，B 线及其室外高温与停电两条分支。打开图层即点亮路径并显示流向。点击图上编号可跳到对应卡片。</span></p>
     </div>
     <div class="chainsets" id="chains" role="group" aria-label="Chain layers"></div>
     <div class="chainbar">
@@ -312,8 +312,8 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     <p class="ctbnote" id="ctbnote"></p>
     <figure class="mapfig">
       <div class="mapbox" id="mapbox"></div>
-      <figcaption>Background climate and urban base information are inputs that set local temperature. Line A: heat overloads the grid, zone outages close hospitals directly and through water, and dark signals and rutting slow the trip, so time to care rises. Line B: heat exposure outdoors and in homes that lose cooling raises heat illness, and outages stop home medical devices; both add to care demand, which lengthens waiting.
-        <span class="zh">背景气候与城市基础信息作为输入决定本地气温。A 线：高温使电网过载，分区停电直接或通过供水使医院关闭，信号灯熄灭和车辙使路程变慢，就医时间增加。B 线：室外高温以及停电后失去制冷的室内高温使热病症增加，停电还使家用医疗设备停机；两者都增加就医需求，拉长等待。</span></figcaption>
+      <figcaption>Background climate and urban base information are inputs that set local temperature. Line A: heat overloads the grid, zone outages close hospitals whose backup fails, and dark signals slow the trip, so time to care rises. Line B: heat exposure outdoors and in homes that lose cooling raises heat illness, and outages stop home medical devices; both add to care demand, which lengthens waiting.
+        <span class="zh">背景气候与城市基础信息作为输入决定本地气温。A 线：高温使电网过载，分区停电在备用电源失效时使医院关闭，信号灯熄灭使路程变慢，就医时间增加。B 线：室外高温以及停电后失去制冷的室内高温使热病症增加，停电还使家用医疗设备停机；两者都增加就医需求，拉长等待。</span></figcaption>
     </figure>
     <div class="loopnote" id="loopnote"></div>
     <div class="extra" id="extra"></div>
@@ -360,13 +360,8 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     load: ["Cooling load", "制冷负荷", "power", 1, "pa"], base: ["Base load", "基础负荷", "power", 2, "pb"],
     hotspot: ["Hot spot θH", "变压器热点温度", "power", 2, "pa"], failure: ["Thermal failure", "变电站热失效", "power", 3, "pa"],
     zone: ["Zone outage", "分区停电", "power", 5, "pa"],
-    river: ["River derate", "河温降额", "power", 0, "pb", 1],
-    overload: ["Peer overload", "过载转移", "power", 6, "pb", 1],
-    rut: ["Pavement rutting", "路面车辙", "transport", 1, "tr"],
     signals: ["Traffic signals", "信号灯", "transport", 6, "tr"], capacity: ["Link capacity", "路段通行能力", "transport", 7, "tr"],
     travel: ["Travel time", "路段行程时间", "transport", 8, "tr"],
-    plant: ["Water plants", "水厂", "water", 6, "wa"], storage: ["Storage", "储水", "water", 7, "wa"],
-    wservice: ["Water service", "供水服务", "water", 8, "wa"],
     indoor: ["Indoor temp", "室内温度", "health", 1, "ha"], hospital: ["Hospitals", "医院", "health", 8, "ha"],
     access: ["Time to care", "就医时间", "health", 9, "ha"],
     pop: ["Population", "分区人口", "health", 0, "hb"], exposure: ["Heat exposure", "高温暴露", "health", 1, "hb"],
@@ -376,14 +371,10 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     ["K2", "power", "Local temperature → cooling load; base load", "本地气温 → 制冷负荷；基础负荷", "Load is split into a base load that does not depend on temperature and a cooling load that rises with it; only the cooling part carries heat into the grid, and it also heats the city back through air-conditioning waste heat (loop F1).", "负荷分成不随气温的基础负荷和随气温上升的制冷负荷；只有制冷部分把高温传进电网，它还通过空调排热反过来加热城市（循环 F1）。"],
     ["K3", "power", "Base + cooling load → hot spot → substation thermal failure", "基础负荷 + 制冷负荷 → 热点温度 → 变电站热失效", "Heat lowers equipment margin while load rises; IEEE C57.91 turns both into insulation stress.", "高温降低设备裕度、同时推高负荷；IEEE C57.91 把两者转换为绝缘热应力。"],
     ["K5", "power", "Thermal failure → zone outage", "热失效 → 分区停电", "A failed substation cuts the zone it serves until restoration; this turns equipment failures into people without power.", "失效的变电站使它供电的分区停电直到恢复，这一步把设备失效变成停电的人。"],
-    ["K6", "water", "Plant power → storage → water service", "水厂供电 → 储水 → 供水服务", "Treatment and pumping depend on electricity; storage buys hours.", "制水和加压依赖电力，储水提供数小时缓冲。"],
-    ["K7", "health", "Line A · power and water → hospitals", "A 线 · 电与水 → 医院", "Hospitals use electricity and water heavily; losing either closes part of their emergency capacity.", "医院大量用电用水，失去任何一项都会减少急诊接诊能力。"],
+    ["K7", "health", "Line A · power → hospitals", "A 线 · 电 → 医院", "Hospitals depend on electricity; when their zone is out and backup fails, part of their emergency capacity closes.", "医院依赖电力；所在分区停电且备用电源失效时，部分急诊接诊能力关闭。"],
     ["K8", "transport", "Line A · transport and closures → time to care", "A 线 · 交通与设施关闭 → 就医时间", "Dark signals slow the trip and closed hospitals lengthen it; both add to time to care.", "信号灯熄灭使路程变慢，医院关闭使路程变长，两者都增加就医时间。"],
-    ["K11", "transport", "Line A · pavement heat → rutting → travel time", "A 线 · 路面高温 → 车辙 → 路程", "Warming deepens ruts; rougher roads slow traffic a little, so the trip to hospital takes longer. A long-run effect, small in the literature.", "升温使车辙加深；路面更粗糙使车速略降，去医院的路程变长。这是长期效应，文献中的影响很小。"],
     ["K9", "health", "Loss of cooling → indoor heat → heat exposure", "失去制冷 → 室内高温 → 高温暴露", "A blackout during a heat wave harms people through indoor temperature once cooling is lost (Stone et al. 2023).", "热浪中的停电通过失去制冷后的室内温度伤害人群（Stone 等 2023）。"],
     ["K10", "health", "Line B · heat illness and device users → care demand → time to care", "B 线 · 热病症与设备用户 → 就医需求 → 就医时间", "Heat illness and ventilator and other device users who lose power are two sources of care demand; more patients at the same emergency departments lengthen waiting and so time to care.", "热病症和停电后的呼吸机等设备用户是就医需求的两个来源；更多人去同样的急诊就医，等待变长，就医时间随之增加。"],
-    ["D1", "power", "Peer overload transfer", "过载转移", "Deferred: topological redistribution can misstate grid vulnerability; returns as DC power flow.", "暂缓：纯拓扑的负荷重分配可能误判电网脆弱性；以后以直流潮流形式加回。"],
-    ["D2", "power", "River-temperature derate", "河温降额", "Deferred: the modelled Cumberland never reached the derating threshold in 2014–2025.", "暂缓：2014–2025 年模拟的坎伯兰河水温从未达到降额阈值。"],
   ];
 
   // one object per relation line; edges are [from, to] pairs drawn on the map
@@ -416,20 +407,6 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
       eq: "f_s(t) = 1   for t ∈ [t_fail, t_fail + R),   R = R_med · exp(σ_R · z)", par: "R_med 1.45 / 1.59 / 1.74 h · σ_R 0.87 / 0.96 / 1.04 (EAGLE-I Davidson 2015–2025, 278 events; NES CAIDI 1.1–1.4 h)",
       ev: "EAGLE-I (Tansakul et al. 2023); EIA-861 reliability file", res: () => `Person-hours without power: ${tri("pop_hours")}. Sensitivity of indoor exposure from outages to R: ρ = ${sens("C-P6", "indoor_outage_pop_hours")}.`,
       cap: ["A failure at 05:00 with R = 3 h; the bracket shows the range of single outages (90% of them last under about 5 h).", "05:00 失效、R = 3 h；括号表示单次停电的范围（90% 在约 5 小时以内）。"] },
-    { id: "R09", g: "K6", edges: [["zone", "plant"]], kind: "and:Zone out|Backup fails · p 0.05",
-      why: ["Treatment and high-service pumping are the water system's main dependency on power. Both Metro plants have four standby generators, so this line rarely fires, and that is itself a finding.", "制水和高压泵送是供水系统对电力的主要依赖。Metro 两座水厂各有 4 台备用发电机，所以这条线很少触发，这本身就是一个结论。"],
-      zh: "水厂由所在分区供电；分区停电时，备用电源在每次停电开始时以概率 p 失效。",
-      en: "A water plant is powered by its zone; when the zone goes out, standby power fails with probability p, drawn at the start of each outage.",
-      eq: "plant_out = d_z ∧ B,   B ~ Bernoulli(p) per outage episode", par: "p 0.02 / 0.05 / 0.15",
-      ev: "Metro Water Services FY2024 disclosure; Marqusee & Jenket 2020", res: null,
-      cap: ["AND gate: the plant stops only if both inputs are true.", "与门：两个条件同时成立时水厂才停产。"] },
-    { id: "R10", g: "K6", edges: [["plant", "storage"], ["storage", "wservice"]], title: ["Plants out → storage → water service", "水厂停产 → 储水 → 供水服务"], kind: "storage",
-      why: ["Storage decides how long the city rides through a plant outage. The FY2024 in-service storage is 51.7 MG, about 9–11 h of demand; no run lost water.", "储水决定城市在水厂停产后能撑多久。FY2024 在用储水为 51.7 MG，约合 9–11 小时用水量；没有一次运行出现断水。"],
-      zh: "所有水厂都停产后，水塔和有盖水库按小时消耗储水；只有所有水厂停产且储水耗尽时才断水。",
-      en: "Once every plant has stopped, towers and covered reservoirs drain hour by hour; water service is lost only when every plant is out and storage is exhausted.",
-      eq: "S(t) = S(t−1) − 1 h while all plants are out;   S = h_s otherwise\nw_out = (⋀_k plant_out_k) ∧ (S < 0)", par: "h_s 5 / 10 / 18 h",
-      ev: "Metro Water Services FY2024 disclosure; MWS commercial-paper memorandum Dec 2025; Klise et al. 2017", res: () => `Water-out hours per run: ${tri("water_out_hours")}.`,
-      cap: ["All plants stop at hour 2; 12 h of storage runs out at hour 14.", "第 2 小时所有水厂停产；12 h 的储水在第 14 小时耗尽。"] },
     { id: "R11", g: "K7", edges: [["zone", "hospital"]], title: ["Zone outage → hospitals", "分区停电 → 医院"], kind: "and:Zone out|Backup fails",
       why: ["Hospitals are where both lines meet: they treat heat illness and the device users who lose power, and they are among the largest electricity users in the city. A hospital whose backup fails loses emergency capacity for those hours and sends patients to the next hospital.", "医院是两条主线的交汇点：它们救治热病症和停电后的设备用户，同时也是城市里用电最多的设施之一。备用电源失效的医院在那几个小时里失去急诊能力，病人改去下一家医院。"],
       zh: "医院所在分区停电时，按备用发电机失效概率抽样（每次停电开始时抽一次）；失效则医院在这段停电中关闭。关闭的小时数按比例减少该医院当天的急诊接诊能力。",
@@ -437,13 +414,6 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
       eq: "y_h,power = d_z ∧ B_h,   B_h ~ Bernoulli(p_backup)", par: "p_backup 0.01 / 0.05 / 0.15 (C-H1, T2) · 13 hospitals, 10 with an ED (CMS; Saint Thomas Midtown campus added)",
       ev: "CMS 2016; Marqusee & Jenket 2020; Irvin-Barnwell et al. 2020; CMS provider data 2026", res: () => `Hospital hours closed by power per run: ${tri("hospital_power_hours", "mean", v => v == null ? "—" : v.toFixed(2))}.`,
       cap: ["AND gate: a hospital closes only if its zone is out and its backup does not hold.", "与门：分区停电且备用电源失效时，医院才关闭。"] },
-    { id: "R12", g: "K7", edges: [["wservice", "hospital"]], title: ["Water service → hospitals", "供水服务 → 医院"], kind: "and:Water out|On-site supply empty",
-      why: ["Hospitals use about 300 gal of water per bed per day for chillers, sterilisation, dialysis units and sanitation. In Texas in 2021, water loss stopped hospital chillers and moved patients. CMS requires plans that cover water but sets no on-site volume.", "医院每床每天用水约 300 加仑，冷水机组、消毒灭菌、院内透析和卫生都离不开水。2021 年德州断水使医院冷水机组停运、病人被转移。CMS 要求应急预案覆盖用水，但没有规定院内储水量。"],
-      zh: "已模拟。全系统断水（所有水厂停产且储水耗尽）持续超过医院院内储水时长 h_water 后，医院关闭，效果与停电关闭相同。h_water（2 / 8 / 48 h）取自 CDC/AWWA 和 ASPR TRACIE 指南（T3），没有本地数据。",
-      en: "Simulated. When system water loss (every plant stopped and storage exhausted) outlasts a hospital's on-site supply h_water, the hospital closes, with the same effect as a power closure. h_water (2 / 8 / 48 h) is transferred from CDC/AWWA and ASPR TRACIE guidance (T3); no local data.",
-      eq: "y_h,water = w_out(t) ∧ (hours of w_out > h_water)\ny_h = y_h,power ∨ y_h,water", par: "h_water 2 / 8 / 48 h (C-H18, T3: CDC/AWWA 2019, Jackson 2022) · cooling towers ≈ half of campus water",
-      ev: "CMS 2016; EPA WaterSense at Work 2024; CDC/EPA/AWWA EWSP guide 2019; ASPR TRACIE 2021", res: () => `Hospital hours closed by water per run: ${tri("hospital_water_hours", "mean", v => v == null ? "—" : v.toFixed(2))}; system water-out hours ${tri("water_out_hours")}.`,
-      cap: ["AND gate: a hospital closes when water is out and its on-site supply is empty.", "与门：断水且院内储水用完时，医院关闭。"] },
     { id: "R13", g: "K8", edges: [["zone", "signals"]], kind: "and:Zone out|No battery · p 0.90",
       why: ["Signals are the transport system's direct dependency on the grid. Metro lists 592 signals; battery cabinets are confirmed only on the Lebanon Pike corridor, so a zone outage darkens nearly every intersection in it.", "信号灯是交通系统对电网的直接依赖。Metro 登记了 592 个信号灯，只有 Lebanon Pike 沿线确认装了电池柜，所以分区停电几乎会让区内所有路口熄灯。"],
       zh: "信号灯所在分区停电、且没有可用电池备用时熄灭；是否有电池在每次运行开始时抽一次。",
@@ -522,27 +492,6 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
       eq: "visits_dep = Σ_z n_dep,z · 1[outage age reaches h_b] · q", par: "3,864 residents (emPOWER) · h_b 0 / 2 / 8 h (C-H12, T3) · q 0.01 / 0.04 / 0.10 (C-H13, T3: 2003 New York blackout studies)",
       ev: "HHS emPOWER 2026; Lin et al. 2011; Falaize et al. 2014", res: () => `Device-user visits per summer: ${tri("dep_visits")}; on the peak day ${tri("peak_day_dep_visits")}. These rest on the assumed visit probability q (T4); see the variants and the decomposition below the map.`,
       cap: ["AND gate: the device stops when the zone is out and its battery is empty.", "与门：分区停电且电池耗尽时设备停止。"] },
-    { id: "R27", g: "K11", edges: [["bg", "rut"], ["urban", "rut"], ["rut", "travel"]], title: ["Pavement heat → rutting → travel time", "路面高温 → 车辙 → 路程"], kind: "rut",
-      why: ["Hot asphalt ruts under heavy traffic; Davidson's ruts are about 1.0% deeper per °F of summer road surface temperature. Deeper ruts make roads rougher and traffic a little slower. Rutting builds up over years, so this is a long-run effect of warming, and the literature finds it small (0.3–0.4 mph per 1 m/km of roughness).", "高温沥青在重车下形成车辙；Davidson 的车辙深度随夏季路面温度每 °F 约深 1.0%。车辙加深使路面更粗糙，车速略降。车辙是多年累积的，所以这是升温的长期效应，文献中影响很小（平整度每差 1 m/km，车速降 0.3–0.4 mph）。"],
-      zh: "每条匹配到 HPMS 2024 实测车辙的路段：情景升温使车辙按每 °F 的比例加深（路面温度假设与气温同幅上升），每英寸车辙使 IRI 增加约 395 英寸/英里（HPMS 拟合），IRI 每增加 1 英寸/英里车速降约 0.0056 mph（Wang 等 2014）。到最近医院的路程变化计入就医时间，与拥堵一样单独列出。",
-      en: "On each edge with an HPMS 2024 rut depth, warming deepens the rut in proportion per °F (pavement temperature assumed to rise with air temperature); each inch of rut adds about 395 in/mi of IRI (HPMS fit), and each in/mi of IRI lowers free-flow speed by about 0.0056 mph (Wang et al. 2014). The change in travel to the nearest hospital is added to time to care, like congestion.",
-      eq: "Δrut_e = k · ΔT · rut_e,   ΔIRI_e = b · Δrut_e,   Δv_e = c · ΔIRI_e\nΔT_care = Σ_i s_i [min_h T′_ih − min_h T_ih]", par: "k 0.0059 / 0.0098 / 0.0137 per °F (C-T8) · b 355 / 395 / 437 in/mi per in (C-T11) · c 0.0048 / 0.0056 / 0.0083 mph per in/mi (C-T12); all T3 · rut measured on 6% of road length",
-      ev: "FHWA HPMS 2024 (4,269 rut and 4,526 IRI sections, Davidson); Wang et al. 2014", res: () => `Added travel per ED visit from rutting: ${tri("ed_rutting_min", "mean", v => v == null ? "—" : v.toFixed(4))} min at +0 / +3.6 / +7.2 °F.`,
-      cap: ["Speed loss from added rutting versus warming, for the median (0.09 in), 90th-percentile (0.18 in) and poor (0.40 in) rut depth.", "车速下降随升温的变化：车辙深度取中位数 0.09 英寸、90 分位 0.18 英寸和差 0.40 英寸。"] },
-    { id: "R25", g: "D1", edges: [["overload", "failure"]], kind: "overload",
-      why: ["Deferred because it decided the full model's result: with an assumed tolerance α it accounts for about 89% of person-hours without power. Topological load sharing can misstate grid vulnerability; it returns as a power-flow model once NES ratings exist.", "暂缓，因为它决定了完整模型的结果：在假设的容忍度 α 下，它贡献了约 89% 的停电人·小时。纯拓扑的负荷分摊可能误判电网脆弱性；有 NES 额定值后以潮流模型加回。"],
-      zh: "失效站的负荷平均转给同电压等级的在运邻站；邻站负荷超过 (1+α)·L_d 即过载跳闸。",
-      en: "Load from a failed station is shared among its energised equal-voltage peers; a peer trips when its load exceeds (1 + α)·L_d.",
-      eq: "ΔL_j = Σ_i L_i / n_up(i)   over failed peers i of j\ntrip if L_j + ΔL_j > (1 + α) · L_d,j", par: "α 0.15 / 0.35 / 1.45",
-      ev: "Motter & Lai 2002; Hines et al. 2010; Dobson et al. 2007", res: () => `Full model at +0 °F: ${fmt(full("+0"))} person-hours without power, against ${fmt(sv("+0", "pop_hours"))} in the core.`,
-      cap: ["One of three peers fails; each survivor takes half its load and exceeds 1.35 × design load.", "三座对等站中一座失效；其余两座各接一半负荷，超过 1.35 倍设计负荷。"] },
-    { id: "R26", g: "D2", edges: [["bg", "river"]], title: ["River temperature → plant derate", "河温 → 电厂降额"], kind: "derate",
-      why: ["River temperature is part of the background climate package. It matters in drought heat waves, when once-through cooled plants (Cumberland, Gallatin; 4,026 MW) must cut output; the modelled river stayed below the threshold in 2014–2025, so it changes nothing now.", "河温属于背景气候数据包。它在干旱热浪中有意义：直流冷却电厂（Cumberland、Gallatin，共 4,026 MW）需要降出力；2014–2025 年模拟河温都低于阈值，所以目前不改变结果。"],
-      zh: "直流冷却电厂按河水温度线性降额，低流量时另有出力限制。河温现在来自模型，拿到背景气候数据包后换成实测。",
-      en: "Once-through cooled plants derate linearly with river temperature, with a further limit at low flow. River temperature is modelled now and will come from the background climate package.",
-      eq: "derate = C_p · max(clip((T_w − T_lim) / span, 0, 1), f_low · 1[Q < Q_min])", par: "T_lim 84 / 88 / 91 °F · span 5 / 9 / 14 °F · Q_min 3,000 / 4,000 / 5,000 cfs · C_p 4,026 MW",
-      ev: "van Vliet et al. 2012; Mohseni et al. 1998", res: "Only the 2023 low flow (4,420 cfs) triggered a derate, identical in every scenario.",
-      cap: ["Derated share of plant capacity versus river temperature (T_lim 84 °F, span 9 °F) with the modelled maximum.", "降额比例随河水温度的变化（T_lim 84 °F、span 9 °F），并标出模拟的最高河温。"] },
   ];
 
   // ------------------------------------------------------------------ schematic helpers
@@ -888,9 +837,9 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
   // grid: 10 columns, lanes climate / power (2 rows) / transport / water / health (2 rows)
   const BW = 110, BH = 42, hw = BW / 2, hh = BH / 2, GUT = 104;
   const X = c => 172 + 142 * c;
-  const ROW = { cl: 41, pa: 115, pb: 195, tr: 268, wa: 338, ha: 413, hb: 485 };
-  const LANES = [["climate", 12, 70], ["power", 80, 228], ["transport", 238, 298], ["water", 308, 368], ["health", 378, 518]];
-  const MW = X(9) + hw + 14, MH = 528;
+  const ROW = { cl: 41, pa: 115, pb: 195, tr: 268, ha: 343, hb: 415 };
+  const LANES = [["climate", 12, 70], ["power", 80, 228], ["transport", 238, 298], ["health", 308, 448]];
+  const MW = X(9) + hw + 14, MH = 458;
   const P = id => ({ x: X(NODE[id][3]), y: ROW[NODE[id][4]] });
   const L = id => [P(id).x - hw, P(id).y], Rt = id => [P(id).x + hw, P(id).y], T = id => [P(id).x, P(id).y - hh], B = id => [P(id).x, P(id).y + hh];
   const BUSX = X(5), BUSY = B("zone")[1];
@@ -934,22 +883,16 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
 
   // ------------------------------------------------------------------ chain layers
   const PRE = [["bg", "hotspot"], ["urban", "hotspot"], ["bg", "load"], ["urban", "load"], ["load", "hotspot"], ["base", "hotspot"], ["hotspot", "failure"], ["failure", "zone"]];
-  const RUT = [["bg", "rut"], ["urban", "rut"], ["rut", "travel"], ["travel", "access"]];
-  const WATER = [["zone", "plant"], ["plant", "storage"], ["storage", "wservice"], ["wservice", "hospital"]];
-  const ROAD = [["zone", "signals"], ["signals", "capacity"], ["capacity", "travel"], ["travel", "access"]];
+      const ROAD = [["zone", "signals"], ["signals", "capacity"], ["capacity", "travel"], ["travel", "access"]];
   const HEAT = [["urban", "exposure"], ["urban", "indoor"], ["indoor", "exposure"], ["pop", "exposure"], ["exposure", "illness"], ["illness", "demand"], ["demand", "access"]];
   const SETS = [
-    { en: "Line A · power, water and transport disrupt hospitals → time to care", zh: "A 线 · 电、水、交通影响医院 → 就医时间", chains: [
-      { id: "A", cc: "--ch1", en: "Line A, all branches", zh: "A 线全部分支", edges: [...PRE, ["zone", "hospital"], ...WATER, ...ROAD, ...RUT, ["hospital", "access"]],
+    { en: "Line A · power and transport disrupt hospitals → time to care", zh: "A 线 · 电与交通影响医院 → 就医时间", chains: [
+      { id: "A", cc: "--ch1", en: "Line A, all branches", zh: "A 线全部分支", edges: [...PRE, ["zone", "hospital"], ...ROAD, ["hospital", "access"]],
         key: () => [`Simulated. Added travel per ED visit ${tri("ed_travel_increase_min", "mean", v => v == null ? "—" : v.toFixed(3))} min; hospital hours closed per run ${tri("hospital_hours", "mean", v => v == null ? "—" : v.toFixed(2))}.`, `已模拟。每次急诊就诊增加路程 ${tri("ed_travel_increase_min", "mean", v => v == null ? "—" : v.toFixed(3))} 分钟；每次运行医院关闭 ${tri("hospital_hours", "mean", v => v == null ? "—" : v.toFixed(2))} 小时。`] },
       { id: "A1", cc: "--ch3", en: "Power → hospitals → time to care", zh: "电力 → 医院 → 就医时间", edges: [...PRE, ["zone", "hospital"], ["hospital", "access"]],
         key: () => [`Hospital hours closed by power per run at +7.2 °F: ${fmt(sv("+4", "hospital_power_hours"))}; closed hospitals lose ED capacity and send patients to the next one.`, `+7.2 °F 时每次运行医院因停电关闭 ${fmt(sv("+4", "hospital_power_hours"))} 小时；关闭的医院失去急诊能力，病人改去下一家。`] },
-      { id: "A2", cc: "--ch5", en: "Water → hospitals → time to care", zh: "供水 → 医院 → 就医时间", edges: [...PRE, ...WATER, ["hospital", "access"]],
-        key: () => [`Water-out hours per run: ${tri("water_out_hours")}; hospital hours closed by water ${tri("hospital_water_hours")}. Four generators per plant and 5–18 h of storage.`, `每次运行断水小时：${tri("water_out_hours")}；医院因断水关闭 ${tri("hospital_water_hours")} 小时。每座水厂 4 台发电机，储水 5–18 小时。`] },
       { id: "A3", cc: "--ch2", en: "Dark signals → travel time → time to care", zh: "信号灯熄灭 → 路程 → 就医时间", edges: [...PRE, ...ROAD],
         key: () => [`Congestion from dark signals adds ${tri("ed_congestion_min")} min per ED visit; a lower bound without intersection delay.`, `信号灯熄灭造成的拥堵使每次急诊就诊增加 ${tri("ed_congestion_min")} 分钟；未计路口延误，是下限。`] },
-      { id: "A4", cc: "--ch8", en: "Pavement heat → rutting → travel time → time to care", zh: "路面高温 → 车辙 → 路程 → 就医时间", edges: RUT,
-        key: () => [`Rutting adds ${tri("ed_rutting_min", "mean", v => v == null ? "—" : v.toFixed(4))} min per ED visit at +0 / +3.6 / +7.2 °F; a long-run effect of warming.`, `车辙使每次急诊就诊增加 ${tri("ed_rutting_min", "mean", v => v == null ? "—" : v.toFixed(4))} 分钟（+0 / +3.6 / +7.2 °F）；这是升温的长期效应。`] },
     ] },
     { en: "Line B · heat illness and device users raise care demand → time to care", zh: "B 线 · 热病症与设备用户增加就医需求 → 就医时间", chains: [
       { id: "B", cc: "--ch6", en: "Line B, all branches", zh: "B 线全部分支", edges: [...PRE, ["zone", "indoor"], ...HEAT, ["zone", "demand"]],
@@ -1018,15 +961,12 @@ figure.mapfig figcaption .zh { display: block; font-size: 12.5px; }
     { id: "F2", path: `M${X(5)} ${ROW.pa - hh}V${ROW.cl}H${X(1) + hw}`, tx: X(3.5), ty: ROW.cl,
       en: "Zone outage → air conditioners stop → less waste heat → slightly cooler air outside, while indoor temperature rises. A dampening loop on outdoor air, opposite in sign to F1.",
       zh: "分区停电 → 空调停止 → 排热减少 → 室外气温略降，而室内温度上升。对室外气温是负反馈，与 F1 方向相反。" },
-    { id: "F3", d: 1, path: `M${X(0) - 40} ${ROW.pb - hh}V${ROW.cl + hh}`, tx: X(0) - 40, ty: 140,
-      en: "Thermal plants → heated cooling-water discharge → warmer river → less cooling capacity downstream. Acts on river temperature, part of the background climate; tied to the deferred river derate (D2).",
-      zh: "火电厂 → 温排水 → 河水变暖 → 下游电厂冷却能力下降。作用在河水温度上（属于背景气候）；与暂缓的河温降额（D2）相连。" },
   ];
   document.getElementById("loopnote").innerHTML = `<p><b>↻</b> Feedback loops on temperature, marked on the map but not simulated.<span class="zh">会反过来影响温度的循环，图上标出但未模拟。</span></p>` +
     LOOPS.map(l => `<p class="${l.d ? "d" : ""}"><b>${l.id}</b> ${esc(l.en)}<span class="zh">${esc(l.zh)}</span></p>`).join("");
 
   function buildMap() {
-    let s = `<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Swim-lane map of all relation lines across climate, power, transportation, water and health outcomes, with toggleable layers for lines A and B.">` +
+    let s = `<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Swim-lane map of all relation lines across climate, power, transportation and health outcomes, with toggleable layers for lines A and B.">` +
       `<defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
     LANES.forEach(([k, y0, y1]) => {
       s += `<rect class="lane" x="6" y="${y0}" width="${MW - 12}" height="${y1 - y0}" style="fill:var(--l-${k})"/>`;

@@ -245,7 +245,7 @@ By-year Spearman ρ: 2015 -0.04, 2016 0.00, 2017 0.14, 2019 -0.27, 2020 0.04, 20
 
 ## 11. Core skeleton model
 
-Run `core-20261204T200433Z-403712e12b`: 10,000 Monte Carlo runs per scenario, links K1, K2, K3, K5, K6, K7, K8, K9, K10, K11; deferred D1, D2, D3, D5, D6, D7, D8, D9, D10, D12, D13; power model `load` (K2–K3), supply dependency off (D13). Selection and equations: [CORE_MODEL.md](CORE_MODEL.md). Population in zones 702,461 (65+ 89,379, below poverty 98,031).
+Run `core-20261217T202528Z-403712e12b`: 10,000 Monte Carlo runs per scenario, links K1, K2, K3, K5, K6, K7, K8, K9, K10, K11; deferred D1, D2, D3, D5, D6, D7, D8, D9, D10, D12, D13; power model `load` (K2–K3), supply dependency off (D13). Selection and equations: [CORE_MODEL.md](CORE_MODEL.md). Population in zones 702,461 (65+ 89,379, below poverty 98,031).
 
 Values are means per run unless marked median (p95; mean). Time to care is computed per ED visit on each run's peak day (pipeline.care): travel to the nearest open hospital plus waiting at per-hospital queues.
 
@@ -295,7 +295,7 @@ Validation: ρ(model, EAGLE-I) all hours 0.04 [-0.02, 0.10] (n = 2,208 h, 92 day
 
 ### 11.1 Knockout contributions
 
-`python -m pipeline.contrib` (500 runs, 2026-12-04): share of time to care (mean per ED visit) lost when only that relation is switched off (negative = buffer). Series links share values; figures do not add up. Method: CORE_MODEL §4.2.
+`python -m pipeline.contrib` (500 runs, 2026-12-17): share of time to care (mean per ED visit) lost when only that relation is switched off (negative = buffer). Series links share values; figures do not add up. Method: CORE_MODEL §4.2.
 
 | Relation | Switched off | time to care +2 °C | time to care +4 °C | travel part (last) | waiting part (last) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -303,16 +303,12 @@ Validation: ρ(model, EAGLE-I) all hours 0.04 [-0.02, 0.10] (n = 2,208 h, 92 day
 | R14 | dark signals keep full capacity (R14–R16 are in series, so one knockout covers all three) | 0% | 0% | — | 0% |
 | R17 | closed hospitals keep their patients and capacity (no rerouting, no capacity loss) | 0% | 0% | — | 0% |
 | R22 | extra care demand does not lengthen waiting | 100% | 100% | — | 100% |
-| R27 | rutting does not deepen with warming (no rutting delay) | 0% | 0% | — | 0% |
 | R02 | cooling load does not respond to temperature (load = base load) | 0% | 0% | — | 0% |
 | R03a | hot spot sees each station's period-mean ambient instead of the hourly value | 0% | 0% | — | 0% |
 | R03b | hot spot sees each run's period-mean cooling load instead of the hourly load | 0% | 0% | — | 0% |
 | R04 | no thermal failures (p = 0) | 0% | 0% | — | 0% |
 | R07 | a failed station returns after one hour | 0% | 0% | — | 0% |
-| R09 | water plants never lose power | 0% | 0% | — | 0% |
-| R10 | no storage buffer: water is lost as soon as every plant stops | 0% | 0% | — | 0% |
 | R11 | hospitals never lose function from a zone outage | 0% | 0% | — | 0% |
-| R12 | hospitals ignore water loss | 0% | 0% | — | 0% |
 | R13 | signals never go dark | 0% | 0% | — | 0% |
 | R18 | homes with AC keep their set point during outages | 0% | 0% | — | 0% |
 | R19 | indoor equilibrium is not driven by outdoor temperature (held at the AC set point) | 100% | 100% | — | 100% |
@@ -326,16 +322,16 @@ Validation: ρ(model, EAGLE-I) all hours 0.04 [-0.02, 0.10] (n = 2,208 h, 92 day
 
 | Variant (+4 °C) | Time to care median, min | p95 | mean | Runs over 30 min | Device-user visits |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| base | 2.84 | 7.4 | 3.29 | 0.0% | 0.0 |
-| q = 0 (no device-user visits) | 2.84 | 7.4 | 3.29 | 0.0% | 0.0 |
-| q = 0.01 | 2.84 | 7.4 | 3.29 | 0.0% | 0.0 |
-| q = 0.15 | 2.84 | 7.4 | 3.29 | 0.0% | 0.1 |
-| ED slack (rho0 0.70, D0 1875, Wb 25) | 1.12 | 2.3 | 1.21 | 0.0% | 0.0 |
-| ED stretched (rho0 0.88, D0 1590, Wb 45) | 6.99 | 10.3 | 6.74 | 0.0% | 0.0 |
-| no carryover between days (kappa 0) | 2.07 | 4.4 | 2.34 | 0.0% | 0.0 |
+| base | 2.83 | 7.4 | 3.28 | 0.0% | 0.0 |
+| q = 0 (no device-user visits) | 2.83 | 7.4 | 3.28 | 0.0% | 0.0 |
+| q = 0.01 | 2.83 | 7.4 | 3.28 | 0.0% | 0.0 |
+| q = 0.15 | 2.83 | 7.4 | 3.29 | 0.0% | 0.1 |
+| ED slack (rho0 0.70, D0 1875, Wb 25) | 1.12 | 2.3 | 1.2 | 0.0% | 0.0 |
+| ED stretched (rho0 0.88, D0 1590, Wb 45) | 6.99 | 10.2 | 6.74 | 0.0% | 0.0 |
+| no carryover between days (kappa 0) | 2.06 | 4.4 | 2.34 | 0.0% | 0.0 |
 | strong carryover (kappa 0.5) | 4.79 | 11.2 | 5.52 | 0.0% | 0.0 |
-| queue cap 0.90 | 2.49 | 4.7 | 2.63 | 0.0% | 0.0 |
-| queue cap 0.98 | 2.84 | 7.5 | 3.43 | 0.0% | 0.0 |
+| queue cap 0.90 | 2.48 | 4.7 | 2.62 | 0.0% | 0.0 |
+| queue cap 0.98 | 2.83 | 7.5 | 3.43 | 0.0% | 0.0 |
 
 ### 11.3 Observed heat waves
 
@@ -409,7 +405,7 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 | battery (h) | 3.15 | 3.017 | 3.043 |
 | rho0 | 0.7923 | 0.8318 | 0.8314 |
 | D0 | 1,731 | 1,723 | 1,714 |
-| Wb (min) | 36.33 | 38.09 | 38.47 |
+| Wb (min) | 36.32 | 38.09 | 38.47 |
 
 **+2 °C — path analysis** (outcome log(1 + time to care per ED visit, min); R² of the outcome equation 0.969; 10,000 runs). Standardised total effects with 95% bootstrap intervals and the main routes.
 
@@ -456,7 +452,7 @@ Hottest five days of the summer by county-mean daily maximum (gridded air temper
 | sigma (K) | 11.76 | 11.64 | 11.8 |
 | repair (h) | 1.592 | 1.588 | 1.584 |
 | q (visit probability) | 0.0485 | 0.0488 | 0.053 |
-| battery (h) | 3.144 | 3.023 | 3.064 |
+| battery (h) | 3.143 | 3.023 | 3.064 |
 | rho0 | 0.7924 | 0.8289 | 0.8131 |
 | D0 | 1,731 | 1,720 | 1,708 |
 | Wb (min) | 36.37 | 38.26 | 38.9 |
@@ -496,19 +492,15 @@ The study is about the harm from extreme heat, so tails are reported first. The 
 | Tier | Median | p95 | Mean | Worst 5% | Worst 1% | Worst 0.1% | Summers with an outage | Person-hours without power | Device-user visits |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Main result** | 2.71 | 7.7 | 3.27 | 9.6 | **12.4** | 15.2 [14.6–15.7] | 3% | 1,691 | 0.1 |
-| Storm-stretched restoration | 2.68 | 7.3 | 3.19 | 9.3 | 12.3 | 14.9 [13.3–15.0] | 3% | 1,788 | 0.1 |
-| Extreme (worst case consistent with observations) | 2.82 | 8.5 | 3.52 | 11.2 | 16.0 | 29.2 [22.3–35.2] | 30% | 168,504 | 4.3 |
+| Storm-stretched restoration | 2.67 | 7.3 | 3.19 | 9.3 | 12.3 | 14.9 [13.3–15.0] | 3% | 1,788 | 0.1 |
+| Extreme (worst case consistent with observations) | 2.82 | 8.5 | 3.51 | 11.2 | 16.0 | 29.2 [22.3–35.2] | 30% | 168,504 | 4.3 |
 | Uncalibrated (rejected) | 4.01 | 45.2 | 9.91 | 68.2 | 97.1 | 130.1 [105.3–139.5] | 68% | 3,081,748 | 117.3 |
 
 Tier definitions: Main result: Evidence-based parameters (2026-12-03): fitted restoration and load saturation; transformer, water, indoor and ED parameters from data and literature; Storm-stretched restoration: Main + restoration drawn from storm-period outages (crews stretched); Extreme (worst case consistent with observations): Pessimistic transformer priors (K_design 0.70–1.00, θ50 130–150 °C, σ 5–12 K), filtered by history matching against 2015–2025 outages, with storm-period restoration; Uncalibrated (rejected): Original parameters: 3× too long restoration, unbounded cooling load, pessimistic transformer priors without the history-matching filter.
 
 ### 11.0a Extreme scenarios: season, real heat waves and compound storm events
 
-Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile. Compound runs place a thunderstorm outage at 16:00 on the hottest day of the heat wave; its customer share is drawn from hot-day storm peaks in Davidson EAGLE-I. Derecho stress tests use the 3 May 2020 Nashville derecho instead (34.5% of customers, restoration curve from EAGLE-I). The 2012 heat wave predates the URMA analysis; its temperature field is reconstructed. 95% intervals from resampling runs.
-
-Derecho stress test (EAGLE-I, 3 May 2020): 124,019 customers out (34.5%); half restored after 43 h, 10% still out after 74 h, 1% after 130 h.
-
-Storm evidence (EAGLE-I Davidson, NOAA BNA): 379 hot days (≥ 91 °F), 121 with thunder (32%); peak share of customers out on those days median 0.40%, p90 2.7%, max 11.9%.
+Added minutes per ED visit on each run's peak day. Worst 5% / 1% / 0.1% = mean over runs at or above the 95th / 99th / 99.9th percentile. Heat waves are the hottest five days of each summer 2022–2025 (gridded temperature field). 95% intervals from resampling runs.
 
 **+0 °C** (added minutes per ED visit; worst-1% cause shares: heat illness / device users / hospital power)
 
@@ -517,20 +509,9 @@ Storm evidence (EAGLE-I Davidson, NOAA BNA): 379 hot days (≥ 91 °F), 121 with
 | Summer 2023, main result | 10,000 | 1.03 | 3.0 | 4.7 | 6.9 | **5.8** [5.5–6.1] | 8.1 [7.2–9.0] | 0.0 | 0.00 | 100% / 0% / 0% |
 | Summer 2023, extreme tier | 10,000 | 1.06 | 3.1 | 5.0 | 10.4 | **7.2** [6.4–8.1] | 15.2 [10.7–21.2] | 0.3 | 0.02 | 71% / 14% / 14% |
 | Heat wave 2024 Aug 26–30 | 5,000 | 0.97 | 2.8 | 4.6 | 7.6 | **5.8** [5.3–6.3] | 9.0 [7.1–10.1] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2024 Aug 26–30 + storm on the hottest day | 5,000 | 1.07 | 3.4 | 6.9 | 20.7 | **11.8** [9.7–13.9] | 27.5 [19.2–32.0] | 1.0 | 0.05 | 23% / 36% / 40% |
-| Heat wave 2024 Aug 26–30 + derecho-scale outage | 5,000 | 17.37 | 43.4 | 58.3 | 78.9 | **66.5** [63.5–69.4] | 85.1 [77.0–89.4] | 66.5 | 10.00 | 3% / 35% / 61% |
 | Heat wave 2022 Jul 20–24 | 5,000 | 1.06 | 3.0 | 4.9 | 8.2 | **6.2** [5.7–6.7] | 9.5 [7.6–10.4] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2022 Jul 20–24 + storm on the hottest day | 5,000 | 1.14 | 3.6 | 7.0 | 22.5 | **12.3** [9.7–15.6] | 33.6 [18.1–52.3] | 1.0 | 0.08 | 25% / 34% / 40% |
-| Heat wave 2022 Jul 20–24 + derecho-scale outage | 5,000 | 17.39 | 44.2 | 59.6 | 81.7 | **70.0** [65.7–74.9] | 97.0 [80.5–117.3] | 66.5 | 11.77 | 4% / 26% / 69% |
 | Heat wave 2025 Aug 15–19 | 5,000 | 0.76 | 2.4 | 3.8 | 6.4 | **4.8** [4.4–5.2] | 7.7 [6.0–8.2] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2025 Aug 15–19 + storm on the hottest day | 5,000 | 0.87 | 2.9 | 6.0 | 13.8 | **9.7** [8.0–11.5] | 22.7 [13.4–31.3] | 1.0 | 0.03 | 23% / 47% / 28% |
-| Heat wave 2025 Aug 15–19 + derecho-scale outage | 5,000 | 17.15 | 42.9 | 58.7 | 80.2 | **67.7** [64.0–71.2] | 85.5 [78.2–89.5] | 66.5 | 7.35 | 2% / 34% / 63% |
 | Heat wave 2023 Aug 22–26 | 5,000 | 1.02 | 3.0 | 4.8 | 8.0 | **6.1** [5.6–6.6] | 9.3 [7.5–10.2] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2023 Aug 22–26 + storm on the hottest day | 5,000 | 1.14 | 3.6 | 7.5 | 20.8 | **12.3** [10.2–14.5] | 27.0 [19.5–32.1] | 1.0 | 0.05 | 25% / 34% / 39% |
-| Heat wave 2023 Aug 22–26 + derecho-scale outage | 5,000 | 17.62 | 43.6 | 58.5 | 78.9 | **66.7** [63.7–69.7] | 85.3 [77.3–89.6] | 66.5 | 10.00 | 3% / 35% / 60% |
-| Heat wave 2012 Jun 28–Jul 7 (reconstructed) | 5,000 | 2.31 | 6.4 | 9.5 | 12.3 | **10.9** [10.4–11.4] | 13.5 [12.1–14.4] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + storm on the hottest day | 5,000 | 2.37 | 6.6 | 10.0 | 13.1 | **12.3** [10.9–14.5] | 23.3 [13.0–41.4] | 1.0 | 0.08 | 77% / 13% / 9% |
-| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + derecho-scale outage | 5,000 | 18.32 | 46.5 | 68.8 | 92.5 | **79.9** [75.6–83.3] | 101.3 [91.8–105.2] | 66.5 | 11.84 | 16% / 12% / 71% |
 
 **+4 °C** (added minutes per ED visit; worst-1% cause shares: heat illness / device users / hospital power)
 
@@ -539,18 +520,7 @@ Storm evidence (EAGLE-I Davidson, NOAA BNA): 379 hot days (≥ 91 °F), 121 with
 | Summer 2023, main result | 10,000 | 2.71 | 7.7 | 10.7 | 14.5 | **12.4** [11.9–12.8] | 15.2 [14.6–15.7] | 0.1 | 0.00 | 99% / 1% / 0% |
 | Summer 2023, extreme tier | 10,000 | 2.82 | 8.5 | 12.6 | 20.5 | **16.0** [14.8–17.3] | 29.2 [22.3–35.2] | 4.3 | 0.22 | 52% / 23% / 24% |
 | Heat wave 2024 Aug 26–30 | 5,000 | 2.59 | 7.4 | 10.7 | 13.9 | **12.1** [11.6–12.5] | 14.5 [13.5–15.0] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2024 Aug 26–30 + storm on the hottest day | 5,000 | 2.73 | 8.1 | 11.8 | 23.9 | **16.0** [14.2–18.0] | 30.2 [22.5–34.7] | 1.0 | 0.05 | 55% / 18% / 26% |
-| Heat wave 2024 Aug 26–30 + derecho-scale outage | 5,000 | 20.32 | 48.2 | 65.9 | 91.7 | **79.0** [74.1–83.2] | 106.5 [91.6–120.1] | 66.5 | 10.00 | 15% / 17% / 67% |
 | Heat wave 2022 Jul 20–24 | 5,000 | 2.70 | 7.7 | 11.1 | 14.4 | **12.5** [12.0–13.0] | 15.1 [14.0–15.6] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2022 Jul 20–24 + storm on the hottest day | 5,000 | 2.83 | 8.3 | 12.2 | 24.3 | **16.7** [14.4–19.8] | 36.1 [21.2–54.0] | 1.0 | 0.08 | 56% / 16% / 28% |
-| Heat wave 2022 Jul 20–24 + derecho-scale outage | 5,000 | 20.64 | 49.1 | 66.8 | 92.2 | **79.0** [73.7–84.1] | 114.0 [91.5–133.4] | 66.5 | 11.77 | 15% / 12% / 72% |
 | Heat wave 2025 Aug 15–19 | 5,000 | 2.30 | 6.5 | 9.8 | 12.8 | **11.3** [10.8–11.9] | 13.7 [12.8–14.5] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2025 Aug 15–19 + storm on the hottest day | 5,000 | 2.46 | 7.2 | 11.4 | 17.5 | **14.3** [12.9–15.8] | 26.0 [17.3–32.6] | 1.0 | 0.03 | 60% / 21% / 18% |
-| Heat wave 2025 Aug 15–19 + derecho-scale outage | 5,000 | 20.12 | 47.7 | 66.3 | 90.1 | **79.9** [74.2–85.3] | 108.7 [89.2–140.6] | 66.5 | 7.35 | 13% / 17% / 70% |
 | Heat wave 2023 Aug 22–26 | 5,000 | 2.66 | 7.6 | 10.8 | 14.2 | **12.3** [11.9–12.8] | 15.0 [13.8–15.5] | 0.0 | 0.00 | 100% / 0% / 0% |
-| Heat wave 2023 Aug 22–26 + storm on the hottest day | 5,000 | 2.84 | 8.4 | 12.2 | 24.5 | **16.7** [14.8–18.7] | 30.5 [22.9–35.1] | 1.0 | 0.05 | 53% / 17% / 29% |
-| Heat wave 2023 Aug 22–26 + derecho-scale outage | 5,000 | 20.52 | 48.2 | 66.1 | 92.8 | **79.2** [74.2–83.6] | 107.4 [92.3–120.2] | 66.5 | 10.00 | 15% / 17% / 67% |
-| Heat wave 2012 Jun 28–Jul 7 (reconstructed) | 5,000 | 4.38 | 11.3 | 14.7 | 18.1 | **16.6** [15.9–17.5] | 21.6 [18.0–27.0] | 0.1 | 0.00 | 96% / 3% / 2% |
-| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + storm on the hottest day | 5,000 | 4.46 | 11.6 | 15.0 | 18.7 | **17.8** [16.3–20.0] | 30.0 [18.5–49.0] | 1.1 | 0.08 | 83% / 8% / 9% |
-| Heat wave 2012 Jun 28–Jul 7 (reconstructed) + derecho-scale outage | 5,000 | 23.16 | 54.0 | 80.8 | 107.9 | **93.2** [88.4–97.6] | 118.7 [106.4–127.2] | 66.6 | 11.84 | 25% / 3% / 71% |
 

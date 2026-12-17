@@ -27,10 +27,7 @@ from .build import ROOT
 HEATWAVES = {"hw2024aug": ("2024-08-25", "2024-08-31", "2024 Aug 26–30"),
              "hw2022jul": ("2022-07-19", "2022-07-25", "2022 Jul 20–24"),
              "hw2025aug": ("2025-08-14", "2025-08-20", "2025 Aug 15–19"),
-             "hw2023aug": ("2023-08-21", "2023-08-27", "2023 Aug 22–26"),
-             # 【中文】压力测试（2026-12-04）：有记录以来最热的 2012 年热浪（BNA 109 °F），URMA 之前，网格气温为重建
-             # stress test: the record 2012 heat wave, before URMA; gridded temperature reconstructed (scripts/reconstruct_heatwave.py)
-             "hw2012jun": ("2012-06-27", "2012-07-08", "2012 Jun 28–Jul 7 (reconstructed)")}
+             "hw2023aug": ("2023-08-21", "2023-08-27", "2023 Aug 22–26")}
 # 【中文】复合事件的风暴类型：hot = 高温雷暴日经验分布；derecho = 2020 年 5 月强风暴的规模与恢复曲线（压力测试）
 # compound storm kinds: hot-day thunderstorms (sampled) and the 2020 derecho (stress test)
 STORMS = {"storm": "hot", "derecho": "derecho2020"}
@@ -62,11 +59,14 @@ def stages(quick: bool) -> dict:
                    py + ["pipeline.validate", "--report-only"],
                    [sys.executable, str(ROOT / "scripts/build_results.py")]],
         "registry": [py + ["pipeline.registry"]],
-        "atlas": [[sys.executable, str(ROOT / "scripts/build_atlas.py")]],
+        "atlas": [[sys.executable, str(ROOT / "scripts/build_atlas.py")],
+                  # v2: hourly explorer and the assembled v2 pages (site/v2/)
+                  [sys.executable, str(ROOT / "scripts/build_explorer.py")], [sys.executable, str(ROOT / "scripts/build_v2_site.py")]],
     }
 
 
-ORDER = ["tests", "core", "extremes", ("tier_extreme", "hw_derecho", "heatwaves", "hw_storm", "contrib", "variants", "tier_upper",
+# v2: storm and derecho compound runs are not part of this version
+ORDER = ["tests", "core", "extremes", ("tier_extreme", "heatwaves", "contrib", "variants", "tier_upper",
                                       "tier_none", "validate"), "report", "registry", "atlas"]
 
 

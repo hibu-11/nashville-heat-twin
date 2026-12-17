@@ -1,5 +1,5 @@
 {
- "created": "2026-12-04T23:30:37+00:00",
+ "created": "2026-12-17T21:41:54+00:00",
  "runs": 500,
  "seed": 20261027,
  "scenarios_delta_c": [
@@ -10,61 +10,6 @@
  "outcomes": {
   "2.0": {
    "base": {
-    "time_to_care_min": 2.1814,
-    "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
-    "care_time_loss_min": 0.002,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
-   "R01": {
-    "time_to_care_min": 2.0519,
-    "wait_increase_min": 2.0503,
-    "time_to_care_median_min": 1.7161,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.5745,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 216.0,
-    "indoor_outage_pop_hours": 40.0,
-    "indoor_pop_hours": 51383264.2
-   },
-   "R14": {
-    "time_to_care_min": 2.1805,
-    "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
-    "care_time_loss_min": 0.0,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
-   "R17": {
-    "time_to_care_min": 2.1814,
-    "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
-    "care_time_loss_min": 0.002,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
-   "R22": {
-    "time_to_care_min": 0.0018,
-    "wait_increase_min": 0.0,
-    "time_to_care_median_min": 0.0009,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 0.0013,
-    "care_time_loss_min": 0.002,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
-   "R27": {
     "time_to_care_min": 2.1804,
     "wait_increase_min": 2.1796,
     "time_to_care_median_min": 1.8348,
@@ -75,166 +20,177 @@
     "indoor_outage_pop_hours": 63.9,
     "indoor_pop_hours": 53874890.6
    },
-   "R02": {
-    "time_to_care_min": 2.1782,
-    "wait_increase_min": 2.1772,
-    "time_to_care_median_min": 1.818,
+   "R01": {
+    "time_to_care_min": 2.0509,
+    "wait_increase_min": 2.0503,
+    "time_to_care_median_min": 1.7152,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8879,
+    "time_to_care_p95_min": 4.5736,
+    "care_time_loss_min": 0.001,
+    "pop_hours": 216.0,
+    "indoor_outage_pop_hours": 40.0,
+    "indoor_pop_hours": 51383264.2
+   },
+   "R14": {
+    "time_to_care_min": 2.1796,
+    "wait_increase_min": 2.1796,
+    "time_to_care_median_min": 1.8348,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 4.8905,
+    "care_time_loss_min": 0.0,
+    "pop_hours": 426.3,
+    "indoor_outage_pop_hours": 63.9,
+    "indoor_pop_hours": 53874890.6
+   },
+   "R17": {
+    "time_to_care_min": 2.1804,
+    "wait_increase_min": 2.1796,
+    "time_to_care_median_min": 1.8348,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 4.8905,
+    "care_time_loss_min": 0.002,
+    "pop_hours": 426.3,
+    "indoor_outage_pop_hours": 63.9,
+    "indoor_pop_hours": 53874890.6
+   },
+   "R22": {
+    "time_to_care_min": 0.0008,
+    "wait_increase_min": 0.0,
+    "time_to_care_median_min": 0.0,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 0.0,
+    "care_time_loss_min": 0.002,
+    "pop_hours": 426.3,
+    "indoor_outage_pop_hours": 63.9,
+    "indoor_pop_hours": 53874890.6
+   },
+   "R02": {
+    "time_to_care_min": 2.1772,
+    "wait_increase_min": 2.1772,
+    "time_to_care_median_min": 1.8171,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 4.887,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 53874826.8
    },
    "R03a": {
-    "time_to_care_min": 2.1782,
+    "time_to_care_min": 2.1772,
     "wait_increase_min": 2.1772,
-    "time_to_care_median_min": 1.818,
+    "time_to_care_median_min": 1.8171,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8879,
+    "time_to_care_p95_min": 4.887,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 53874826.8
    },
    "R03b": {
-    "time_to_care_min": 2.1782,
+    "time_to_care_min": 2.1772,
     "wait_increase_min": 2.1772,
-    "time_to_care_median_min": 1.818,
+    "time_to_care_median_min": 1.8171,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8879,
+    "time_to_care_p95_min": 4.887,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 53874826.8
    },
    "R04": {
-    "time_to_care_min": 2.1782,
+    "time_to_care_min": 2.1772,
     "wait_increase_min": 2.1772,
-    "time_to_care_median_min": 1.818,
+    "time_to_care_median_min": 1.8171,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8879,
+    "time_to_care_p95_min": 4.887,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 53874826.8
    },
    "R07": {
-    "time_to_care_min": 2.1783,
+    "time_to_care_min": 2.1773,
     "wait_increase_min": 2.1772,
-    "time_to_care_median_min": 1.818,
+    "time_to_care_median_min": 1.8171,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8879,
+    "time_to_care_p95_min": 4.887,
     "care_time_loss_min": 0.001,
     "pop_hours": 100.7,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 53874826.8
    },
-   "R09": {
-    "time_to_care_min": 2.1814,
-    "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
-    "care_time_loss_min": 0.002,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
-   "R10": {
-    "time_to_care_min": 2.1814,
-    "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
-    "care_time_loss_min": 0.002,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
    "R11": {
-    "time_to_care_min": 2.1814,
+    "time_to_care_min": 2.1804,
     "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
+    "time_to_care_median_min": 1.8348,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
-    "care_time_loss_min": 0.002,
-    "pop_hours": 426.3,
-    "indoor_outage_pop_hours": 63.9,
-    "indoor_pop_hours": 53874890.6
-   },
-   "R12": {
-    "time_to_care_min": 2.1814,
-    "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
+    "time_to_care_p95_min": 4.8905,
     "care_time_loss_min": 0.002,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 63.9,
     "indoor_pop_hours": 53874890.6
    },
    "R13": {
-    "time_to_care_min": 2.1805,
+    "time_to_care_min": 2.1796,
     "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
+    "time_to_care_median_min": 1.8348,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
+    "time_to_care_p95_min": 4.8905,
     "care_time_loss_min": 0.0,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 63.9,
     "indoor_pop_hours": 53874890.6
    },
    "R18": {
-    "time_to_care_min": 2.1814,
+    "time_to_care_min": 2.1804,
     "wait_increase_min": 2.1796,
-    "time_to_care_median_min": 1.8358,
+    "time_to_care_median_min": 1.8348,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
+    "time_to_care_p95_min": 4.8905,
     "care_time_loss_min": 0.002,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 53874826.8
    },
    "R19": {
-    "time_to_care_min": 0.0033,
+    "time_to_care_min": 0.0024,
     "wait_increase_min": 0.0015,
-    "time_to_care_median_min": 0.0009,
+    "time_to_care_median_min": -0.0,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 0.0013,
+    "time_to_care_p95_min": 0.0,
     "care_time_loss_min": 0.002,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 0.0
    },
    "R21": {
-    "time_to_care_min": 0.0033,
+    "time_to_care_min": 0.0024,
     "wait_increase_min": 0.0015,
-    "time_to_care_median_min": 0.0009,
+    "time_to_care_median_min": -0.0,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 0.0013,
+    "time_to_care_p95_min": 0.0,
     "care_time_loss_min": 0.002,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 63.9,
     "indoor_pop_hours": 53874890.6
    },
    "R24": {
-    "time_to_care_min": 2.179,
+    "time_to_care_min": 2.1781,
     "wait_increase_min": 2.1772,
-    "time_to_care_median_min": 1.8358,
+    "time_to_care_median_min": 1.8348,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.8914,
+    "time_to_care_p95_min": 4.8905,
     "care_time_loss_min": 0.002,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 63.9,
     "indoor_pop_hours": 53874890.6
    },
    "R22c": {
-    "time_to_care_min": 1.6056,
+    "time_to_care_min": 1.6047,
     "wait_increase_min": 1.6038,
-    "time_to_care_median_min": 1.392,
+    "time_to_care_median_min": 1.3907,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 3.1716,
+    "time_to_care_p95_min": 3.1708,
     "care_time_loss_min": 0.002,
     "pop_hours": 426.3,
     "indoor_outage_pop_hours": 63.9,
@@ -243,61 +199,6 @@
   },
   "4.0": {
    "base": {
-    "time_to_care_min": 3.2525,
-    "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
-   "R01": {
-    "time_to_care_min": 3.1074,
-    "wait_increase_min": 3.1052,
-    "time_to_care_median_min": 2.5256,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.1237,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 723.3,
-    "indoor_outage_pop_hours": 75.4,
-    "indoor_pop_hours": 75069408.5
-   },
-   "R14": {
-    "time_to_care_min": 3.2522,
-    "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
-    "care_time_loss_min": 0.0,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
-   "R17": {
-    "time_to_care_min": 3.2525,
-    "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
-   "R22": {
-    "time_to_care_min": 0.0022,
-    "wait_increase_min": 0.0,
-    "time_to_care_median_min": 0.0019,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 0.0027,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
-   "R27": {
     "time_to_care_min": 3.2506,
     "wait_increase_min": 3.2503,
     "time_to_care_median_min": 2.6563,
@@ -308,166 +209,177 @@
     "indoor_outage_pop_hours": 81.1,
     "indoor_pop_hours": 76570891.6
    },
-   "R02": {
-    "time_to_care_min": 3.2487,
-    "wait_increase_min": 3.2468,
-    "time_to_care_median_min": 2.6579,
+   "R01": {
+    "time_to_care_min": 3.1055,
+    "wait_increase_min": 3.1052,
+    "time_to_care_median_min": 2.5239,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4665,
+    "time_to_care_p95_min": 7.122,
+    "care_time_loss_min": 0.001,
+    "pop_hours": 723.3,
+    "indoor_outage_pop_hours": 75.4,
+    "indoor_pop_hours": 75069408.5
+   },
+   "R14": {
+    "time_to_care_min": 3.2503,
+    "wait_increase_min": 3.2503,
+    "time_to_care_median_min": 2.6563,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 7.4946,
+    "care_time_loss_min": 0.0,
+    "pop_hours": 961.1,
+    "indoor_outage_pop_hours": 81.1,
+    "indoor_pop_hours": 76570891.6
+   },
+   "R17": {
+    "time_to_care_min": 3.2506,
+    "wait_increase_min": 3.2503,
+    "time_to_care_median_min": 2.6563,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 7.4946,
+    "care_time_loss_min": 0.001,
+    "pop_hours": 961.1,
+    "indoor_outage_pop_hours": 81.1,
+    "indoor_pop_hours": 76570891.6
+   },
+   "R22": {
+    "time_to_care_min": 0.0003,
+    "wait_increase_min": 0.0,
+    "time_to_care_median_min": 0.0,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 0.0,
+    "care_time_loss_min": 0.001,
+    "pop_hours": 961.1,
+    "indoor_outage_pop_hours": 81.1,
+    "indoor_pop_hours": 76570891.6
+   },
+   "R02": {
+    "time_to_care_min": 3.2468,
+    "wait_increase_min": 3.2468,
+    "time_to_care_median_min": 2.6563,
+    "ed_travel_increase_min": 0.0,
+    "time_to_care_p95_min": 7.4646,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 76570810.4
    },
    "R03a": {
-    "time_to_care_min": 3.2487,
+    "time_to_care_min": 3.2468,
     "wait_increase_min": 3.2468,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4665,
+    "time_to_care_p95_min": 7.4646,
     "care_time_loss_min": 0.0,
     "pop_hours": 7.7,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 76570810.4
    },
    "R03b": {
-    "time_to_care_min": 3.2487,
+    "time_to_care_min": 3.2468,
     "wait_increase_min": 3.2468,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4665,
+    "time_to_care_p95_min": 7.4646,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 76570810.4
    },
    "R04": {
-    "time_to_care_min": 3.2487,
+    "time_to_care_min": 3.2468,
     "wait_increase_min": 3.2468,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4665,
+    "time_to_care_p95_min": 7.4646,
     "care_time_loss_min": 0.0,
     "pop_hours": 0.0,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 76570810.4
    },
    "R07": {
-    "time_to_care_min": 3.249,
+    "time_to_care_min": 3.2471,
     "wait_increase_min": 3.2468,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4665,
+    "time_to_care_p95_min": 7.4646,
     "care_time_loss_min": 0.001,
     "pop_hours": 280.1,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 76570810.4
    },
-   "R09": {
-    "time_to_care_min": 3.2525,
-    "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
-   "R10": {
-    "time_to_care_min": 3.2525,
-    "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
    "R11": {
-    "time_to_care_min": 3.2525,
+    "time_to_care_min": 3.2506,
     "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
-    "care_time_loss_min": 0.001,
-    "pop_hours": 961.1,
-    "indoor_outage_pop_hours": 81.1,
-    "indoor_pop_hours": 76570891.6
-   },
-   "R12": {
-    "time_to_care_min": 3.2525,
-    "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
-    "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
+    "time_to_care_p95_min": 7.4946,
     "care_time_loss_min": 0.001,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 81.1,
     "indoor_pop_hours": 76570891.6
    },
    "R13": {
-    "time_to_care_min": 3.2522,
+    "time_to_care_min": 3.2503,
     "wait_increase_min": 3.2503,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
+    "time_to_care_p95_min": 7.4946,
     "care_time_loss_min": 0.0,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 81.1,
     "indoor_pop_hours": 76570891.6
    },
    "R18": {
-    "time_to_care_min": 3.2525,
+    "time_to_care_min": 3.2506,
     "wait_increase_min": 3.2502,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4963,
+    "time_to_care_p95_min": 7.4946,
     "care_time_loss_min": 0.001,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 76570810.4
    },
    "R19": {
-    "time_to_care_min": 0.0047,
+    "time_to_care_min": 0.0028,
     "wait_increase_min": 0.0025,
-    "time_to_care_median_min": 0.0019,
+    "time_to_care_median_min": -0.0,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 0.0027,
+    "time_to_care_p95_min": 0.0,
     "care_time_loss_min": 0.001,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 0.0,
     "indoor_pop_hours": 0.0
    },
    "R21": {
-    "time_to_care_min": 0.0047,
+    "time_to_care_min": 0.0028,
     "wait_increase_min": 0.0025,
-    "time_to_care_median_min": 0.0019,
+    "time_to_care_median_min": -0.0,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 0.0027,
+    "time_to_care_p95_min": 0.0,
     "care_time_loss_min": 0.001,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 81.1,
     "indoor_pop_hours": 76570891.6
    },
    "R24": {
-    "time_to_care_min": 3.249,
+    "time_to_care_min": 3.2471,
     "wait_increase_min": 3.2468,
-    "time_to_care_median_min": 2.6579,
+    "time_to_care_median_min": 2.6563,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 7.4665,
+    "time_to_care_p95_min": 7.4646,
     "care_time_loss_min": 0.001,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 81.1,
     "indoor_pop_hours": 76570891.6
    },
    "R22c": {
-    "time_to_care_min": 2.3375,
+    "time_to_care_min": 2.3356,
     "wait_increase_min": 2.3353,
-    "time_to_care_median_min": 1.9882,
+    "time_to_care_median_min": 1.9862,
     "ed_travel_increase_min": 0.0,
-    "time_to_care_p95_min": 4.7059,
+    "time_to_care_p95_min": 4.7035,
     "care_time_loss_min": 0.001,
     "pop_hours": 961.1,
     "indoor_outage_pop_hours": 81.1,
@@ -588,9 +500,9 @@
    ],
    "contribution": {
     "+2": {
-     "time_to_care_min": 0.9992,
-     "time_to_care_median_min": 0.9995,
-     "time_to_care_p95_min": 0.9997,
+     "time_to_care_min": 0.9996,
+     "time_to_care_median_min": 1.0,
+     "time_to_care_p95_min": 1.0,
      "ed_travel_increase_min": null,
      "wait_increase_min": 1.0,
      "care_time_loss_min": 0.0,
@@ -599,44 +511,11 @@
      "indoor_outage_pop_hours": 0.0
     },
     "+4": {
-     "time_to_care_min": 0.9993,
-     "time_to_care_median_min": 0.9993,
-     "time_to_care_p95_min": 0.9996,
+     "time_to_care_min": 0.9999,
+     "time_to_care_median_min": 1.0,
+     "time_to_care_p95_min": 1.0,
      "ed_travel_increase_min": null,
      "wait_increase_min": 1.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    }
-   }
-  },
-  "R27": {
-   "what_is_switched_off": "rutting does not deepen with warming (no rutting delay)",
-   "edges": [
-    [
-     "rut",
-     "travel"
-    ]
-   ],
-   "contribution": {
-    "+2": {
-     "time_to_care_min": 0.0005,
-     "time_to_care_median_min": 0.0005,
-     "time_to_care_p95_min": 0.0002,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    },
-    "+4": {
-     "time_to_care_min": 0.0006,
-     "time_to_care_median_min": 0.0006,
-     "time_to_care_p95_min": 0.0002,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
      "care_time_loss_min": 0.0,
      "pop_hours": 0.0,
      "indoor_pop_hours": 0.0,
@@ -659,7 +538,7 @@
    "contribution": {
     "+2": {
      "time_to_care_min": 0.0015,
-     "time_to_care_median_min": 0.0097,
+     "time_to_care_median_min": 0.0096,
      "time_to_care_p95_min": 0.0007,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.0011,
@@ -696,7 +575,7 @@
    "contribution": {
     "+2": {
      "time_to_care_min": 0.0015,
-     "time_to_care_median_min": 0.0097,
+     "time_to_care_median_min": 0.0096,
      "time_to_care_p95_min": 0.0007,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.0011,
@@ -729,7 +608,7 @@
    "contribution": {
     "+2": {
      "time_to_care_min": 0.0015,
-     "time_to_care_median_min": 0.0097,
+     "time_to_care_median_min": 0.0096,
      "time_to_care_p95_min": 0.0007,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.0011,
@@ -762,7 +641,7 @@
    "contribution": {
     "+2": {
      "time_to_care_min": 0.0015,
-     "time_to_care_median_min": 0.0097,
+     "time_to_care_median_min": 0.0096,
      "time_to_care_p95_min": 0.0007,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.0011,
@@ -795,7 +674,7 @@
    "contribution": {
     "+2": {
      "time_to_care_min": 0.0014,
-     "time_to_care_median_min": 0.0097,
+     "time_to_care_median_min": 0.0096,
      "time_to_care_p95_min": 0.0007,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.0011,
@@ -817,114 +696,11 @@
     }
    }
   },
-  "R09": {
-   "what_is_switched_off": "water plants never lose power",
-   "edges": [
-    [
-     "zone",
-     "plant"
-    ]
-   ],
-   "contribution": {
-    "+2": {
-     "time_to_care_min": 0.0,
-     "time_to_care_median_min": 0.0,
-     "time_to_care_p95_min": 0.0,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    },
-    "+4": {
-     "time_to_care_min": 0.0,
-     "time_to_care_median_min": 0.0,
-     "time_to_care_p95_min": 0.0,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    }
-   }
-  },
-  "R10": {
-   "what_is_switched_off": "no storage buffer: water is lost as soon as every plant stops",
-   "edges": [
-    [
-     "plant",
-     "storage"
-    ],
-    [
-     "storage",
-     "wservice"
-    ]
-   ],
-   "contribution": {
-    "+2": {
-     "time_to_care_min": 0.0,
-     "time_to_care_median_min": 0.0,
-     "time_to_care_p95_min": 0.0,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    },
-    "+4": {
-     "time_to_care_min": 0.0,
-     "time_to_care_median_min": 0.0,
-     "time_to_care_p95_min": 0.0,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    }
-   }
-  },
   "R11": {
    "what_is_switched_off": "hospitals never lose function from a zone outage",
    "edges": [
     [
      "zone",
-     "hospital"
-    ]
-   ],
-   "contribution": {
-    "+2": {
-     "time_to_care_min": 0.0,
-     "time_to_care_median_min": 0.0,
-     "time_to_care_p95_min": 0.0,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    },
-    "+4": {
-     "time_to_care_min": 0.0,
-     "time_to_care_median_min": 0.0,
-     "time_to_care_p95_min": 0.0,
-     "ed_travel_increase_min": null,
-     "wait_increase_min": 0.0,
-     "care_time_loss_min": 0.0,
-     "pop_hours": 0.0,
-     "indoor_pop_hours": 0.0,
-     "indoor_outage_pop_hours": 0.0
-    }
-   }
-  },
-  "R12": {
-   "what_is_switched_off": "hospitals ignore water loss",
-   "edges": [
-    [
-     "wservice",
      "hospital"
     ]
    ],
@@ -1033,9 +809,9 @@
    ],
    "contribution": {
     "+2": {
-     "time_to_care_min": 0.9985,
-     "time_to_care_median_min": 0.9995,
-     "time_to_care_p95_min": 0.9997,
+     "time_to_care_min": 0.9989,
+     "time_to_care_median_min": 1.0,
+     "time_to_care_p95_min": 1.0,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.9993,
      "care_time_loss_min": 0.0,
@@ -1044,9 +820,9 @@
      "indoor_outage_pop_hours": 1.0
     },
     "+4": {
-     "time_to_care_min": 0.9986,
-     "time_to_care_median_min": 0.9993,
-     "time_to_care_p95_min": 0.9996,
+     "time_to_care_min": 0.9991,
+     "time_to_care_median_min": 1.0,
+     "time_to_care_p95_min": 1.0,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.9992,
      "care_time_loss_min": 0.0,
@@ -1070,9 +846,9 @@
    ],
    "contribution": {
     "+2": {
-     "time_to_care_min": 0.9985,
-     "time_to_care_median_min": 0.9995,
-     "time_to_care_p95_min": 0.9997,
+     "time_to_care_min": 0.9989,
+     "time_to_care_median_min": 1.0,
+     "time_to_care_p95_min": 1.0,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.9993,
      "care_time_loss_min": 0.0,
@@ -1081,9 +857,9 @@
      "indoor_outage_pop_hours": 0.0
     },
     "+4": {
-     "time_to_care_min": 0.9986,
-     "time_to_care_median_min": 0.9993,
-     "time_to_care_p95_min": 0.9996,
+     "time_to_care_min": 0.9991,
+     "time_to_care_median_min": 1.0,
+     "time_to_care_p95_min": 1.0,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.9992,
      "care_time_loss_min": 0.0,
@@ -1137,7 +913,7 @@
    "contribution": {
     "+2": {
      "time_to_care_min": 0.264,
-     "time_to_care_median_min": 0.2417,
+     "time_to_care_median_min": 0.242,
      "time_to_care_p95_min": 0.3516,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.2642,
@@ -1147,9 +923,9 @@
      "indoor_outage_pop_hours": 0.0
     },
     "+4": {
-     "time_to_care_min": 0.2813,
-     "time_to_care_median_min": 0.252,
-     "time_to_care_p95_min": 0.3722,
+     "time_to_care_min": 0.2815,
+     "time_to_care_median_min": 0.2523,
+     "time_to_care_p95_min": 0.3724,
      "ed_travel_increase_min": null,
      "wait_increase_min": 0.2815,
      "care_time_loss_min": 0.0,
@@ -1285,21 +1061,21 @@
    "weakest_inputs": [
     "WAT-09 Plant backup power failure on demand"
    ],
-   "inherited": "T4"
+   "inherited": "T3"
   },
   "storage": {
    "tier": "T3",
    "weakest_inputs": [
     "WAT-04 Storage volume"
    ],
-   "inherited": "T4"
+   "inherited": "T3"
   },
   "wservice": {
    "tier": "T3",
    "weakest_inputs": [
     "C-W1 p_propagate"
    ],
-   "inherited": "T4"
+   "inherited": "T3"
   },
   "hospital": {
    "tier": "T4",

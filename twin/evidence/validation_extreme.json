@@ -1,6 +1,6 @@
 {
- "created": "2026-12-04T23:41:14+00:00",
- "code_version": "git:8355755-dirty",
+ "created": "2026-12-17T22:23:01+00:00",
+ "code_version": "git:53268b1-dirty",
  "seed": 20261027,
  "focus": "extreme heat: top 2% of non-storm summer days by county-mean daily maximum (gridded air temperature)",
  "V1_power_outages": {
@@ -26,77 +26,77 @@
     "background_customers": 368.5,
     "tmax_max_c": 34.6,
     "non_storm_days": 71,
-    "sim_seconds": 66.8
+    "sim_seconds": 52.7
    },
    "2016": {
     "used": true,
     "background_customers": 280.0,
     "tmax_max_c": 35.6,
     "non_storm_days": 56,
-    "sim_seconds": 66.0
+    "sim_seconds": 53.0
    },
    "2017": {
     "used": true,
     "background_customers": 184.5,
     "tmax_max_c": 35.8,
     "non_storm_days": 69,
-    "sim_seconds": 67.5
+    "sim_seconds": 52.3
    },
    "2018": {
     "used": false,
     "background_customers": 4.0,
     "tmax_max_c": 36.0,
     "non_storm_days": 60,
-    "sim_seconds": 64.2
+    "sim_seconds": 48.4
    },
    "2019": {
     "used": true,
     "background_customers": 662.0,
     "tmax_max_c": 35.1,
     "non_storm_days": 59,
-    "sim_seconds": 49.5
+    "sim_seconds": 47.3
    },
    "2020": {
     "used": true,
     "background_customers": 231.5,
     "tmax_max_c": 35.1,
     "non_storm_days": 56,
-    "sim_seconds": 42.9
+    "sim_seconds": 47.1
    },
    "2021": {
     "used": true,
     "background_customers": 422.0,
     "tmax_max_c": 35.1,
     "non_storm_days": 74,
-    "sim_seconds": 42.3
+    "sim_seconds": 46.8
    },
    "2022": {
     "used": true,
     "background_customers": 359.5,
     "tmax_max_c": 37.0,
     "non_storm_days": 69,
-    "sim_seconds": 35.5
+    "sim_seconds": 40.2
    },
    "2023": {
     "used": true,
     "background_customers": 566.0,
     "tmax_max_c": 36.3,
     "non_storm_days": 63,
-    "sim_seconds": 38.1
+    "sim_seconds": 39.1
    },
    "2024": {
     "used": true,
     "background_customers": 685.5,
     "tmax_max_c": 37.8,
     "non_storm_days": 80,
-    "sim_seconds": 75.0
+    "sim_seconds": 36.7
    },
    "2025": {
     "used": true,
     "background_customers": 404.0,
     "tmax_max_c": 36.2,
     "non_storm_days": 70,
-    "sim_seconds": 51.3
+    "sim_seconds": 33.4
    }
   },
   "customers_total": 359052.0,
